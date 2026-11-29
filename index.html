@@ -110,6 +110,27 @@ html[lang="en"] p.en,html[lang="en"] div.en,html[lang="en"] h2.en,html[lang="en"
 .drop .d-foot a{display:inline;padding:0;color:var(--gold);background:none;border:0}
 .drop .d-foot a:hover{color:var(--gold-lit);background:none;border:0}
 
+
+/* ══════════ DevLog 入口 ══════════ */
+.devlog-entry{margin-top:clamp(20px,3.2vh,34px);display:flex;gap:14px;justify-content:center;align-items:stretch;flex-wrap:wrap;max-width:960px;margin-left:auto;margin-right:auto}
+.dl-card{flex:1 1 420px;min-width:300px;display:block;text-align:left;padding:22px 26px;border:1px solid rgba(217,178,106,.45);border-left:3px solid var(--gold);background:linear-gradient(135deg,rgba(217,178,106,.09) 0%,rgba(6,21,37,.5) 55%);transition:border-color .25s ease,transform .25s ease,box-shadow .25s ease}
+.dl-card:hover{border-color:rgba(217,178,106,.85);transform:translateY(-2px);box-shadow:0 14px 40px rgba(0,0,0,.45)}
+.dl-num{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.28em;color:var(--gold);margin-bottom:9px}
+.dl-t{display:block;font-family:var(--serif);font-weight:700;color:#f5f9fd;line-height:1.4}
+.dl-t.zh{font-size:clamp(17px,2vw,23px);letter-spacing:.06em}
+.dl-t.en{font-size:clamp(13px,1.4vw,16px);letter-spacing:.02em;color:var(--gold-lit);margin-top:4px;font-style:italic}
+.dl-d{display:block;font-size:13px;line-height:1.72;color:var(--dim);margin-top:10px}
+.dl-go{display:block;margin-top:13px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--jade-lit)}
+.dl-side{display:flex;flex-direction:column;gap:10px;flex:0 0 232px}
+.dl-mini{flex:1;display:flex;flex-direction:column;justify-content:center;gap:2px;padding:12px 15px;border:1px solid rgba(201,214,226,.16);background:rgba(6,21,37,.55);transition:border-color .22s ease,background .22s ease}
+.dl-mini:hover{border-color:rgba(62,207,160,.6);background:rgba(29,158,117,.12)}
+.dl-mini b{font-size:13.5px;color:var(--ink);font-weight:600}
+.dl-mini small{font-size:11px;color:var(--faint);letter-spacing:.02em}
+html:not([lang="en"]) .dl-card .en,html:not([lang="en"]) .dl-mini .en,html:not([lang="en"]) .dl-go .en{display:none!important}
+html[lang="en"] .dl-card .zh,html[lang="en"] .dl-mini .zh,html[lang="en"] .dl-go .zh{display:none!important}
+html[lang="en"] p.en,html[lang="en"] div.en,html[lang="en"] h2.en,html[lang="en"] h3.en{display:block}
+@media (max-width:760px){.dl-side{flex:1 1 100%}.devlog-entry{gap:10px}}
+
 /* ══════════ 二 · 精神内核穹顶 ══════════ */
 .dome{
   position:relative;min-height:100vh;min-height:100svh;overflow:hidden;
@@ -359,11 +380,14 @@ html:not(.js) .reveal{opacity:1;transform:none}
     <nav class="nav-links" id="navLinks" aria-label="主导航">
       <a class="nl" href="#top" aria-current="true"><span class="zh">项目概览</span><span class="en">Home</span></a>
       <a class="nl" href="#tech"><span class="zh">技术矩阵</span><span class="en">Tech</span></a>
+      <a class="nl" href="devlog.html"><span class="zh">开发日志</span><span class="en">DevLog</span></a>
       <div class="drop-wrap">
         <button class="nl" id="galaxyBtn" aria-expanded="false" aria-controls="galaxyMenu">
           <span class="zh">开源星图</span><span class="en">Galaxy</span><svg class="caret" width="9" height="6" viewBox="0 0 9 6" aria-hidden="true"><path d="M1 1.2 4.5 4.8 8 1.2" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>
         </button>
         <div class="drop" id="galaxyMenu" role="menu" aria-label="六大仓库">
+        <a role="menuitem" href="devlog.html"><span class="d-ic">📓</span><span><b>DevLog · 开发日志</b><small>FROM MIND TO REALITY</small></span></a>
+        
           <a role="menuitem" href="https://gitee.com/sinoshop/SINOSFT" target="_blank" rel="noopener"><span class="d-ic">🚀</span><span><b>SINOSFT 主仓</b><small>GITEE · MASTER</small></span></a>
           <a role="menuitem" href="https://github.com/SINOSHOP-OPEN/sinosft" target="_blank" rel="noopener"><span class="d-ic">🐙</span><span><b>SINOSFT 主仓</b><small>GITHUB · MAIN</small></span></a>
           <a role="menuitem" href="https://gitee.com/sinoshop/SinoTide" target="_blank" rel="noopener"><span class="d-ic">🌊</span><span><b>SinoTide 算法仓</b><small>GITEE · MASTER</small></span></a>
@@ -375,6 +399,9 @@ html:not(.js) .reveal{opacity:1;transform:none}
             <a href="https://gitee.com/sinoshop/Sinoport-public" target="_blank" rel="noopener">🧪 验证仓 Sinoport-public</a>
             <a href="whitepaper.html">📄 技术白皮书</a>
             <a href="sinosft-opensource.html">🤝 开源合作站</a>
+            <a href="devlog.html">📓 开发日志 DevLog</a>
+            <a href="https://github.com/SINOSHOP-OPEN/sinosft/tree/main/Archive" target="_blank" rel="noopener">📦 历史档案 Archive</a>
+            <a href="https://github.com/SINOSHOP-OPEN/sinosft/tree/main/Truth-Goodness-Beauty_Benchmark" target="_blank" rel="noopener">✦ 真善美基座 Benchmark</a>
             <a href="#galaxy">✦ 星图全图</a>
           </div>
         </div>
@@ -413,10 +440,10 @@ html:not(.js) .reveal{opacity:1;transform:none}
     <p class="kicker">SINOSHOP · DIGITAL SANCTUM</p>
 
     <div class="verse">
-      <span class="v-line zh">格物致知，静心，修身，齐家。</span>
-      <span class="v-line zh">设计海洋家园，<br class="mb">造福众生。</span>
-      <span class="v-line en" lang="en" style="font-family:Georgia,serif;letter-spacing:.02em;font-size:clamp(17px,2.7vw,32px);line-height:1.6">Investigate things to attain true knowledge;<br>calm the mind, cultivate the self, harmonise the family.</span>
-      <span class="v-line en" lang="en" style="font-family:Georgia,serif;letter-spacing:.02em;font-size:clamp(17px,2.7vw,32px);line-height:1.6">Design the ocean homeland — build together, share together, bless all living beings.</span>
+      <span class="v-line zh" style="color:#f5f9fd">格物、致知、静心、诚意、修身、齐家；</span>
+      <span class="v-line zh" style="color:#f5f9fd">创建真善美意识，推动能量流转。</span>
+      <span class="v-line en" lang="en" style="font-family:Georgia,serif;letter-spacing:.02em;font-size:clamp(15px,2.2vw,26px);line-height:1.7;font-style:italic;color:#dfe9f3">Investigate things, extend knowledge, calm the mind, be sincere, cultivate oneself, and harmonize the ecosystem.</span>
+      <span class="v-line en" lang="en" style="font-family:Georgia,serif;letter-spacing:.02em;font-size:clamp(15px,2.2vw,26px);line-height:1.7;font-style:italic;color:#dfe9f3">Create Truth, Goodness, and Beauty; drive the flow of energy. Seek truth from facts, design our ocean homeland, and benefit all beings.</span>
     </div>
 
     <div class="dome-rule" aria-hidden="true"></div>
@@ -437,7 +464,7 @@ html:not(.js) .reveal{opacity:1;transform:none}
         <div class="sp-in">
           <p class="sp-q zh">允许风为风，允许浪为浪。</p>
           <p class="sp-q en" lang="en" style="font-family:Georgia,serif;letter-spacing:.02em;font-size:clamp(16px,2vw,20px)">Let the wind be wind, and the wave be wave.</p>
-          <p class="sp-en zh">所谓「利见大人」，即向众生宣说此理 —— 不与海争，只与海共处。</p>
+          <p class="sp-en zh">终极定稿释义：格物、致知、静心、诚意、修身、齐家；创建真善美意识，推动能量流转。实事求是，设计海洋家园，造福众生。</p>
           <p class="sp-en en" lang="en">To make this known to all beings: do not contend with the sea, but dwell with it.</p>
         </div>
       </div>
@@ -447,6 +474,32 @@ html:not(.js) .reveal{opacity:1;transform:none}
       <span class="ab lead"><i></i><b>512</b> <span class="zh">项可复现物理断言 · 15 支脚本 · EXIT=0</span><span class="en">REPRODUCIBLE ASSERTIONS · 15 SCRIPTS · EXIT=0</span></span>
       <span class="ab gold">EXIT = 0</span>
       <span class="ab ghost">APACHE-2.0</span>
+    </div>
+
+    <!-- ══════════ DevLog 入口 ══════════ -->
+    <div class="devlog-entry reveal">
+      <a class="dl-card" href="devlog.html">
+        <span class="dl-num">LOG&nbsp;000</span>
+        <span class="dl-t zh">从心念到现实</span>
+        <span class="dl-t en" lang="en">From Mind to Reality</span>
+        <span class="dl-d zh">四个有源数字、一次可复现的失败注入、三类标签 —— 心即道，道即物。</span>
+        <span class="dl-d en" lang="en">Four sourced figures, one reproducible failure injection, three tags — the mind is the Dao, the Dao becomes reality.</span>
+        <span class="dl-go"><span class="zh">进入 DevLog →</span><span class="en">Enter the DevLog →</span></span>
+      </a>
+      <div class="dl-side">
+        <a class="dl-mini" href="devlog.html">
+          <b class="zh">📓 开发日志</b><b class="en">📓 DevLog</b>
+          <small class="zh">迭代叙事 · 可核对</small><small class="en">The narrative · cross-checkable</small>
+        </a>
+        <a class="dl-mini" href="https://github.com/SINOSHOP-OPEN/sinosft/tree/main/Archive" target="_blank" rel="noopener">
+          <b class="zh">📦 历史档案</b><b class="en">📦 Archive</b>
+          <small class="zh">脱敏原件 · 有台账</small><small class="en">Redacted originals · with ledger</small>
+        </a>
+        <a class="dl-mini" href="https://github.com/SINOSHOP-OPEN/sinosft/tree/main/Truth-Goodness-Beauty_Benchmark" target="_blank" rel="noopener">
+          <b class="zh">✦ 真善美基座</b><b class="en">✦ Truth·Goodness·Beauty</b>
+          <small class="zh">三项独立取证</small><small class="en">Three, evidenced separately</small>
+        </a>
+      </div>
     </div>
   </div>
 
