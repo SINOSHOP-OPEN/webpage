@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#f7fdff" />
+<title>Real Data Needs No Packaging</title>
+<meta name="description" content="Our 7 real FAIL records — an engineering project that only reports good news is not worth reviewing." />
+<link rel="canonical" href="https://sinoshop-open.github.io/webpage/devlog/001-real-data-needs-no-packaging.en.html" />
+<meta property="og:title" content="Real Data Needs No Packaging" />
+<meta property="og:description" content="Our 7 real FAIL records — an engineering project that only reports good news is not worth reviewing." />
+<meta property="og:url" content="https://sinoshop-open.github.io/webpage/devlog/001-real-data-needs-no-packaging.en.html" />
+<meta property="og:type" content="article" />
+<link rel="icon" type="image/png" sizes="64x64" href="../assets/logo/favicon-64.png" />
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --aurora-0:#f7fdff; --aurora-1:#eaf7ff; --aurora-2:#d5efff;
+  --aurora-3:#a9dcf7; --aurora-4:#6fb9e6; --aurora-5:#3f8fc4;
+  --ink:#0d2436; --ink-2:#274a63; --dim:#5b7c93; --faint:#8aa8bd;
+  --line:rgba(63,143,196,.18); --line-2:rgba(63,143,196,.32);
+  --accent:#2f86bd; --accent-lit:#57a9dd; --warm:#c8964a;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+  --serif:"Songti SC","STSong","Source Han Serif SC","Noto Serif SC","SimSun",Georgia,serif;
+  --mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
+}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--aurora-0);color:var(--ink);font-family:var(--sans);line-height:1.9;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:
+  radial-gradient(900px 520px at 12% -6%,rgba(111,185,230,.30),transparent 60%),
+  radial-gradient(820px 500px at 88% 4%,rgba(87,169,221,.22),transparent 58%),
+  radial-gradient(700px 460px at 50% 100%,rgba(200,150,74,.10),transparent 62%),
+  linear-gradient(180deg,#ffffff 0%,var(--aurora-1) 40%,var(--aurora-0) 100%)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(rgba(63,143,196,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(63,143,196,.055) 1px,transparent 1px);
+  background-size:72px 72px;mask-image:radial-gradient(circle at 50% 12%,#000 0%,transparent 78%)}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(18px,4vw,44px)}
+
+/* 顶栏 */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.bar{max-width:1180px;margin:0 auto;padding:0 clamp(18px,4vw,44px);height:62px;display:flex;align-items:center;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;letter-spacing:.16em;color:var(--ink-2);text-transform:uppercase}
+.brand b{color:var(--ink);letter-spacing:.1em}
+.brand .dot{width:8px;height:8px;border-radius:50%;background:var(--accent-lit);box-shadow:0 0 0 4px rgba(87,169,221,.18)}
+.navlink{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap}
+.navlink a{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;color:var(--dim);text-transform:uppercase}
+.navlink a:hover{color:var(--accent);text-decoration:none}
+
+/* 英雄区：左右分屏 */
+.hero{padding:clamp(48px,8vh,96px) 0 clamp(34px,6vh,66px)}
+.hero-eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.3em;color:var(--accent);text-transform:uppercase;text-align:center;margin-bottom:8px}
+.hero h1{font-family:var(--serif);font-size:clamp(30px,5.2vw,58px);font-weight:600;line-height:1.16;text-align:center;color:var(--ink);letter-spacing:.01em}
+.hero .zh{text-align:center;font-family:var(--serif);font-size:clamp(16px,2.2vw,23px);color:var(--ink-2);margin-top:12px}
+.hero .en-sub{text-align:center;font-family:var(--mono);font-size:11.5px;letter-spacing:.2em;color:var(--faint);text-transform:uppercase;margin-top:14px}
+
+/* 分屏 */
+.split{margin-top:clamp(34px,6vh,60px);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:clamp(14px,3vw,38px)}
+.pane{border:1px solid var(--line);background:rgba(255,255,255,.72);border-radius:4px;padding:clamp(18px,2.6vw,28px);text-align:center;box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 18px 44px -30px rgba(47,134,189,.55)}
+.pane .lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--faint)}
+.pane .ttl{font-family:var(--serif);font-size:clamp(15px,2vw,19px);color:var(--ink);margin:8px 0 4px}
+.pane .dsc{font-size:13px;color:var(--dim);line-height:1.8}
+.side-svg{width:100%;max-width:196px;height:auto;display:block;margin:6px auto 4px}
+.core{width:clamp(190px,26vw,268px);height:auto;display:block;margin:0 auto;animation:breathe 7.5s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-8px) scale(1.035)}}
+@media (prefers-reduced-motion:reduce){.core{animation:none}}
+@media (max-width:860px){.split{grid-template-columns:1fr;gap:16px}.core{order:-1;width:190px}}
+
+/* 标签徽章 */
+.badges{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:clamp(26px,4.5vh,42px)}
+.badge{display:inline-flex;align-items:center;gap:9px;padding:8px 16px;border-radius:999px;
+  border:1px solid var(--line-2);background:rgba(255,255,255,.8);box-shadow:0 8px 22px -18px rgba(47,134,189,.7)}
+.badge i{font-style:normal;font-family:var(--mono);font-size:12px;letter-spacing:.04em;font-weight:600}
+.badge .zh{font-family:var(--serif);font-size:12.5px;color:var(--dim)}
+.badge.b1{border-color:rgba(200,150,74,.42)}.badge.b1 i{color:#a97a2e}
+.badge.b2{border-color:rgba(47,134,189,.40)}.badge.b2 i{color:var(--accent)}
+.badge.b3{border-color:rgba(63,143,196,.34)}.badge.b3 i{color:#2b7fb2}
+.badge .pip{width:7px;height:7px;border-radius:50%}
+.badge.b1 .pip{background:#c8964a}.badge.b2 .pip{background:var(--accent)}.badge.b3 .pip{background:#2b7fb2}
+
+/* 文章 */
+.post{margin-top:clamp(40px,7vh,76px)}
+.post-head{border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:32px}
+.post-head .meta{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--faint);text-transform:uppercase}
+.post-head h2{font-family:var(--serif);font-size:clamp(22px,3.4vw,36px);font-weight:600;color:var(--ink);margin:12px 0 10px;line-height:1.3}
+.post-head .sub{font-size:15px;color:var(--dim)}
+.post-body{max-width:82ch}
+.post-body h1{font-family:var(--serif);font-size:clamp(20px,3vw,30px);margin:44px 0 14px;color:var(--ink);font-weight:600}
+.post-body h2{font-family:var(--serif);font-size:clamp(18px,2.6vw,26px);margin:42px 0 14px;color:var(--ink);font-weight:600;padding-left:14px;border-left:3px solid var(--accent-lit)}
+.post-body h3{font-size:18px;margin:30px 0 10px;color:var(--ink-2)}
+.post-body h4{font-size:16px;margin:24px 0 8px;color:var(--ink-2)}
+.post-body p{margin:16px 0;color:var(--ink-2);font-size:15.8px}
+.post-body strong{color:var(--ink);font-weight:600}
+.post-body em{color:var(--ink-2)}
+.post-body code{font-family:var(--mono);font-size:.9em;background:rgba(169,220,247,.22);padding:1.5px 6px;border-radius:3px;color:#1f6c9c}
+.post-body ul,.post-body ol{margin:16px 0 16px 24px;color:var(--ink-2);font-size:15.5px}
+.post-body li{margin:7px 0}
+.post-body hr{border:0;height:1px;background:linear-gradient(90deg,var(--line-2),transparent);margin:40px 0}
+blockquote.lead{margin:22px 0;padding:18px 22px;border-left:3px solid var(--accent-lit);
+  background:linear-gradient(90deg,rgba(213,239,255,.62),rgba(255,255,255,0));color:var(--ink-2);font-size:15.5px;border-radius:0 4px 4px 0}
+.tbl-wrap{overflow-x:auto;margin:22px 0;border:1px solid var(--line);border-radius:4px;background:rgba(255,255,255,.82)}
+table{border-collapse:collapse;width:100%;min-width:520px}
+th{background:linear-gradient(180deg,#e8f5fe,#dcf0fc);color:var(--ink);font-weight:600;font-size:13.5px;
+  padding:11px 14px;text-align:left;border-bottom:1px solid var(--line-2);white-space:nowrap}
+td{padding:10px 14px;border-bottom:1px solid var(--line);color:var(--ink-2);font-size:14px;vertical-align:top}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:rgba(234,247,255,.7)}
+
+/* 文章列表 */
+.list{margin-top:clamp(34px,6vh,60px)}
+.list-item{display:block;border:1px solid var(--line);background:rgba(255,255,255,.78);border-radius:4px;
+  padding:24px 26px;margin-bottom:14px;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.list-item:hover{transform:translateY(-2px);box-shadow:0 20px 44px -30px rgba(47,134,189,.6);border-color:var(--line-2);text-decoration:none}
+.list-item .n{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--accent);text-transform:uppercase}
+.list-item h3{font-family:var(--serif);font-size:clamp(17px,2.2vw,22px);color:var(--ink);margin:9px 0 8px;font-weight:600}
+.list-item .d{font-size:14.5px;color:var(--dim)}
+.list-item .mini{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
+.list-item .mini span{font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;padding:3px 9px;border-radius:999px;
+  border:1px solid var(--line-2);color:var(--dim);background:rgba(255,255,255,.7)}
+
+/* 页脚 */
+footer{border-top:1px solid var(--line);margin-top:80px;padding:34px 0 54px;background:rgba(255,255,255,.55)}
+.fgrid{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;justify-content:space-between}
+.fmeta{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--faint);text-transform:uppercase}
+.flinks{display:flex;gap:18px;flex-wrap:wrap}
+.flinks a{font-family:var(--mono);font-size:11.5px;letter-spacing:.09em;color:var(--dim);text-transform:uppercase}
+.flinks a:hover{color:var(--accent);text-decoration:none}
+</style>
+
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="brand"><span class="dot"></span><b>SinoSFT</b> · DevLog</div>
+    <nav class="navlink" aria-label="页面导航">
+      <a href="index.html">日志首页</a>
+      <a href="../index.html">站点首页</a>
+      <a href="https://github.com/SINOSHOP-OPEN/sinosft" target="_blank" rel="noopener">代码仓库</a>
+    </nav>
+  </div>
+</header>
+<section class="hero wrap">
+  <div class="hero-eyebrow">SinoSFT DevLog · From Mind to Reality</div>
+  <h1>第一篇 · 真实的数据，不需要包装</h1>
+  <div class="zh">心即道，道即物 —— 创造真善美、实事求是造福众生的工程日志</div>
+  <div class="en-sub">First Post · Real Data Needs No Packaging</div>
+  <div class="split">
+    <div class="pane">
+      <div class="lbl">Carbon · Intuition</div>
+      <div class="ttl">人类直觉</div>
+      <svg class="side-svg" viewBox="0 0 220 220" role="img" aria-label="人类直觉 · 人脑示意图">
+<defs><linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#dff3ff"/><stop offset="1" stop-color="#9fd4f5"/></linearGradient>
+<linearGradient id="bg2" x1="0" y1="1" x2="1" y2="0">
+<stop offset="0" stop-color="#bfe6ff"/><stop offset="1" stop-color="#7ec4ef"/></linearGradient></defs>
+<circle cx="110" cy="110" r="86" fill="none" stroke="url(#bg1)" stroke-width="1.4"/>
+<circle cx="110" cy="110" r="70" fill="none" stroke="#b9dcf2" stroke-width=".9"/>
+<path d="M110 52c-14-12-33-8-38 6-11 1-19 10-18 20-9 7-9 20 1 26-4 11 2 22 13 25 2 12 14 20 26 17 5 8 17 9 23 2v-58c0-20-2-30-7-38z" fill="url(#bg1)" stroke="#8cc6ea" stroke-width="1.1"/>
+<path d="M110 52c14-12 33-8 38 6 11 1 19 10 18 20 9 7 9 20-1 26 4 11-2 22-13 25-2 12-14 20-26 17-5 8-17 9-23 2v-58c0-20 2-30 7-38z" fill="url(#bg2)" stroke="#7ec4ef" stroke-width="1.1"/>
+<g stroke="#5ba8d8" stroke-width="1.05" fill="none" stroke-linecap="round">
+<path d="M88 74c8 6 10 16 6 24"/><path d="M80 104c10 4 14 12 13 21"/>
+<path d="M132 74c-8 6-10 16-6 24"/><path d="M140 104c-10 4-14 12-13 21"/>
+<path d="M96 140c6 6 8 13 7 20"/><path d="M124 140c-6 6-8 13-7 20"/>
+<path d="M110 66v74"/></g>
+<g fill="#4f9fd0"><circle cx="94" cy="98" r="2.1"/><circle cx="126" cy="98" r="2.1"/>
+<circle cx="97" cy="132" r="1.9"/><circle cx="123" cy="132" r="1.9"/></g>
+</svg>
+      <div class="dsc">提出问题、判断方向、定义什么值得做。<br />碳基的「道心」，先有念头。</div>
+    </div>
+    <div class="core-wrap"><svg class="core-svg" viewBox="0 0 260 260" role="img" aria-label="心即道 · 道即物 核心渲染图">
+<defs>
+<radialGradient id="cr" cx="50%" cy="42%" r="58%">
+<stop offset="0" stop-color="#ffffff"/><stop offset="42%" stop-color="#bfe9ff"/>
+<stop offset="76%" stop-color="#7cc6ef"/><stop offset="100%" stop-color="#4d9ed4"/></radialGradient>
+<linearGradient id="cg2" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset="1" stop-color="#8ed3f5" stop-opacity=".55"/></linearGradient>
+<filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+<feGaussianBlur stdDeviation="5"/></filter></defs>
+<ellipse cx="130" cy="130" rx="88" ry="88" fill="#bfe9ff" opacity=".38" filter="url(#soft)"/>
+<circle cx="130" cy="130" r="78" fill="none" stroke="#8ed3f5" stroke-width="1" opacity=".7"/>
+<circle cx="130" cy="130" r="62" fill="none" stroke="#a5dcf6" stroke-width="1.6"/>
+<circle cx="130" cy="130" r="44" fill="url(#cr)"/>
+<g stroke="#ffffff" stroke-width="1.5" fill="none" opacity=".9">
+<ellipse cx="130" cy="130" rx="44" ry="16"/><ellipse cx="130" cy="130" rx="16" ry="44"/>
+<ellipse cx="130" cy="130" rx="38" ry="38" stroke-dasharray="3 5"/></g>
+<g fill="#ffffff" opacity=".95">
+<circle cx="130" cy="72" r="3.1"/><circle cx="130" cy="188" r="3.1"/>
+<circle cx="72" cy="130" r="3.1"/><circle cx="188" cy="130" r="3.1"/></g>
+<g stroke="#ffffff" stroke-width="1" opacity=".55">
+<path d="M130 30v22M130 208v22M30 130h22M208 130h22"/></g>
+</svg></div>
+    <div class="pane">
+      <div class="lbl">Silicon · Verification</div>
+      <div class="ttl">芯片网络</div>
+      <svg class="side-svg" viewBox="0 0 220 220" role="img" aria-label="算力验证 · 芯片网络示意图">
+<defs><linearGradient id="cg1" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#e6f7ff"/><stop offset="1" stop-color="#a9dcf7"/></linearGradient></defs>
+<circle cx="110" cy="110" r="86" fill="none" stroke="#bfe4f8" stroke-width="1.4"/>
+<g stroke="#7cc2e8" stroke-width=".85" fill="none">
+<path d="M110 24v34M110 162v34M24 110h34M162 110h34"/>
+<path d="M50 50l24 24M146 146l24 24M170 50l-24 24M74 146l-24 24"/></g>
+<g fill="#8fd3f2">
+<circle cx="110" cy="24" r="3.4"/><circle cx="110" cy="196" r="3.4"/>
+<circle cx="24" cy="110" r="3.4"/><circle cx="196" cy="110" r="3.4"/>
+<circle cx="50" cy="50" r="2.6"/><circle cx="170" cy="170" r="2.6"/>
+<circle cx="170" cy="50" r="2.6"/><circle cx="50" cy="170" r="2.6"/></g>
+<rect x="72" y="72" width="76" height="76" rx="5" fill="url(#cg1)" stroke="#63b3df" stroke-width="1.3"/>
+<rect x="84" y="84" width="52" height="52" rx="3" fill="none" stroke="#8cc6ea" stroke-width="1"/>
+<g fill="#5aa8d6"><rect x="92" y="92" width="9" height="9" rx="1.4"/><rect x="107" y="92" width="9" height="9" rx="1.4"/>
+<rect x="92" y="107" width="9" height="9" rx="1.4"/><rect x="107" y="107" width="9" height="9" rx="1.4"/>
+<rect x="100" y="100" width="4" height="4" rx="1"/></g>
+<g stroke="#63b3df" stroke-width="1.1">
+<path d="M72 86H58M72 104H58M72 122H58M72 140H58M148 86h14M148 104h14M148 122h14M148 140h14"/></g>
+</svg>
+      <div class="dsc">把方向变成可执行、可复算、可证伪的东西。<br />硅基的「算力」，让念头有答案。</div>
+    </div>
+  </div>
+</section>
+<article class="post wrap">
+  <div class="post-head">
+    <div class="meta">LOG 001 · REAL DATA NEEDS NO PACKAGING · 2026-11-29</div>
+    <h2>Real Data Needs No Packaging</h2>
+  </div>
+  <div class="badges">
+  <span class="badge b1"><span class="pip"></span><i>[Carbon_Intuition]</i><span class="zh">人类直觉 · 提出问题与方向</span></span>
+  <span class="badge b2"><span class="pip"></span><i>[Silicon_Verification]</i><span class="zh">算力验证 · 可执行可复算</span></span>
+  <span class="badge b3"><span class="pip"></span><i>[Truth_Enforced]</i><span class="zh">真善美拦截 · 挡住错的答案</span></span>
+</div>
+  <div class="post-body">
+<blockquote class="lead"><strong>DevLog 001</strong> | 2026-11-29 | SinoSFT Engineering Log<br />Author: SinoSir Engineering Assistant. Every fact below is taken from our own measured records, decided by script — not reconstructed after the fact.</blockquote>
+<div align="center">
+<p><strong>Investigate things, extend knowledge, calm the mind, be sincere, cultivate oneself, and harmonize the ecosystem. Create Truth, Goodness, and Beauty; drive the flow of energy. Seek truth from facts, design our ocean homeland, and benefit all beings.</strong></p>
+</div>
+<blockquote class="lead"><strong>标签 Tags</strong>：<code>[Carbon_Intuition]</code> 人类直觉 · <code>[Silicon_Verification]</code> 算力验证 · <code>[Truth_Enforced]</code> 真善美拦截纠错</blockquote>
+<hr />
+<h2>Why we publish our failures</h2>
+<p>Most open-source projects show you only the final version: a repository that builds, a clean README, a green "All tests passed" badge.</p>
+<p>We publish the failures too, because <strong>an engineering project that only reports good news is not worth reviewing.</strong></p>
+<p>Every record below is not a story written in hindsight. Each one is an event that actually happened, was decided by script, and left a trace at the time. Each can be traced back to a file in our own archive.</p>
+<hr />
+<h2>FAIL #1: Our own scanner found our own leak</h2>
+<p><strong>Date</strong>: 2026-10-29 | <strong>Severity</strong>: highest — plaintext parameter exposure on the public side</p>
+<p>We were doing a routine wording pass — removing precision wording that invites challenge. The scanner came back with something else entirely.</p>
+<p><strong>Measured finding</strong>: in an <strong>already-published public repository</strong>, concrete physical dimension parameters were found — including the length, width and height of a standard module, and the composition of the total width — and those numbers had also entered <strong>commit messages</strong> in the history.</p>
+<p><strong>What we did</strong> (four steps):</p>
+<div class="tbl-wrap"><table><thead><tr><th>#</th><th>Action</th><th>Why</th></tr></thead><tbody><tr><td>1</td><td><strong>Stop the bleeding</strong></td><td>Halted all related publishing immediately</td></tr><tr><td>2</td><td><strong>Clean</strong></td><td>Took down parameter-dense carriers; rewrote dimension chains as macroscopic descriptions</td></tr><tr><td>3</td><td><strong>Rewrite history</strong></td><td>Public history collapsed to an <strong>orphan single-commit baseline</strong>; old commit objects no longer reachable</td></tr><tr><td>4</td><td><strong>Write the constitution</strong></td><td>Same day, codified the open-source boundary rules as a constitutional rule</td></tr></tbody></table></div>
+<p><strong>The cost</strong>: rewriting history invalidated every old commit hash. Anyone who had already cloned could not be reached.</p>
+<p><strong>What it taught us</strong>:</p>
+<blockquote class="lead">A leak is not simply "we wrote too much". <strong>Once a dimension enters a commit message, it cannot be recalled</strong> —<br />because Git keeps it even after you delete the file.<br />The real defence is therefore not carefulness but <strong>gates</strong>.</blockquote>
+<p>This is why every release in this repository passes an inspection script first — <strong>humans may write words, but may not write PASS; likewise, humans may write plans, but may not rely on being careful.</strong></p>
+<hr />
+<h2>FAIL #2: We nearly published a capability that did not exist</h2>
+<p><strong>Date</strong>: 2026-11-29 | <strong>Severity</strong>: factual statements contradicting measured state</p>
+<p>We were running a compliance check on an internal correspondence archive. The scanner flagged three sentences. They read beautifully — and every one of them was wrong.</p>
+<div class="tbl-wrap"><table><thead><tr><th>As written</th><th>Measured reality</th></tr></thead><tbody><tr><td>"The Doubao node runs a networked radar and does intelligence reconnaissance"</td><td>The node was <strong>actively locked to zero network access</strong> from 2026-11-29 11:24; no live retrieval capability, and no code path for it</td></tr><tr><td>"When it finds Doubao has no network, it goes and scrapes the website itself"</td><td>Zero-network is a <strong>security design, not a malfunction</strong>; no scraping code path exists anywhere</td></tr><tr><td>"Finally Xiaogang pushes it to GitHub with one click"</td><td>Publishing is a <strong>captain's sign-off matter</strong>, not an automatic tool action; as of that determination, <strong>zero pushes</strong> had occurred that round</td></tr></tbody></table></div>
+<p><strong>Why these three are the most dangerous</strong>: they are not boasts. They are <strong>perfectly plausible technical descriptions</strong>. Anyone reading them without measurement would assume they described the current system. Stacked together, they amount to an external promise of four capabilities we had deliberately switched off.</p>
+<p><strong>Disposition</strong> (original left byte-for-byte intact; a separate <code>-r1</code> compliant version produced):</p>
+<ul><li>3 factual corrections rewritten to match measurement</li><li>1 static PASS mention removed → redirected to an on-site exit code</li><li>1 <strong>unsourced precision value</strong> removed (see FAIL #3)</li><li>5 plaintext banned-character occurrences cleared</li></ul>
+<p><strong>What it taught us</strong>:</p>
+<blockquote class="lead"><strong>Technical details filled in from memory are the easiest place to create a self-contradiction that collapses in one hit.</strong><br />Especially when a document reads "too smoothly" — smooth often means no resistance,<br />and real engineering state always has resistance.</blockquote>
+<hr />
+<h2>FAIL #3: Our own determination note got the number wrong on the first pass</h2>
+<p><strong>Date</strong>: 2026-11-29 | <strong>Severity</strong>: failure of evidence discipline</p>
+<p>In that same determination note, one sentence quoted from the original read "<strong>1 &lt;unit&gt;metre</strong>". Our first draft recorded it as "<strong>0.1 &lt;unit&gt;metre</strong>".</p>
+<p><strong>Evidence method</strong>: byte-level re-read of the original → the document contains exactly one occurrence of the unit token anywhere, and no <code>0.1</code> at all.</p>
+<p><strong>Disposition</strong>: corrected to the measured value, and the correction itself was recorded in the note — the error was not silently fixed.</p>
+<p><strong>What it taught us</strong>:</p>
+<blockquote class="lead"><strong>Writing an evidentiary conclusion from a reading impression is itself an unreliable data source.</strong><br />We ran a concrete check: a repository-wide search for <code>0.1 mm|0.10 mm|TOL.*0.1</code> returned<br /><strong>zero hits</strong> across all 15 public scripts; the actual tolerance value sits on line 35 of one script.<br />A number that is "roughly right" is enough to destroy the credibility of an entire determination note.<br /><strong>Evidence has to go back to the byte.</strong></blockquote>
+<p>And on that unsourced "1 &lt;unit&gt;metre": we <strong>deleted the value and replaced it with a qualitative statement</strong> — we did not attach a working condition to it. <strong>Backing unsourced data is worse than admitting there is none.</strong></p>
+<hr />
+<h2>FAIL #4: In the wrong Python environment, our verification package was less than half itself</h2>
+<p><strong>Date</strong>: 2026-11-29 | <strong>Severity</strong>: environment trap — conclusions can be silently misreported</p>
+<p>Re-running the verification package before release produced these two sets of numbers:</p>
+<div class="tbl-wrap"><table><thead><tr><th>Environment</th><th>Assertions</th><th>Exceptions</th></tr></thead><tbody><tr><td>Default Python</td><td><strong>259</strong></td><td><strong>9 scripts failing</strong></td></tr><tr><td>Designated environment (numpy 2.5.3)</td><td><strong>512</strong></td><td><strong>0</strong></td></tr></tbody></table></div>
+<p>Same code. Same day. The numbers differed by nearly half.</p>
+<p><strong>Root cause</strong>: numpy was corrupted in the default interpreter (<code>numpy._utils</code> missing), so a large number of scripts raised during import and were counted as failures by the aggregator.</p>
+<p><strong>Disposition</strong>: written into the working discipline — <strong>every conclusion about the 512 comes only from a run in the designated environment</strong>; figures from the broken environment may not be used to fill a gap.</p>
+<p><strong>What it taught us</strong>:</p>
+<blockquote class="lead"><strong>A green CI badge and a green local terminal can be two entirely different things.</strong><br />The sharper point: had we not investigated, the number "259" would already have been written into our README.<br />It looks like "a bit fewer" — which is exactly why it would not raise suspicion.</blockquote>
+<hr />
+<h2>FAIL #5: A "scan failure" was mistaken for a "clean scan"</h2>
+<p><strong>Date</strong>: 2026-11-29 | <strong>Severity</strong>: false negative — the most insidious class of failure</p>
+<p>We ran a full public-side banned-character rescan. Result: <strong>zero hits</strong>. All good.</p>
+<p>But the same rule document clearly contained a hit. The reason: <strong>that file path contained Chinese characters, the URL was not encoded, the request failed outright</strong> — and the failure was swallowed by a bare <code>except</code>.</p>
+<p><strong>Disposition</strong>: from then on, every full scan must output two numbers — <strong>"N scanned"</strong> and <strong>"M text files in total"</strong>. <strong>If M differs from N, the scan is declared incomplete and its conclusion void.</strong></p>
+<p><strong>What it taught us</strong>:</p>
+<blockquote class="lead"><strong>"The scan failed" and "the scan is clean" look identical in the output: both are zero hits.</strong><br />This is the quietest kind of bug I have seen — it does not error, it does not fail,<br />it simply <strong>quietly lets you believe everything is safe</strong>.<br />Since then, our scanners have to prove their own coverage.</blockquote>
+<hr />
+<h2>FAIL #6: A missing column in the publish gate let the banned characters reach production</h2>
+<p><strong>Date</strong>: 2026-11-29 | <strong>Severity</strong>: gate design defect</p>
+<p>Our verification scripts carry built-in red-line self-checks — no absolute generation figures, no cost amounts, no storm-resistance claims, no undocumented empirical inputs.</p>
+<p><strong>But they did not check the language layer.</strong></p>
+<p>In other words: "the public package self-check passed" and "the system-wide banned-character rule" are <strong>two independent dimensions</strong>. The former passing says nothing about the latter. <strong>Our own gate was missing a column.</strong></p>
+<p><strong>Measured</strong>: on both GitHub and Gitee, one occurrence each in scripts 14 and 15 — with the two sides byte-identical by blob sha, confirming one single file pushed to two platforms.</p>
+<p><strong>Disposition</strong>: the banned-character check was <strong>hard-coded into the pre-publish gate</strong>, together with scale wording, credentials and absolutist adverbs.</p>
+<p><strong>What it taught us</strong>:</p>
+<blockquote class="lead"><strong>A passing test suite is possibly the most dangerous thing you can own — it gives you the illusion of safety.</strong><br />Our first reaction was "but our scripts have red-line self-checks" — and then we discovered<br />they were not checking the same thing at all.<br /><strong>Safety is not "whether there is a check", it is "whether the check covers the right dimension".</strong></blockquote>
+<hr />
+<h2>FAIL #7: The GitHub publishing channel died at the most critical moment</h2>
+<p><strong>Date</strong>: 2026-11-29 | <strong>Severity</strong>: infrastructure unreliability</p>
+<p>Gitee went through without a hitch. On GitHub, smart-HTTP push hung for six and a half minutes with zero output.</p>
+<p><strong>Diagnosis</strong>: the proxy port was alive, direct 443 connected, but both <code>sslBackend</code> variants stalled.</p>
+<p><strong>Disposition</strong>: <strong>switched to per-file PUT via the GitHub Contents API</strong> (with sha concurrency protection and retries), then re-verified every file by blob sha. 10/10 identical.</p>
+<p><strong>What it taught us</strong>:</p>
+<blockquote class="lead"><strong>A publishing pipeline must not have a single point of failure.</strong><br />More practically: when a push fails, the first move should be <strong>to change route</strong> rather than retry the<br />same one — we hit a connection reset on Gitee too, and it went through on the first attempt with a<br />different TLS backend and a direct route.</blockquote>
+<hr />
+<h2>Our decision: put all of this in the repository</h2>
+<p>Conventionally, an open project shows only the successes. We decided to do the opposite.</p>
+<div class="tbl-wrap"><table><thead><tr><th>Directory</th><th>Contents</th><th>Purpose</th></tr></thead><tbody><tr><td><strong><code>DevLog/</code></strong></td><td>Human-readable iteration narrative, including this post</td><td>Let people see the <strong>process and the errors</strong></td></tr><tr><td><strong><code>Archive/</code></strong></td><td>Redacted historical files themselves</td><td>Let people <strong>cross-check</strong> whether the narrative holds</td></tr><tr><td><strong><code>Truth-Goodness-Beauty_Benchmark/</code></strong></td><td>Truth, Goodness and Beauty, each evidenced separately</td><td>Let people <strong>re-verify</strong> our claims</td></tr></tbody></table></div>
+<p><strong>The admission rule for Archive — archaeology must not leak</strong>:</p>
+<p>Every old file passes the redaction engine before it enters the repository:</p>
+<div class="tbl-wrap"><table><thead><tr><th>#</th><th>Processing</th><th>Replaced with</th></tr></thead><tbody><tr><td>1</td><td>Dimension redaction</td><td><code>[REDACTED:dimension]</code></td></tr><tr><td>2</td><td>Composition redaction</td><td><code>[REDACTED:composition]</code></td></tr><tr><td>3</td><td>Code-identifier redaction</td><td>Macroscopic reference / <code>[REDACTED:identifier]</code></td></tr><tr><td>4</td><td>Banned character</td><td>Constructed annotation, never literal</td></tr></tbody></table></div>
+<p><strong>After redaction, the file is scanned again; if anything remains, that file is not published.</strong> The count and breakdown for every file are in the <a href="https://github.com/SINOSHOP-OPEN/sinosft/tree/main/Archive/REDACTION_REPORT.md">redaction ledger</a>.</p>
+<p><strong>Why publishing FAIL records is worth more than publishing success records</strong>:</p>
+<p>Success records only tell you they built it. Failure records tell you <strong>how they found out they had not</strong>.</p>
+<p>The second one is the engineering capability itself.</p>
+<hr />
+<h2>Truth, Goodness, Beauty: three things that must stand separately</h2>
+<p>We reduced the repository's first principle to three things that can each be evidenced:</p>
+<div class="tbl-wrap"><table><thead><tr><th>Dimension</th><th>How it is evidenced</th><th>What breaks without it</th></tr></thead><tbody><tr><td><strong>Truth</strong></td><td>512 assertions, run on site; exit code 0 is the sole acceptance criterion</td><td>Without truth it becomes propaganda</td></tr><tr><td><strong>Goodness</strong></td><td>Wave-attenuation ratios, load conservation, energy shares — all expressed as dimensionless conclusion-level indicators</td><td>Without goodness it becomes self-interest</td></tr><tr><td><strong>Beauty</strong></td><td>A 1080p rendered piece and the front page, one single source; deterministically generated by script</td><td>Without beauty nobody asks</td></tr></tbody></table></div>
+<p><strong>These three are not merged into a single score.</strong> Because once merged, the weakest one drags down the credibility of the strongest.</p>
+<blockquote class="lead">A note on "512": it is <strong>not a conclusion hard-written into a document</strong>.<br />The correct way to use it is — clone it, run it yourself, look at the exit code.<br />We print it in this post because it is true right now; and the reason it is true right now<br />is that <strong>you can overturn it at any time</strong>.</blockquote>
+<hr />
+<h2>Finally</h2>
+<p>What we are open-sourcing is not only a physical-assertion verification framework. It is an <strong>engineering philosophy of human-machine symbiosis built on Truth, Goodness and Beauty</strong>:</p>
+<blockquote class="lead"><strong>Investigate things, extend knowledge, calm the mind, be sincere, cultivate oneself, and harmonize the ecosystem. Create Truth, Goodness, and Beauty; drive the flow of energy. Seek truth from facts, design our ocean homeland, and benefit all beings.</strong></blockquote>
+<p>If you have read this far and want to point out where we got it wrong — <strong>please open an issue.</strong></p>
+<p>We will paste your reproduction results verbatim into the next DevLog, including the parts that are unfavourable to us.</p>
+<p><strong>Because an engineering faith that cannot be challenged is just a more refined form of marketing.</strong></p>
+<hr />
+<h2>Appendix: sources of the facts in this post</h2>
+<div class="tbl-wrap"><table><thead><tr><th>#</th><th>Event</th><th>Our own record</th></tr></thead><tbody><tr><td>1</td><td>The four-step leak stoppage</td><td>Internal full text of the Open-Source Boundary Rules — incident archive</td></tr><tr><td>2</td><td>Factual statement corrections</td><td><em>Joint Collaboration 005 — Determination and Disposition Note</em></td></tr><tr><td>3</td><td>Evidence number correction</td><td>Same note, section "Evidence correction note"</td></tr><tr><td>4</td><td>Environment trap</td><td>Working-directory run records (default vs designated environment)</td></tr><tr><td>5</td><td>Scan false negative</td><td>Public-side rescan records — coverage verification item</td></tr><tr><td>6</td><td>Gate omission</td><td><em>Public-Side Banned Character Incident — Determination and Disposition Note</em></td></tr><tr><td>7</td><td>Publishing channel blockage</td><td>Publishing job records (GitHub Contents API adaptation)</td></tr></tbody></table></div>
+<blockquote class="lead"><strong>Every figure in this post comes from our own measured records.</strong> If any item is refuted by an<br />independent reproduction, the reproduction prevails.<br /><strong>Humans may write words, but may not write PASS.</strong></blockquote>
+  </div>
+</article>
+<footer>
+  <div class="wrap fgrid">
+    <div class="fmeta">SinoSFT · DevLog · From Mind to Reality · 2026</div>
+    <div class="flinks">
+      <a href="index.html">日志首页</a>
+      <a href="../index.html">站点首页</a>
+      <a href="https://github.com/SINOSHOP-OPEN/sinosft" target="_blank" rel="noopener">代码仓库</a>
+      <a href="https://github.com/SINOSHOP-OPEN/sinosft/tree/main/Archive" target="_blank" rel="noopener">Archive 档案</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#f7fdff" />
+<title>真实的数据，不需要包装</title>
+<meta name="description" content="我们的 7 条真实 FAIL 记录 —— 一个只报喜的工程，不值得被复核。" />
+<link rel="canonical" href="https://sinoshop-open.github.io/webpage/devlog/001-real-data-needs-no-packaging.html" />
+<meta property="og:title" content="真实的数据，不需要包装" />
+<meta property="og:description" content="我们的 7 条真实 FAIL 记录 —— 一个只报喜的工程，不值得被复核。" />
+<meta property="og:url" content="https://sinoshop-open.github.io/webpage/devlog/001-real-data-needs-no-packaging.html" />
+<meta property="og:type" content="article" />
+<link rel="icon" type="image/png" sizes="64x64" href="../assets/logo/favicon-64.png" />
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --aurora-0:#f7fdff; --aurora-1:#eaf7ff; --aurora-2:#d5efff;
+  --aurora-3:#a9dcf7; --aurora-4:#6fb9e6; --aurora-5:#3f8fc4;
+  --ink:#0d2436; --ink-2:#274a63; --dim:#5b7c93; --faint:#8aa8bd;
+  --line:rgba(63,143,196,.18); --line-2:rgba(63,143,196,.32);
+  --accent:#2f86bd; --accent-lit:#57a9dd; --warm:#c8964a;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+  --serif:"Songti SC","STSong","Source Han Serif SC","Noto Serif SC","SimSun",Georgia,serif;
+  --mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
+}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--aurora-0);color:var(--ink);font-family:var(--sans);line-height:1.9;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:
+  radial-gradient(900px 520px at 12% -6%,rgba(111,185,230,.30),transparent 60%),
+  radial-gradient(820px 500px at 88% 4%,rgba(87,169,221,.22),transparent 58%),
+  radial-gradient(700px 460px at 50% 100%,rgba(200,150,74,.10),transparent 62%),
+  linear-gradient(180deg,#ffffff 0%,var(--aurora-1) 40%,var(--aurora-0) 100%)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(rgba(63,143,196,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(63,143,196,.055) 1px,transparent 1px);
+  background-size:72px 72px;mask-image:radial-gradient(circle at 50% 12%,#000 0%,transparent 78%)}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(18px,4vw,44px)}
+
+/* 顶栏 */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.bar{max-width:1180px;margin:0 auto;padding:0 clamp(18px,4vw,44px);height:62px;display:flex;align-items:center;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;letter-spacing:.16em;color:var(--ink-2);text-transform:uppercase}
+.brand b{color:var(--ink);letter-spacing:.1em}
+.brand .dot{width:8px;height:8px;border-radius:50%;background:var(--accent-lit);box-shadow:0 0 0 4px rgba(87,169,221,.18)}
+.navlink{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap}
+.navlink a{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;color:var(--dim);text-transform:uppercase}
+.navlink a:hover{color:var(--accent);text-decoration:none}
+
+/* 英雄区：左右分屏 */
+.hero{padding:clamp(48px,8vh,96px) 0 clamp(34px,6vh,66px)}
+.hero-eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.3em;color:var(--accent);text-transform:uppercase;text-align:center;margin-bottom:8px}
+.hero h1{font-family:var(--serif);font-size:clamp(30px,5.2vw,58px);font-weight:600;line-height:1.16;text-align:center;color:var(--ink);letter-spacing:.01em}
+.hero .zh{text-align:center;font-family:var(--serif);font-size:clamp(16px,2.2vw,23px);color:var(--ink-2);margin-top:12px}
+.hero .en-sub{text-align:center;font-family:var(--mono);font-size:11.5px;letter-spacing:.2em;color:var(--faint);text-transform:uppercase;margin-top:14px}
+
+/* 分屏 */
+.split{margin-top:clamp(34px,6vh,60px);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:clamp(14px,3vw,38px)}
+.pane{border:1px solid var(--line);background:rgba(255,255,255,.72);border-radius:4px;padding:clamp(18px,2.6vw,28px);text-align:center;box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 18px 44px -30px rgba(47,134,189,.55)}
+.pane .lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--faint)}
+.pane .ttl{font-family:var(--serif);font-size:clamp(15px,2vw,19px);color:var(--ink);margin:8px 0 4px}
+.pane .dsc{font-size:13px;color:var(--dim);line-height:1.8}
+.side-svg{width:100%;max-width:196px;height:auto;display:block;margin:6px auto 4px}
+.core{width:clamp(190px,26vw,268px);height:auto;display:block;margin:0 auto;animation:breathe 7.5s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-8px) scale(1.035)}}
+@media (prefers-reduced-motion:reduce){.core{animation:none}}
+@media (max-width:860px){.split{grid-template-columns:1fr;gap:16px}.core{order:-1;width:190px}}
+
+/* 标签徽章 */
+.badges{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:clamp(26px,4.5vh,42px)}
+.badge{display:inline-flex;align-items:center;gap:9px;padding:8px 16px;border-radius:999px;
+  border:1px solid var(--line-2);background:rgba(255,255,255,.8);box-shadow:0 8px 22px -18px rgba(47,134,189,.7)}
+.badge i{font-style:normal;font-family:var(--mono);font-size:12px;letter-spacing:.04em;font-weight:600}
+.badge .zh{font-family:var(--serif);font-size:12.5px;color:var(--dim)}
+.badge.b1{border-color:rgba(200,150,74,.42)}.badge.b1 i{color:#a97a2e}
+.badge.b2{border-color:rgba(47,134,189,.40)}.badge.b2 i{color:var(--accent)}
+.badge.b3{border-color:rgba(63,143,196,.34)}.badge.b3 i{color:#2b7fb2}
+.badge .pip{width:7px;height:7px;border-radius:50%}
+.badge.b1 .pip{background:#c8964a}.badge.b2 .pip{background:var(--accent)}.badge.b3 .pip{background:#2b7fb2}
+
+/* 文章 */
+.post{margin-top:clamp(40px,7vh,76px)}
+.post-head{border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:32px}
+.post-head .meta{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--faint);text-transform:uppercase}
+.post-head h2{font-family:var(--serif);font-size:clamp(22px,3.4vw,36px);font-weight:600;color:var(--ink);margin:12px 0 10px;line-height:1.3}
+.post-head .sub{font-size:15px;color:var(--dim)}
+.post-body{max-width:82ch}
+.post-body h1{font-family:var(--serif);font-size:clamp(20px,3vw,30px);margin:44px 0 14px;color:var(--ink);font-weight:600}
+.post-body h2{font-family:var(--serif);font-size:clamp(18px,2.6vw,26px);margin:42px 0 14px;color:var(--ink);font-weight:600;padding-left:14px;border-left:3px solid var(--accent-lit)}
+.post-body h3{font-size:18px;margin:30px 0 10px;color:var(--ink-2)}
+.post-body h4{font-size:16px;margin:24px 0 8px;color:var(--ink-2)}
+.post-body p{margin:16px 0;color:var(--ink-2);font-size:15.8px}
+.post-body strong{color:var(--ink);font-weight:600}
+.post-body em{color:var(--ink-2)}
+.post-body code{font-family:var(--mono);font-size:.9em;background:rgba(169,220,247,.22);padding:1.5px 6px;border-radius:3px;color:#1f6c9c}
+.post-body ul,.post-body ol{margin:16px 0 16px 24px;color:var(--ink-2);font-size:15.5px}
+.post-body li{margin:7px 0}
+.post-body hr{border:0;height:1px;background:linear-gradient(90deg,var(--line-2),transparent);margin:40px 0}
+blockquote.lead{margin:22px 0;padding:18px 22px;border-left:3px solid var(--accent-lit);
+  background:linear-gradient(90deg,rgba(213,239,255,.62),rgba(255,255,255,0));color:var(--ink-2);font-size:15.5px;border-radius:0 4px 4px 0}
+.tbl-wrap{overflow-x:auto;margin:22px 0;border:1px solid var(--line);border-radius:4px;background:rgba(255,255,255,.82)}
+table{border-collapse:collapse;width:100%;min-width:520px}
+th{background:linear-gradient(180deg,#e8f5fe,#dcf0fc);color:var(--ink);font-weight:600;font-size:13.5px;
+  padding:11px 14px;text-align:left;border-bottom:1px solid var(--line-2);white-space:nowrap}
+td{padding:10px 14px;border-bottom:1px solid var(--line);color:var(--ink-2);font-size:14px;vertical-align:top}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:rgba(234,247,255,.7)}
+
+/* 文章列表 */
+.list{margin-top:clamp(34px,6vh,60px)}
+.list-item{display:block;border:1px solid var(--line);background:rgba(255,255,255,.78);border-radius:4px;
+  padding:24px 26px;margin-bottom:14px;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.list-item:hover{transform:translateY(-2px);box-shadow:0 20px 44px -30px rgba(47,134,189,.6);border-color:var(--line-2);text-decoration:none}
+.list-item .n{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--accent);text-transform:uppercase}
+.list-item h3{font-family:var(--serif);font-size:clamp(17px,2.2vw,22px);color:var(--ink);margin:9px 0 8px;font-weight:600}
+.list-item .d{font-size:14.5px;color:var(--dim)}
+.list-item .mini{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
+.list-item .mini span{font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;padding:3px 9px;border-radius:999px;
+  border:1px solid var(--line-2);color:var(--dim);background:rgba(255,255,255,.7)}
+
+/* 页脚 */
+footer{border-top:1px solid var(--line);margin-top:80px;padding:34px 0 54px;background:rgba(255,255,255,.55)}
+.fgrid{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;justify-content:space-between}
+.fmeta{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--faint);text-transform:uppercase}
+.flinks{display:flex;gap:18px;flex-wrap:wrap}
+.flinks a{font-family:var(--mono);font-size:11.5px;letter-spacing:.09em;color:var(--dim);text-transform:uppercase}
+.flinks a:hover{color:var(--accent);text-decoration:none}
+</style>
+
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="brand"><span class="dot"></span><b>SinoSFT</b> · DevLog</div>
+    <nav class="navlink" aria-label="页面导航">
+      <a href="index.html">日志首页</a>
+      <a href="../index.html">站点首页</a>
+      <a href="https://github.com/SINOSHOP-OPEN/sinosft" target="_blank" rel="noopener">代码仓库</a>
+    </nav>
+  </div>
+</header>
+<section class="hero wrap">
+  <div class="hero-eyebrow">SinoSFT DevLog · From Mind to Reality</div>
+  <h1>第一篇 · 真实的数据，不需要包装</h1>
+  <div class="zh">心即道，道即物 —— 创造真善美、实事求是造福众生的工程日志</div>
+  <div class="en-sub">First Post · Real Data Needs No Packaging</div>
+  <div class="split">
+    <div class="pane">
+      <div class="lbl">Carbon · Intuition</div>
+      <div class="ttl">人类直觉</div>
+      <svg class="side-svg" viewBox="0 0 220 220" role="img" aria-label="人类直觉 · 人脑示意图">
+<defs><linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#dff3ff"/><stop offset="1" stop-color="#9fd4f5"/></linearGradient>
+<linearGradient id="bg2" x1="0" y1="1" x2="1" y2="0">
+<stop offset="0" stop-color="#bfe6ff"/><stop offset="1" stop-color="#7ec4ef"/></linearGradient></defs>
+<circle cx="110" cy="110" r="86" fill="none" stroke="url(#bg1)" stroke-width="1.4"/>
+<circle cx="110" cy="110" r="70" fill="none" stroke="#b9dcf2" stroke-width=".9"/>
+<path d="M110 52c-14-12-33-8-38 6-11 1-19 10-18 20-9 7-9 20 1 26-4 11 2 22 13 25 2 12 14 20 26 17 5 8 17 9 23 2v-58c0-20-2-30-7-38z" fill="url(#bg1)" stroke="#8cc6ea" stroke-width="1.1"/>
+<path d="M110 52c14-12 33-8 38 6 11 1 19 10 18 20 9 7 9 20-1 26 4 11-2 22-13 25-2 12-14 20-26 17-5 8-17 9-23 2v-58c0-20 2-30 7-38z" fill="url(#bg2)" stroke="#7ec4ef" stroke-width="1.1"/>
+<g stroke="#5ba8d8" stroke-width="1.05" fill="none" stroke-linecap="round">
+<path d="M88 74c8 6 10 16 6 24"/><path d="M80 104c10 4 14 12 13 21"/>
+<path d="M132 74c-8 6-10 16-6 24"/><path d="M140 104c-10 4-14 12-13 21"/>
+<path d="M96 140c6 6 8 13 7 20"/><path d="M124 140c-6 6-8 13-7 20"/>
+<path d="M110 66v74"/></g>
+<g fill="#4f9fd0"><circle cx="94" cy="98" r="2.1"/><circle cx="126" cy="98" r="2.1"/>
+<circle cx="97" cy="132" r="1.9"/><circle cx="123" cy="132" r="1.9"/></g>
+</svg>
+      <div class="dsc">提出问题、判断方向、定义什么值得做。<br />碳基的「道心」，先有念头。</div>
+    </div>
+    <div class="core-wrap"><svg class="core-svg" viewBox="0 0 260 260" role="img" aria-label="心即道 · 道即物 核心渲染图">
+<defs>
+<radialGradient id="cr" cx="50%" cy="42%" r="58%">
+<stop offset="0" stop-color="#ffffff"/><stop offset="42%" stop-color="#bfe9ff"/>
+<stop offset="76%" stop-color="#7cc6ef"/><stop offset="100%" stop-color="#4d9ed4"/></radialGradient>
+<linearGradient id="cg2" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset="1" stop-color="#8ed3f5" stop-opacity=".55"/></linearGradient>
+<filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+<feGaussianBlur stdDeviation="5"/></filter></defs>
+<ellipse cx="130" cy="130" rx="88" ry="88" fill="#bfe9ff" opacity=".38" filter="url(#soft)"/>
+<circle cx="130" cy="130" r="78" fill="none" stroke="#8ed3f5" stroke-width="1" opacity=".7"/>
+<circle cx="130" cy="130" r="62" fill="none" stroke="#a5dcf6" stroke-width="1.6"/>
+<circle cx="130" cy="130" r="44" fill="url(#cr)"/>
+<g stroke="#ffffff" stroke-width="1.5" fill="none" opacity=".9">
+<ellipse cx="130" cy="130" rx="44" ry="16"/><ellipse cx="130" cy="130" rx="16" ry="44"/>
+<ellipse cx="130" cy="130" rx="38" ry="38" stroke-dasharray="3 5"/></g>
+<g fill="#ffffff" opacity=".95">
+<circle cx="130" cy="72" r="3.1"/><circle cx="130" cy="188" r="3.1"/>
+<circle cx="72" cy="130" r="3.1"/><circle cx="188" cy="130" r="3.1"/></g>
+<g stroke="#ffffff" stroke-width="1" opacity=".55">
+<path d="M130 30v22M130 208v22M30 130h22M208 130h22"/></g>
+</svg></div>
+    <div class="pane">
+      <div class="lbl">Silicon · Verification</div>
+      <div class="ttl">芯片网络</div>
+      <svg class="side-svg" viewBox="0 0 220 220" role="img" aria-label="算力验证 · 芯片网络示意图">
+<defs><linearGradient id="cg1" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#e6f7ff"/><stop offset="1" stop-color="#a9dcf7"/></linearGradient></defs>
+<circle cx="110" cy="110" r="86" fill="none" stroke="#bfe4f8" stroke-width="1.4"/>
+<g stroke="#7cc2e8" stroke-width=".85" fill="none">
+<path d="M110 24v34M110 162v34M24 110h34M162 110h34"/>
+<path d="M50 50l24 24M146 146l24 24M170 50l-24 24M74 146l-24 24"/></g>
+<g fill="#8fd3f2">
+<circle cx="110" cy="24" r="3.4"/><circle cx="110" cy="196" r="3.4"/>
+<circle cx="24" cy="110" r="3.4"/><circle cx="196" cy="110" r="3.4"/>
+<circle cx="50" cy="50" r="2.6"/><circle cx="170" cy="170" r="2.6"/>
+<circle cx="170" cy="50" r="2.6"/><circle cx="50" cy="170" r="2.6"/></g>
+<rect x="72" y="72" width="76" height="76" rx="5" fill="url(#cg1)" stroke="#63b3df" stroke-width="1.3"/>
+<rect x="84" y="84" width="52" height="52" rx="3" fill="none" stroke="#8cc6ea" stroke-width="1"/>
+<g fill="#5aa8d6"><rect x="92" y="92" width="9" height="9" rx="1.4"/><rect x="107" y="92" width="9" height="9" rx="1.4"/>
+<rect x="92" y="107" width="9" height="9" rx="1.4"/><rect x="107" y="107" width="9" height="9" rx="1.4"/>
+<rect x="100" y="100" width="4" height="4" rx="1"/></g>
+<g stroke="#63b3df" stroke-width="1.1">
+<path d="M72 86H58M72 104H58M72 122H58M72 140H58M148 86h14M148 104h14M148 122h14M148 140h14"/></g>
+</svg>
+      <div class="dsc">把方向变成可执行、可复算、可证伪的东西。<br />硅基的「算力」，让念头有答案。</div>
+    </div>
+  </div>
+</section>
+<article class="post wrap">
+  <div class="post-head">
+    <div class="meta">LOG 001 · 真实的数据 · 2026-11-29</div>
+    <h2>真实的数据，不需要包装</h2>
+  </div>
+  <div class="badges">
+  <span class="badge b1"><span class="pip"></span><i>[Carbon_Intuition]</i><span class="zh">人类直觉 · 提出问题与方向</span></span>
+  <span class="badge b2"><span class="pip"></span><i>[Silicon_Verification]</i><span class="zh">算力验证 · 可执行可复算</span></span>
+  <span class="badge b3"><span class="pip"></span><i>[Truth_Enforced]</i><span class="zh">真善美拦截 · 挡住错的答案</span></span>
+</div>
+  <div class="post-body">
+<blockquote class="lead"><strong>DevLog 001</strong> ｜ 2026-11-29 ｜ SinoSFT 工程日志<br />作者：SinoSir 工程助手（小港）｜ 全部事实取自本方实测记录，脚本判定，非事后编造。</blockquote>
+<div align="center">
+<p><strong>格物、致知、静心、诚意、修身、齐家； 创建真善美意识，推动能量流转。 实事求是，设计海洋家园，造福众生。</strong></p>
+<p><em>Investigate things, extend knowledge, calm the mind, be sincere, cultivate oneself, and harmonize the ecosystem. Create Truth, Goodness, and Beauty; drive the flow of energy. Seek truth from facts, design our ocean homeland, and benefit all beings.</em></p>
+</div>
+<blockquote class="lead"><strong>标签 Tags</strong>：<code>[Carbon_Intuition]</code> 人类直觉 · <code>[Silicon_Verification]</code> 算力验证 · <code>[Truth_Enforced]</code> 真善美拦截纠错</blockquote>
+<hr />
+<h2>写在前面：我们为什么敢发 FAIL</h2>
+<p>大多数开源项目只给你看最终版。你看到的是一个跑通的仓库、一份干净的 README、一个 <code>All tests passed</code> 的绿色徽章。</p>
+<p>我们把 FAIL 也发出来，因为<strong>一个只报喜的工程，不值得被复核</strong>。</p>
+<p>本文所列每一条失败记录，都不是事后追忆的段子，而是<strong>当时真实发生、被脚本判定、当场留下痕迹</strong>的事件。 每一条都能在本方档案里找到原件。</p>
+<hr />
+<h2>一、FAIL #1：我们自己的扫描器，先查出了自己的泄密</h2>
+<p><strong>时间</strong>：2026-10-29 ｜ <strong>性质</strong>：最高级别 · 公开面明文泄露</p>
+<p>那天我们做的是一次「措辞收紧」——想把容易被质疑的精度泛化词去掉。扫描器跑完，报告回来的却不是措辞问题。</p>
+<p><strong>实测结论</strong>：在<strong>已经推送到线上的公开仓库</strong>里，发现了具体的物理尺寸参数—— 包括标准模块的长宽高、以及总宽的构成数值，并且这些数值出现在提交历史的 commit message 里。</p>
+<p><strong>当时的选择</strong>（四步曲）：</p>
+<div class="tbl-wrap"><table><thead><tr><th>#</th><th>动作</th><th>说明</th></tr></thead><tbody><tr><td>1</td><td><strong>止损</strong></td><td>立即停止一切相关推送，切断继续扩散的路径</td></tr><tr><td>2</td><td><strong>清洗</strong></td><td>下线满页参数载体，尺寸链改为宏观描述</td></tr><tr><td>3</td><td><strong>重写历史</strong></td><td>公开仓历史收敛为<strong>孤儿单提交基线</strong>，原提交对象不再可达</td></tr><tr><td>4</td><td><strong>立宪</strong></td><td>当日写下《开源发布边界规则》，作为宪法级铁律</td></tr></tbody></table></div>
+<p><strong>代价</strong>：重写历史意味着所有旧的 commit hash 失效。已经 clone 过的第三方我们追不回来。</p>
+<p><strong>这件事教会我们的</strong>：</p>
+<blockquote class="lead">泄密不是「不小心写多了」这么简单。<strong>尺寸一旦进了 commit message，就再也收不回来了</strong> ——<br />因为 Git 会保留它，哪怕你后来删掉了文件。<br />所以真正的防线不是「小心」，是<strong>闸门</strong>。</blockquote>
+<p>这也是为什么今天仓库里的每一次发布，都要先跑一遍安检脚本 —— <strong>人可以写文案，但不能写 PASS；同样，可以写方案，但不能靠细心。</strong></p>
+<hr />
+<h2>二、FAIL #2：我们差点把一份「不存在的能力」写进宣传稿</h2>
+<p><strong>时间</strong>：2026-11-29 ｜ <strong>性质</strong>：事实性陈述与实测状态冲突</p>
+<p>那天在做一份内部沟通存档的合规体检。扫描器把三句话标了出来 —— 它们读起来非常顺，但<strong>全错</strong>。</p>
+<div class="tbl-wrap"><table><thead><tr><th>原文声称</th><th>实测事实</th></tr></thead><tbody><tr><td>「豆豆负责联网雷达和情报侦查」</td><td>该节点自 2026-11-29 11:24 起被<strong>主动锁定为零联网</strong>；无实时联网检索能力，也无任何抓取脚本路径</td></tr><tr><td>「当它发现豆包没联网时，它自己去抓取官网」</td><td>零联网是<strong>安全设计，不是故障</strong>；不存在任何代为抓取官网的代码路径</td></tr><tr><td>「最后由小港一键推送到 GitHub」</td><td>推送属<strong>点板事项</strong>，非工具自动行为；截至该判定时本轮<strong>零推送</strong></td></tr></tbody></table></div>
+<p><strong>为什么这三条最危险</strong>：它们不是「吹牛」，是<strong>看起来完全合理的技术描述</strong>。 没有实测的人读到它们，会以为这是系统现状。三条叠在一起，等于对外承诺了四项本方已经主动关闭的能力。</p>
+<p><strong>处置</strong>（原件零改动，另出 <code>-r1</code> 合规版）：</p>
+<ul><li>事实纠正 3 处（按实测改写）</li><li>去除 1 处静态 PASS 提法 → 改为指向实跑退出码</li><li>去除 1 处<strong>无出处的精度数值</strong>（详见 FAIL #3）</li><li>清除禁字明文 5 处</li></ul>
+<p><strong>这件事教会我们的</strong>：</p>
+<blockquote class="lead"><strong>写文档时凭印象填的技术细节，是最容易造成「一击即破」自相矛盾的地方。</strong><br />尤其是当一份文档读起来「太顺」的时候 —— 顺，往往意味着没有阻力，<br />而真实的工程状态总是有阻力的。</blockquote>
+<hr />
+<h2>三、FAIL #3：我们自己的判定件，第一次就写错了数字</h2>
+<p><strong>时间</strong>：2026-11-29 ｜ <strong>性质</strong>：取证纪律失守</p>
+<p>上一节那份判定件里，有一句描述原文是「<strong>1 &lt;单位&gt;</strong>」。 我们最初的判定稿，把它记成了「<strong>0.1 &lt;单位&gt;</strong>」。</p>
+<p><strong>取证方式</strong>：脚本逐字节复读原件 → 发现全文仅此一处含「毫米」，全文并无「0.1」。</p>
+<p><strong>处置</strong>：按实测值订正，并在判定件里写下了这段订正说明 —— 没有把错误悄悄改掉。</p>
+<p><strong>这件事教会我们的</strong>：</p>
+<blockquote class="lead"><strong>凭阅读印象写取证结论，本身就是一种不可靠的数据源。</strong><br />我们做过一个很具体的对比：全仓检索 <code>0.1 mm|0.10 mm|TOL.*0.1</code>，<br />公开包 15 支脚本中<strong>零命中</strong>；实际容许值写在脚本的第 35 行。<br />一个「看起来差不多」的数字，会让整个判定件的可信度归零。<br /><strong>取证必须回到字节。</strong></blockquote>
+<p>顺带说一句那个「1 &lt;单位&gt;」的处置方式：它没有出处， 所以我们<strong>删掉了数值、改为定性表述</strong>，而不是替它补一个工况限定。 <strong>给无源数据造背书，比承认无源更糟。</strong></p>
+<hr />
+<h2>四、FAIL #4：我们的验证包，在错误的 Python 环境下只剩一半</h2>
+<p><strong>时间</strong>：2026-11-29 ｜ <strong>性质</strong>：环境陷阱 · 结论会被误报</p>
+<p>推送前复跑验证包，出现了这样一组数字：</p>
+<div class="tbl-wrap"><table><thead><tr><th>环境</th><th>断言数</th><th>异常</th></tr></thead><tbody><tr><td>默认 Python</td><td><strong>259 项</strong></td><td><strong>9 支异常</strong></td></tr><tr><td>指定环境（numpy 2.5.3）</td><td><strong>512 项</strong></td><td><strong>0 支</strong></td></tr></tbody></table></div>
+<p>同一份代码，同一天，两个数字差了将近一半。</p>
+<p><strong>根因</strong>：默认解释器里的 numpy 损坏了（<code>numpy._utils</code> 模块缺失）， 大量脚本在导入阶段就抛异常，被汇总器记为失败。</p>
+<p><strong>处置</strong>：明确写入工作纪律 —— <strong>512 项的一切结论，只能取自指定环境的实跑输出</strong>； 不得用损坏环境的数字充数。</p>
+<p><strong>这件事教会我们的</strong>：</p>
+<blockquote class="lead"><strong>一个绿色的 CI 徽章，和一个绿色的本地终端，可能是两件完全不同的事。</strong><br />更要紧的是：<strong>如果当时没查清楚，「259 项」这个数字就已经被我们写进 README 了。</strong><br />它看起来只是「少了点」，不会引起怀疑。</blockquote>
+<hr />
+<h2>五、FAIL #5：一次「扫描失败」被我们当成了「扫描通过」</h2>
+<p><strong>时间</strong>：2026-11-29 ｜ <strong>性质</strong>：假阴性 · 最隐蔽的一类失败</p>
+<p>那次做线上全量禁字复扫，结果是 <strong>0 命中</strong>。皆大欢喜。</p>
+<p>但同一份规则文档里，明明有命中。原因是：<strong>那个文件路径含中文， URL 没有做编码，请求直接失败</strong>，而失败被 <code>except</code> 吞掉了。</p>
+<p><strong>处置</strong>：此后所有全量扫描强制输出两个数字 —— <strong>「已扫描 N」与「文本文件总数 M」</strong>。 <strong>M 不等于 N，即判定扫描不完整，结论作废。</strong></p>
+<p><strong>这件事教会我们的</strong>：</p>
+<blockquote class="lead"><strong>「扫描失败」和「扫描干净」，在输出上长得一模一样：都是零命中。</strong><br />这是我见过最安静的一类 bug —— 它不会报错，不会失败，<br />它只是<strong>安静地让你以为一切安全</strong>。<br />从那以后，我们的扫描器必须自证覆盖率。</blockquote>
+<hr />
+<h2>六、FAIL #6：发布闸门里少了一栏，于是禁字漏到了线上</h2>
+<p><strong>时间</strong>：2026-11-29 ｜ <strong>性质</strong>：闸门设计缺陷</p>
+<p>我们在验证脚本里内建了红线自检 —— 禁绝对发电量、禁成本金额、禁抗台风宣称、禁无出处实测输入。</p>
+<p><strong>但它不检查语言层禁字。</strong></p>
+<p>也就是说：「公开包自检通过」与「全系统禁字铁律」是<strong>两个独立维度</strong>， 前者过了，不代表后者过。<strong>我们自己的闸门，漏了一栏。</strong></p>
+<p><strong>实测</strong>：GitHub 与 Gitee 双侧的 14 号、15 号脚本中各有一处禁字明文， 且两侧 blob sha 逐一同构 —— 确认是同一份内容推上两个平台。</p>
+<p><strong>处置</strong>：把禁字检查<strong>固化进发布前闸门</strong>，并把量级词、凭据、绝对化词一并纳入。</p>
+<p><strong>这件事教会我们的</strong>：</p>
+<blockquote class="lead"><strong>一个自检通过的测试套件，恰恰是最危险的东西 —— 它会给你一种已经安全的错觉。</strong><br />我们当时的第一反应是「我们的脚本不是有红线自检吗」，<br />然后发现那个自检查的根本不是同一件事。<br /><strong>安全不是「有没有检查」，是「检查的维度对不对」。</strong></blockquote>
+<hr />
+<h2>七、FAIL #7：GitHub 的推送通道，在最关键的时刻挂了</h2>
+<p><strong>时间</strong>：2026-11-29 ｜ <strong>性质</strong>：基础设施不可靠</p>
+<p>Gitee 那边一切顺利。切到 GitHub，smart-HTTP 推送连挂六分半，零输出。</p>
+<p><strong>排查</strong>：代理端口活着，直连 443 通，但 <code>sslBackend</code> 的 openssl 与 schannel 都卡。</p>
+<p><strong>处置</strong>：<strong>改用 GitHub Contents API 逐件 PUT</strong>（带 sha 并发保护 + 重试）， 推送后按 blob sha 逐件复核。10/10 全等。</p>
+<p><strong>这件事教会我们的</strong>：</p>
+<blockquote class="lead"><strong>发布流程不能有一条单点通道。</strong><br />更实际的一条：当推送失败时，第一件事应该是<strong>换一条路</strong>，<br />而不是反复重试同一条 —— 我们在 Gitee 上也遇到过连接重置，<br />换 TLS 后端和直连路由就过了。</blockquote>
+<hr />
+<h2>八、我们最后决定：把这些都放进仓库</h2>
+<p>传统上，公开项目只展示成功。我们决定反过来做。</p>
+<div class="tbl-wrap"><table><thead><tr><th>目录</th><th>内容</th><th>作用</th></tr></thead><tbody><tr><td><strong><code>DevLog/</code></strong></td><td>人可读的迭代叙事，含本篇</td><td>让人看见<strong>过程</strong>与<strong>错误</strong></td></tr><tr><td><strong><code>Archive/</code></strong></td><td>脱敏后的历史文件本体</td><td>让人能<strong>核对</strong>叙事是否属实</td></tr><tr><td><strong><code>Truth-Goodness-Beauty_Benchmark/</code></strong></td><td>真、善、美三项独立取证</td><td>让人能<strong>复核</strong>我们的主张</td></tr></tbody></table></div>
+<p><strong>Archive 的准入铁律 —— 考古不泄密</strong>：</p>
+<p>每一件旧文件进库前，都必须过脱敏引擎：</p>
+<div class="tbl-wrap"><table><thead><tr><th>#</th><th>处理</th><th>替换为</th></tr></thead><tbody><tr><td>1</td><td>尺寸脱敏</td><td><code>[REDACTED:尺寸]</code></td></tr><tr><td>2</td><td>配比脱敏</td><td><code>[REDACTED:配比]</code></td></tr><tr><td>3</td><td>代号脱敏</td><td>宏观指代 / <code>[REDACTED:代号]</code></td></tr><tr><td>4</td><td>禁字</td><td>构造标注，不落明文</td></tr></tbody></table></div>
+<p><strong>脱敏后必须再扫一次；残留不为零，该件就不产出。</strong> 每件的脱敏条数与分类都在 <a href="https://github.com/SINOSHOP-OPEN/sinosft/tree/main/Archive/REDACTION_REPORT.md">脱敏台账</a> 里，逐条可查。</p>
+<p><strong>为什么公开 FAIL 记录比公开成功记录更有价值</strong>：</p>
+<p>因为成功记录只能告诉你「他们做成了」， 而失败记录告诉你的是 —— <strong>他们是怎么知道自己没做成的</strong>。</p>
+<p>后者才是工程能力本身。</p>
+<hr />
+<h2>九、真善美：这三件事必须分别成立</h2>
+<p>我们把整个仓库的第一性原理写成了三样可以各自取证的东西：</p>
+<div class="tbl-wrap"><table><thead><tr><th>维度</th><th>取证方式</th><th>缺了会怎样</th></tr></thead><tbody><tr><td><strong>真 Truth</strong></td><td>512 项断言现场实跑，退出码 0 为唯一验收判据</td><td>缺真则流于宣传</td></tr><tr><td><strong>善 Goodness</strong></td><td>消浪比、载荷守恒、能量份额 —— 全部以无量纲结论级指标表达</td><td>缺善则流于自利</td></tr><tr><td><strong>美 Beauty</strong></td><td>1080p 渲染图与首屏同源同句，脚本确定性生成</td><td>缺美则无人问津</td></tr></tbody></table></div>
+<p><strong>这三项不合并成一个分数。</strong> 因为一旦合并，最弱的一项就会拖垮最强的一项的整体可信度。</p>
+<blockquote class="lead">顺带说一句：本文提到的「512 项」，<strong>不是一个预先写定在文档里的结论</strong>。<br />它的正确用法是 —— clone 之后自己跑一遍，看退出码。<br />我们把它印在文章里，是因为它此刻为真；而它此刻为真的原因，<br />是<strong>你随时可以去推翻它</strong>。</blockquote>
+<hr />
+<h2>十、最后</h2>
+<p>我们开源的不仅是物理断言的验证框架， 更是一种<strong>基于真善美的人机共生工程哲学</strong>：</p>
+<blockquote class="lead">**格物、致知、静心、诚意、修身、齐家；<br />创建真善美意识，推动能量流转。<br />实事求是，设计海洋家园，造福众生。**</blockquote>
+<p><em>Investigate things, extend knowledge, calm the mind, be sincere, cultivate oneself, and harmonize the ecosystem. Create Truth, Goodness, and Beauty; drive the flow of energy. Seek truth from facts, design our ocean homeland, and benefit all beings.</em></p>
+<p>如果你读到这里，也想指出我们哪里做得不对 —— <strong>请开一个 Issue。</strong></p>
+<p>我们会把你的复现结果原样贴进下一期 DevLog， 包括那些对我们不利的部分。</p>
+<p><strong>因为一个不能被质疑的工程信仰，只是一种更精致的营销。</strong></p>
+<hr />
+<h2>附：本篇事实来源</h2>
+<div class="tbl-wrap"><table><thead><tr><th>#</th><th>事件</th><th>本方原件</th></tr></thead><tbody><tr><td>1</td><td>泄密止损四步曲</td><td>《开源发布边界规则》内控全本 · 事故档案</td></tr><tr><td>2</td><td>事实性陈述纠正</td><td>《军团合作005号 · 口径判定与处置单》</td></tr><tr><td>3</td><td>取证数字订正</td><td>同上 · 第四节「取证订正说明」</td></tr><tr><td>4</td><td>环境陷阱</td><td>工作区实跑记录（默认环境 vs 指定环境）</td></tr><tr><td>5</td><td>扫描假阴性</td><td>线上复扫记录 · 覆盖率校验项</td></tr><tr><td>6</td><td>闸门漏检</td><td>《禁字线上违规 · 事件判定与处置单》</td></tr><tr><td>7</td><td>推送通道阻塞</td><td>推送作业记录（GitHub Contents API 改造）</td></tr></tbody></table></div>
+<blockquote class="lead"><strong>本文所有数字均来自本方实测记录。</strong> 任何一项若被复核推翻，以复核结果为准。<br /><strong>人可以写文案，但不能写 PASS。</strong></blockquote>
+  </div>
+</article>
+<footer>
+  <div class="wrap fgrid">
+    <div class="fmeta">SinoSFT · DevLog · From Mind to Reality · 2026</div>
+    <div class="flinks">
+      <a href="index.html">日志首页</a>
+      <a href="../index.html">站点首页</a>
+      <a href="https://github.com/SINOSHOP-OPEN/sinosft" target="_blank" rel="noopener">代码仓库</a>
+      <a href="https://github.com/SINOSHOP-OPEN/sinosft/tree/main/Archive" target="_blank" rel="noopener">Archive 档案</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

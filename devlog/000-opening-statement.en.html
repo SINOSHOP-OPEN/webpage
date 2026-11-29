@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#f7fdff" />
+<title>Opening Statement · From Mind to Reality</title>
+<meta name="description" content="Opening Statement: four sourced figures, one reproducible failure injection, three tags." />
+<link rel="canonical" href="https://sinoshop-open.github.io/webpage/devlog/000-opening-statement.en.html" />
+<meta property="og:title" content="Opening Statement · From Mind to Reality" />
+<meta property="og:description" content="Opening Statement: four sourced figures, one reproducible failure injection, three tags." />
+<meta property="og:url" content="https://sinoshop-open.github.io/webpage/devlog/000-opening-statement.en.html" />
+<meta property="og:type" content="article" />
+<link rel="icon" type="image/png" sizes="64x64" href="../assets/logo/favicon-64.png" />
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --aurora-0:#f7fdff; --aurora-1:#eaf7ff; --aurora-2:#d5efff;
+  --aurora-3:#a9dcf7; --aurora-4:#6fb9e6; --aurora-5:#3f8fc4;
+  --ink:#0d2436; --ink-2:#274a63; --dim:#5b7c93; --faint:#8aa8bd;
+  --line:rgba(63,143,196,.18); --line-2:rgba(63,143,196,.32);
+  --accent:#2f86bd; --accent-lit:#57a9dd; --warm:#c8964a;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+  --serif:"Songti SC","STSong","Source Han Serif SC","Noto Serif SC","SimSun",Georgia,serif;
+  --mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
+}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--aurora-0);color:var(--ink);font-family:var(--sans);line-height:1.9;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:
+  radial-gradient(900px 520px at 12% -6%,rgba(111,185,230,.30),transparent 60%),
+  radial-gradient(820px 500px at 88% 4%,rgba(87,169,221,.22),transparent 58%),
+  radial-gradient(700px 460px at 50% 100%,rgba(200,150,74,.10),transparent 62%),
+  linear-gradient(180deg,#ffffff 0%,var(--aurora-1) 40%,var(--aurora-0) 100%)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(rgba(63,143,196,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(63,143,196,.055) 1px,transparent 1px);
+  background-size:72px 72px;mask-image:radial-gradient(circle at 50% 12%,#000 0%,transparent 78%)}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(18px,4vw,44px)}
+
+/* 顶栏 */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.bar{max-width:1180px;margin:0 auto;padding:0 clamp(18px,4vw,44px);height:62px;display:flex;align-items:center;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;letter-spacing:.16em;color:var(--ink-2);text-transform:uppercase}
+.brand b{color:var(--ink);letter-spacing:.1em}
+.brand .dot{width:8px;height:8px;border-radius:50%;background:var(--accent-lit);box-shadow:0 0 0 4px rgba(87,169,221,.18)}
+.navlink{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap}
+.navlink a{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;color:var(--dim);text-transform:uppercase}
+.navlink a:hover{color:var(--accent);text-decoration:none}
+
+/* 英雄区：左右分屏 */
+.hero{padding:clamp(48px,8vh,96px) 0 clamp(34px,6vh,66px)}
+.hero-eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.3em;color:var(--accent);text-transform:uppercase;text-align:center;margin-bottom:8px}
+.hero h1{font-family:var(--serif);font-size:clamp(30px,5.2vw,58px);font-weight:600;line-height:1.16;text-align:center;color:var(--ink);letter-spacing:.01em}
+.hero .zh{text-align:center;font-family:var(--serif);font-size:clamp(16px,2.2vw,23px);color:var(--ink-2);margin-top:12px}
+.hero .en-sub{text-align:center;font-family:var(--mono);font-size:11.5px;letter-spacing:.2em;color:var(--faint);text-transform:uppercase;margin-top:14px}
+
+/* 分屏 */
+.split{margin-top:clamp(34px,6vh,60px);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:clamp(14px,3vw,38px)}
+.pane{border:1px solid var(--line);background:rgba(255,255,255,.72);border-radius:4px;padding:clamp(18px,2.6vw,28px);text-align:center;box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 18px 44px -30px rgba(47,134,189,.55)}
+.pane .lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--faint)}
+.pane .ttl{font-family:var(--serif);font-size:clamp(15px,2vw,19px);color:var(--ink);margin:8px 0 4px}
+.pane .dsc{font-size:13px;color:var(--dim);line-height:1.8}
+.side-svg{width:100%;max-width:196px;height:auto;display:block;margin:6px auto 4px}
+.core{width:clamp(190px,26vw,268px);height:auto;display:block;margin:0 auto;animation:breathe 7.5s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-8px) scale(1.035)}}
+@media (prefers-reduced-motion:reduce){.core{animation:none}}
+@media (max-width:860px){.split{grid-template-columns:1fr;gap:16px}.core{order:-1;width:190px}}
+
+/* 标签徽章 */
+.badges{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:clamp(26px,4.5vh,42px)}
+.badge{display:inline-flex;align-items:center;gap:9px;padding:8px 16px;border-radius:999px;
+  border:1px solid var(--line-2);background:rgba(255,255,255,.8);box-shadow:0 8px 22px -18px rgba(47,134,189,.7)}
+.badge i{font-style:normal;font-family:var(--mono);font-size:12px;letter-spacing:.04em;font-weight:600}
+.badge .zh{font-family:var(--serif);font-size:12.5px;color:var(--dim)}
+.badge.b1{border-color:rgba(200,150,74,.42)}.badge.b1 i{color:#a97a2e}
+.badge.b2{border-color:rgba(47,134,189,.40)}.badge.b2 i{color:var(--accent)}
+.badge.b3{border-color:rgba(63,143,196,.34)}.badge.b3 i{color:#2b7fb2}
+.badge .pip{width:7px;height:7px;border-radius:50%}
+.badge.b1 .pip{background:#c8964a}.badge.b2 .pip{background:var(--accent)}.badge.b3 .pip{background:#2b7fb2}
+
+/* 文章 */
+.post{margin-top:clamp(40px,7vh,76px)}
+.post-head{border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:32px}
+.post-head .meta{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--faint);text-transform:uppercase}
+.post-head h2{font-family:var(--serif);font-size:clamp(22px,3.4vw,36px);font-weight:600;color:var(--ink);margin:12px 0 10px;line-height:1.3}
+.post-head .sub{font-size:15px;color:var(--dim)}
+.post-body{max-width:82ch}
+.post-body h1{font-family:var(--serif);font-size:clamp(20px,3vw,30px);margin:44px 0 14px;color:var(--ink);font-weight:600}
+.post-body h2{font-family:var(--serif);font-size:clamp(18px,2.6vw,26px);margin:42px 0 14px;color:var(--ink);font-weight:600;padding-left:14px;border-left:3px solid var(--accent-lit)}
+.post-body h3{font-size:18px;margin:30px 0 10px;color:var(--ink-2)}
+.post-body h4{font-size:16px;margin:24px 0 8px;color:var(--ink-2)}
+.post-body p{margin:16px 0;color:var(--ink-2);font-size:15.8px}
+.post-body strong{color:var(--ink);font-weight:600}
+.post-body em{color:var(--ink-2)}
+.post-body code{font-family:var(--mono);font-size:.9em;background:rgba(169,220,247,.22);padding:1.5px 6px;border-radius:3px;color:#1f6c9c}
+.post-body ul,.post-body ol{margin:16px 0 16px 24px;color:var(--ink-2);font-size:15.5px}
+.post-body li{margin:7px 0}
+.post-body hr{border:0;height:1px;background:linear-gradient(90deg,var(--line-2),transparent);margin:40px 0}
+blockquote.lead{margin:22px 0;padding:18px 22px;border-left:3px solid var(--accent-lit);
+  background:linear-gradient(90deg,rgba(213,239,255,.62),rgba(255,255,255,0));color:var(--ink-2);font-size:15.5px;border-radius:0 4px 4px 0}
+.tbl-wrap{overflow-x:auto;margin:22px 0;border:1px solid var(--line);border-radius:4px;background:rgba(255,255,255,.82)}
+table{border-collapse:collapse;width:100%;min-width:520px}
+th{background:linear-gradient(180deg,#e8f5fe,#dcf0fc);color:var(--ink);font-weight:600;font-size:13.5px;
+  padding:11px 14px;text-align:left;border-bottom:1px solid var(--line-2);white-space:nowrap}
+td{padding:10px 14px;border-bottom:1px solid var(--line);color:var(--ink-2);font-size:14px;vertical-align:top}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:rgba(234,247,255,.7)}
+
+/* 文章列表 */
+.list{margin-top:clamp(34px,6vh,60px)}
+.list-item{display:block;border:1px solid var(--line);background:rgba(255,255,255,.78);border-radius:4px;
+  padding:24px 26px;margin-bottom:14px;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.list-item:hover{transform:translateY(-2px);box-shadow:0 20px 44px -30px rgba(47,134,189,.6);border-color:var(--line-2);text-decoration:none}
+.list-item .n{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--accent);text-transform:uppercase}
+.list-item h3{font-family:var(--serif);font-size:clamp(17px,2.2vw,22px);color:var(--ink);margin:9px 0 8px;font-weight:600}
+.list-item .d{font-size:14.5px;color:var(--dim)}
+.list-item .mini{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
+.list-item .mini span{font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;padding:3px 9px;border-radius:999px;
+  border:1px solid var(--line-2);color:var(--dim);background:rgba(255,255,255,.7)}
+
+/* 页脚 */
+footer{border-top:1px solid var(--line);margin-top:80px;padding:34px 0 54px;background:rgba(255,255,255,.55)}
+.fgrid{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;justify-content:space-between}
+.fmeta{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--faint);text-transform:uppercase}
+.flinks{display:flex;gap:18px;flex-wrap:wrap}
+.flinks a{font-family:var(--mono);font-size:11.5px;letter-spacing:.09em;color:var(--dim);text-transform:uppercase}
+.flinks a:hover{color:var(--accent);text-decoration:none}
+</style>
+
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="brand"><span class="dot"></span><b>SinoSFT</b> · DevLog</div>
+    <nav class="navlink" aria-label="页面导航">
+      <a href="index.html">日志首页</a>
+      <a href="../index.html">站点首页</a>
+      <a href="https://github.com/SINOSHOP-OPEN/sinosft" target="_blank" rel="noopener">代码仓库</a>
+    </nav>
+  </div>
+</header>
+<section class="hero wrap">
+  <div class="hero-eyebrow">SinoSFT DevLog · From Mind to Reality</div>
+  <h1>开篇语 · 从心念到现实</h1>
+  <div class="zh">心即道，道即物 —— 创造真善美、实事求是造福众生的工程日志</div>
+  <div class="en-sub">Opening Statement · From Mind to Reality</div>
+  <div class="split">
+    <div class="pane">
+      <div class="lbl">Carbon · Intuition</div>
+      <div class="ttl">人类直觉</div>
+      <svg class="side-svg" viewBox="0 0 220 220" role="img" aria-label="人类直觉 · 人脑示意图">
+<defs><linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#dff3ff"/><stop offset="1" stop-color="#9fd4f5"/></linearGradient>
+<linearGradient id="bg2" x1="0" y1="1" x2="1" y2="0">
+<stop offset="0" stop-color="#bfe6ff"/><stop offset="1" stop-color="#7ec4ef"/></linearGradient></defs>
+<circle cx="110" cy="110" r="86" fill="none" stroke="url(#bg1)" stroke-width="1.4"/>
+<circle cx="110" cy="110" r="70" fill="none" stroke="#b9dcf2" stroke-width=".9"/>
+<path d="M110 52c-14-12-33-8-38 6-11 1-19 10-18 20-9 7-9 20 1 26-4 11 2 22 13 25 2 12 14 20 26 17 5 8 17 9 23 2v-58c0-20-2-30-7-38z" fill="url(#bg1)" stroke="#8cc6ea" stroke-width="1.1"/>
+<path d="M110 52c14-12 33-8 38 6 11 1 19 10 18 20 9 7 9 20-1 26 4 11-2 22-13 25-2 12-14 20-26 17-5 8-17 9-23 2v-58c0-20 2-30 7-38z" fill="url(#bg2)" stroke="#7ec4ef" stroke-width="1.1"/>
+<g stroke="#5ba8d8" stroke-width="1.05" fill="none" stroke-linecap="round">
+<path d="M88 74c8 6 10 16 6 24"/><path d="M80 104c10 4 14 12 13 21"/>
+<path d="M132 74c-8 6-10 16-6 24"/><path d="M140 104c-10 4-14 12-13 21"/>
+<path d="M96 140c6 6 8 13 7 20"/><path d="M124 140c-6 6-8 13-7 20"/>
+<path d="M110 66v74"/></g>
+<g fill="#4f9fd0"><circle cx="94" cy="98" r="2.1"/><circle cx="126" cy="98" r="2.1"/>
+<circle cx="97" cy="132" r="1.9"/><circle cx="123" cy="132" r="1.9"/></g>
+</svg>
+      <div class="dsc">提出问题、判断方向、定义什么值得做。<br />碳基的「道心」，先有念头。</div>
+    </div>
+    <div class="core-wrap"><svg class="core-svg" viewBox="0 0 260 260" role="img" aria-label="心即道 · 道即物 核心渲染图">
+<defs>
+<radialGradient id="cr" cx="50%" cy="42%" r="58%">
+<stop offset="0" stop-color="#ffffff"/><stop offset="42%" stop-color="#bfe9ff"/>
+<stop offset="76%" stop-color="#7cc6ef"/><stop offset="100%" stop-color="#4d9ed4"/></radialGradient>
+<linearGradient id="cg2" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset="1" stop-color="#8ed3f5" stop-opacity=".55"/></linearGradient>
+<filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+<feGaussianBlur stdDeviation="5"/></filter></defs>
+<ellipse cx="130" cy="130" rx="88" ry="88" fill="#bfe9ff" opacity=".38" filter="url(#soft)"/>
+<circle cx="130" cy="130" r="78" fill="none" stroke="#8ed3f5" stroke-width="1" opacity=".7"/>
+<circle cx="130" cy="130" r="62" fill="none" stroke="#a5dcf6" stroke-width="1.6"/>
+<circle cx="130" cy="130" r="44" fill="url(#cr)"/>
+<g stroke="#ffffff" stroke-width="1.5" fill="none" opacity=".9">
+<ellipse cx="130" cy="130" rx="44" ry="16"/><ellipse cx="130" cy="130" rx="16" ry="44"/>
+<ellipse cx="130" cy="130" rx="38" ry="38" stroke-dasharray="3 5"/></g>
+<g fill="#ffffff" opacity=".95">
+<circle cx="130" cy="72" r="3.1"/><circle cx="130" cy="188" r="3.1"/>
+<circle cx="72" cy="130" r="3.1"/><circle cx="188" cy="130" r="3.1"/></g>
+<g stroke="#ffffff" stroke-width="1" opacity=".55">
+<path d="M130 30v22M130 208v22M30 130h22M208 130h22"/></g>
+</svg></div>
+    <div class="pane">
+      <div class="lbl">Silicon · Verification</div>
+      <div class="ttl">芯片网络</div>
+      <svg class="side-svg" viewBox="0 0 220 220" role="img" aria-label="算力验证 · 芯片网络示意图">
+<defs><linearGradient id="cg1" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#e6f7ff"/><stop offset="1" stop-color="#a9dcf7"/></linearGradient></defs>
+<circle cx="110" cy="110" r="86" fill="none" stroke="#bfe4f8" stroke-width="1.4"/>
+<g stroke="#7cc2e8" stroke-width=".85" fill="none">
+<path d="M110 24v34M110 162v34M24 110h34M162 110h34"/>
+<path d="M50 50l24 24M146 146l24 24M170 50l-24 24M74 146l-24 24"/></g>
+<g fill="#8fd3f2">
+<circle cx="110" cy="24" r="3.4"/><circle cx="110" cy="196" r="3.4"/>
+<circle cx="24" cy="110" r="3.4"/><circle cx="196" cy="110" r="3.4"/>
+<circle cx="50" cy="50" r="2.6"/><circle cx="170" cy="170" r="2.6"/>
+<circle cx="170" cy="50" r="2.6"/><circle cx="50" cy="170" r="2.6"/></g>
+<rect x="72" y="72" width="76" height="76" rx="5" fill="url(#cg1)" stroke="#63b3df" stroke-width="1.3"/>
+<rect x="84" y="84" width="52" height="52" rx="3" fill="none" stroke="#8cc6ea" stroke-width="1"/>
+<g fill="#5aa8d6"><rect x="92" y="92" width="9" height="9" rx="1.4"/><rect x="107" y="92" width="9" height="9" rx="1.4"/>
+<rect x="92" y="107" width="9" height="9" rx="1.4"/><rect x="107" y="107" width="9" height="9" rx="1.4"/>
+<rect x="100" y="100" width="4" height="4" rx="1"/></g>
+<g stroke="#63b3df" stroke-width="1.1">
+<path d="M72 86H58M72 104H58M72 122H58M72 140H58M148 86h14M148 104h14M148 122h14M148 140h14"/></g>
+</svg>
+      <div class="dsc">把方向变成可执行、可复算、可证伪的东西。<br />硅基的「算力」，让念头有答案。</div>
+    </div>
+  </div>
+</section>
+<article class="post wrap">
+  <div class="post-head">
+    <div class="meta">LOG 000 · OPENING STATEMENT · 2026-11-29</div>
+    <h2>Opening Statement · From Mind to Reality</h2>
+  </div>
+  <div class="badges">
+  <span class="badge b1"><span class="pip"></span><i>[Carbon_Intuition]</i><span class="zh">人类直觉 · 提出问题与方向</span></span>
+  <span class="badge b2"><span class="pip"></span><i>[Silicon_Verification]</i><span class="zh">算力验证 · 可执行可复算</span></span>
+  <span class="badge b3"><span class="pip"></span><i>[Truth_Enforced]</i><span class="zh">真善美拦截 · 挡住错的答案</span></span>
+</div>
+  <div class="post-body">
+<blockquote class="lead">Many doubt that "the mind creates all things." As hardcore engineers, we choose to prove<br />it with code: Before the blueprints existed, the Ocean Homeland was merely a conscious<br />thought. Once anchored by Truth, Goodness, and Beauty, and iterated through a full census<br />of <strong>2,261 historical archive candidates</strong> and <strong>7 fully traceable real FAIL records</strong>, it<br />materialized into a physical foundation resisting <strong>15-meter waves</strong>.<br />The mind is the Dao, the Dao becomes reality. This is our engineering log for creating<br />Truth, Goodness, and Beauty, and seeking truth from facts to benefit all beings.</blockquote>
+<hr />
+<h2>中文</h2>
+<blockquote class="lead">很多人怀疑「心生万物」。作为一名硬核工程师，我们选择用代码去实证：<br />在没有图纸前，海洋家园只存在于意识中；当「真善美」的意念锚定，<br />加上 <strong>2261 件历史档案候选的全量清点</strong>、<strong>7 条逐条可溯源的真实 FAIL</strong> 的迭代，<br />它便化作了抵抗 <strong>15 米狂浪</strong> 的物理基座。<br />心即道，道即物。这里是我们创造真善美、实事求是造福众生的工程日志。</blockquote>
+<hr />
+<h2>Where these four numbers come from</h2>
+<p>We do not print numbers without a source. Every one of these can be checked inside this repository:</p>
+<div class="tbl-wrap"><table><thead><tr><th>Figure</th><th>What it means</th><th>Where to verify</th></tr></thead><tbody><tr><td><strong>2,261</strong></td><td>Full census of historical archive candidates (text files, filtered by version/archive/backup/snapshot keywords)</td><td><a href="https://github.com/SINOSHOP-OPEN/sinosft/tree/main/DevLog/records/RECORDS_LEDGER.md"><code>records/RECORDS_LEDGER.md</code></a> · <a href="https://github.com/SINOSHOP-OPEN/sinosft/tree/main/Archive/REDACTION_REPORT.md"><code>../Archive/REDACTION_REPORT.md</code></a></td></tr><tr><td><strong>7</strong></td><td>Fully traceable FAIL events published so far</td><td><a href="001-real-data-needs-no-packaging.en.html"><code>001-Real-Data-Needs-No-Packaging.en.md</code></a></td></tr><tr><td><strong>15 m</strong></td><td>External wave-height condition, supported by several verification scripts</td><td><a href="https://github.com/SINOSHOP-OPEN/sinosft/tree/main/physics-assertions-512/"><code>../physics-assertions-512/</code></a></td></tr><tr><td><strong>512</strong></td><td>Current authoritative assertion count of the verification package</td><td><a href="https://github.com/SINOSHOP-OPEN/sinosft/tree/main/physics-assertions-512/"><code>../physics-assertions-512/</code></a></td></tr></tbody></table></div>
+<blockquote class="lead"><strong>Honest boundary</strong>: the table lists only figures that have a source. Many candidates in the<br />census contain sensitive items and were <strong>not archived</strong> — the full count and the<br />no-content registry are in the redaction ledger. We do not count unpublished work as published.</blockquote>
+<h2>"Failure" is not rhetoric — it is reproducible</h2>
+<p>An engineering project that only reports good news is not worth reviewing. So every failure record in this directory must be independently reproducible by a third party:</p>
+<div class="tbl-wrap"><table><thead><tr><th>Evidence file</th><th>What you can do with it</th></tr></thead><tbody><tr><td><a href="https://github.com/SINOSHOP-OPEN/sinosft/tree/main/DevLog/records/RUN-RECORD-512.log"><code>records/RUN-RECORD-512.log</code></a></td><td>Re-run the package and compare against the on-site run</td></tr><tr><td><a href="https://github.com/SINOSHOP-OPEN/sinosft/tree/main/DevLog/records/FAIL-INJECTION-01.log"><code>records/FAIL-INJECTION-01.log</code></a></td><td>Follow the three recorded steps to inject a contamination and watch the script refuse to pass with a non-zero exit code</td></tr></tbody></table></div>
+<blockquote class="lead">The conclusion of the failure-injection experiment is not ours to declare — the exit code declares it.<br />Judge it with: <a href="https://github.com/SINOSHOP-OPEN/sinosft/tree/main/physics-assertions-512/run_all.py"><code>../physics-assertions-512/run_all.py</code></a></blockquote>
+<h2>Three kinds of tags</h2>
+<p>Every entry in this directory carries one or more of these tags:</p>
+<div class="tbl-wrap"><table><thead><tr><th>Tag</th><th>Meaning</th></tr></thead><tbody><tr><td><code>[Carbon_Intuition]</code></td><td>Human intuition poses the problem, sets the direction, decides what is worth doing</td></tr><tr><td><code>[Silicon_Verification]</code></td><td>Compute turns the direction into something executable, recomputable, and falsifiable</td></tr><tr><td><code>[Truth_Enforced]</code></td><td>The Truth-Goodness-Beauty interception and correction mechanism fires and keeps wrong answers out</td></tr></tbody></table></div>
+<blockquote class="lead">Intuition proposes; verification answers; interception prevents a wrong answer from escaping.<br />These three are not substitutes — remove any one of them and this log does not hold.</blockquote>
+<h2>The discipline of this directory</h2>
+<div class="tbl-wrap"><table><thead><tr><th>#</th><th>Rule</th><th>Meaning</th></tr></thead><tbody><tr><td>1</td><td><strong>Facts come from measurement</strong></td><td>Each record has an original in our own archive</td></tr><tr><td>2</td><td><strong>Numbers must be checkable</strong></td><td>Every conclusion carries a verification path</td></tr><tr><td>3</td><td><strong>Humans may write words, but may not write PASS</strong></td><td>The exit code is produced by an on-site run, and is not pre-written into a document or a badge</td></tr><tr><td>4</td><td><strong>Never invent a failure</strong></td><td>Failures that did not happen are not fabricated; failures that did happen are written down as they occurred</td></tr><tr><td>5</td><td><strong>Excavate without leaking</strong></td><td>Any quoted historical file goes through the redaction engine first; a non-zero residual scan blocks output</td></tr><tr><td>6</td><td><strong>Numbers must not be inflated</strong></td><td>Counts come from script statistics, not from impression</td></tr></tbody></table></div>
+  </div>
+</article>
+<footer>
+  <div class="wrap fgrid">
+    <div class="fmeta">SinoSFT · DevLog · From Mind to Reality · 2026</div>
+    <div class="flinks">
+      <a href="index.html">日志首页</a>
+      <a href="../index.html">站点首页</a>
+      <a href="https://github.com/SINOSHOP-OPEN/sinosft" target="_blank" rel="noopener">代码仓库</a>
+      <a href="https://github.com/SINOSHOP-OPEN/sinosft/tree/main/Archive" target="_blank" rel="noopener">Archive 档案</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
