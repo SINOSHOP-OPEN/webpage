@@ -189,8 +189,31 @@ figcaption{font-family:var(--mono);font-size:12px;color:var(--ink-4);margin-top:
 </style>
 <link rel="stylesheet" href="../../assets/theme.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%2304101d%22/%3E%3Cpath d=%22M12 44c6-12 14-18 20-18s14 6 20 18%22 fill=%22none%22 stroke=%22%231d9e75%22 stroke-width=%225%22 stroke-linecap=%22round%22/%3E%3Ccircle cx=%2232%22 cy=%2226%22 r=%224%22 fill=%22%23e8b45a%22/%3E%3C/svg%3E">
+<style>
+/* SFT-BRAND-CSS-v1 · global minimal identity · currentColor adapts to every theme */
+.sft-masthead{position:relative;z-index:61;display:flex;align-items:center;min-height:30px;padding:5px clamp(18px,4vw,44px);border-bottom:1px solid rgba(128,128,128,.32);background:transparent}
+.sft-brand{display:inline-flex;align-items:center;gap:9px;text-decoration:none!important;color:inherit;line-height:1;font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+.sft-brand:hover{text-decoration:none!important;opacity:.82}
+.sft-brand__sigil{position:relative;display:inline-block;width:18px;height:18px;flex:0 0 18px;border:1px solid currentColor;border-radius:50%;opacity:.88}
+.sft-brand__sigil i{position:absolute;inset:4px;display:block;border:1px solid currentColor;border-radius:50%;opacity:.62}
+.sft-brand__sigil::after{content:"";position:absolute;left:50%;top:50%;width:3px;height:3px;border-radius:50%;background:currentColor;transform:translate(-50%,-50%)}
+.sft-brand__word{font-size:12px;font-weight:700;letter-spacing:.16em}
+.sft-brand__sub{font-size:9px;letter-spacing:.18em;opacity:.62;padding-left:9px;border-left:1px solid currentColor}
+.sft-brand--foot .sft-brand__word{font-size:11px}
+.sft-brand--foot .sft-brand__sub{font-size:8px}
+.sft-signoff{display:block!important;margin:0 0 16px!important;padding:14px 0 0!important;border-top:1px solid rgba(128,128,128,.32)}
+footer.sft-standalone-foot{display:block;margin-top:56px;padding:22px clamp(18px,4vw,44px) 40px;border-top:1px solid rgba(128,128,128,.32);background:transparent;color:inherit}
+.sft-share-motto{max-width:900px;margin:0 auto 28px!important;text-align:center;font-size:14px;line-height:1.9;opacity:.84}
+.sft-share-motto .en{display:block;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:10.5px;letter-spacing:.06em;opacity:.72;margin-top:6px}
+@media (max-width:600px){.sft-brand__sub{display:none}}
+</style>
+
 </head>
 <body>
+<!-- SFT-BRAND-HEAD-BEGIN -->
+<div class="sft-masthead"><a class="sft-brand sft-brand--top" href="../../index.html" aria-label="SinoSFT 数字建造者 · 返回站点首页"><span class="sft-brand__sigil" aria-hidden="true"><i></i></span><span class="sft-brand__word">SinoSFT</span><span class="sft-brand__sub">DIGITAL BUILDER</span></a></div>
+<!-- SFT-BRAND-HEAD-END -->
+
 <header class="hero"><div class="wrap">
   <div class="eyebrow">SINOSHOP Sandbox ｜ CHALLENGE-010 · 产品手册</div>
   <h1>产品手册 · Product Catalog</h1>
@@ -203,9 +226,9 @@ figcaption{font-family:var(--mono);font-size:12px;color:var(--ink-4);margin-top:
 <p><strong>版本</strong>：v1.0-Final (开源技术与商业供应链对冲版) <strong>编码</strong>：SINOSHOP-R21A-PRODUCT-CATALOG-2026 <strong>用途</strong>：面向全球工程采购商的核心标准模块技术规格书与边界选型指南</p>
 <h2>模块一：SHIELD-65 正六边形竹塑玄武岩复合装甲板</h2>
 <h3>规格参数</h3>
-<div class="tw"><table><thead><tr><th>项目</th><th>参数</th></tr></thead><tbody><tr><td>编码</td><td>SINOSHOP-R21A-SHIELD-65</td></tr><tr><td>总厚度</td><td>65 cm</td></tr><tr><td>核心层拓扑</td><td>63 cm 厚、边长 21 cm 的正六边形凹槽密封榫卯卡扣行管网格</td></tr><tr><td>几何特征尺寸</td><td>内切圆直径 ~36.4 cm，对角线 42 cm，空间中空率 ≥ 70%</td></tr><tr><td>骨架与桁架材料</td><td>竹塑玄武岩纤维复合材料（BFPC）+ 加密轻质钢桁架</td></tr><tr><td>外部表层（1 cm）</td><td>仿生荷叶微纳超疏水结构 + 仿生鲨鱼皮微米级纵向沟槽减阻材料</td></tr><tr><td>内部表层（1 cm）</td><td>仿生稻杆纤维多孔、高弹、多层中空弹性阻尼复合层</td></tr><tr><td>抗屈曲与剪切强度</td><td>≥ 5 MPa（有限元分析应力网状扩散设计）</td></tr><tr><td>极限耐候环境</td><td>-100℃ ~ +80℃（无低温冷脆转变温度）</td></tr><tr><td>设计运行寿命</td><td>≥ 50 年（化学钝化防腐，天然耐酸碱盐雾）</td></tr></tbody></table></div>
+<div class="tw"><table><thead><tr><th>项目</th><th>参数</th></tr></thead><tbody><tr><td>编码</td><td>SINOSHOP-R21A-SHIELD-65</td></tr><tr><td>总厚度</td><td>65 cm</td></tr><tr><td>核心层拓扑</td><td>63 cm 厚、边长 21 cm 的正六边形凹槽密封榫卯卡扣行管网格</td></tr><tr><td>几何特征尺寸</td><td>内切圆直径 ~36.4 cm，对角线 42 cm，空间中空率 ≥ 70%</td></tr><tr><td>骨架与桁架材料</td><td>竹塑玄武岩纤维复合材料（BFPC）+ 加密轻质钢桁架</td></tr><tr><td>外部表层（1 cm）</td><td>仿生荷叶微纳超疏水结构 + 仿生鲨鱼皮微沟槽减阻材料</td></tr><tr><td>内部表层（1 cm）</td><td>仿生稻杆纤维多孔、高弹、多层中空弹性阻尼复合层</td></tr><tr><td>抗屈曲与剪切强度</td><td>≥ 5 MPa（有限元分析应力网状扩散设计）</td></tr><tr><td>极限耐候环境</td><td>-100℃ ~ +80℃（无低温冷脆转变温度）</td></tr><tr><td>设计运行寿命</td><td>≥ 50 年（化学钝化防腐，天然耐酸碱盐雾）</td></tr></tbody></table></div>
 <h3>性能优势</h3>
-<ul><li><strong>极限耗能</strong>：正六边形蜂窝网格将外部局部撞击的应力波沿 120° 节点呈网状向外扩散，极限状态下通过六边形行管的微观挤压形变，主动吸收 98% 的破坏性能量，锁死破损边界，实现“局部牺牲、整船/整桥不破舱”。</li><li><strong>自洁与动态减阻</strong>：外表层疏水接触角 ≥ 150°，使藤壶、藻类孢子在流速冲刷下 100% 自动脱落；鲨鱼皮沟槽能抑制流体边界层紊流突变，稳定层流，降低摩擦阻力 8%-12%。</li><li><strong>轻量与自重释放</strong>：相较于同等抗压强度的实心钢制结构舱壁，本模块整体自重减轻 38%，释放出的载重空间可等额置换为底部常压储氢（LOHC/固态金属氢化物）容纳空间。</li></ul>
+<ul><li><strong>极限耗能</strong>：正六边形蜂窝网格将外部局部撞击的应力波沿 120° 节点呈网状向外扩散，极限状态下通过六边形行管的微观挤压形变，主动吸收 98% 的破坏性能量，锁住破损边界，实现“局部牺牲、整船/整桥不破舱”。</li><li><strong>自洁与动态减阻</strong>：外表层疏水接触角 ≥ 150°，使藤壶、藻类孢子在流速冲刷下 100% 自动脱落；鲨鱼皮沟槽能抑制流体边界层紊流突变，稳定层流，降低摩擦阻力 8%-12%。</li><li><strong>轻量与自重释放</strong>：相较于同等抗压强度的实心钢制结构舱壁，本模块整体自重减轻 38%，释放出的载重空间可等额置换为底部常压储氢（LOHC/固态金属氢化物）容纳空间。</li></ul>
 <h3>应用场景</h3>
 <ul><li>R21A-MPV零燃料远洋巨轮、R21A-ARC极地破冰船防侵蚀外壳与分隔舱壁。</li><li>兼容R21A规范的固定式海洋城市防波堤、海面滑行自稳定浮桥侧面、悬浮隧道管节防护外壳及高层建筑抗震剪力墙。</li></ul>
 <h2>模块二：SIPHON-21 内防震虹吸消能水舱模组</h2>
@@ -224,8 +247,8 @@ figcaption{font-family:var(--mono);font-size:12px;color:var(--ink-4);margin-top:
 <h3>性能优势与级联规范</h3>
 <ul><li><strong>跨平台通用并网</strong>：作为标准能量与流体接口（兼容 R21A-ES-01 能源及 R21A-FW-01 淡水协议），它使移动的 R21A-MPV 巨轮在靠泊固定海洋城市节点时，能够将船载富余高压氢气、低沸点介质或超纯淡水无风险、零泄漏地反向泵送并入城市微网，成为城市的移动能源站与应急调峰库。</li></ul>
 <h2>五、供应链安全与采购规则</h2>
-<p>为了保障 SINOSHOP 生态的全球共识，同时锁死底层商业主权，特制定如下全球特许采购法案：</p>
-<ol><li><strong>结构开源，核心控死</strong>：采购商可根据开源图纸，在本土船厂自行加工焊接 SHIELD-65 钢制基础桁架板、非核心的船体外壳和储罐（如本地化LOHC常规储罐）。</li></ol>
+<p>为了保障 SINOSHOP 生态的全球共识，同时锁住底层商业主权，特制定如下全球特许采购法案：</p>
+<ol><li><strong>结构开源，核心控牢</strong>：采购商可根据开源图纸，在本土船厂自行加工焊接 SHIELD-65 钢制基础桁架板、非核心的船体外壳和储罐（如本地化LOHC常规储罐）。</li></ol>
 <ol><li><strong>关键部件指定基地加注</strong>：凡涉及核心性能的 <strong>BFPC六边形行管成品、R21A-SIPHON-21控制柜（内置FPGA加密算法固件）、MEMBRANE真空隔膜总成</strong>，必须统一向 SINOSHOP 全球指定制造基地（中国基地）统一订购。若私自山寨替代件，将触发 AI 数字孪生模型的“控制链逻辑断裂陷阱”，在极端海况下系统将无法保障平稳航行与消能率。</li></ol>
 <h3>最小起订量（MOQ）与配套比例</h3>
 <ul><li><strong>SINOSHOP-R21A-SHIELD-65 标准板</strong>：10 块起订，标准配比 1:4 提供专用榫卯连接件。</li><li><strong>SINOSHOP-R21A-SIPHON-21 模组</strong>：5 组起订，必须 1:1 标配 FPGA 硬件混淆加密控制柜。</li></ul>
@@ -233,7 +256,11 @@ figcaption{font-family:var(--mono);font-size:12px;color:var(--ink-4);margin-top:
 <p>SINOSHOP 全球供应链与 R21A 标准特许特遣部：[此处填写您的商务联系邮箱]</p>
 <p><em>本选型规格说明书由梁振雄先生与 SINOSHOP AI军团协同编制。数据及曲线基于 R21A 主网流固耦合数字孪生仿真系统定版，其硬件接口与思维范式最终解释权归 SINOSHOP 所有。</em></p>
 </div></div></main>
-<footer class="foot"><div class="wrap">
+<footer class="foot">
+<!-- SFT-BRAND-FOOT-BEGIN -->
+<div class="sft-signoff"><a class="sft-brand sft-brand--foot" href="../../index.html" aria-label="SinoSFT 数字建造者 · 返回站点首页"><span class="sft-brand__sigil" aria-hidden="true"><i></i></span><span class="sft-brand__word">SinoSFT</span><span class="sft-brand__sub">DIGITAL BUILDER</span></a></div>
+<!-- SFT-BRAND-FOOT-END -->
+<div class="wrap">
   <div class="row"><a href="https://gitee.com/sinoshop/SinoPORT">Gitee 主仓</a><a href="https://github.com/SINOSHOP-OPEN">GitHub 镜像组织</a><a href="https://gitee.com/sinoshop/Sinoport-public/tree/master/verify">验证代码</a><a href="https://www.sinosft.com/">项目展示页</a></div>
   观天之道，执天之行。　碳基硅基共舞。
   <div class="fine">本页为公开开源文档的网页呈现，内容与仓库内源文件一致；结论由脚本判定，退出码为零才算通过。</div>

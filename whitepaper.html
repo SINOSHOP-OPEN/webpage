@@ -52,8 +52,31 @@ footer{border-top:1px solid var(--line);margin-top:50px;padding:22px 0 40px;colo
 </style>
 <link rel="stylesheet" href="assets/theme.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%2304101d%22/%3E%3Cpath d=%22M12 44c6-12 14-18 20-18s14 6 20 18%22 fill=%22none%22 stroke=%22%231d9e75%22 stroke-width=%225%22 stroke-linecap=%22round%22/%3E%3Ccircle cx=%2232%22 cy=%2226%22 r=%224%22 fill=%22%23e8b45a%22/%3E%3C/svg%3E">
+<style>
+/* SFT-BRAND-CSS-v1 · global minimal identity · currentColor adapts to every theme */
+.sft-masthead{position:relative;z-index:61;display:flex;align-items:center;min-height:30px;padding:5px clamp(18px,4vw,44px);border-bottom:1px solid rgba(128,128,128,.32);background:transparent}
+.sft-brand{display:inline-flex;align-items:center;gap:9px;text-decoration:none!important;color:inherit;line-height:1;font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+.sft-brand:hover{text-decoration:none!important;opacity:.82}
+.sft-brand__sigil{position:relative;display:inline-block;width:18px;height:18px;flex:0 0 18px;border:1px solid currentColor;border-radius:50%;opacity:.88}
+.sft-brand__sigil i{position:absolute;inset:4px;display:block;border:1px solid currentColor;border-radius:50%;opacity:.62}
+.sft-brand__sigil::after{content:"";position:absolute;left:50%;top:50%;width:3px;height:3px;border-radius:50%;background:currentColor;transform:translate(-50%,-50%)}
+.sft-brand__word{font-size:12px;font-weight:700;letter-spacing:.16em}
+.sft-brand__sub{font-size:9px;letter-spacing:.18em;opacity:.62;padding-left:9px;border-left:1px solid currentColor}
+.sft-brand--foot .sft-brand__word{font-size:11px}
+.sft-brand--foot .sft-brand__sub{font-size:8px}
+.sft-signoff{display:block!important;margin:0 0 16px!important;padding:14px 0 0!important;border-top:1px solid rgba(128,128,128,.32)}
+footer.sft-standalone-foot{display:block;margin-top:56px;padding:22px clamp(18px,4vw,44px) 40px;border-top:1px solid rgba(128,128,128,.32);background:transparent;color:inherit}
+.sft-share-motto{max-width:900px;margin:0 auto 28px!important;text-align:center;font-size:14px;line-height:1.9;opacity:.84}
+.sft-share-motto .en{display:block;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:10.5px;letter-spacing:.06em;opacity:.72;margin-top:6px}
+@media (max-width:600px){.sft-brand__sub{display:none}}
+</style>
+
 </head>
 <body>
+<!-- SFT-BRAND-HEAD-BEGIN -->
+<div class="sft-masthead"><a class="sft-brand sft-brand--top" href="index.html" aria-label="SinoSFT 数字建造者 · 返回站点首页"><span class="sft-brand__sigil" aria-hidden="true"><i></i></span><span class="sft-brand__word">SinoSFT</span><span class="sft-brand__sub">DIGITAL BUILDER</span></a></div>
+<!-- SFT-BRAND-HEAD-END -->
+
 <div class="sn-bar"><div class="sn-bar-in"><a class="sn-brand" href="index.html">SINOSHOP · SINO<em>PORT</em><small>SINOPORT FLOATING PORT</small></a><nav class="sn-nav"><a href="https://gitee.com/sinoshop/Sinoport-public/tree/master/verify">验证代码</a><a href="whitepaper.html">技术白皮书</a><a href="sinotide-high-tide-power.html">潮汐能</a><a href="docs/sandbox/chapter-01.html">沙盒手记</a><a href="index.html">官网首页</a><a href="https://gitee.com/sinoshop/SinoPORT">Gitee 仓</a><a href="https://github.com/SINOSHOP-OPEN/SinoPORT">GitHub 仓</a><a class="sn-cta" href="https://gitee.com/sinoshop/Sinoport-public/tree/master/verify">验证代码</a></nav></div></div>
 <div class="top"><div class="wrap"><div class="topbar">
   <a href="index.html">← 返回首页 / Home</a>
@@ -134,6 +157,10 @@ python run_all_public_verifications.py
   <div class="law">人可以写文案，但不能写 PASS。</div>
 
   <footer style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+<!-- SFT-BRAND-FOOT-BEGIN -->
+<div class="sft-signoff"><a class="sft-brand sft-brand--foot" href="index.html" aria-label="SinoSFT 数字建造者 · 返回站点首页"><span class="sft-brand__sigil" aria-hidden="true"><i></i></span><span class="sft-brand__word">SinoSFT</span><span class="sft-brand__sub">DIGITAL BUILDER</span></a></div>
+<!-- SFT-BRAND-FOOT-END -->
+
   <span>SINOSHOP-SinoPORT 悬浮港项目组 · 白皮书 V2.0 · <a href="index.html" style="color:var(--em)">返回首页 / Home</a></span>
   <span class="platforms">
     <a class="pbtn" href="https://gitee.com/sinoshop/SinoPORT">💻 Gitee</a>

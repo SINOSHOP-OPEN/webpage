@@ -189,8 +189,31 @@ figcaption{font-family:var(--mono);font-size:12px;color:var(--ink-4);margin-top:
 </style>
 <link rel="stylesheet" href="../../assets/theme.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%2304101d%22/%3E%3Cpath d=%22M12 44c6-12 14-18 20-18s14 6 20 18%22 fill=%22none%22 stroke=%22%231d9e75%22 stroke-width=%225%22 stroke-linecap=%22round%22/%3E%3Ccircle cx=%2232%22 cy=%2226%22 r=%224%22 fill=%22%23e8b45a%22/%3E%3C/svg%3E">
+<style>
+/* SFT-BRAND-CSS-v1 · global minimal identity · currentColor adapts to every theme */
+.sft-masthead{position:relative;z-index:61;display:flex;align-items:center;min-height:30px;padding:5px clamp(18px,4vw,44px);border-bottom:1px solid rgba(128,128,128,.32);background:transparent}
+.sft-brand{display:inline-flex;align-items:center;gap:9px;text-decoration:none!important;color:inherit;line-height:1;font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+.sft-brand:hover{text-decoration:none!important;opacity:.82}
+.sft-brand__sigil{position:relative;display:inline-block;width:18px;height:18px;flex:0 0 18px;border:1px solid currentColor;border-radius:50%;opacity:.88}
+.sft-brand__sigil i{position:absolute;inset:4px;display:block;border:1px solid currentColor;border-radius:50%;opacity:.62}
+.sft-brand__sigil::after{content:"";position:absolute;left:50%;top:50%;width:3px;height:3px;border-radius:50%;background:currentColor;transform:translate(-50%,-50%)}
+.sft-brand__word{font-size:12px;font-weight:700;letter-spacing:.16em}
+.sft-brand__sub{font-size:9px;letter-spacing:.18em;opacity:.62;padding-left:9px;border-left:1px solid currentColor}
+.sft-brand--foot .sft-brand__word{font-size:11px}
+.sft-brand--foot .sft-brand__sub{font-size:8px}
+.sft-signoff{display:block!important;margin:0 0 16px!important;padding:14px 0 0!important;border-top:1px solid rgba(128,128,128,.32)}
+footer.sft-standalone-foot{display:block;margin-top:56px;padding:22px clamp(18px,4vw,44px) 40px;border-top:1px solid rgba(128,128,128,.32);background:transparent;color:inherit}
+.sft-share-motto{max-width:900px;margin:0 auto 28px!important;text-align:center;font-size:14px;line-height:1.9;opacity:.84}
+.sft-share-motto .en{display:block;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:10.5px;letter-spacing:.06em;opacity:.72;margin-top:6px}
+@media (max-width:600px){.sft-brand__sub{display:none}}
+</style>
+
 </head>
 <body>
+<!-- SFT-BRAND-HEAD-BEGIN -->
+<div class="sft-masthead"><a class="sft-brand sft-brand--top" href="../../index.html" aria-label="SinoSFT 数字建造者 · 返回站点首页"><span class="sft-brand__sigil" aria-hidden="true"><i></i></span><span class="sft-brand__word">SinoSFT</span><span class="sft-brand__sub">DIGITAL BUILDER</span></a></div>
+<!-- SFT-BRAND-HEAD-END -->
+
 <header class="hero"><div class="wrap">
   <div class="eyebrow">SINOSHOP Sandbox ｜ CHALLENGE-010 · 思维范式接口</div>
   <h1>思维范式接口 · MIND Prompt</h1>
@@ -216,7 +239,7 @@ figcaption{font-family:var(--mono);font-size:12px;color:var(--ink-4);margin-top:
 <ul><li>SINOSHOP-R21A-MPV巨轮：将台风巨浪冲击转化为A/B舱文丘里发电与制氢。</li><li>SINOSHOP-R21A-SIPHON-21：将船体高频震动转化为虹吸管路二次发电，平抑振幅78.4%。</li><li>SINOSHOP-R21A-ARC极地破冰船：将碎冰撞击动能通过SIPHON-21水舱转化为稳态电能。</li></ul>
 <hr>
 <h3>公理二：物理隔离（Physical Decoupling &amp; Isolation）</h3>
-<p><strong>核心理念</strong>： 实事求是地面对环境侵害源（海水腐蚀、海生物附着、泥沙汽蚀、盐雾侵蚀、极端温度）的破坏性本质。不要试图在侵害源内部做“防护”——那永远是治标不治本。</p>
+<p><strong>核心理念</strong>： 实事求是地面对环境侵害源（海水腐蚀、海生物附着、泥沙汽蚀、盐雾侵蚀、极端温度）的破坏性本质。不要试图在侵害源内部做“防护”——那到头来是治标不治本。</p>
 <p><strong>执行规则</strong>：</p>
 <ol><li>识别系统中哪些核心部件（轴承、涡轮、密封件、电解槽、传感器）绝对不能接触侵害源。</li><li>设计一道“柔性传能墙”（隔膜、液体活塞、磁力耦合器），将外侧侵害性流体（流体A）的动能/压能/热能100%无损传递给内侧纯净介质（流体B）。</li><li>所有昂贵、精密的机械部件，全部安置在流体B的闭环回路中，全生命周期接触不到一个侵害源分子。</li><li>关键词：<strong>物理隔绝、柔性传递、内外分治、机械零侵害</strong>。</li></ol>
 <p><strong>历史验证案例</strong>：</p>
@@ -225,7 +248,7 @@ figcaption{font-family:var(--mono);font-size:12px;color:var(--ink-4);margin-top:
 <h3>公理三：多维自平衡（Multi-Dimensional Self-Equilibrium）</h3>
 <p><strong>核心理念</strong>： 实事求是地分析系统中的重力、浮力、热应力、流体动压之间的相互作用。不把“载荷”当作需要被动承载的负担，而是将其转化为主动参与系统平衡的“活载荷”。</p>
 <p><strong>执行规则</strong>：</p>
-<ol><li>列出系统中所有可以“移动”或“改变状态”的质量、体积、相变介质。</li><li>寻找可以将“死载荷”变为“活载荷”的机会（如用常压储氢的浮力去对冲船体的超重下沉力）。</li><li>利用结构外观（如扁片流线型、蜂窝拓扑）提供天然的动力学自稳定，不依赖主动控制系统消耗额外能量。</li><li>目标：让系统在无外部能量输入的情况下，依靠内在物理布局实现静态与动态的自平衡。</li><li>关键词：<strong>死载活化、结构即控制、静力学闭环、不耗能自稳</strong>。</li></ol>
+<ol><li>列出系统中所有可以“移动”或“改变状态”的质量、体积、相变介质。</li><li>寻找可以将“恒载”变为“活载荷”的机会（如用常压储氢的浮力去对冲船体的超重下沉力）。</li><li>利用结构外观（如扁片流线型、蜂窝拓扑）提供天然的动力学自稳定，不依赖主动控制系统消耗额外能量。</li><li>目标：让系统在无外部能量输入的情况下，依靠内在物理布局实现静态与动态的自平衡。</li><li>关键词：<strong>恒载活化、结构即控制、静力学闭环、不耗能自稳</strong>。</li></ol>
 <p><strong>历史验证案例</strong>：</p>
 <ul><li>SINOSHOP-R21A-MPV浮重比1:1.03超重设计：将常压储氢底舱（LOHC/金属氢化物）转化为气体浮力提供者，常态化对冲9000吨下沉力。</li><li>扁片流线型船体：扩展横摇稳心高度（GM值），无需减摇鳍，依靠外观构造实现抗横摇自稳定。</li><li>蜂窝正六边形SHIELD-65装甲：中空桁架结构兼具承力与隔热，70%空间为空腔，全船结构减重38%。</li></ul>
 <hr>
@@ -234,7 +257,7 @@ figcaption{font-family:var(--mono);font-size:12px;color:var(--ink-4);margin-top:
 <p><strong>执行规则</strong>：</p>
 <ol><li>将整个技术体系解耦为三个控制层：</li></ol>
 <ul><li><strong>应用层/接口层</strong>：100%完全开源。包括接口规范、API协议、物理几何尺寸、宏观性能参数。目标是建立全球标准，降低生态参与门槛。</li><li><strong>数据层/参数层</strong>：半开源/授权级参数。提供经降维处理的仿真模型和参考数据，足以展示系统性能优势，但无法反推核心工艺。</li><li><strong>核心物理层/算法层</strong>：0%绝对黑盒保密。包括核心材料配方、分子交联工艺、AI控制固件算法、关键制造工艺。</li></ul>
-<ol><li>核心控制算法不以源代码形式存在，而是烧录于硬件加密混淆的FPGA/MCU芯片中，以黑盒模组形式出口。</li><li>开源部分吸引全球开发者与合作伙伴，建立生态护城河；保密部分锁死核心供应链源头，确保任何采用此标准的项目，核心部件必须向指定基地采购。</li><li>关键词：<strong>接口开源、核心黑盒、生态共识、供应链锁死</strong>。</li></ol>
+<ol><li>核心控制算法不以源代码形式存在，而是烧录于硬件加密混淆的FPGA/MCU芯片中，以黑盒模组形式出口。</li><li>开源部分吸引全球开发者与合作伙伴，建立生态护城河；保密部分锁住核心供应链源头，确保任何采用此标准的项目，核心部件必须向指定基地采购。</li><li>关键词：<strong>接口开源、核心黑盒、生态共识、供应链锁固</strong>。</li></ol>
 <p><strong>历史验证案例</strong>：</p>
 <ul><li>SINOSHOP-R21A-SHIELD-65：全球任何人可按开源图纸加工外壳钢桁架，但BFPC竹塑玄武岩纤维的分子交联剂配方和固化工艺为绝对黑盒，正六边形行管必须向中方基地采购。</li><li>SINOSHOP-R21A-SIPHON-21：宏观流体动力学方程和API协议开源，但智能压电电磁阀的AI瞬态控制算法以加密固件形式烧录于FPGA芯片中，物理拆解即自毁。</li><li>R21A-TE-01极地温差接口：接口标准和宏观布置图纸开源，低沸点相变介质的防冻添加剂分子配方保密。</li></ul>
 <hr>
@@ -244,7 +267,7 @@ figcaption{font-family:var(--mono);font-size:12px;color:var(--ink-4);margin-top:
 <ol><li>这个问题的物理边界是什么？（温度范围、压力范围、载荷量级、空间约束）</li><li>核心矛盾是什么？（哪两个需求互相冲突？）</li><li>环境中有哪些可用的免费能源或激励源？</li><li>环境中存在哪些侵害源？</li></ol>
 <h3>第二步：公理匹配（激活四大公理）</h3>
 <p>依次问自己：</p>
-<ol><li>【环境消能】那些破坏性的激励源，能否转化为系统的能量输入？</li><li>【物理隔离】那些侵害源，能否通过一道“传能墙”与核心部件彻底分开？</li><li>【多维自平衡】系统中哪些“死载荷”可以变成“活载荷”？结构本身能否提供自稳定？</li><li>【开源对冲】如果要让这个方案成为全球标准，哪些该开源，哪些必须黑盒保密？</li></ol>
+<ol><li>【环境消能】那些破坏性的激励源，能否转化为系统的能量输入？</li><li>【物理隔离】那些侵害源，能否通过一道“传能墙”与核心部件彻底分开？</li><li>【多维自平衡】系统中哪些“恒载”可以变成“活载荷”？结构本身能否提供自稳定？</li><li>【开源对冲】如果要让这个方案成为全球标准，哪些该开源，哪些必须黑盒保密？</li></ol>
 <h3>第三步：架构生成（系统拓扑设计）</h3>
 <ol><li>画出系统拓扑图：能量流、物质流、信息流的输入与输出。</li><li>定义流体A（侵害侧）与流体B（纯净侧）的边界。</li><li>设计闭环回路，确保核心机械在纯净环境中运行。</li><li>识别并标注哪些部件将成为未来的标准模块（可单独销售）。</li></ol>
 <h3>第四步：物理自洽性验证（闭环检查）</h3>
@@ -259,7 +282,7 @@ figcaption{font-family:var(--mono);font-size:12px;color:var(--ink-4);margin-top:
 <p>【四大公理应用说明】</p>
 <p>环境消能：（如何化害为利）</p>
 <p>物理隔离：（流体A/流体B如何划分）</p>
-<p>多维自平衡：（哪些死载荷被激活）</p>
+<p>多维自平衡：（哪些恒载被激活）</p>
 <p>开源对冲：（开源哪些，保密哪些）</p>
 <p>【关键参数估算】（功率、效率、寿命、回收周期）</p>
 <p>【标准模块清单】（编码名称 + 功能 + 是否可对外销售）</p>
@@ -270,7 +293,11 @@ figcaption{font-family:var(--mono);font-size:12px;color:var(--ink-4);margin-top:
 <hr>
 <p><em>本文件由梁振雄与SINOSHOP AI军团联合编制，遵循“善乐生”工程哲学——工程向善、乐业创造、生生不息。</em></p>
 </div></div></main>
-<footer class="foot"><div class="wrap">
+<footer class="foot">
+<!-- SFT-BRAND-FOOT-BEGIN -->
+<div class="sft-signoff"><a class="sft-brand sft-brand--foot" href="../../index.html" aria-label="SinoSFT 数字建造者 · 返回站点首页"><span class="sft-brand__sigil" aria-hidden="true"><i></i></span><span class="sft-brand__word">SinoSFT</span><span class="sft-brand__sub">DIGITAL BUILDER</span></a></div>
+<!-- SFT-BRAND-FOOT-END -->
+<div class="wrap">
   <div class="row"><a href="https://gitee.com/sinoshop/SinoPORT">Gitee 主仓</a><a href="https://github.com/SINOSHOP-OPEN">GitHub 镜像组织</a><a href="https://gitee.com/sinoshop/Sinoport-public/tree/master/verify">验证代码</a><a href="https://www.sinosft.com/">项目展示页</a></div>
   观天之道，执天之行。　碳基硅基共舞。
   <div class="fine">本页为公开开源文档的网页呈现，内容与仓库内源文件一致；结论由脚本判定，退出码为零才算通过。</div>

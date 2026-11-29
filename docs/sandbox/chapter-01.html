@@ -189,8 +189,31 @@ figcaption{font-family:var(--mono);font-size:12px;color:var(--ink-4);margin-top:
 </style>
 <link rel="stylesheet" href="../../assets/theme.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%2304101d%22/%3E%3Cpath d=%22M12 44c6-12 14-18 20-18s14 6 20 18%22 fill=%22none%22 stroke=%22%231d9e75%22 stroke-width=%225%22 stroke-linecap=%22round%22/%3E%3Ccircle cx=%2232%22 cy=%2226%22 r=%224%22 fill=%22%23e8b45a%22/%3E%3C/svg%3E">
+<style>
+/* SFT-BRAND-CSS-v1 · global minimal identity · currentColor adapts to every theme */
+.sft-masthead{position:relative;z-index:61;display:flex;align-items:center;min-height:30px;padding:5px clamp(18px,4vw,44px);border-bottom:1px solid rgba(128,128,128,.32);background:transparent}
+.sft-brand{display:inline-flex;align-items:center;gap:9px;text-decoration:none!important;color:inherit;line-height:1;font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+.sft-brand:hover{text-decoration:none!important;opacity:.82}
+.sft-brand__sigil{position:relative;display:inline-block;width:18px;height:18px;flex:0 0 18px;border:1px solid currentColor;border-radius:50%;opacity:.88}
+.sft-brand__sigil i{position:absolute;inset:4px;display:block;border:1px solid currentColor;border-radius:50%;opacity:.62}
+.sft-brand__sigil::after{content:"";position:absolute;left:50%;top:50%;width:3px;height:3px;border-radius:50%;background:currentColor;transform:translate(-50%,-50%)}
+.sft-brand__word{font-size:12px;font-weight:700;letter-spacing:.16em}
+.sft-brand__sub{font-size:9px;letter-spacing:.18em;opacity:.62;padding-left:9px;border-left:1px solid currentColor}
+.sft-brand--foot .sft-brand__word{font-size:11px}
+.sft-brand--foot .sft-brand__sub{font-size:8px}
+.sft-signoff{display:block!important;margin:0 0 16px!important;padding:14px 0 0!important;border-top:1px solid rgba(128,128,128,.32)}
+footer.sft-standalone-foot{display:block;margin-top:56px;padding:22px clamp(18px,4vw,44px) 40px;border-top:1px solid rgba(128,128,128,.32);background:transparent;color:inherit}
+.sft-share-motto{max-width:900px;margin:0 auto 28px!important;text-align:center;font-size:14px;line-height:1.9;opacity:.84}
+.sft-share-motto .en{display:block;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:10.5px;letter-spacing:.06em;opacity:.72;margin-top:6px}
+@media (max-width:600px){.sft-brand__sub{display:none}}
+</style>
+
 </head>
 <body>
+<!-- SFT-BRAND-HEAD-BEGIN -->
+<div class="sft-masthead"><a class="sft-brand sft-brand--top" href="../../index.html" aria-label="SinoSFT 数字建造者 · 返回站点首页"><span class="sft-brand__sigil" aria-hidden="true"><i></i></span><span class="sft-brand__word">SinoSFT</span><span class="sft-brand__sub">DIGITAL BUILDER</span></a></div>
+<!-- SFT-BRAND-HEAD-END -->
+
 <header class="hero"><div class="wrap">
   <div class="eyebrow">SINOSHOP Sandbox ｜ 硬核科幻 · 开源工程</div>
   <h1>《山海补天》第一章 · 台风混沌压境</h1>
@@ -208,16 +231,20 @@ figcaption{font-family:var(--mono);font-size:12px;color:var(--ink-4);margin-top:
 <p>“传统围堰垒石硬堵洪流，恰似肉身阻拦奔湍；法藏古人以单镜拆分千缕光影，我们便依托文丘里流体规律打造六边泄洪廊道。百万组OpenFOAM迭代演算证实：台风眼过境前，天地天然预留六小时全域稳态窗口期，顺势疏导浪涛，远胜于实心硬质海堤。”话音落，全息屏上模拟飓风顺着六边沟槽层层分流的动态画面徐徐播放，屏幕旁同步弹出GitHub悬赏议题简短注解，方便线上工程读者对照查阅。</p>
 <p>一众老工程师眉头紧锁，疑虑仍盘旋心底，嘴上不再高声争辩。一旁苏明指尖反复摩挲泛黄旧工程图纸，过往为迎合资本、压缩造价，亲手设计廉价短寿堤防、汛期溃塌致海岛流民被困的往事骤然闪回脑海，全息小窗里北经海岛被海水吞没、孩童蜷缩泥滩的画面循环闪动。一边是混沌斯许诺的高额项目分红、终身入股收益，一边是万千灾民赖以活命的开源图纸，两种念头在他心底反复撕扯、拉锯。</p>
 <p>就在众人进退两难之际，会客室木门被侍者缓缓推开，混沌斯资本特使身着挺括正装，怀中烫金装订的合作协议平铺长案，唇角挂着拿捏利弊的算计笑意：“黄总工，项目现阶段资金缺口巨大，我司全额包揽后续所有建设投入，唯一交换条件：L3层级全套流体算法独家私有化授权，全球同类跨海工程由我方垄断运营，工期直接缩短两年，在座所有技术人员均可参股年年分红。”</p>
-<p>交谈间隙，特使瞥过屏上的文丘里仿真构型，语气漫不经心透出资本短视：“何苦死磕1:4缩径带来的空蚀难题？直接把缩径比例改成1:2，空化隐患当场消除，研发算力与试验成本全部省下，资本市场只看重落地速度，没必要拘泥书本流体理论。”一句话直白撕开资本逻辑：为短期投产舍弃结构耐久与长期海洋适配性，恰是开源理念与资本垄断的核心矛盾。</p>
-<p>优厚筹码摆在眼前，不少工程师眸光骤然发亮，原本坚持停工的心思顷刻动摇。黄爔澜垂眸端详桌角迷你SHIELD六边玄武摆件，构件夹层蜿蜒水墨纹路与法藏镜灯光路同源，黄家“技术无私，功德归诸天下”的祖训在心底盘旋。少时听长辈闲谈旧事：早年独门近海工艺被资本锁死垄断，滨海聚落无自建能力、常年流离漂泊的惨状历历在目。她暗自权衡利弊：眼前注资是短期解药，却是捆缚四海万民的枷锁，算法一旦标价出让，整套六边泄洪工艺沦为圈海牟利工具，荒岛百姓再也无缘免费领取建房图纸。</p>
+<p>交谈间隙，特使瞥过屏上的文丘里仿真构型，语气漫不经心透出资本短视：“何苦执着于1:4缩径带来的空蚀难题？直接把缩径比例改成1:2，空化隐患当场消除，研发算力与试验成本全部省下，资本市场只看重落地速度，没必要拘泥书本流体理论。”一句话直白撕开资本逻辑：为短期投产舍弃结构耐久与长期海洋适配性，恰是开源理念与资本垄断的核心矛盾。</p>
+<p>优厚筹码摆在眼前，不少工程师眸光骤然发亮，原本坚持停工的心思顷刻动摇。黄爔澜垂眸端详桌角迷你SHIELD六边玄武摆件，构件夹层蜿蜒水墨纹路与法藏镜灯光路同源，黄家“技术无私，功德归诸天下”的祖训在心底盘旋。少时听长辈闲谈旧事：早年独门近海工艺被资本锁住垄断，滨海聚落无自建能力、常年流离漂泊的惨状历历在目。她暗自权衡利弊：眼前注资是短期解药，却是捆缚四海万民的枷锁，算法一旦标价出让，整套六边泄洪工艺沦为圈海牟利工具，荒岛百姓再也无缘免费领取建房图纸。</p>
 <p>“整套六合架构脱胎盛唐法藏造物初心，从仿真推演到预制量产，自诞生起便归属四海苍生。图纸是荒滩难民安身之本，绝不能明码标价、归入私资库房。”黄爔澜抬眸，语调沉稳铿锵。</p>
-<p>特使面色瞬间由和煦转为阴冷，指节死死攥紧纸面：“倘若台风骤至，工程全盘倾覆，数万海岛百姓流离失所，这般罪责，黄总工如何承担？” “就算实体穹顶被巨浪损毁，开源图纸仍能就地取材复刻搭建屋舍；算法私有化，整片山海的生路才会被永久封禁。”黄爔抬手，将合作文书轻轻推回案前，立场分毫不让。</p>
+<p>特使面色瞬间由和煦转为阴冷，指节紧紧攥紧纸面：“倘若台风骤至，工程全盘倾覆，数万海岛百姓流离失所，这般罪责，黄总工如何承担？” “就算实体穹顶被巨浪损毁，开源图纸仍能就地取材复刻搭建屋舍；算法私有化，整片山海的生路才会被永久封禁。”黄爔抬手，将合作文书轻轻推回案前，立场分毫不让。</p>
 <p>特使一声铁青冷哼，拂袖离场，出门瞬间暗中布下眼线，四处搜罗施工细微纰漏，连夜撰稿筹备全网抹黑，预备以“仿古玄学空耗国资”掀起舆论风波。</p>
 <p>苏凝望着全息屏里衣衫褴褛的滩头难民，旧日溃堤的愧疚与眼前惨状重合，多年被功利思维桎梏的心结尽数化开，低声自语：“从前只盯着账面盈亏本末倒置，往后全力扩充万厂产能，批量复刻六边构件，全套工艺无偿分发各荒海岛。”</p>
 <p>窗外狂风撞得钢化玻璃阵阵嗡鸣，近海成片预制SHIELD模块随暗流缓缓起伏，夹层水墨光路在阴云天光里若隐若现。黄爔抬目望向无垠沧海，语声清朗悠远：“世人困于眼前风浪与细碎私利，唯有循山海流体本源、攻克空化难关，依托六合之术，方能补齐沧海缺憾。”</p>
 <p>话音未落，光屏边角断断续续跳出细碎深海数据流，讯号源头直指万米龙宫算力基地。远在深渊之下的梁诚，正依托SINOSHOP六边分布式算力阵列，孤身迎战混沌斯海量僵尸节点首轮突袭，海面谈判博弈尚未落定，深海隐秘算力暗战已然悄然启幕，一场横跨四大荒域、围绕技术开源与资源垄断的资本围剿大幕，伴着呼啸海风缓缓拉开。</p>
 </div></div></main>
-<footer class="foot"><div class="wrap">
+<footer class="foot">
+<!-- SFT-BRAND-FOOT-BEGIN -->
+<div class="sft-signoff"><a class="sft-brand sft-brand--foot" href="../../index.html" aria-label="SinoSFT 数字建造者 · 返回站点首页"><span class="sft-brand__sigil" aria-hidden="true"><i></i></span><span class="sft-brand__word">SinoSFT</span><span class="sft-brand__sub">DIGITAL BUILDER</span></a></div>
+<!-- SFT-BRAND-FOOT-END -->
+<div class="wrap">
   <div class="row"><a href="https://gitee.com/sinoshop/SinoPORT">Gitee 主仓</a><a href="https://github.com/SINOSHOP-OPEN">GitHub 镜像组织</a><a href="https://gitee.com/sinoshop/Sinoport-public/tree/master/verify">验证代码</a><a href="https://www.sinosft.com/">项目展示页</a></div>
   观天之道，执天之行。　碳基硅基共舞。
   <div class="fine">本页为公开开源文档的网页呈现，内容与仓库内源文件一致；结论由脚本判定，退出码为零才算通过。</div>

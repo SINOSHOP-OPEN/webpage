@@ -255,8 +255,31 @@ footer.site .ver{font-weight:600;color:var(--text-main)}
   a{color:inherit}
 }
 </style>
+<style>
+/* SFT-BRAND-CSS-v1 · global minimal identity · currentColor adapts to every theme */
+.sft-masthead{position:relative;z-index:61;display:flex;align-items:center;min-height:30px;padding:5px clamp(18px,4vw,44px);border-bottom:1px solid rgba(128,128,128,.32);background:transparent}
+.sft-brand{display:inline-flex;align-items:center;gap:9px;text-decoration:none!important;color:inherit;line-height:1;font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+.sft-brand:hover{text-decoration:none!important;opacity:.82}
+.sft-brand__sigil{position:relative;display:inline-block;width:18px;height:18px;flex:0 0 18px;border:1px solid currentColor;border-radius:50%;opacity:.88}
+.sft-brand__sigil i{position:absolute;inset:4px;display:block;border:1px solid currentColor;border-radius:50%;opacity:.62}
+.sft-brand__sigil::after{content:"";position:absolute;left:50%;top:50%;width:3px;height:3px;border-radius:50%;background:currentColor;transform:translate(-50%,-50%)}
+.sft-brand__word{font-size:12px;font-weight:700;letter-spacing:.16em}
+.sft-brand__sub{font-size:9px;letter-spacing:.18em;opacity:.62;padding-left:9px;border-left:1px solid currentColor}
+.sft-brand--foot .sft-brand__word{font-size:11px}
+.sft-brand--foot .sft-brand__sub{font-size:8px}
+.sft-signoff{display:block!important;margin:0 0 16px!important;padding:14px 0 0!important;border-top:1px solid rgba(128,128,128,.32)}
+footer.sft-standalone-foot{display:block;margin-top:56px;padding:22px clamp(18px,4vw,44px) 40px;border-top:1px solid rgba(128,128,128,.32);background:transparent;color:inherit}
+.sft-share-motto{max-width:900px;margin:0 auto 28px!important;text-align:center;font-size:14px;line-height:1.9;opacity:.84}
+.sft-share-motto .en{display:block;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:10.5px;letter-spacing:.06em;opacity:.72;margin-top:6px}
+@media (max-width:600px){.sft-brand__sub{display:none}}
+</style>
+
 </head>
 <body>
+<!-- SFT-BRAND-HEAD-BEGIN -->
+<div class="sft-masthead"><a class="sft-brand sft-brand--top" href="index.html" aria-label="SinoSFT 数字建造者 · 返回站点首页"><span class="sft-brand__sigil" aria-hidden="true"><i></i></span><span class="sft-brand__word">SinoSFT</span><span class="sft-brand__sub">DIGITAL BUILDER</span></a></div>
+<!-- SFT-BRAND-HEAD-END -->
+
 <a href="#main" class="skip-link">跳到正文</a>
 <div class="reading-progress" aria-hidden="true"></div>
 
@@ -338,7 +361,7 @@ footer.site .ver{font-weight:600;color:var(--text-main)}
       <ol class="tech-list">
         <li><strong>A</strong> 悬浮红树林防波堤消浪发电技术 —— 防波堤外侧的浪，被挡在内部之外；</li>
         <li><strong>B</strong> 浮体高度恒定潮汐发电技术 —— 零耗能、自适应潮汐起伏、持续发电；</li>
-        <li><strong>C</strong> 动态载荷抵消系统技术 —— 重载列车驶入，路面起伏被控制在毫米级；</li>
+        <li><strong>C</strong> 动态载荷抵消系统技术 —— 重载列车驶入，路面起伏被控制在设定包络内；</li>
         <li><strong>D</strong> 扁椭圆柱体隧道标准模块 —— 同平面容纳轨道交通与公路车道；</li>
         <li><strong>E</strong> 浮体结构分段下沉避险防海啸系统 —— 预警期内整体下沉避险、恢复交通；</li>
         <li><strong>F</strong> 悬浮木桩平台式引桥地基系统 —— 悬浮防地震减灾；</li>
@@ -538,7 +561,7 @@ python sim/energy_sim.py <span class="cm"># 工程能源</span></div>
     <h3>▲ 验证 · 自己跑一遍</h3>
     <ul>
       <li>512 项物理断言一键复现：<code>physics-assertions-512/run_all.py</code> —— 对本仓库公布的每个数字独立复算，全部通过退出码为 0。</li>
-      <li>宏观拓扑自洽验证：<code>verify/verify_sft_public_macro.py</code> —— 19/19 PASS。</li>
+      <li>宏观拓扑自洽验证：<code>verify/verify_sft_public_macro.py</code> —— 19 项断言，现场实跑判定。</li>
       <li>「人可以写文案，不能写 PASS」—— 所以 PASS 由脚本写。</li>
     </ul>
   </div>
@@ -570,6 +593,10 @@ python sim/energy_sim.py <span class="cm"># 工程能源</span></div>
   </div>
 
   <footer class="site">
+<!-- SFT-BRAND-FOOT-BEGIN -->
+<div class="sft-signoff"><a class="sft-brand sft-brand--foot" href="index.html" aria-label="SinoSFT 数字建造者 · 返回站点首页"><span class="sft-brand__sigil" aria-hidden="true"><i></i></span><span class="sft-brand__word">SinoSFT</span><span class="sft-brand__sub">DIGITAL BUILDER</span></a></div>
+<!-- SFT-BRAND-FOOT-END -->
+
     <p class="ver">SinoSFT V2.1 · 2026-11-23 · 开源合作站 · 新增数据资产与判定体系</p>
     <p>跨海悬浮隧道浮桥家园悬浮港工程技术 · 标准通用模式＋示范工程验证</p>
     <p>我们给出结论，不给出底牌。 · 本页以 CC BY 4.0 提供</p>
