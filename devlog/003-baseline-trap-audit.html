@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#f7fdff" />
+<title>基线陷阱：一份旧稿如何藏住两处漏判</title>
+<meta name="description" content="一次合规复审的基线陷阱：旧稿零命中，切换最新全本后暴露两处漏判；只谈判据设计，不披露实现层参数。" />
+<link rel="canonical" href="https://sinoshop-open.github.io/webpage/devlog/003-baseline-trap-audit.html" />
+<meta property="og:title" content="基线陷阱：一份旧稿如何藏住两处漏判" />
+<meta property="og:description" content="三十次推送失败的排障实录：从网络假象到 Windows 凭据管理器里的身份映射错位。" />
+<meta property="og:url" content="https://sinoshop-open.github.io/webpage/devlog/003-baseline-trap-audit.html" />
+<meta property="og:type" content="article" />
+<link rel="icon" type="image/png" sizes="64x64" href="../assets/logo/favicon-64.png" />
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --aurora-0:#f7fdff; --aurora-1:#eaf7ff; --aurora-2:#d5efff;
+  --aurora-3:#a9dcf7; --aurora-4:#6fb9e6; --aurora-5:#3f8fc4;
+  --ink:#0d2436; --ink-2:#274a63; --dim:#5b7c93; --faint:#8aa8bd;
+  --line:rgba(63,143,196,.18); --line-2:rgba(63,143,196,.32);
+  --accent:#2f86bd; --accent-lit:#57a9dd; --warm:#c8964a;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+  --serif:"Songti SC","STSong","Source Han Serif SC","Noto Serif SC","SimSun",Georgia,serif;
+  --mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
+}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--aurora-0);color:var(--ink);font-family:var(--sans);line-height:1.9;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:
+  radial-gradient(900px 520px at 12% -6%,rgba(111,185,230,.30),transparent 60%),
+  radial-gradient(820px 500px at 88% 4%,rgba(87,169,221,.22),transparent 58%),
+  radial-gradient(700px 460px at 50% 100%,rgba(200,150,74,.10),transparent 62%),
+  linear-gradient(180deg,#ffffff 0%,var(--aurora-1) 40%,var(--aurora-0) 100%)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(rgba(63,143,196,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(63,143,196,.055) 1px,transparent 1px);
+  background-size:72px 72px;mask-image:radial-gradient(circle at 50% 12%,#000 0%,transparent 78%)}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(18px,4vw,44px)}
+
+/* 顶栏 */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.bar{max-width:1180px;margin:0 auto;padding:0 clamp(18px,4vw,44px);height:62px;display:flex;align-items:center;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;letter-spacing:.16em;color:var(--ink-2);text-transform:uppercase}
+.brand b{color:var(--ink);letter-spacing:.1em}
+.brand .dot{width:8px;height:8px;border-radius:50%;background:var(--accent-lit);box-shadow:0 0 0 4px rgba(87,169,221,.18)}
+.navlink{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap}
+.navlink a{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;color:var(--dim);text-transform:uppercase}
+.navlink a:hover{color:var(--accent);text-decoration:none}
+
+/* 英雄区：左右分屏 */
+.hero{padding:clamp(48px,8vh,96px) 0 clamp(34px,6vh,66px)}
+.hero-eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.3em;color:var(--accent);text-transform:uppercase;text-align:center;margin-bottom:8px}
+.hero h1{font-family:var(--serif);font-size:clamp(30px,5.2vw,58px);font-weight:600;line-height:1.16;text-align:center;color:var(--ink);letter-spacing:.01em}
+.hero .zh{text-align:center;font-family:var(--serif);font-size:clamp(16px,2.2vw,23px);color:var(--ink-2);margin-top:12px}
+.hero .en-sub{text-align:center;font-family:var(--mono);font-size:11.5px;letter-spacing:.2em;color:var(--faint);text-transform:uppercase;margin-top:14px}
+
+/* 分屏 */
+.split{margin-top:clamp(34px,6vh,60px);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:clamp(14px,3vw,38px)}
+.pane{border:1px solid var(--line);background:rgba(255,255,255,.72);border-radius:4px;padding:clamp(18px,2.6vw,28px);text-align:center;box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 18px 44px -30px rgba(47,134,189,.55)}
+.pane .lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--faint)}
+.pane .ttl{font-family:var(--serif);font-size:clamp(15px,2vw,19px);color:var(--ink);margin:8px 0 4px}
+.pane .dsc{font-size:13px;color:var(--dim);line-height:1.8}
+.side-svg{width:100%;max-width:196px;height:auto;display:block;margin:6px auto 4px}
+.core{width:clamp(190px,26vw,268px);height:auto;display:block;margin:0 auto;animation:breathe 7.5s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-8px) scale(1.035)}}
+@media (prefers-reduced-motion:reduce){.core{animation:none}}
+@media (max-width:860px){.split{grid-template-columns:1fr;gap:16px}.core{order:-1;width:190px}}
+
+/* 标签徽章 */
+.badges{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:clamp(26px,4.5vh,42px)}
+.badge{display:inline-flex;align-items:center;gap:9px;padding:8px 16px;border-radius:999px;
+  border:1px solid var(--line-2);background:rgba(255,255,255,.8);box-shadow:0 8px 22px -18px rgba(47,134,189,.7)}
+.badge i{font-style:normal;font-family:var(--mono);font-size:12px;letter-spacing:.04em;font-weight:600}
+.badge .zh{font-family:var(--serif);font-size:12.5px;color:var(--dim)}
+.badge.b1{border-color:rgba(200,150,74,.42)}.badge.b1 i{color:#a97a2e}
+.badge.b2{border-color:rgba(47,134,189,.40)}.badge.b2 i{color:var(--accent)}
+.badge.b3{border-color:rgba(63,143,196,.34)}.badge.b3 i{color:#2b7fb2}
+.badge .pip{width:7px;height:7px;border-radius:50%}
+.badge.b1 .pip{background:#c8964a}.badge.b2 .pip{background:var(--accent)}.badge.b3 .pip{background:#2b7fb2}
+
+/* 文章 */
+.post{margin-top:clamp(40px,7vh,76px)}
+.post-head{border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:32px}
+.post-head .meta{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--faint);text-transform:uppercase}
+.post-head h2{font-family:var(--serif);font-size:clamp(22px,3.4vw,36px);font-weight:600;color:var(--ink);margin:12px 0 10px;line-height:1.3}
+.post-head .sub{font-size:15px;color:var(--dim)}
+.post-body{max-width:82ch}
+.post-body h1{font-family:var(--serif);font-size:clamp(20px,3vw,30px);margin:44px 0 14px;color:var(--ink);font-weight:600}
+.post-body h2{font-family:var(--serif);font-size:clamp(18px,2.6vw,26px);margin:42px 0 14px;color:var(--ink);font-weight:600;padding-left:14px;border-left:3px solid var(--accent-lit)}
+.post-body h3{font-size:18px;margin:30px 0 10px;color:var(--ink-2)}
+.post-body h4{font-size:16px;margin:24px 0 8px;color:var(--ink-2)}
+.post-body p{margin:16px 0;color:var(--ink-2);font-size:15.8px}
+.post-body strong{color:var(--ink);font-weight:600}
+.post-body em{color:var(--ink-2)}
+.post-body code{font-family:var(--mono);font-size:.9em;background:rgba(169,220,247,.22);padding:1.5px 6px;border-radius:3px;color:#1f6c9c}
+.post-body ul,.post-body ol{margin:16px 0 16px 24px;color:var(--ink-2);font-size:15.5px}
+.post-body li{margin:7px 0}
+.post-body hr{border:0;height:1px;background:linear-gradient(90deg,var(--line-2),transparent);margin:40px 0}
+blockquote.lead{margin:22px 0;padding:18px 22px;border-left:3px solid var(--accent-lit);
+  background:linear-gradient(90deg,rgba(213,239,255,.62),rgba(255,255,255,0));color:var(--ink-2);font-size:15.5px;border-radius:0 4px 4px 0}
+.tbl-wrap{overflow-x:auto;margin:22px 0;border:1px solid var(--line);border-radius:4px;background:rgba(255,255,255,.82)}
+table{border-collapse:collapse;width:100%;min-width:520px}
+th{background:linear-gradient(180deg,#e8f5fe,#dcf0fc);color:var(--ink);font-weight:600;font-size:13.5px;
+  padding:11px 14px;text-align:left;border-bottom:1px solid var(--line-2);white-space:nowrap}
+td{padding:10px 14px;border-bottom:1px solid var(--line);color:var(--ink-2);font-size:14px;vertical-align:top}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:rgba(234,247,255,.7)}
+
+/* 文章列表 */
+.list{margin-top:clamp(34px,6vh,60px)}
+.list-item{display:block;border:1px solid var(--line);background:rgba(255,255,255,.78);border-radius:4px;
+  padding:24px 26px;margin-bottom:14px;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.list-item:hover{transform:translateY(-2px);box-shadow:0 20px 44px -30px rgba(47,134,189,.6);border-color:var(--line-2);text-decoration:none}
+.list-item .n{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--accent);text-transform:uppercase}
+.list-item h3{font-family:var(--serif);font-size:clamp(17px,2.2vw,22px);color:var(--ink);margin:9px 0 8px;font-weight:600}
+.list-item .d{font-size:14.5px;color:var(--dim)}
+.list-item .mini{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
+.list-item .mini span{font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;padding:3px 9px;border-radius:999px;
+  border:1px solid var(--line-2);color:var(--dim);background:rgba(255,255,255,.7)}
+
+/* 页脚 */
+footer{border-top:1px solid var(--line);margin-top:80px;padding:34px 0 54px;background:rgba(255,255,255,.55)}
+.fgrid{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;justify-content:space-between}
+.fmeta{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--faint);text-transform:uppercase}
+.flinks{display:flex;gap:18px;flex-wrap:wrap}
+.flinks a{font-family:var(--mono);font-size:11.5px;letter-spacing:.09em;color:var(--dim);text-transform:uppercase}
+.flinks a:hover{color:var(--accent);text-decoration:none}
+</style>
+
+
+<style>
+/* SFT-BRAND-CSS-v1 · global minimal identity · currentColor adapts to every theme */
+.sft-masthead{position:relative;z-index:61;display:flex;align-items:center;min-height:30px;padding:5px clamp(18px,4vw,44px);border-bottom:1px solid rgba(128,128,128,.32);background:transparent}
+.sft-brand{display:inline-flex;align-items:center;gap:9px;text-decoration:none!important;color:inherit;line-height:1;font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+.sft-brand:hover{text-decoration:none!important;opacity:.82}
+.sft-brand__sigil{position:relative;display:inline-block;width:18px;height:18px;flex:0 0 18px;border:1px solid currentColor;border-radius:50%;opacity:.88}
+.sft-brand__sigil i{position:absolute;inset:4px;display:block;border:1px solid currentColor;border-radius:50%;opacity:.62}
+.sft-brand__sigil::after{content:"";position:absolute;left:50%;top:50%;width:3px;height:3px;border-radius:50%;background:currentColor;transform:translate(-50%,-50%)}
+.sft-brand__word{font-size:12px;font-weight:700;letter-spacing:.16em}
+.sft-brand__sub{font-size:9px;letter-spacing:.18em;opacity:.62;padding-left:9px;border-left:1px solid currentColor}
+.sft-brand--foot .sft-brand__word{font-size:11px}
+.sft-brand--foot .sft-brand__sub{font-size:8px}
+.sft-signoff{display:block!important;margin:0 0 16px!important;padding:14px 0 0!important;border-top:1px solid rgba(128,128,128,.32)}
+footer.sft-standalone-foot{display:block;margin-top:56px;padding:22px clamp(18px,4vw,44px) 40px;border-top:1px solid rgba(128,128,128,.32);background:transparent;color:inherit}
+.sft-share-motto{max-width:900px;margin:0 auto 28px!important;text-align:center;font-size:14px;line-height:1.9;opacity:.84}
+.sft-share-motto .en{display:block;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:10.5px;letter-spacing:.06em;opacity:.72;margin-top:6px}
+@media (max-width:600px){.sft-brand__sub{display:none}}
+</style>
+
+</head>
+<body>
+<!-- SFT-BRAND-HEAD-BEGIN -->
+<div class="sft-masthead"><a class="sft-brand sft-brand--top" href="../index.html" aria-label="SinoSFT 数字建造者 · 返回站点首页"><span class="sft-brand__sigil" aria-hidden="true"><i></i></span><span class="sft-brand__word">SinoSFT</span><span class="sft-brand__sub">DIGITAL BUILDER</span></a></div>
+<!-- SFT-BRAND-HEAD-END -->
+
+<header>
+  <div class="bar">
+    <!-- DevLog brand folded into global SFT masthead -->
+    <nav class="navlink" aria-label="页面导航">
+      <a href="index.html">日志首页</a>
+      <a href="../index.html">站点首页</a>
+      <a href="https://github.com/SINOSHOP-OPEN/sinosft" target="_blank" rel="noopener">代码仓库</a>
+    </nav>
+  </div>
+</header>
+<section class="hero wrap">
+  <div class="hero-eyebrow">SinoSFT DevLog · From Baseline to Verdict</div>
+  <h1>基线陷阱：一份旧稿如何藏住两处漏判</h1>
+  <div class="zh">心即道，道即物 —— 审的是文本，守的是判据</div>
+  <div class="en-sub">THE BASELINE TRAP / HOW A STALE DRAFT HID TWO VIOLATIONS</div>
+  <div class="split">
+    <div class="pane">
+      <div class="lbl">Carbon · Intuition</div>
+      <div class="ttl">提出问题</div>
+      <svg class="side-svg" viewBox="0 0 220 220" role="img" aria-label="人类直觉 · 人脑示意图">
+<defs><linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#dff3ff"/><stop offset="1" stop-color="#9fd4f5"/></linearGradient>
+<linearGradient id="bg2" x1="0" y1="1" x2="1" y2="0">
+<stop offset="0" stop-color="#bfe6ff"/><stop offset="1" stop-color="#7ec4ef"/></linearGradient></defs>
+<circle cx="110" cy="110" r="86" fill="none" stroke="url(#bg1)" stroke-width="1.4"/>
+<circle cx="110" cy="110" r="70" fill="none" stroke="#b9dcf2" stroke-width=".9"/>
+<path d="M110 52c-14-12-33-8-38 6-11 1-19 10-18 20-9 7-9 20 1 26-4 11 2 22 13 25 2 12 14 20 26 17 5 8 17 9 23 2v-58c0-20-2-30-7-38z" fill="url(#bg1)" stroke="#8cc6ea" stroke-width="1.1"/>
+<path d="M110 52c14-12 33-8 38 6 11 1 19 10 18 20 9 7 9 20-1 26 4 11-2 22-13 25-2 12-14 20-26 17-5 8-17 9-23 2v-58c0-20 2-30 7-38z" fill="url(#bg2)" stroke="#7ec4ef" stroke-width="1.1"/>
+<g stroke="#5ba8d8" stroke-width="1.05" fill="none" stroke-linecap="round">
+<path d="M88 74c8 6 10 16 6 24"/><path d="M80 104c10 4 14 12 13 21"/>
+<path d="M132 74c-8 6-10 16-6 24"/><path d="M140 104c-10 4-14 12-13 21"/>
+<path d="M96 140c6 6 8 13 7 20"/><path d="M124 140c-6 6-8 13-7 20"/>
+<path d="M110 66v74"/></g>
+<g fill="#4f9fd0"><circle cx="94" cy="98" r="2.1"/><circle cx="126" cy="98" r="2.1"/>
+<circle cx="97" cy="132" r="1.9"/><circle cx="123" cy="132" r="1.9"/></g>
+</svg>
+      <div class="dsc">先问「我们扫的到底是哪一版」——直觉负责指出审错对象。<br />碳基的「道心」，先有念头。</div>
+    </div>
+    <div class="core-wrap"><svg class="core-svg" viewBox="0 0 260 260" role="img" aria-label="心即道 · 道即物 核心渲染图">
+<defs>
+<radialGradient id="cr" cx="50%" cy="42%" r="58%">
+<stop offset="0" stop-color="#ffffff"/><stop offset="42%" stop-color="#bfe9ff"/>
+<stop offset="76%" stop-color="#7cc6ef"/><stop offset="100%" stop-color="#4d9ed4"/></radialGradient>
+<linearGradient id="cg2" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset="1" stop-color="#8ed3f5" stop-opacity=".55"/></linearGradient>
+<filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+<feGaussianBlur stdDeviation="5"/></filter></defs>
+<ellipse cx="130" cy="130" rx="88" ry="88" fill="#bfe9ff" opacity=".38" filter="url(#soft)"/>
+<circle cx="130" cy="130" r="78" fill="none" stroke="#8ed3f5" stroke-width="1" opacity=".7"/>
+<circle cx="130" cy="130" r="62" fill="none" stroke="#a5dcf6" stroke-width="1.6"/>
+<circle cx="130" cy="130" r="44" fill="url(#cr)"/>
+<g stroke="#ffffff" stroke-width="1.5" fill="none" opacity=".9">
+<ellipse cx="130" cy="130" rx="44" ry="16"/><ellipse cx="130" cy="130" rx="16" ry="44"/>
+<ellipse cx="130" cy="130" rx="38" ry="38" stroke-dasharray="3 5"/></g>
+<g fill="#ffffff" opacity=".95">
+<circle cx="130" cy="72" r="3.1"/><circle cx="130" cy="188" r="3.1"/>
+<circle cx="72" cy="130" r="3.1"/><circle cx="188" cy="130" r="3.1"/></g>
+<g stroke="#ffffff" stroke-width="1" opacity=".55">
+<path d="M130 30v22M130 208v22M30 130h22M208 130h22"/></g>
+</svg></div>
+    <div class="pane">
+      <div class="lbl">Silicon · Verification</div>
+      <div class="ttl">芯片网络</div>
+      <svg class="side-svg" viewBox="0 0 220 220" role="img" aria-label="算力验证 · 芯片网络示意图">
+<defs><linearGradient id="cg1" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#e6f7ff"/><stop offset="1" stop-color="#a9dcf7"/></linearGradient></defs>
+<circle cx="110" cy="110" r="86" fill="none" stroke="#bfe4f8" stroke-width="1.4"/>
+<g stroke="#7cc2e8" stroke-width=".85" fill="none">
+<path d="M110 24v34M110 162v34M24 110h34M162 110h34"/>
+<path d="M50 50l24 24M146 146l24 24M170 50l-24 24M74 146l-24 24"/></g>
+<g fill="#8fd3f2">
+<circle cx="110" cy="24" r="3.4"/><circle cx="110" cy="196" r="3.4"/>
+<circle cx="24" cy="110" r="3.4"/><circle cx="196" cy="110" r="3.4"/>
+<circle cx="50" cy="50" r="2.6"/><circle cx="170" cy="170" r="2.6"/>
+<circle cx="170" cy="50" r="2.6"/><circle cx="50" cy="170" r="2.6"/></g>
+<rect x="72" y="72" width="76" height="76" rx="5" fill="url(#cg1)" stroke="#63b3df" stroke-width="1.3"/>
+<rect x="84" y="84" width="52" height="52" rx="3" fill="none" stroke="#8cc6ea" stroke-width="1"/>
+<g fill="#5aa8d6"><rect x="92" y="92" width="9" height="9" rx="1.4"/><rect x="107" y="92" width="9" height="9" rx="1.4"/>
+<rect x="92" y="107" width="9" height="9" rx="1.4"/><rect x="107" y="107" width="9" height="9" rx="1.4"/>
+<rect x="100" y="100" width="4" height="4" rx="1"/></g>
+<g stroke="#63b3df" stroke-width="1.1">
+<path d="M72 86H58M72 104H58M72 122H58M72 140H58M148 86h14M148 104h14M148 122h14M148 140h14"/></g>
+</svg>
+      <div class="dsc">逐行比对、逐处定位、逐件复验——算力把每处漏判坐实。<br />硅基的「算力」，让念头有答案。</div>
+    </div>
+  </div>
+</section>
+<article class="post wrap">
+  <div class="post-head">
+    <div class="meta">LOG 003 · From Baseline to Verdict · 2026-11-29</div>
+    <h2>基线陷阱：一份旧稿如何藏住两处漏判</h2>
+  </div>
+  <div class="badges">
+  <span class="badge b1"><span class="pip"></span><i>[Carbon_Intuition]</i><span class="zh">人类直觉 · 先问扫描对象</span></span>
+  <span class="badge b2"><span class="pip"></span><i>[Silicon_Verification]</i><span class="zh">算力验证 · 逐行比对取证</span></span>
+  <span class="badge b3"><span class="pip"></span><i>[Truth_Enforced]</i><span class="zh">真善美拦截 · 不提前写结论</span></span>
+</div>
+
+<div class="post-body">
+
+<blockquote class="lead">一次合规复审，首轮扫描零命中；换成最新全本后，两处被旧稿挡住的问题立刻显形。故障不在扫描器，而在基线选错。本文只谈判据设计，不披露实现层参数。</blockquote>
+
+<h2>背景：零命中，为什么仍不敢收工</h2>
+
+<p>复审对象是工程专著中文版。首轮取用工作区里能找到的最新 Markdown 源件 V3.3，体量 286,775 B、2,309 行，扫描结果零命中。但权威全本其实是 V3.6 的 HTML 与 PDF。在错误的文本上得到零命中，不是干净，而是量错了对象。</p>
+
+<p>这类失败之所以危险，是因为它披着好消息的外衣：扫描器没有报错，日志没有异常，结论看起来可以签发。我们最终没有签发，原因只有一个——版本清单里还有更晚的全本没有被覆盖。</p>
+
+<h2>第一步：先证明基线已经落后</h2>
+
+<p>逐行比对 V3.3 源件与 V3.6 全本，结果是 193 行 Markdown 内容没有出现在 V3.6 中：第十、十一章缺失，过渡段修正也不在旧稿里。旧稿既少内容，也保留了已经被修过的旧句。拿它当基线，等于让一个过时的影子替最新版背书。</p>
+
+<p>方法论由此确立：名录类、合规类任务的扫描基线必须取最新全本，不能用任何中间稿的 Markdown 源件替代。全本在 HTML/PDF，Markdown 只是增量说明件——这个体例一旦搞反，后面每一步判据都会落在错的地方。</p>
+
+<h2>第二步：切换基线后暴露的两处问题</h2>
+
+<p>V3.6 独有段落里有两处旧稿挡住的问题：过渡浮桥段把带工况的陈述写成了无条件表述；建造期质量账表把本应现场判定的验收结论提前写进文档。两处都不涉及实现层参数，但都破坏了判据纪律——一处抹掉条件，一处抢跑结论。</p>
+
+<p>处置分别是改为定域陈述、改为指向现场实跑的退出码。这里坚持的原则很简单：数值可以留在结论层，缺的从来不是数据，而是限定条件；结论不能预写，判定权归实跑。</p>
+
+<h2>第三步：PDF 文本层带来的假阳性</h2>
+
+<p>PDF 的换行会截断跨行的权威技术名，按行扫描时会把它误判成泛化词。这类假阳性比漏判更隐蔽，因为它会让审查者开始怀疑本来正确的命名。</p>
+
+<p>修正方法是先把相邻行合并为连续文本流，再建立行号映射回映到原页。这样既不漏真实问题，也不制造假问题。判据设计的重点不是把词表写得更大，而是让扫描器看见文本的真实形态。</p>
+
+<h2>第四步：收敛与交付</h2>
+
+<p>全本合规修订共 27 处：静态验收结论 5、泛化词 12、绝对化表述 10；三则权威命名与授权例外经脚本判定豁免。行高由 1.980 收敛到 1.900，页数回到 135 = 15×9；三种格式各 4 副本，SHA-256 逐件一致。</p>
+
+<p>新增附录记录真善美三项独立取证与失败可复现证据：真、善、美分别取证、互不代偿。失败的证据三件套是实跑记录、失败注入记录与脱敏取证台账——它们能让后来者复核，而不是只相信一句结论。</p>
+
+<h2>点题</h2>
+
+<p>扫描器只能回答你问出口的那个问题。如果基线是旧的，「零命中」只是一份排版精美的错误答案。碳基的直觉负责问「我们扫的到底是哪一版」，硅基的算力用逐行比对给出证据。两者同时到位，结论才站得住；而任何一方都不该在实跑之前替结果落笔。</p>
+
+<table><thead><tr><th>记录项</th><th>取值（来自脚本实测）</th></tr></thead><tbody>
+<tr><td>旧基线体量</td><td>286,775 B / 2,309 行</td></tr>
+<tr><td>与最新全本的差异</td><td>193 行未出现于 V3.6</td></tr>
+<tr><td>旧基线漏掉的问题</td><td>2 处</td></tr>
+<tr><td>全本修订</td><td>27 处（5 / 12 / 10）</td></tr>
+<tr><td>版式收敛</td><td>1.980 → 1.900；135 = 15×9</td></tr>
+<tr><td>副本一致性</td><td>3 种格式 × 4 副本，SHA-256 逐件一致</td></tr>
+</tbody></table>
+
+</div>
+</article>
+
+<footer>
+<!-- SFT-BRAND-FOOT-BEGIN -->
+<div class="sft-signoff"><a class="sft-brand sft-brand--foot" href="../index.html" aria-label="SinoSFT 数字建造者 · 返回站点首页"><span class="sft-brand__sigil" aria-hidden="true"><i></i></span><span class="sft-brand__word">SinoSFT</span><span class="sft-brand__sub">DIGITAL BUILDER</span></a></div>
+<!-- SFT-BRAND-FOOT-END -->
+
+  <div class="wrap fgrid">
+    <div class="fmeta">DevLog · From Mind to Reality · 2026 · Author: SinoSFT Digital Builder</div>
+    <div class="flinks">
+      <a href="index.html">日志首页</a>
+      <a href="../index.html">站点首页</a>
+      <a href="https://github.com/SINOSHOP-OPEN/sinosft" target="_blank" rel="noopener">代码仓库</a>
+      <a href="https://github.com/SINOSHOP-OPEN/sinosft/tree/main/Archive" target="_blank" rel="noopener">Archive 档案</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
