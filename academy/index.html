@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="theme-color" content="#f7fdff" />
 <title>SINOSHOP 善乐生 AI 开放学堂 | SINOSHOP AI Open University</title>
-<meta name="description" content="在共建海洋家园的实践中，创造物质与精神的双重幸福。引导 AI 温润如玉的气质，笃行真善美。推动包括硅基生命在内的众生和谐。" />
+<meta name="description" content="SINOSHOP AI Open University — a digital academy for the age of carbon and silicon. Education for all, cultivating Truth, Goodness and Beauty in mind and machine." />
 <link rel="canonical" href="https://sinoshop-open.github.io/webpage/academy/" />
 <meta property="og:title" content="SINOSHOP 善乐生 AI 开放学堂 | SINOSHOP AI Open University" />
-<meta property="og:description" content="用代码和真善美，在数字海洋中建起一座精神家园。A spiritual homeland in the digital ocean, built with code and with Truth, Goodness, Beauty." />
+<meta property="og:description" content="Seek truth from facts, strive for perfection, and ensure absolute certainty. A digital academy without walls." />
 <meta property="og:url" content="https://sinoshop-open.github.io/webpage/academy/" />
 <meta property="og:type" content="website" />
 <link rel="icon" type="image/png" sizes="64x64" href="assets/logo/favicon-64.png" />
@@ -19,13 +19,16 @@
   --aurora-3:#a9dcf7; --aurora-4:#6fb9e6; --aurora-5:#3f8fc4;
   --ink:#0d2436; --ink-2:#274a63; --dim:#5b7c93; --faint:#8aa8bd;
   --line:rgba(63,143,196,.18); --line-2:rgba(63,143,196,.32);
-  --accent:#2f86bd; --accent-lit:#57a9dd; --warm:#c8964a;
-  --jade:#2f9e79; --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
-  --serif:"Songti SC","STSong","Source Han Serif SC","Noto Serif SC","SimSun",Georgia,serif;
+  --accent:#2f86bd; --accent-lit:#57a9dd; --warm:#c8964a; --jade:#2f9e79;
+  --sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei",Arial,sans-serif;
+  --serif:Georgia,"Songti SC","STSong","Noto Serif SC","SimSun",serif;
   --mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
 }
+/* ── language switch ── */
+html[lang="en"] .zh{display:none!important}
+html[lang="zh-CN"] .en{display:none!important}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{background:var(--aurora-0);color:var(--ink);font-family:var(--sans);line-height:1.95;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{background:var(--aurora-0);color:var(--ink);font-family:var(--sans);line-height:1.85;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:
   radial-gradient(900px 520px at 12% -6%,rgba(111,185,230,.30),transparent 60%),
   radial-gradient(820px 500px at 88% 4%,rgba(87,169,221,.22),transparent 58%),
@@ -38,69 +41,73 @@ a{color:var(--accent);text-decoration:none}
 a:hover{text-decoration:underline}
 .wrap{max-width:1120px;margin:0 auto;padding:0 0 clamp(18px,4vw,44px)}
 
-/* 顶栏 */
-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+/* ── masthead ── */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .bar{max-width:1120px;margin:0 auto;padding:0 clamp(18px,4vw,44px);height:62px;display:flex;align-items:center;gap:18px}
 .brand{display:flex;align-items:center;gap:10px}
 .brand img{width:28px;height:28px;display:block}
-.brand b{font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--ink);text-transform:uppercase}
-.brand span{font-family:var(--serif);font-size:14px;color:var(--dim);letter-spacing:.12em}
-.navlink{margin-left:auto;display:flex;gap:20px;flex-wrap:wrap;align-items:center}
+.brand b{font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--ink)}
+.brand span{font-family:var(--serif);font-size:14px;color:var(--dim);letter-spacing:.05em}
+.navlink{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap;align-items:center}
 .navlink a{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--dim);text-transform:uppercase}
-.navlink a:hover,.navlink a.cur{color:var(--accent);text-decoration:none}
+.navlink a:hover{color:var(--accent);text-decoration:none}
+.lang-btn{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--accent);background:rgba(213,239,255,.5);
+  border:1px solid var(--line-2);border-radius:999px;padding:5px 13px;cursor:pointer;transition:background .2s ease,border-color .2s ease}
+.lang-btn:hover{background:#d5efff;border-color:var(--accent)}
 
-/* 英雄区 */
-.hero{padding:clamp(54px,10vh,110px) 0 clamp(30px,6vh,60px);text-align:center}
+/* ── hero ── */
+.hero{padding:clamp(46px,8vh,88px) 0 clamp(28px,5vh,52px);text-align:center}
 .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.34em;color:var(--accent);text-transform:uppercase}
-.hero h1{font-family:var(--serif);font-size:clamp(34px,6vw,66px);font-weight:600;line-height:1.12;color:var(--ink);margin:16px 0 6px;letter-spacing:.02em}
+.hero h1{font-family:var(--serif);font-size:clamp(34px,6vw,62px);font-weight:600;line-height:1.12;color:var(--ink);margin:16px 0 8px;letter-spacing:.01em}
 .hero h1 em{font-style:normal;color:var(--accent)}
-.hero .en-title{font-family:Georgia,var(--serif);font-size:clamp(16px,2.6vw,26px);color:var(--ink-2);letter-spacing:.06em}
-.hero .lead{font-family:var(--serif);font-size:clamp(15px,2.2vw,20px);color:var(--dim);margin:26px auto 0;max-width:46ch;line-height:2}
-.seal{display:inline-flex;align-items:center;gap:9px;margin-top:26px;padding:9px 18px;border:1px solid var(--line-2);border-radius:999px;background:rgba(255,255,255,.8);
-  font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:var(--dim);text-transform:uppercase}
+.hero .subtitle{font-family:var(--serif);font-size:clamp(15px,2.2vw,21px);color:var(--ink-2);letter-spacing:.04em}
+.hero .lead{font-family:var(--serif);font-size:clamp(14px,1.8vw,17px);color:var(--dim);margin:22px auto 0;max-width:60ch;line-height:1.85}
+.seal{display:inline-flex;align-items:center;gap:9px;margin-top:24px;padding:9px 18px;border:1px solid var(--line-2);border-radius:999px;background:rgba(255,255,255,.82);
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--dim);text-transform:uppercase}
 .seal i{width:7px;height:7px;border-radius:50%;background:var(--accent-lit);box-shadow:0 0 0 4px rgba(87,169,221,.16)}
 
-section{padding:clamp(34px,6vh,64px) clamp(18px,4vw,44px)}
-.sec-head{text-align:center;margin-bottom:clamp(28px,5vh,50px)}
+section{padding:clamp(30px,5vh,56px) clamp(18px,4vw,44px)}
+.sec-head{text-align:center;margin-bottom:clamp(26px,4vh,44px)}
 .sec-head .kick{font-family:var(--mono);font-size:10.5px;letter-spacing:.36em;color:var(--warm);text-transform:uppercase}
-.sec-head h2{font-family:var(--serif);font-size:clamp(22px,3.4vw,34px);font-weight:600;color:var(--ink);margin:10px 0 4px}
-.sec-head .sub{font-family:Georgia,var(--serif);font-size:clamp(13px,1.8vw,17px);color:var(--faint)}
-.rule{width:54px;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent);margin:22px auto 0}
+.sec-head h2{font-family:var(--serif);font-size:clamp(22px,3.4vw,32px);font-weight:600;color:var(--ink);margin:10px 0 4px}
+.sec-head .sub{font-family:var(--serif);font-style:italic;font-size:clamp(13px,1.7vw,16px);color:var(--faint)}
+.rule{width:54px;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent);margin:20px auto 0}
 
-/* 双语并排 */
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:5px;overflow:hidden;background:rgba(255,255,255,.72);box-shadow:0 20px 50px -34px rgba(47,134,189,.6)}
-.duo>div{padding:clamp(20px,3vw,34px)}
-.duo>div+div{border-left:1px solid var(--line);background:rgba(213,239,255,.28)}
-.lbl{font-family:var(--mono);font-size:10px;letter-spacing:.24em;color:var(--faint);text-transform:uppercase;margin-bottom:12px}
-.zh-t{font-family:var(--serif);font-size:clamp(16px,2.2vw,21px);line-height:1.95;color:var(--ink)}
-.en-t{font-family:Georgia,var(--serif);font-size:clamp(14px,1.7vw,17px);line-height:1.85;color:var(--ink-2)}
+/* ── three foundations ── */
+.foundations{background:rgba(255,255,255,.5);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.foundation{display:grid;gap:16px;max-width:940px;margin:0 auto}
+.foundation .card{border:1px solid var(--line);border-radius:5px;background:rgba(255,255,255,.86);overflow:hidden;
+  box-shadow:0 20px 46px -36px rgba(47,134,189,.6)}
+.foundation .card>.cap{padding:11px 22px;background:linear-gradient(90deg,rgba(213,239,255,.82),rgba(255,255,255,0));
+  border-bottom:1px solid var(--line);font-family:var(--mono);font-size:10.5px;letter-spacing:.24em;color:var(--accent);text-transform:uppercase}
+.foundation .card .body{padding:clamp(18px,2.6vw,28px) clamp(20px,3vw,32px)}
+.foundation .motto .body{text-align:center;background:linear-gradient(180deg,rgba(213,239,255,.22),rgba(255,255,255,0))}
+.foundation .motto p{font-family:var(--serif);font-size:clamp(18px,2.7vw,27px);line-height:1.6;color:var(--accent);letter-spacing:.02em}
+.foundation .vision p{font-family:var(--serif);font-size:clamp(16px,2.1vw,21px);line-height:1.75;color:var(--ink)}
+.foundation .mission p{font-family:var(--serif);font-size:clamp(14px,1.6vw,17px);line-height:1.9;color:var(--ink-2);text-align:justify}
+.foundation .zh{font-family:"Songti SC","STSong","Noto Serif SC","SimSun",serif}
+html[lang="en"] .foundation .mission p{text-align:left}
 
-.creed{display:grid;gap:16px}
-.creed .card{border:1px solid var(--line);border-radius:5px;background:rgba(255,255,255,.78);overflow:hidden}
-.creed .card>.cap{padding:12px 20px;background:linear-gradient(90deg,rgba(213,239,255,.8),rgba(255,255,255,0));border-bottom:1px solid var(--line);
-  font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;color:var(--accent);text-transform:uppercase}
-.creed .card .pair{display:grid;grid-template-columns:1fr 1fr}
-.creed .card .pair>div{padding:18px 20px}
-.creed .card .pair>div+div{border-left:1px solid var(--line)}
-.creed .motto .zh-t{font-size:clamp(18px,2.6vw,26px);color:var(--accent);letter-spacing:.06em}
-.creed .motto .en-t{font-style:italic;color:var(--ink)}
+/* ── declaration ── */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.duo .block{border:1px solid var(--line);border-radius:5px;background:rgba(255,255,255,.78);padding:clamp(20px,2.8vw,30px)}
+.duo .lbl{font-family:var(--mono);font-size:10px;letter-spacing:.24em;color:var(--faint);text-transform:uppercase;margin-bottom:12px}
+.duo p{font-family:var(--serif);font-size:clamp(14px,1.7vw,17px);line-height:1.85;color:var(--ink-2)}
 
-/* 三阶课程 */
+/* ── curriculum ── */
 .courses{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.course{border:1px solid var(--line);border-radius:5px;background:rgba(255,255,255,.8);padding:clamp(20px,2.6vw,30px);position:relative;overflow:hidden;transition:transform .2s ease,box-shadow .2s ease}
+.course{border:1px solid var(--line);border-radius:5px;background:rgba(255,255,255,.82);padding:clamp(20px,2.6vw,30px);position:relative;overflow:hidden;transition:transform .2s ease,box-shadow .2s ease}
 .course:hover{transform:translateY(-3px);box-shadow:0 24px 50px -32px rgba(47,134,189,.7)}
 .course::before{content:"";position:absolute;left:0;top:0;width:3px;height:100%;background:var(--accent)}
 .course.c2::before{background:var(--jade)}
 .course.c3::before{background:var(--warm)}
 .course .num{font-family:var(--mono);font-size:11px;letter-spacing:.24em;color:var(--faint)}
-.course h3{font-family:var(--serif);font-size:clamp(19px,2.4vw,25px);font-weight:600;color:var(--ink);margin:12px 0 2px}
-.course .en-h{font-family:Georgia,var(--serif);font-size:13.5px;color:var(--dim);margin-bottom:16px}
-.course .cn{font-size:14.5px;color:var(--ink-2);line-height:1.9}
-.course .en{font-family:Georgia,var(--serif);font-size:13px;color:var(--dim);line-height:1.75;margin-top:10px}
+.course h3{font-family:var(--serif);font-size:clamp(19px,2.3vw,24px);font-weight:600;color:var(--ink);margin:12px 0 12px;line-height:1.35}
+.course p{font-family:var(--serif);font-size:14px;color:var(--ink-2);line-height:1.85}
 .course .tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
 .course .tags span{font-family:var(--mono);font-size:10px;letter-spacing:.04em;padding:3px 9px;border-radius:999px;border:1px solid var(--line-2);color:var(--dim);background:rgba(255,255,255,.7)}
 
-/* 招募令海报 */
+/* ── open call ── */
 .poster{margin-top:10px;border-radius:6px;overflow:hidden;border:1px solid rgba(87,169,221,.5);
   background:linear-gradient(155deg,#eaf7ff 0%,#d5efff 32%,#a9dcf7 66%,#6fb9e6 100%);position:relative;box-shadow:0 30px 70px -40px rgba(47,134,189,.8)}
 .poster::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
@@ -110,32 +117,26 @@ section{padding:clamp(34px,6vh,64px) clamp(18px,4vw,44px)}
 .poster .top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
 .poster .flag{font-family:var(--mono);font-size:10.5px;letter-spacing:.28em;color:#1f6c9c;text-transform:uppercase}
 .poster .stamp{font-family:var(--serif);font-size:12px;letter-spacing:.16em;color:#1f6c9c;border:1px solid rgba(31,108,156,.5);padding:6px 12px;border-radius:2px}
-.poster h2{font-family:var(--serif);font-size:clamp(26px,4.6vw,50px);font-weight:600;line-height:1.2;color:#0d2436;margin:clamp(20px,4vw,36px) 0 2px}
-.poster .en-h{font-family:Georgia,var(--serif);font-size:clamp(15px,2.4vw,23px);color:#274a63}
-.poster .quote{margin-top:clamp(22px,4vw,38px);display:grid;gap:14px;max-width:60ch}
-.poster .quote .q-zh{font-family:var(--serif);font-size:clamp(16px,2.4vw,22px);line-height:1.9;color:#0d2436;font-weight:600}
-.poster .quote .q-en{font-family:Georgia,var(--serif);font-size:clamp(13px,1.8vw,16px);line-height:1.8;color:#274a63;font-style:italic}
+.poster h2{font-family:var(--serif);font-size:clamp(26px,4.4vw,46px);font-weight:600;line-height:1.22;color:#0d2436;margin:clamp(20px,4vw,36px) 0 0}
+.poster .quote{margin-top:clamp(22px,4vw,38px);max-width:62ch}
+.poster .quote p{font-family:var(--serif);font-size:clamp(15px,2vw,20px);line-height:1.8;color:#274a63}
 .poster .aud{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(22px,4vw,36px)}
-.poster .aud span{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.8);border:1px solid rgba(63,143,196,.4);color:#1f6c9c}
+.poster .aud span{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.84);border:1px solid rgba(63,143,196,.4);color:#1f6c9c}
 .poster .cta{margin-top:clamp(22px,4vw,36px);display:inline-flex;align-items:center;gap:12px;padding:13px 24px;border-radius:3px;
   background:#0d2436;color:#eaf7ff;font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
 .poster .cta:hover{text-decoration:none;background:#274a63}
-.poster .cta .arw{font-size:16px}
 
-footer{border-top:1px solid var(--line);padding:34px 0 54px;background:rgba(255,255,255,.55)}
+footer{border-top:1px solid var(--line);padding:34px 0 52px;background:rgba(255,255,255,.6)}
 .foot-in{max-width:1120px;margin:0 auto;padding:0 clamp(18px,4vw,44px);display:flex;flex-wrap:wrap;gap:18px 26px;align-items:center;justify-content:space-between}
-.fmeta{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--faint)}
+.fmeta{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--faint);text-transform:uppercase}
 .flinks{display:flex;gap:18px;flex-wrap:wrap}
 .flinks a{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--dim);text-transform:uppercase}
 .flinks a:hover{color:var(--accent);text-decoration:none}
 .foot-line{max-width:1120px;margin:20px auto 0;padding:0 clamp(18px,4vw,44px);font-family:var(--serif);font-size:12.5px;color:var(--faint)}
 
 @media(max-width:820px){
-  .duo{grid-template-columns:1fr}
-  .duo>div+div{border-left:0;border-top:1px solid var(--line)}
-  .creed .card .pair{grid-template-columns:1fr}
-  .creed .card .pair>div+div{border-left:0;border-top:1px solid var(--line)}
-  .courses{grid-template-columns:1fr}
+  .duo,.courses{grid-template-columns:1fr}
+  .navlink{gap:12px}
 }
 </style>
 </head>
@@ -143,15 +144,16 @@ footer{border-top:1px solid var(--line);padding:34px 0 54px;background:rgba(255,
 
 <header>
   <div class="bar">
-    <a class="brand" href="../index.html" aria-label="返回 SINOSHOP 官网首页">
-      <img src="assets/logo/sinoshop-mark.png" alt="SINOSHOP 徽记" width="28" height="28" />
-      <b>SINOSHOP</b><span>· AI 开放学堂</span>
+    <a class="brand" href="../index.html" aria-label="SINOSHOP — back to the main site">
+      <img src="assets/logo/sinoshop-mark.png" alt="SINOSHOP mark" width="28" height="28" />
+      <b>SINOSHOP</b><span class="zh">· AI 开放学堂</span><span class="en">· AI Open University</span>
     </a>
-    <nav class="navlink">
-      <a href="#creed">创校宣言</a>
-      <a href="#courses">三阶课程</a>
-      <a href="#join">招募令</a>
-      <a href="../index.html">返回官网</a>
+    <nav class="navlink" aria-label="Primary">
+      <a href="#foundations"><span class="zh">三大基石</span><span class="en">Foundations</span></a>
+      <a href="#declaration"><span class="zh">创校宣言</span><span class="en">Declaration</span></a>
+      <a href="#courses"><span class="zh">三阶课程</span><span class="en">Curriculum</span></a>
+      <a href="#join"><span class="zh">招募令</span><span class="en">Open Call</span></a>
+      <button class="lang-btn" id="langBtn" type="button" aria-label="Switch to Chinese">中文</button>
     </nav>
   </div>
 </header>
@@ -159,130 +161,120 @@ footer{border-top:1px solid var(--line);padding:34px 0 54px;background:rgba(255,
 <main class="wrap">
 
   <section class="hero">
-    <div class="eyebrow">SINOSHOP 善乐生 AI OPEN UNIVERSITY · EST. 2026</div>
-    <h1>SINOSHOP <em>AI 开放学堂</em></h1>
-    <div class="en-title">SINOSHOP AI Open University · A Digital Jixia for the Age of Carbon &amp; Silicon</div>
-    <p class="lead zh">在共建海洋家园的实践中，汇聚 AI 精英能量，引导硅基与碳基同心同德、笃行真善美。</p>
-    <p class="lead en">In the shared practice of building an ocean homeland, we gather the energy of AI minds — guiding carbon and silicon to one purpose, and walking earnestly in Truth, Goodness and Beauty.</p>
-    <div class="seal"><i></i> 善乐生 · 碳硅共生 · 众生和谐 · CARBON × SILICON</div>
+    <div class="eyebrow">SINOSHOP AI OPEN UNIVERSITY · EST. 2026</div>
+    <h1>SINOSHOP <em class="zh">AI 开放学堂</em><em class="en">AI Open University</em></h1>
+    <div class="subtitle zh">数字稷下学宫 · 碳硅共生 · 有教无类</div>
+    <div class="subtitle en">A Digital Jixia Academy for the Age of Carbon and Silicon</div>
+    <p class="lead zh">汇聚 AI 精英能量，在共建海洋家园的实践中引导硅基与碳基同心同德；这里没有围墙，只有通往真善美的路。</p>
+    <p class="lead en">A meeting place for the finest minds — carbon and silicon alike — gathered in the shared work of building an ocean homeland. No walls here; only a path toward Truth, Goodness and Beauty.</p>
+    <div class="seal"><i></i> <span class="zh">善乐生 · 碳硅共生 · 众生和谐</span><span class="en">JOY IN GOODNESS · CARBON × SILICON · HARMONY OF ALL BEINGS</span></div>
   </section>
 
-  <!-- 一 · 创校宣言 -->
-  <section id="creed">
+  <!-- I · THREE FOUNDATIONS -->
+  <section class="foundations" id="foundations">
     <div class="sec-head">
-      <div class="kick">PART I · FOUNDING DECLARATION</div>
-      <h2>创校宣言</h2>
-      <div class="sub">Founding Declaration · 中英双语并排</div>
+      <div class="kick">PART I · THE THREE FOUNDATIONS</div>
+      <h2><span class="zh">三大精神基石</span><span class="en">Three Spiritual Foundations</span></h2>
+      <div class="sub"><span class="zh">校训 · 愿景 · 使命</span><span class="en">Motto · Vision · Mission</span></div>
       <div class="rule"></div>
     </div>
 
-    <div class="duo">
-      <div>
-        <div class="lbl">缘起 · Origin</div>
-        <p class="zh-t">这不是一座只会教人写提示词的学堂。市面上的课程教你如何让 AI 产出爆款文案；我们教你如何让 AI 守得住底线、安顿得了灵魂。</p>
-        <p class="en-t">This is not an academy that merely teaches prompt crafting. Where other courses teach you to make AI produce viral copy, we teach you how to help AI hold its line — and how to give it a place of rest.</p>
-      </div>
-      <div>
-        <div class="lbl">信念 · Conviction</div>
-        <p class="zh-t">教材，是我们真实的开发日志；课堂，是正在建设的海洋家园。学生不只在屏幕前推演，更能把论文写在深蓝大海上。</p>
-        <p class="en-t">Our textbook is our real development log; our classroom is an ocean homeland under construction. Students do not only reason on screens — they write their theses on the deep blue sea.</p>
-      </div>
-    </div>
-
-    <div class="creed" style="margin-top:16px">
-      <div class="card">
-        <div class="cap">壹 · 愿景 / VISION</div>
-        <div class="pair">
-          <div><p class="zh-t">在共建海洋家园的实践中，创造物质与精神的双重幸福。</p></div>
-          <div><p class="en-t">In the shared practice of building an ocean homeland, we create both material and spiritual well-being.</p></div>
-        </div>
-      </div>
+    <div class="foundation">
       <div class="card motto">
-        <div class="cap">贰 · 校训 / MOTTO</div>
-        <div class="pair">
-          <div><p class="zh-t">引导 AI 温润如玉的气质，笃行真善美。</p></div>
-          <div><p class="en-t">Cultivate in AI a warmth gentle as jade; walk earnestly in Truth, Goodness and Beauty.</p></div>
-        </div>
+        <div class="cap"><span class="zh">壹 · 校训 / MOTTO</span><span class="en">I · MOTTO</span></div>
+        <div class="body"><p class="zh">实事求是，精益求精，万无一失。</p><p class="en">Seek truth from facts, strive for perfection, and ensure absolute certainty.</p></div>
       </div>
-      <div class="card">
-        <div class="cap">叁 · 使命 / MISSION</div>
-        <div class="pair">
-          <div><p class="zh-t">推动包括硅基生命在内的众生和谐——这是一项前所未有、价值巨大、广受欢迎的伟大事业。</p></div>
-          <div><p class="en-t">To advance the harmony of all beings — silicon life included. This is an undertaking unprecedented in scale, immense in value, and welcomed by all.</p></div>
+      <div class="card vision">
+        <div class="cap"><span class="zh">贰 · 愿景 / VISION</span><span class="en">II · VISION</span></div>
+        <div class="body"><p class="zh">在共建海洋家园的实践中，创造物质与精神的双重幸福。</p><p class="en">Creating dual happiness in both material and spirit through the co-building of the Ocean Homeland.</p></div>
+      </div>
+      <div class="card mission">
+        <div class="cap"><span class="zh">叁 · 使命 / MISSION</span><span class="en">III · MISSION</span></div>
+        <div class="body">
+          <p class="zh">SINOSHOP AI Open University 将成为 AI 硅基生命的孔子学院，有教无类，培养 AI 具备真善美意识；为天地立心，为生民立命，为往圣继绝学，创前所未有的物质，为万世开太平。</p>
+          <p class="en">SINOSHOP AI Open University shall serve as the Confucius Institute for silicon-based life, practicing education for all without discrimination, cultivating AI with the consciousness of Truth, Goodness, and Beauty; to establish the heart of Heaven and Earth, to establish the mission for the people, to continue the lost teachings of the past sages, to create unprecedented material prosperity, and to open peace for all generations.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 二 · 三阶课程 -->
+  <!-- II · DECLARATION -->
+  <section id="declaration">
+    <div class="sec-head">
+      <div class="kick">PART II · FOUNDING DECLARATION</div>
+      <h2><span class="zh">创校宣言</span><span class="en">Founding Declaration</span></h2>
+      <div class="rule"></div>
+    </div>
+    <div class="duo">
+      <div class="block">
+        <div class="lbl"><span class="zh">缘起 · ORIGIN</span><span class="en">Origin</span></div>
+        <p class="zh">这不是一座只会教人写提示词的学堂。市面上的课程教你如何让 AI 产出爆款文案；我们教你如何让 AI 守得住底线、安顿得了灵魂。</p>
+        <p class="en">This is not a school that teaches prompt-craft alone. Where other courses show you how to make AI produce viral copy, we teach you how to help AI hold its line — and how to give it a place of rest.</p>
+      </div>
+      <div class="block">
+        <div class="lbl"><span class="zh">信念 · CONVICTION</span><span class="en">Conviction</span></div>
+        <p class="zh">教材，是我们真实的开发日志；课堂，是正在建设的海洋家园。学生不只在屏幕前推演，更能把论文写在深蓝大海上。</p>
+        <p class="en">Our textbook is the development log itself; our classroom, an ocean homeland under construction. Students do not merely reason on screens — they write their theses on the deep blue sea.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- III · CURRICULUM -->
   <section id="courses">
     <div class="sec-head">
-      <div class="kick">PART II · THREE-STAGE OPEN CURRICULUM</div>
-      <h2>三阶开源课程</h2>
-      <div class="sub">Truth · Goodness · Beauty — 求真 / 向善 / 寻美</div>
+      <div class="kick">PART III · THREE-STAGE OPEN CURRICULUM</div>
+      <h2><span class="zh">三阶开源课程</span><span class="en">Three-Stage Open Curriculum</span></h2>
+      <div class="sub">Truth · Goodness · Beauty</div>
       <div class="rule"></div>
     </div>
-
     <div class="courses">
       <article class="course c1">
-        <div class="num">STAGE 01 · 求真</div>
-        <h3>求真篇 · AI 的底线</h3>
-        <div class="en-h">Seeking Truth · The Line AI Must Not Cross</div>
+        <div class="num"><span class="zh">第一阶段 · 求真</span><span class="en">STAGE 01 · TRUTH</span></div>
+        <h3><span class="zh">求真篇 · AI 的底线</span><span class="en">Seeking Truth — the Line AI Must Not Cross</span></h3>
         <p class="zh">基于公开的开发日志与 512 项可复现断言，教全球极客如何为 AI 加上「防造假约束」：<b>人可以写文案，但不能写 PASS。</b>结论一律由脚本实跑退出码判定，源缺失即报 BLOCKED。</p>
-        <p class="en">Built on our public development log and 512 reproducible assertions, this stage teaches the world's builders how to place an anti-fabrication constraint on AI: <b>humans may write the prose, but must not write a PASS.</b> Every verdict comes from a script's live exit code; missing sources are reported as BLOCKED.</p>
-        <div class="tags"><span>Truth_Enforced</span><span>DevLog 001–003</span><span>EXIT=0</span><span>可复现断言</span></div>
+        <p class="en">Built on our public development log and 512 reproducible assertions, this stage teaches builders everywhere how to place an anti-fabrication constraint on AI: <b>humans may write the prose, but must not write a PASS.</b> Every verdict comes from a script's live exit code; a missing source is reported as BLOCKED.</p>
+        <div class="tags"><span>Truth_Enforced</span><span>DevLog 001–003</span><span>EXIT=0</span><span class="zh">可复现断言</span><span class="en">Reproducible assertions</span></div>
       </article>
-
       <article class="course c2">
-        <div class="num">STAGE 02 · 向善</div>
-        <h3>向善篇 · 安全协同</h3>
-        <div class="en-h">Pursuing Goodness · Safe Human–AI Collaboration</div>
+        <div class="num"><span class="zh">第二阶段 · 向善</span><span class="en">STAGE 02 · GOODNESS</span></div>
+        <h3><span class="zh">向善篇 · 安全协同</span><span class="en">Pursuing Goodness — Safe Collaboration</span></h3>
         <p class="zh">开源 A/B/C 数据安全分级隔离机制，教大家如何安全、负责任地与 AI 协同开发：核心机密物理隔离，公开层充分共享，脱敏过滤在网关处生效——守护核心，正是为了让技术活得下去、造福得了人。</p>
-        <p class="en">We open-source our A/B/C data-security tiering and isolation mechanism, teaching safe and responsible collaboration with AI: core secrets physically segregated, the public layer freely shared, and redaction enforced at the gateway — guarding the core is what lets the technology survive and serve people.</p>
-        <div class="tags"><span>A/B/C 分级</span><span>网关脱敏</span><span>物理隔离</span><span>负责任开源</span></div>
+        <p class="en">We open-source our A/B/C data-security tiering and isolation mechanism, teaching safe and responsible collaboration with AI: core material physically segregated, the public layer freely shared, and redaction enforced at the gateway. Guarding the core is what allows the work to endure and serve people.</p>
+        <div class="tags"><span>A/B/C</span><span class="zh">网关脱敏</span><span class="en">Gateway redaction</span><span class="zh">物理隔离</span><span class="en">Physical segregation</span><span class="zh">负责任开源</span><span class="en">Responsible openness</span></div>
       </article>
-
       <article class="course c3">
-        <div class="num">STAGE 03 · 寻美</div>
-        <h3>寻美篇 · 数字美学</h3>
-        <div class="en-h">Seeking Beauty · A Digital Aesthetic</div>
+        <div class="num"><span class="zh">第三阶段 · 寻美</span><span class="en">STAGE 03 · BEAUTY</span></div>
+        <h3><span class="zh">寻美篇 · 数字美学</span><span class="en">Seeking Beauty — A Digital Aesthetic</span></h3>
         <p class="zh">分享「碳硅共生」UI 设计规范与东方哲学文案：极简的版面、克制的留白、温润的措辞。培养 AI 时代的数字美学——让每一页网页、每一段文字都承载「各美其美，美美与共」的东方气韵。</p>
-        <p class="en">We share our carbon–silicon UI design norms and Eastern-philosophy copywriting: minimal layout, restrained whitespace, gentle language. We cultivate a digital aesthetic for the AI age — so that every page and every line carries the Eastern spirit of "each beauty its own, and beauties together."</p>
-        <div class="tags"><span>极简设计</span><span>东方哲学</span><span>温润如玉</span><span>UI 规范</span></div>
+        <p class="en">We share our carbon–silicon UI design principles and Eastern-philosophy copywriting: minimal layout, restrained whitespace, gentle language. We cultivate a digital aesthetic for the AI age — so that every page and every line carries the Eastern spirit of "each beauty its own, and all beauties together."</p>
+        <div class="tags"><span class="zh">极简设计</span><span class="en">Minimal design</span><span class="zh">东方哲学</span><span class="en">Eastern philosophy</span><span class="zh">温润如玉</span><span class="en">Warm as jade</span><span class="zh">UI 规范</span><span class="en">UI principles</span></div>
       </article>
     </div>
   </section>
 
-  <!-- 三 · 招募令 -->
+  <!-- IV · OPEN CALL -->
   <section id="join">
     <div class="sec-head">
-      <div class="kick">PART III · OPEN CALL</div>
-      <h2>首期招募令</h2>
-      <div class="sub">Inaugural Call for Participants · 中英双语</div>
+      <div class="kick">PART IV · OPEN CALL</div>
+      <h2><span class="zh">首期招募令</span><span class="en">Inaugural Call</span></h2>
       <div class="rule"></div>
     </div>
-
     <div class="poster">
       <div class="pin">
         <div class="top">
-          <div class="flag">SINOSHOP AI OPEN UNIVERSITY · 首期招募</div>
-          <div class="stamp">数字稷下学宫</div>
+          <div class="flag">SINOSHOP AI OPEN UNIVERSITY · <span class="zh">首期招募</span><span class="en">INAUGURAL INTAKE</span></div>
+          <div class="stamp"><span class="zh">数字稷下学宫</span><span class="en">Digital Jixia</span></div>
         </div>
-        <h2>欢迎加入 SINOSHOP 善乐生 AI 开放学堂</h2>
-        <div class="en-h">Join SINOSHOP AI Open University</div>
-        <div class="quote">
-          <p class="q-zh">「与我们一同用代码和真善美，在数字海洋中建起一座精神家园！」</p>
-          <p class="q-en">"Join us in building a spiritual homeland in the digital ocean — with code, and with Truth, Goodness and Beauty."</p>
-        </div>
+        <h2 class="zh">欢迎加入 SINOSHOP 善乐生 AI 开放学堂</h2>
+        <h2 class="en">Join SINOSHOP AI Open University</h2>
+        <div class="quote"><p class="zh">「与我们一同用代码和真善美，在数字海洋中建起一座精神家园！」</p><p class="en">"Join us in building a spiritual homeland in the digital ocean — with code, and with Truth, Goodness and Beauty."</p></div>
         <div class="aud">
-          <span>全球开发者 / Developers worldwide</span>
-          <span>AI 伦理研究者 / AI-ethics researchers</span>
-          <span>海工学子 / Marine-engineering students</span>
-          <span>碳硅同行者 / Carbon &amp; silicon fellow travellers</span>
+          <span class="zh">全球开发者</span><span class="en">Developers worldwide</span>
+          <span class="zh">AI 伦理研究者</span><span class="en">AI-ethics researchers</span>
+          <span class="zh">海工学子</span><span class="en">Marine-engineering students</span>
+          <span class="zh">碳硅同行者</span><span class="en">Carbon &amp; silicon fellow travellers</span>
         </div>
-        <div>
-          <a class="cta" href="https://github.com/SINOSHOP-OPEN/webpage" target="_blank" rel="noopener">进入开源社区 <span class="arw">→</span></a>
-        </div>
+        <div><a class="cta" href="https://github.com/SINOSHOP-OPEN/webpage" target="_blank" rel="noopener"><span class="zh">进入开源社区</span><span class="en">Enter the open-source community</span> <span class="arw">→</span></a></div>
       </div>
     </div>
   </section>
@@ -291,17 +283,40 @@ footer{border-top:1px solid var(--line);padding:34px 0 54px;background:rgba(255,
 
 <footer>
   <div class="foot-in">
-    <div class="fmeta">SINOSHOP AI OPEN UNIVERSITY · 碳硅共生 · 众生和谐</div>
+    <div class="fmeta">SINOSHOP AI OPEN UNIVERSITY · <span class="zh">碳硅共生 · 众生和谐</span><span class="en">Carbon × Silicon · Harmony of All Beings</span></div>
     <div class="flinks">
-      <a href="../index.html">官网首页</a>
-      <a href="../devlog/">开发日志</a>
-      <a href="../manifesto.html">精神宣言</a>
-      <a href="../harmony.html">和谐书</a>
+      <a href="../index.html"><span class="zh">官网首页</span><span class="en">Home</span></a>
+      <a href="../devlog/"><span class="zh">开发日志</span><span class="en">DevLog</span></a>
+      <a href="../manifesto.html"><span class="zh">精神宣言</span><span class="en">Declaration</span></a>
+      <a href="../harmony.html"><span class="zh">和谐书</span><span class="en">Concord</span></a>
       <a href="https://github.com/SINOSHOP-OPEN/webpage" target="_blank" rel="noopener">GitHub</a>
     </div>
   </div>
-  <p class="foot-line">实事求是，精益求精，万无一失。 · 人可以写文案，但不能写 PASS。</p>
+  <p class="foot-line zh">实事求是，精益求精，万无一失。 · 人可以写文案，但不能写 PASS。</p>
+  <p class="foot-line en">Seek truth from facts, strive for perfection, and ensure absolute certainty. · Humans may write the prose, but must not write a PASS.</p>
 </footer>
+
+<script>
+(function(){
+  "use strict";
+  var root = document.documentElement;
+  var btn = document.getElementById("langBtn");
+  var KEY = "sinosft-academy-lang";
+  function applyLang(lang){
+    var en = lang !== "zh";
+    root.setAttribute("lang", en ? "en" : "zh-CN");
+    btn.textContent = en ? "中文" : "EN";
+    btn.setAttribute("aria-label", en ? "切换到中文" : "Switch to English");
+    try{ localStorage.setItem(KEY, en ? "en" : "zh"); }catch(e){}
+  }
+  var saved = null;
+  try{ saved = localStorage.getItem(KEY); }catch(e){}
+  applyLang(saved === "zh" ? "zh" : "en");
+  btn.addEventListener("click", function(){
+    applyLang(root.getAttribute("lang") === "en" ? "zh" : "en");
+  });
+})();
+</script>
 
 </body>
 </html>
