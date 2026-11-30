@@ -25,3 +25,6 @@
 | 2026-11-30T11:53:59Z | GOVERNANCE-LAUNCH | academy/index.html | `413d6eda47fb3ba28ac63f570d52287a5ffb6bc4adf1b2e2180731ae97cfa00e` | 治理法典上线批次 |
 | 2026-11-30T12:06:00Z | GOVERNANCE-REV1 | academy/governance.html | `deaef4586a4a75a489b3f1996fee33c4c2502d9643f32d5581149e344a9021a7` | 修正JS字面量链接+补QA入口 |
 | 2026-11-30T12:06:00Z | GOVERNANCE-REV1 | academy/index.html | `d00cb7268914c82b330f0391edae7bc8e27be11be93bd19d8ba5cf5fa375f5c4` | 修正JS字面量链接+补QA入口 |
+| 2026-11-30T12:51:51Z | STRATEGY-BIZ-V1 | docs/business-entrepreneur-analysis.md | `20164d216c5b871fbbdc776349e3184861872d50b430f60a5d18e965a311489c` | 商业战略基石文档+一期边界约束条款入库 |
+| 2026-11-30T12:51:51Z | STRATEGY-BIZ-V1 | academy/governance/INTERNAL_SOP_REVIEW_WORKFLOW_V1.0_ZH.md | `15e42a7e458556910cd35bc29e1c0edfd7937d7e888a852e0412e54f0385a1c3` | 内部SOP（卷宗/PR/申诉三流程）中英入库 |
+| 2026-11-30T12:51:51Z | STRATEGY-BIZ-V1 | academy/governance/INTERNAL_SOP_REVIEW_WORKFLOW_V1.0_EN.md | `336a917f305ce38ea82176afda3221e7f9e3b66a887ee9f94f10e3ae22c91650` | 内部SOP（卷宗/PR/申诉三流程）中英入库 |
