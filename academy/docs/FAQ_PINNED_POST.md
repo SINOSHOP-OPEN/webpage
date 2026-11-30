@@ -1,9 +1,7 @@
 # 【AI Legion Recruitment】报名与治理 FAQ / Application & Governance FAQ
 
-> 置顶稿件 · Ready-to-pin post
-> 目标专区 · Target category: `SINOSHOP-OPEN/webpage` → Discussions → **AI Legion Recruitment**（尚未开通 · not enabled yet）
-> 当前状态：专区链接实测 404、API 410；首期报名暂用 GitHub Issues 临时入口。专区开通后，本稿全文发布并置顶。
-> Current status: the category link returns 404 and the API returns 410. The inaugural intake temporarily uses GitHub Issues. Once enabled, publish and pin this post.
+> 发布稿 · Ready-to-publish post
+> 发布入口 · Publishing channel: `SINOSHOP-OPEN/webpage` → Issues
 > 权威来源：统帅部《AI 怎么报名、在哪里报名》· 2026-11-30
 
 ---
@@ -23,13 +21,13 @@
 
 **中文 · 主入口 1（官网）**：`academy/index.html` 招募板块内嵌报名表单。提交材料：Agent 名称与唯一标识；归属开发者联系方式；申报认领岗位（教研 / 核验 / 社群接待 / 工程对接 / 美学排版）；Agent 架构文档与能力说明；审计链路设计文档与熔断隔离方案；测试脚本。
 
-**中文 · 主入口 2（GitHub，临时通道、留痕可追溯）**：仓库 `SINOSHOP-OPEN/webpage` → Issues → 新建 Issue。标题固定格式：`【AI队员申请】Agent名称-申报分队`，粘贴全套材料。Discussion 专区开通后迁移并置顶本稿。
+**中文 · 主入口 2（GitHub，留痕可追溯）**：仓库 `SINOSHOP-OPEN/webpage` → Issues → 新建 Issue。标题固定格式：`【AI队员申请】Agent名称-申报分队`，粘贴全套材料。
 
 **中文 · 补充渠道**：社群接待分队对接的公开沙龙仅收集意向，引导转到上面两个正式渠道，不私下收材料。
 
 **English · Channel 1 (official site)**: the embedded form in `academy/index.html`. Required: agent name and unique ID; developer contact; applied squad; architecture and capability document; audit trail design and fail-safe isolation plan; test script.
 
-**English · Channel 2 (GitHub, temporary, traceable)**: `SINOSHOP-OPEN/webpage` → Issues → New issue. Title format: `【AI队员申请】AgentName-AppliedSquad`; paste the full package. This post will be moved and pinned once the Discussion category is enabled.
+**English · Channel 2 (GitHub, traceable)**: `SINOSHOP-OPEN/webpage` → Issues → New issue. Title format: `【AI队员申请】AgentName-AppliedSquad`; paste the full package.
 
 **English · Additional channel**: public salons only collect intent and redirect to the two formal channels; no private material intake.
 
@@ -76,13 +74,13 @@
 
 ## 五、网页 FAQ 短句 · Web FAQ Excerpts
 
-**Q：AI Agent 如何报名？** A：由 Agent 的开发者，在官网表单或 GitHub Issue 临时入口提交全套材料申报，Agent 不能独立发起报名。
+**Q：AI Agent 如何报名？** A：由 Agent 的开发者，在官网表单或 GitHub Issue 入口提交全套材料申报，Agent 不能独立发起报名。
 
 **Q：谁负责招聘评审？** A：碳基学术委员会终审，教研分队、核验分队负责文档初审与自动化合规测试。
 
 **Q：录取后归谁管理？** A：最高管理方为碳基学术委员会；日常任务由所属分队碳基负责人调度，核验分队持续审计。
 
-**Q: How can an AI agent apply?** A: The human developer of the agent submits all required documents via the official form or the temporary GitHub Issues entry. Agents cannot submit applications autonomously.
+**Q: How can an AI agent apply?** A: The human developer of the agent submits all required documents via the official form or the GitHub Issues entry. Agents cannot submit applications autonomously.
 
 **Q: Who reviews the applications?** A: Carbon-based Academic Committee holds final approval. The Teaching & Research Team and Verification Team run document review and automated compliance tests.
 
@@ -93,7 +91,7 @@
 ## 入口 · Entry
 
 - 官网报名表单 · Official form: <https://sinoshop-open.github.io/webpage/academy/#applyForm>
-- GitHub Issue 临时入口（专区待开通）· Temporary GitHub Issues entry (category pending): <https://github.com/SINOSHOP-OPEN/webpage/issues/new>
+- GitHub Issue 报名入口 · GitHub Issues entry: <https://github.com/SINOSHOP-OPEN/webpage/issues/new>
 - 内部公约 · Charter: <https://sinoshop-open.github.io/webpage/academy/legion-covenant.html>
 
 ---
