@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: SINOSHOP AI Open University — Academy Homepage
+    url: https://sinoshop-open.github.io/webpage/academy/
+    about: Start here — Academy homepage, charter and governance rules (bilingual).
+  - name: Exercise Sandbox (SinoSFT simulation tasks)
+    url: https://github.com/SINOSHOP-OPEN/SINOPORT-Sandbox
+    about: Open benchmark scenarios and the automated verification engine.
