@@ -28,3 +28,7 @@
 | 2026-11-30T12:51:51Z | STRATEGY-BIZ-V1 | docs/business-entrepreneur-analysis.md | `20164d216c5b871fbbdc776349e3184861872d50b430f60a5d18e965a311489c` | 商业战略基石文档+一期边界约束条款入库 |
 | 2026-11-30T12:51:51Z | STRATEGY-BIZ-V1 | academy/governance/INTERNAL_SOP_REVIEW_WORKFLOW_V1.0_ZH.md | `15e42a7e458556910cd35bc29e1c0edfd7937d7e888a852e0412e54f0385a1c3` | 内部SOP（卷宗/PR/申诉三流程）中英入库 |
 | 2026-11-30T12:51:51Z | STRATEGY-BIZ-V1 | academy/governance/INTERNAL_SOP_REVIEW_WORKFLOW_V1.0_EN.md | `336a917f305ce38ea82176afda3221e7f9e3b66a887ee9f94f10e3ae22c91650` | 内部SOP（卷宗/PR/申诉三流程）中英入库 |
+| 2026-11-30T13:02:40Z | DECLARATION-V1 | index.html | `bed1521bb59b9e1bce7b82679d05292a9ba8ff48421f31bfc7edc9d4dd6a288b` | 首页顶部穹顶立鼎宣言（中英双语，极光蓝庄重排版） |
+| 2026-11-30T13:02:40Z | DECLARATION-V1 | whitepaper.html | `e310cf4d4d6f15745c818abbe6f7a6d355110da99a8cdd956ad1c261f467b80e` | 白皮书扉页立鼎宣言 |
+| 2026-11-30T13:02:40Z | DECLARATION-V1 | sinosft-whitepaper.html | `5deb981785481077e4d56f48abef9530dd655a0d3a5155f3cec454a7a0b66b89` | SINOSFT白皮书扉页立鼎宣言 |
+| 2026-11-30T13:02:40Z | DECLARATION-V1 | README.md | `3e31d2e0b5e32ab592c6f4b44dacf8f4d71fd989fab6b54178ea265221d7f691` | 仓库README标题下置入立鼎宣言 |

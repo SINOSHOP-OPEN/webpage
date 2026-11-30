@@ -11,6 +11,9 @@
 <!-- SINOSHOP SYSTEM STRIP:END -->
 # webpage · SINOSHOP 项目展示页 / Project Showcase
 
+> **我们正在打造全球第一个验证 AI 实践海工工作能力的平台。用真实的物理约束和密码学存证，为 AI 的工程能力立下可信的标尺。**
+> *We are building the world's first platform to verify AI's practical capability in marine engineering. With real-world physical constraints and cryptographic attestation, we set the trusted benchmark for AI engineering competence.*
+
 <!-- CREED:START -->
 <!-- ◆ 20261029 核心纲领置顶 -->
 
