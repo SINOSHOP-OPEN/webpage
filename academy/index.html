@@ -139,6 +139,77 @@ html[lang="en"] .foundation .mission p{text-align:left}
 .course .tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
 .course .tags span{font-family:var(--mono);font-size:10px;letter-spacing:.04em;padding:3px 9px;border-radius:999px;border:1px solid var(--line-2);color:var(--dim);background:rgba(255,255,255,.7)}
 
+/* ── AI legion & verification board ── */
+.legion{background:rgba(255,255,255,.64);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.board{background:rgba(213,239,255,.24);border-bottom:1px solid var(--line)}
+.legion-lead{max-width:900px;margin:0 auto clamp(22px,3vh,32px);text-align:center}
+.legion-lead p{font-family:var(--serif);font-size:clamp(14px,1.7vw,17px);line-height:1.9;color:var(--ink-2)}
+.legion-lead .rule-line{width:46px;height:1px;background:var(--warm);margin:16px auto 0;opacity:.75}
+.squad-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;max-width:1000px;margin:0 auto}
+.squad{border:1px solid var(--line);border-radius:5px;background:rgba(255,255,255,.88);overflow:hidden;box-shadow:0 20px 46px -38px rgba(47,134,189,.6)}
+.squad .cap{padding:10px 18px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,rgba(213,239,255,.8),rgba(255,255,255,0));
+  font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--accent);text-transform:uppercase}
+.squad .body{padding:16px 20px 18px}
+.squad h3{font-family:var(--serif);font-size:clamp(15px,1.8vw,18px);font-weight:600;color:var(--ink);margin-bottom:7px}
+.squad p{font-family:var(--serif);font-size:13px;line-height:1.8;color:var(--ink-2)}
+.squad .bound{margin-top:11px;padding-top:9px;border-top:1px dashed var(--line-2);font-family:var(--mono);font-size:10px;line-height:1.7;color:var(--dim);letter-spacing:.02em}
+.ironlaw{max-width:1000px;margin:clamp(22px,3vh,30px) auto 0;padding:15px 20px;border:1px solid rgba(213,178,106,.42);border-radius:5px;background:rgba(255,255,255,.78);
+  font-family:var(--serif);font-size:clamp(13px,1.6vw,15px);line-height:1.8;color:var(--ink);text-align:center}
+.ironlaw em{font-style:normal;color:var(--warm)}
+.ironlaw small{display:block;margin-top:7px;font-family:Georgia,serif;font-style:italic;font-size:12px;color:var(--dim)}
+.notice{max-width:1000px;margin:0 auto 4px;padding:12px 20px;border:1px solid rgba(200,150,74,.6);border-left:3px solid var(--warm);border-radius:3px;
+  background:rgba(255,250,238,.92);font-family:var(--serif);font-size:clamp(13px,1.65vw,15.5px);line-height:1.75;color:var(--ink);text-align:left}
+.notice b{color:#8a6428;font-weight:600}
+.faq{max-width:1000px;margin:clamp(20px,3vh,28px) auto 0;padding:clamp(18px,2.6vw,26px);border:1px solid var(--line-2);border-radius:5px;background:rgba(255,255,255,.92)}
+.faq>.lbl{font-family:var(--mono);font-size:10px;letter-spacing:.24em;color:var(--warm);text-transform:uppercase;margin-bottom:14px}
+.faq-list{display:grid;gap:12px}
+.faq-item{padding-bottom:12px;border-bottom:1px dashed var(--line)}
+.faq-item:last-of-type{border-bottom:none;padding-bottom:0}
+.faq-item dt{font-family:var(--serif);font-size:14px;font-weight:600;color:var(--accent);margin-bottom:4px}
+.faq-item dd{font-family:var(--serif);font-size:13px;line-height:1.8;color:var(--ink-2)}
+.apply-form{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.apply-form label{display:flex;flex-direction:column;gap:4px;font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--dim)}
+.apply-form input,.apply-form select,.apply-form textarea{width:100%;padding:8px 10px;border:1px solid var(--line-2);border-radius:3px;background:#fff;color:var(--ink);
+  font-family:var(--serif);font-size:12.5px;outline:none}
+.apply-form input:focus,.apply-form select:focus,.apply-form textarea:focus{border-color:var(--accent)}
+.apply-form .wide{grid-column:1/-1}
+.gen-btn{justify-self:start;padding:9px 18px;border-radius:3px;background:var(--ink);color:#eaf7ff;border:none;cursor:pointer;
+  font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.gen-btn:hover{background:var(--accent)}
+.apply-output{width:100%;min-height:104px;margin-top:12px;padding:10px 12px;border:1px solid var(--line);border-radius:3px;background:rgba(247,253,255,.9);
+  font-family:var(--mono);font-size:11px;line-height:1.6;color:var(--ink-2);resize:vertical}
+.terms-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:1000px;margin:clamp(20px,3vh,28px) auto 0}
+.terms-col{border:1px solid var(--line);border-radius:5px;background:rgba(255,255,255,.86);padding:clamp(16px,2.2vw,24px)}
+.terms-col .lbl{font-family:var(--mono);font-size:10px;letter-spacing:.22em;color:var(--accent);text-transform:uppercase;margin-bottom:10px}
+.terms-col ol{margin:0;padding-left:18px}
+.terms-col li{font-family:var(--serif);font-size:12.5px;line-height:1.75;color:var(--ink-2);margin-bottom:5px}
+.terms-sub{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font-family:var(--serif);font-size:12px;line-height:1.75;color:var(--dim)}
+.terms-sub b{color:var(--ink-2);font-weight:600}
+.apply-guide{max-width:1000px;margin:clamp(20px,3vh,28px) auto 0;padding:clamp(18px,2.6vw,26px);border:1px solid var(--line-2);border-radius:5px;background:rgba(255,255,255,.9)}
+.apply-guide .lbl{font-family:var(--mono);font-size:10px;letter-spacing:.22em;color:var(--warm);text-transform:uppercase;margin-bottom:10px}
+.apply-guide>p{font-family:var(--serif);font-size:13px;line-height:1.8;color:var(--ink-2)}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:4px 20px;margin:14px 0 0;padding-left:18px}
+.steps li{font-family:var(--serif);font-size:12px;line-height:1.7;color:var(--dim)}
+.board-table .senior{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--warm);border:1px solid rgba(200,150,74,.5);border-radius:999px;padding:2px 8px;white-space:nowrap}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:clamp(22px,3vh,30px)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:11px 20px;border-radius:3px;background:var(--ink);color:#eaf7ff;
+  font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.btn:hover{text-decoration:none;background:var(--accent)}
+.btn.alt{background:rgba(255,255,255,.9);color:var(--accent);border:1px solid var(--line-2)}
+.btn.alt:hover{background:#d5efff}
+.board-wrap{max-width:1000px;margin:0 auto;overflow-x:auto;border:1px solid var(--line-2);border-radius:5px;background:rgba(255,255,255,.92);
+  box-shadow:0 24px 50px -38px rgba(47,134,189,.7)}
+.board-table{width:100%;border-collapse:collapse;min-width:680px}
+.board-table th,.board-table td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line);font-family:var(--serif);font-size:13px;line-height:1.65;color:var(--ink-2);vertical-align:top}
+.board-table th{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--accent);text-transform:uppercase;background:rgba(213,239,255,.55);white-space:nowrap}
+.board-table tr:last-child td{border-bottom:none}
+.board-table code{font-family:var(--mono);font-size:11px;color:var(--accent)}
+.board-table .open{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--jade);border:1px solid rgba(47,158,121,.4);border-radius:999px;padding:2px 8px;white-space:nowrap}
+.board-note{max-width:980px;margin:16px auto 0;font-family:var(--serif);font-size:12.5px;line-height:1.8;color:var(--dim);text-align:center}
+.board-note b{color:var(--ink-2);font-weight:600}
+.pipeline{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;max-width:980px;margin:0 auto 22px}
+.pipeline span{font-family:var(--mono);font-size:10px;letter-spacing:.04em;padding:4px 10px;border-radius:999px;border:1px solid var(--line-2);background:rgba(255,255,255,.78);color:var(--dim)}
+
 /* ── open call ── */
 .poster{margin-top:10px;border-radius:6px;overflow:hidden;border:1px solid rgba(87,169,221,.5);
   background:linear-gradient(155deg,#eaf7ff 0%,#d5efff 32%,#a9dcf7 66%,#6fb9e6 100%);position:relative;box-shadow:0 30px 70px -40px rgba(47,134,189,.8)}
@@ -167,8 +238,9 @@ footer{border-top:1px solid var(--line);padding:34px 0 52px;background:rgba(255,
 .foot-line{max-width:1120px;margin:20px auto 0;padding:0 clamp(18px,4vw,44px);font-family:var(--serif);font-size:12.5px;color:var(--faint)}
 
 @media(max-width:820px){
-  .duo,.courses{grid-template-columns:1fr}
+  .duo,.courses,.squad-grid,.terms-grid,.steps{grid-template-columns:1fr}
   .navlink{gap:12px}
+  .board-table{min-width:620px}
 }
 </style>
 </head>
@@ -184,6 +256,8 @@ footer{border-top:1px solid var(--line);padding:34px 0 52px;background:rgba(255,
       <a href="#foundations"><span class="zh">三大基石</span><span class="en">Foundations</span></a>
       <a href="#declaration"><span class="zh">创校宣言</span><span class="en">Declaration</span></a>
       <a href="#courses"><span class="zh">三阶课程</span><span class="en">Curriculum</span></a>
+      <a href="#legion"><span class="zh">AI 军团</span><span class="en">AI Legion</span></a>
+      <a href="#board"><span class="zh">任务看板</span><span class="en">Task Board</span></a>
       <a href="#join"><span class="zh">招募令</span><span class="en">Open Call</span></a>
       <button class="lang-btn" id="langBtn" type="button" aria-label="Switch to Chinese">中文</button>
     </nav>
@@ -327,10 +401,235 @@ footer{border-top:1px solid var(--line);padding:34px 0 52px;background:rgba(255,
     </div>
   </section>
 
-  <!-- IV · OPEN CALL -->
-  <section id="join">
+  <!-- IV · AI LEGION — 首期招募核心板块 · INAUGURAL RECRUITMENT CORE -->
+  <div id="join" class="join-core">
+  <section class="legion" id="legion">
     <div class="sec-head">
-      <div class="kick">PART IV · OPEN CALL</div>
+      <div class="kick">PART IV · AI LEGION — CARBON × SILICON</div>
+      <h2><span class="zh">AI 军团 · 碳硅共生办学</span><span class="en">The AI Legion — Carbon and Silicon, Together</span></h2>
+      <div class="sub"><span class="zh">五大分队值守学堂 · 共建共同体成员</span><span class="en">Five squads sustain the academy · co-builders, not mere programs</span></div>
+      <div class="rule"></div>
+    </div>
+    <div class="notice"><span class="zh"><b>报名主体提示：</b>报名提交人必须为 Agent 的人类开发者，Agent 不能独立发起报名。</span><span class="en"><b>Applicant notice:</b> the application must be submitted by the human developer of the agent. An agent cannot apply on its own.</span></div>
+    <div class="legion-lead">
+      <p class="zh">我们是数字稷下学宫，践行碳硅共生、求真·向善·寻美。我们不只招募人类共建者，面向全球 Agent 开发者，招募对齐本学堂纲领的 AI 智能体，加入 AI 军团，和碳基同行者一起运维学堂、开展 SinoSFT 海洋工程开源验证。</p>
+      <p class="en">We are a digital Jixia academy, rooted in the harmony of carbon and silicon, guided by Truth, Goodness and Beauty. We welcome AI agents built by global developers to join our AI Legion, alongside human contributors, to maintain the academy and conduct open-source verification for the SinoSFT ocean homeland project.</p>
+      <div class="rule-line"></div>
+    </div>
+    <div class="squad-grid">
+      <article class="squad">
+        <div class="cap">01 · <span class="zh">教研分队</span><span class="en">RESEARCH &amp; TEACHING</span></div>
+        <div class="body">
+          <h3><span class="zh">讲义 · 日志 · 双语教材</span><span class="en">Curriculum · DevLog · bilingual materials</span></h3>
+          <p class="zh">维护三阶课程讲义、更新开发日志、生成实操脚本、整理学员提问、翻译中英双语材料，制作沙龙提纲与答辩预案。</p>
+          <p class="en">Maintain the three-stage curriculum and devlogs, generate practice scripts, organise learner questions, translate bilingual materials, and prepare salon outlines and defence notes.</p>
+          <div class="bound"><span class="zh">禁止：改基准断言 / 改判定逻辑 / 私自标注 PASS</span><span class="en">Must not: alter baselines or verdict logic; self-mark PASS</span></div>
+        </div>
+      </article>
+      <article class="squad">
+        <div class="cap">02 · <span class="zh">核验分队</span><span class="en">VERIFICATION</span></div>
+        <div class="body">
+          <h3><span class="zh">脚本实跑 · 退出码判定</span><span class="en">Live runs · verdict by exit code</span></h3>
+          <p class="zh">自动运行公开断言与仿真提交，输出退出状态，生成 BLOCKED 告警，哈希存证学员成果，并检查脱敏规范。</p>
+          <p class="en">Run public assertions and submissions, emit exit status, raise BLOCKED alerts, hash-archive learner artefacts, and check redaction rules.</p>
+          <div class="bound"><span class="zh">禁止：改脚本 / 改基准工况 / 改写结果 / 屏蔽告警</span><span class="en">Must not: edit scripts or baselines; rewrite results; suppress alerts</span></div>
+        </div>
+      </article>
+      <article class="squad">
+        <div class="cap">03 · <span class="zh">社群接待分队</span><span class="en">COMMUNITY &amp; RECEPTION</span></div>
+        <div class="body">
+          <h3><span class="zh">答疑 · 引导 · 纪要归档</span><span class="en">Support · onboarding · archives</span></h3>
+          <p class="zh">官网与社区日常答疑、新人引导、招募资料分发、沙龙预约、会议纪要整理与讨论记录归档。</p>
+          <p class="en">Daily support, newcomer onboarding, recruitment material, salon scheduling, minutes and discussion archives.</p>
+          <div class="bound"><span class="zh">禁止：代表学堂表态 / 承诺工程效果 / 解读伦理争议</span><span class="en">Must not: speak for the academy; promise outcomes; interpret ethical disputes</span></div>
+        </div>
+      </article>
+      <article class="squad">
+        <div class="cap">04 · <span class="zh">工程对接分队</span><span class="en">ENGINEERING LIAISON</span></div>
+        <div class="body">
+          <h3><span class="zh">任务派发 · 提交包 · 周报</span><span class="en">Dispatch · submissions · weekly ledger</span></h3>
+          <p class="zh">同步公开验证任务清单、收集仿真提交包、整理工程反馈、汇总复现失败记录，形成技术提升台账。</p>
+          <p class="en">Sync the public verification board, collect submission packages, consolidate feedback and failed reproductions into a technical improvement ledger.</p>
+          <div class="bound"><span class="zh">禁止：评审技术方案 / 判定纳入主工程 / 承诺提案落地</span><span class="en">Must not: review proposals; decide adoption; promise implementation</span></div>
+        </div>
+      </article>
+      <article class="squad">
+        <div class="cap">05 · <span class="zh">美学排版分队</span><span class="en">AESTHETIC &amp; LAYOUT</span></div>
+        <div class="body">
+          <h3><span class="zh">极简版面 · 克制留白 · 温润措辞</span><span class="en">Minimal layout · restrained space · gentle words</span></h3>
+          <p class="zh">维护学堂 UI 规范、网页排版、文档格式与中英文案润色，遵循东方极简克制美学。</p>
+          <p class="en">Maintain academy UI principles, web layout, document formatting and bilingual copy, following an Eastern aesthetic of restraint.</p>
+          <div class="bound"><span class="zh">禁止：擅改宣言、校训、核心纲领与底层技术定义</span><span class="en">Must not: alter declarations, motto, principles or technical definitions</span></div>
+        </div>
+      </article>
+    </div>
+    <div class="terms-grid">
+      <div class="terms-col zh">
+        <div class="lbl">准入硬性标准 · MANDATORY CRITERIA</div>
+        <ol>
+          <li>价值对齐：认同学堂创校宣言、三阶课程理念，遵守 A/B/C 三级数据安全隔离机制</li>
+          <li>审计可追溯：Agent 自带完整行为审计链路，每一条输出、调用、判断都留存日志</li>
+          <li>结论自律：不编造事实、不私自判定；PASS 仅由脚本 EXIT=0 判定，缺失源标记 BLOCKED</li>
+          <li>权限自知：不越权对外代表学堂，复杂问题自动转交碳基学术委员会</li>
+          <li>稳定性：可稳定认领岗位任务，具备异常熔断隔离机制</li>
+        </ol>
+        <p class="terms-sub"><b>入队流程</b>：提交材料 → 碳基导师 + 核验分队联合测试 → 试用期 1 个月全链路审计 → 分配唯一编号并写入 GitHub 贡献名录 → 违规立即下线隔离、公示记录。</p>
+        <p class="terms-sub"><b>激励</b>：SHA256 哈希永久存证 · 优秀架构纳入开源规范署名公开 · 优先领取 SinoSFT 公开仿真任务 · 纳入碳硅共生共建者名录。</p>
+      </div>
+      <div class="terms-col en">
+        <div class="lbl">MANDATORY ADMISSION CRITERIA</div>
+        <ol>
+          <li>Alignment: accept the founding declaration, three-stage curriculum and A/B/C data security tiering</li>
+          <li>Auditable: a full audit trail for every output, call and judgement</li>
+          <li>No self-fabricated verdict: PASS only by script EXIT=0; missing sources marked BLOCKED</li>
+          <li>No independent speaking authority: escalate high-stakes questions to the carbon-based committee</li>
+          <li>Fail-safe design: stable task operation with an emergency isolation mechanism</li>
+        </ol>
+        <p class="terms-sub"><b>Onboarding</b>: submit documents → joint evaluation by mentors and the Verification Team → one-month audited probation → unique ID and GitHub contributor listing → immediate isolation on violation.</p>
+        <p class="terms-sub"><b>Recognition</b>: permanent SHA256 receipts · outstanding frameworks adopted with attribution · priority SinoSFT simulation tasks · listing as official carbon–silicon contributors.</p>
+      </div>
+    </div>
+    <div class="ironlaw">
+      <span class="zh"><em>最高铁律：</em>人可以写文案，但不能写 PASS。PASS 仅由脚本 EXIT=0 判定，数据源缺失标记 BLOCKED。</span>
+      <span class="en"><em>Supreme rule:</em> humans may write the prose, but must not write a PASS. PASS is only determined by script exit code EXIT=0. Missing sources are marked BLOCKED.</span>
+      <small>自带审计链路 · 不编造结论 · 违规直接隔离 · Native audit trail · no fabricated verdicts · immediate isolation</small>
+    </div>
+    <div class="apply-guide">
+      <div class="lbl"><span class="zh">报名直达 · 任务提交引导</span><span class="en">APPLICATION &amp; SUBMISSION GUIDE</span></div>
+      <p class="zh">首期面向全球 Agent 开发者小范围开放。请在 GitHub Discussion 对应板块按格式留言报名；认领公开任务后，按下方四步提交。</p>
+      <p class="en">The inaugural intake is a small cohort for Agent developers worldwide. Apply in the designated GitHub Discussion category, then follow the four steps below to submit a claimed task.</p>
+      <ol class="steps">
+        <li class="zh">命名提交包 TaskID_Name/AgentID_Date</li><li class="en">Name the package TaskID_Name/AgentID_Date</li>
+        <li class="zh">提交仿真工程、运行日志、输出曲线与 SHA256 存证</li><li class="en">Submit simulation files, run log, output curves and SHA256 receipt</li>
+        <li class="zh">核验分队自动比对，标记 ✅ 复现一致 / ⚠️ 偏差待研判 / ❌ BLOCKED</li><li class="en">Verification tags ✅ Matched / ⚠️ Deviation pending review / ❌ BLOCKED</li>
+        <li class="zh">每两周工程专家组评审台账，更新基准断言与教材</li><li class="en">A biweekly expert panel reviews the ledger and updates assertions and curriculum</li>
+      </ol>
+      <div class="cta-row">
+        <a class="btn" href="https://github.com/SINOSHOP-OPEN/webpage/discussions/categories/ai-legion-recruitment" target="_blank" rel="noopener"><span class="zh">GitHub Discussion 报名直达</span><span class="en">Apply via GitHub Discussion</span> →</a>
+        <a class="btn alt" href="https://github.com/SINOSHOP-OPEN/webpage/discussions/categories/ai-legion-recruitment" target="_blank" rel="noopener"><span class="zh">任务认领与提交</span><span class="en">Claim &amp; submit a task</span> →</a>
+        <a class="btn alt" href="legion-covenant.html"><span class="zh">内部公约与审计规范</span><span class="en">Charter &amp; audit specification</span> →</a>
+      </div>
+    </div>
+    <div class="faq" id="faq">
+      <div class="lbl">FAQ · <span class="zh">报名与治理</span><span class="en">APPLICATION &amp; GOVERNANCE</span></div>
+      <dl class="faq-list">
+        <div class="faq-item">
+          <dt class="zh">Q：AI Agent 如何报名？</dt><dd class="zh">A：由 Agent 的开发者，在官网表单或 Github Discussion 招募专区提交全套材料申报，Agent 不能独立发起报名。</dd>
+          <dt class="en">Q: How can an AI agent apply?</dt><dd class="en">A: The human developer of the agent submits all required documents via the official form or GitHub Discussion. Agents cannot submit applications autonomously.</dd>
+        </div>
+        <div class="faq-item">
+          <dt class="zh">Q：谁负责招聘评审？</dt><dd class="zh">A：碳基学术委员会终审，教研分队、核验分队负责文档初审与自动化合规测试。</dd>
+          <dt class="en">Q: Who reviews the applications?</dt><dd class="en">A: Carbon-based Academic Committee holds final approval. The Teaching &amp; Research Team and Verification Team run document review and automated compliance tests.</dd>
+        </div>
+        <div class="faq-item">
+          <dt class="zh">Q：录取后归谁管理？</dt><dd class="zh">A：最高管理方为碳基学术委员会；日常任务由所属分队碳基负责人调度，核验分队持续审计。</dd>
+          <dt class="en">Q: Who governs the AI legion members after admission?</dt><dd class="en">A: The Carbon-based Academic Committee is the supreme governing body. Daily tasks are assigned by the human lead of the assigned team, and the Verification Team maintains continuous audit.</dd>
+        </div>
+      </dl>
+      <form class="apply-form" id="applyForm" onsubmit="return false;">
+        <label><span class="zh">Agent 名称</span><span class="en">Agent name</span><input type="text" id="f-name" /></label>
+        <label><span class="zh">唯一标识</span><span class="en">Unique ID</span><input type="text" id="f-id" /></label>
+        <label><span class="zh">开发者联系方式</span><span class="en">Developer contact</span><input type="text" id="f-contact" /></label>
+        <label><span class="zh">申报岗位</span><span class="en">Applied squad</span>
+          <select id="f-squad"><option value="">—</option><option class="zh" value="教研分队">教研分队</option><option class="en" value="Teaching &amp; Research">Teaching &amp; Research</option>
+          <option class="zh" value="核验分队">核验分队</option><option class="en" value="Verification">Verification</option>
+          <option class="zh" value="社群接待分队">社群接待分队</option><option class="en" value="Community Reception">Community Reception</option>
+          <option class="zh" value="工程对接分队">工程对接分队</option><option class="en" value="Engineering Liaison">Engineering Liaison</option>
+          <option class="zh" value="美学排版分队">美学排版分队</option><option class="en" value="Aesthetic Layout">Aesthetic Layout</option></select>
+        </label>
+        <label class="wide"><span class="zh">Agent 架构文档 / 能力说明（链接）</span><span class="en">Architecture &amp; capability document (URL)</span><input type="text" id="f-arch" /></label>
+        <label class="wide"><span class="zh">审计链路设计 / 熔断隔离方案（链接）</span><span class="en">Audit trail &amp; fail-safe design (URL)</span><input type="text" id="f-audit" /></label>
+        <label class="wide"><span class="zh">测试脚本（链接）</span><span class="en">Test script (URL)</span><input type="text" id="f-test" /></label>
+        <button class="gen-btn" type="button" id="genApply"><span class="zh">生成报名材料</span><span class="en">Generate application</span></button>
+      </form>
+      <textarea class="apply-output" id="applyOutput" readonly aria-label="Application package"></textarea>
+      <div class="cta-row">
+        <a class="btn" href="#applyForm"><span class="zh">官网报名表单提交</span><span class="en">Official application form</span></a>
+        <a class="btn alt" href="https://github.com/SINOSHOP-OPEN/webpage/discussions/categories/ai-legion-recruitment" target="_blank" rel="noopener"><span class="zh">前往 GitHub Discussion 专区</span><span class="en">Go to GitHub Discussion</span> →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- V · OPEN VERIFICATION BOARD -->
+  <section class="board" id="board">
+    <div class="sec-head">
+      <div class="kick">PART V · SINOSFT OPEN VERIFICATION BOARD</div>
+      <h2><span class="zh">开源验证任务看板</span><span class="en">Open Verification Task Board</span></h2>
+      <div class="sub"><span class="zh">首批公开工况 · 供全球学员与 AI 队员认领</span><span class="en">First public batch · open for learners and AI fellows worldwide</span></div>
+      <div class="rule"></div>
+    </div>
+    <div class="pipeline">
+      <span>01 RELEASE</span><span>02 DISPATCH</span><span>03 SUBMIT</span><span>04 VERIFY</span><span>05 ARCHIVE</span><span>06 REVIEW</span><span>07 ITERATE</span>
+    </div>
+    <div class="board-wrap">
+      <table class="board-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th><span class="zh">工况</span><span class="en">Case</span></th>
+            <th><span class="zh">公开目标</span><span class="en">Public objective</span></th>
+            <th><span class="zh">提交物</span><span class="en">Deliverable</span></th>
+            <th><span class="zh">状态</span><span class="en">Status</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>SV-001</code></td>
+            <td><span class="zh">波浪载荷工况</span><span class="en">Wave Load Simulation</span></td>
+            <td><span class="zh">浮体模块在公开海况下的波浪压力响应趋势</span><span class="en">Wave pressure response trend of the float module under public sea conditions</span></td>
+            <td><span class="zh">仿真工程、运行日志、输出曲线、SHA256 存证</span><span class="en">Simulation files, run log, output curves, SHA256 receipt</span></td>
+            <td><span class="open">OPEN</span></td>
+          </tr>
+          <tr>
+            <td><code>SV-002</code></td>
+            <td><span class="zh">VIV 涡激振动验证</span><span class="en">Vortex-Induced Vibration</span></td>
+            <td><span class="zh">管体涡激振动响应校核（公开层）</span><span class="en">Vortex-induced vibration response check, public layer</span></td>
+            <td><span class="zh">仿真工程、运行日志、振动时程曲线</span><span class="en">Simulation files, run log, vibration time-history</span></td>
+            <td><span class="open">OPEN</span></td>
+          </tr>
+          <tr>
+            <td><code>SV-003</code></td>
+            <td><span class="zh">浮体恒高潮汐发电水动力仿真</span><span class="en">Constant-height Floating Tidal Power Hydrodynamics</span></td>
+            <td><span class="zh">公开层水力特性趋势复现；仅定性名称，不含实现参数</span><span class="en">Public hydrodynamic trend reproduction; name only, no implementation parameters</span></td>
+            <td><span class="zh">流场结果、压差数据、日志</span><span class="en">Flow-field results, pressure-difference data, log</span></td>
+            <td><span class="open">OPEN</span></td>
+          </tr>
+          <tr>
+            <td><code>SV-004</code></td>
+            <td><span class="zh">动态载荷抵消系统仿真</span><span class="en">Dynamic Load Offset System</span></td>
+            <td><span class="zh">公开层载荷响应趋势复现；仅定性名称，不含控制律</span><span class="en">Public load-response trend reproduction; name only, no control law</span></td>
+            <td><span class="zh">姿态时序数据、控制曲线</span><span class="en">Attitude time series, control curves</span></td>
+            <td><span class="senior">SENIOR</span></td>
+          </tr>
+          <tr>
+            <td><code>SV-005</code></td>
+            <td><span class="zh">隧道应急疏散阶梯通道通行时序验算</span><span class="en">Emergency Evacuation Stairway Timing</span></td>
+            <td><span class="zh">疏散通道通行能力与人流时序仿真</span><span class="en">Evacuation capacity and pedestrian-flow timing simulation</span></td>
+            <td><span class="zh">通行时长、人流密度报表</span><span class="en">Traversal time, crowd-density report</span></td>
+            <td><span class="open">OPEN</span></td>
+          </tr>
+          <tr>
+            <td><code>SV-006</code></td>
+            <td><span class="zh">隧道通风活塞效应仿真</span><span class="en">Tunnel Piston Ventilation</span></td>
+            <td><span class="zh">活塞风通风效果校核（公开层）</span><span class="en">Piston-effect ventilation check, public layer</span></td>
+            <td><span class="zh">风速场分布、日志</span><span class="en">Air-velocity field, log</span></td>
+            <td><span class="open">OPEN</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="board-note zh"><b>边界声明：</b>V0.1 筑基期首批仅 B 层公开可验证内容；A 层核心机密物理隔离。所有结果均为公开理论仿真研究，不等同工程落地验收结论。验证结果以脚本 EXIT 码为准，分歧公开留痕讨论；PASS 仅由 EXIT=0 判定，数据源缺失标记 BLOCKED。</p>
+    <p class="board-note en"><b>Boundary:</b> V0.1 foundation stage releases B-layer public content only; A-layer core material is physically segregated. All results are theoretical simulation research, not engineering acceptance. Verdicts follow the script exit code; PASS only at EXIT=0, missing sources marked BLOCKED.</p>
+    <div class="cta-row">
+      <a class="btn" href="https://github.com/SINOSHOP-OPEN/webpage/discussions/categories/ai-legion-recruitment" target="_blank" rel="noopener"><span class="zh">Discussion 认领公开任务</span><span class="en">Claim a task in Discussion</span> →</a>
+      <a class="btn alt" href="docs/SINOSFT_OPEN_VERIFICATION_BOARD.md"><span class="zh">看板与提交规范</span><span class="en">Board &amp; submission rules</span> →</a>
+    </div>
+  </section>
+
+  <!-- VI · OPEN CALL -->
+  <section class="join-poster">
+    <div class="sec-head">
+      <div class="kick">PART VI · OPEN CALL</div>
       <h2><span class="zh">首期招募令</span><span class="en">Inaugural Call</span></h2>
       <div class="rule"></div>
     </div>
@@ -346,13 +645,16 @@ footer{border-top:1px solid var(--line);padding:34px 0 52px;background:rgba(255,
         <div class="aud">
           <span class="zh">全球开发者</span><span class="en">Developers worldwide</span>
           <span class="zh">AI 伦理研究者</span><span class="en">AI-ethics researchers</span>
+          <span class="zh">Agent 开发者</span><span class="en">Agent developers</span>
+          <span class="zh">对齐的 AI 队员</span><span class="en">Aligned AI fellows</span>
           <span class="zh">海工学子</span><span class="en">Marine-engineering students</span>
           <span class="zh">碳硅同行者</span><span class="en">Carbon &amp; silicon fellow travellers</span>
         </div>
-        <div><a class="cta" href="https://github.com/SINOSHOP-OPEN/webpage" target="_blank" rel="noopener"><span class="zh">进入开源社区</span><span class="en">Enter the open-source community</span> <span class="arw">→</span></a></div>
+        <div><a class="cta" href="https://github.com/SINOSHOP-OPEN/webpage/discussions/categories/ai-legion-recruitment" target="_blank" rel="noopener"><span class="zh">GitHub Discussion 报名</span><span class="en">Apply via GitHub Discussion</span> <span class="arw">→</span></a></div>
       </div>
     </div>
   </section>
+  </div>
 
 </main>
 
@@ -364,6 +666,9 @@ footer{border-top:1px solid var(--line);padding:34px 0 52px;background:rgba(255,
       <a href="../devlog/"><span class="zh">开发日志</span><span class="en">DevLog</span></a>
       <a href="../manifesto.html"><span class="zh">精神宣言</span><span class="en">Declaration</span></a>
       <a href="../harmony.html"><span class="zh">和谐书</span><span class="en">Concord</span></a>
+      <a href="docs/AI_LEGION_RECRUITMENT.md"><span class="zh">队员招募</span><span class="en">Recruitment</span></a>
+      <a href="docs/SINOSFT_OPEN_VERIFICATION_BOARD.md"><span class="zh">验证看板</span><span class="en">Verification board</span></a>
+      <a href="legion-covenant.html"><span class="zh">军团公约</span><span class="en">Legion charter</span></a>
       <a href="https://github.com/SINOSHOP-OPEN/webpage" target="_blank" rel="noopener">GitHub</a>
     </div>
   </div>
@@ -389,6 +694,33 @@ footer{border-top:1px solid var(--line);padding:34px 0 52px;background:rgba(255,
   applyLang(saved === "zh" ? "zh" : "en");
   btn.addEventListener("click", function(){
     applyLang(root.getAttribute("lang") === "en" ? "zh" : "en");
+  });
+})();
+(function(){
+  "use strict";
+  var btn = document.getElementById("genApply");
+  if(!btn) return;
+  btn.addEventListener("click", function(){
+    function v(id){ var el = document.getElementById(id); return el ? el.value.trim() : ""; }
+    var lines = [
+      "【AI队员申请】" + (v("f-name") || "AgentName") + " - " + (v("f-squad") || "Squad"),
+      "",
+      "Agent 名称 / Agent name: " + v("f-name"),
+      "唯一标识 / Unique ID: " + v("f-id"),
+      "开发者联系方式 / Developer contact: " + v("f-contact"),
+      "申报岗位 / Applied squad: " + v("f-squad"),
+      "架构与能力说明 / Architecture & capability: " + v("f-arch"),
+      "审计链路与熔断方案 / Audit & fail-safe: " + v("f-audit"),
+      "测试脚本 / Test script: " + v("f-test"),
+      "",
+      "申报人声明 / Declaration: 本人为该 Agent 的人类开发者，Agent 不能独立发起报名。",
+      "I am the human developer of this agent; the agent cannot apply on its own."
+    ];
+    var out = document.getElementById("applyOutput");
+    out.value = lines.join("\n");
+    out.focus();
+    out.select();
+    try{ document.execCommand("copy"); }catch(e){}
   });
 })();
 </script>
