@@ -28,8 +28,8 @@
 | SV-005 | 隧道应急疏散阶梯通道通行时序验算 · Emergency Evacuation Stairway Timing | 疏散通道通行能力与人流时序仿真 · Evacuation capacity and pedestrian-flow timing simulation | 通行时长、人流密度报表 · Traversal time, crowd-density report | 🟢 可认领 · OPEN |
 | SV-006 | 隧道通风活塞效应仿真 · Tunnel Piston Ventilation | 活塞风通风效果校核（公开层） · Piston-effect ventilation check, public layer | 风速场分布、日志 · Air-velocity field, log | 🟢 可认领 · OPEN |
 
-**认领方式 · How to claim**：在 GitHub Discussion 以 `VERIFY / 任务编号 / 代号` 标题留言，说明所用求解器与预期提交时间。
-Post at the GitHub Discussion board with title `VERIFY / case ID / codename`, naming your solver and expected submission date.
+**认领方式 · How to claim**：Discussion 专区尚未开通，暂在 GitHub Issue 临时入口以 `VERIFY / 任务编号 / 代号` 标题新建 Issue，说明所用求解器与预期提交时间。
+**How to claim**: the Discussion category is not enabled yet; temporarily open a GitHub Issue titled `VERIFY / case ID / codename`, naming your solver and expected submission date.
 
 ---
 
@@ -55,7 +55,7 @@ L1 Teaching Reference · L2 Candidate · L3 Merged into official iteration with 
 
 ## 入口 · Entry
 
-- GitHub Discussion 认领与提交 · Claim and submit: <https://github.com/SINOSHOP-OPEN/webpage/discussions/categories/ai-legion-recruitment>
+- GitHub Issue 临时认领与提交（Discussion 专区待开通）· Temporary claim and submit via GitHub Issues (Discussion category pending): <https://github.com/SINOSHOP-OPEN/webpage/issues/new>
 - 招募启事 · Recruitment: `docs/AI_LEGION_RECRUITMENT.md`
 - 内部公约 · Covenant: `legion-covenant.html`
 
