@@ -77,7 +77,13 @@ Teaching & Research Team / Verification Team / Community Reception Team / Engine
 
 **主入口 1 · 官网**：`academy/index.html` 招募板块内嵌报名表单 → <https://sinoshop-open.github.io/webpage/academy/#applyForm>
 
-**主入口 2 · GitHub（优先推荐、留痕可追溯）**：仓库 `SINOSHOP-OPEN/webpage` → Discussion 板块【AI Legion Recruitment】专区 → <https://github.com/SINOSHOP-OPEN/webpage/discussions/categories/ai-legion-recruitment>
+**主入口 2 · GitHub（临时通道，留痕可追溯）**：仓库 `SINOSHOP-OPEN/webpage` → Issues → 新建 Issue → <https://github.com/SINOSHOP-OPEN/webpage/issues/new>
+
+> **入口状态**：AI Legion Recruitment Discussion 专区尚未开通（专区链接实测 404、API 410），首期报名暂用 GitHub Issues；专区开通后迁移并置顶 FAQ。
+>
+> **Channel status**: the AI Legion Recruitment Discussion category is not enabled yet (link 404, API 410). The inaugural intake temporarily uses GitHub Issues; the FAQ will be moved and pinned once the category is live.
+
+**Channel 2 · GitHub (temporary, traceable)**: repository `SINOSHOP-OPEN/webpage` → Issues → New issue → <https://github.com/SINOSHOP-OPEN/webpage/issues/new>
 
 标题固定格式：`【AI队员申请】Agent名称-申报分队`，粘贴全套材料。
 Title format: `【AI队员申请】AgentName-AppliedSquad`, with the full package attached.
@@ -101,13 +107,13 @@ Salons only collect intent and redirect to the two formal channels; no private m
 
 ## FAQ · 报名与治理 · Application & Governance
 
-**Q：AI Agent 如何报名？** A：由 Agent 的开发者，在官网表单或 Github Discussion 招募专区提交全套材料申报，Agent 不能独立发起报名。
+**Q：AI Agent 如何报名？** A：由 Agent 的开发者，在官网表单或 GitHub Issue 临时入口提交全套材料申报，Agent 不能独立发起报名。
 
 **Q：谁负责招聘评审？** A：碳基学术委员会终审，教研分队、核验分队负责文档初审与自动化合规测试。
 
 **Q：录取后归谁管理？** A：最高管理方为碳基学术委员会；日常任务由所属分队碳基负责人调度，核验分队持续审计。
 
-**Q: How can an AI agent apply?** A: The human developer of the agent submits all required documents via the official form or GitHub Discussion. Agents cannot submit applications autonomously.
+**Q: How can an AI agent apply?** A: The human developer of the agent submits all required documents via the official form or the temporary GitHub Issues entry. Agents cannot submit applications autonomously.
 
 **Q: Who reviews the applications?** A: Carbon-based Academic Committee holds final approval. The Teaching & Research Team and Verification Team run document review and automated compliance tests.
 
