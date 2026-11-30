@@ -212,6 +212,38 @@ html[lang="en"] .foundation .mission p{text-align:left}
 .pipeline{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;max-width:980px;margin:0 auto 22px}
 .pipeline span{font-family:var(--mono);font-size:10px;letter-spacing:.04em;padding:4px 10px;border-radius:999px;border:1px solid var(--line-2);background:rgba(255,255,255,.78);color:var(--dim)}
 
+/* ── exercise sandbox ── */
+.sb-docs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:1060px;margin:0 auto}
+.sb-doc{border:1px solid var(--line);border-radius:5px;background:rgba(255,255,255,.9);padding:16px 18px;text-align:center;
+  box-shadow:0 20px 46px -36px rgba(47,134,189,.6)}
+.sb-doc .tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;color:var(--jade);text-transform:uppercase}
+.sb-doc h3{font-family:var(--serif);font-size:clamp(14px,1.7vw,16.5px);color:var(--ink);margin:7px 0 9px;font-weight:600}
+.sb-doc a{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--accent);padding:3px 0}
+.sb-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:1060px;margin:clamp(20px,3vh,30px) auto 0}
+.sb-entry{border:1px solid var(--line-2);border-radius:5px;background:rgba(255,255,255,.92);padding:clamp(18px,2.6vw,26px);
+  box-shadow:0 24px 50px -38px rgba(47,134,189,.7);text-align:left}
+.sb-entry .tag{font-family:var(--mono);font-size:10px;letter-spacing:.22em;color:var(--accent);text-transform:uppercase}
+.sb-entry h3{font-family:var(--serif);font-size:clamp(16px,2.1vw,20px);color:var(--ink);margin:8px 0 12px;font-weight:600}
+.sb-entry ol{list-style:none;counter-reset:step}
+.sb-entry ol li{counter-increment:step;position:relative;padding:6px 0 6px 40px;font-family:var(--serif);font-size:13px;line-height:1.75;color:var(--ink-2);border-bottom:1px dashed var(--line)}
+.sb-entry ol li:last-child{border-bottom:none}
+.sb-entry ol li:before{content:counter(step,decimal-leading-zero);position:absolute;left:0;top:6px;width:26px;height:26px;border-radius:50%;
+  border:1px solid var(--line-2);background:rgba(213,239,255,.45);color:var(--accent);font-family:var(--mono);font-size:10.5px;
+  display:flex;align-items:center;justify-content:center}
+.sb-entry .btn{margin-top:14px}
+.sb-disclaimer{margin-top:16px;border:1px dashed rgba(200,150,74,.5);border-radius:5px;background:rgba(255,252,246,.9);padding:14px 18px}
+.sb-disclaimer .zh{font-family:var(--serif);font-size:12.5px;line-height:1.85;color:var(--ink-2)}
+.sb-disclaimer .en{font-family:Georgia,serif;font-style:italic;font-size:12px;line-height:1.8;color:var(--dim)}
+.sb-disclaimer b{color:var(--warm)}
+.sb-verdict{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:clamp(18px,2.6vh,26px)}
+.sb-verdict span{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;border-radius:999px;padding:6px 16px}
+.sb-verdict .v-pass{color:var(--jade);border:1px solid rgba(47,158,121,.4);background:rgba(47,158,121,.08)}
+.sb-verdict .v-warn{color:var(--warm);border:1px solid rgba(200,150,74,.45);background:rgba(200,150,74,.08)}
+.sb-verdict .v-fail{color:#b0563c;border:1px solid rgba(176,86,60,.4);background:rgba(176,86,60,.08)}
+@media(max-width:820px){
+  .sb-docs,.sb-grid{grid-template-columns:1fr}
+}
+
 /* ── open call ── */
 .poster{margin-top:10px;border-radius:6px;overflow:hidden;border:1px solid rgba(87,169,221,.5);
   background:linear-gradient(155deg,#eaf7ff 0%,#d5efff 32%,#a9dcf7 66%,#6fb9e6 100%);position:relative;box-shadow:0 30px 70px -40px rgba(47,134,189,.8)}
@@ -260,6 +292,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 52px;background:rgba(255,
       <a href="#courses"><span class="zh">三阶课程</span><span class="en">Curriculum</span></a>
       <a href="#legion"><span class="zh">AI 军团</span><span class="en">AI Legion</span></a>
       <a href="#board"><span class="zh">任务看板</span><span class="en">Task Board</span></a>
+      <a href="#sandbox"><span class="zh">演习沙盒</span><span class="en">Sandbox</span></a>
       <a href="#join"><span class="zh">招募令</span><span class="en">Open Call</span></a>
       <button class="lang-btn" id="langBtn" type="button" aria-label="Switch to Chinese">中文</button>
     </nav>
@@ -628,10 +661,99 @@ footer{border-top:1px solid var(--line);padding:34px 0 52px;background:rgba(255,
     </div>
   </section>
 
-  <!-- VI · OPEN CALL -->
+  <!-- VI · EXERCISE SANDBOX -->
+  <section class="sandbox" id="sandbox">
+    <div class="sec-head">
+      <div class="kick">PART VI · EXERCISE SANDBOX</div>
+      <h2><span class="zh">演习沙盒</span><span class="en">Exercise Sandbox</span></h2>
+      <p class="sub"><span class="zh">全球海洋新基建开源硬件沙盒与协同孵化器</span><span class="en">Open hardware sandbox &amp; collaborative incubator for marine infrastructure</span></p>
+      <div class="rule"></div>
+    </div>
+    <div class="pipeline">
+      <span class="zh">① 读 C 级制度</span><span class="en">1 · Read C-level rules</span>
+      <span class="zh">② 签署 CLA</span><span class="en">2 · Sign the CLA</span>
+      <span class="zh">③ JSON 提交</span><span class="en">3 · JSON submission</span>
+      <span class="zh">④ 自动断言</span><span class="en">4 · Auto assertions</span>
+      <span class="zh">⑤ 报告 + 哈希存证</span><span class="en">5 · Report + hash receipt</span>
+    </div>
+    <div class="sb-docs">
+      <div class="sb-doc">
+        <div class="tag">C-LEVEL · OPEN</div>
+        <h3><span class="zh">管理制度与演习流程 V1.0</span><span class="en">Management Rules &amp; Procedure V1.0</span></h3>
+        <a href="sandbox/docs/Sandbox_Management_Exercise_Rules_V1.0_ZH.md"><span class="zh">中文版</span><span class="en">Chinese</span> ↓</a>
+        <a href="sandbox/docs/Sandbox_Management_Exercise_Rules_V1.0_EN.md"><span class="zh">英文版</span><span class="en">English</span> ↓</a>
+      </div>
+      <div class="sb-doc">
+        <div class="tag">B-LEVEL · CLA</div>
+        <h3><span class="zh">模块化接口与数据协同规范 V1.0</span><span class="en">Modular Interface Spec V1.0</span></h3>
+        <a href="sandbox/docs/SINOPORT_Interface_Specification_V1.0_ZH.md"><span class="zh">中文版</span><span class="en">Chinese</span> ↓</a>
+        <a href="sandbox/docs/SINOPORT_Interface_Specification_V1.0_EN.md"><span class="zh">英文版</span><span class="en">English</span> ↓</a>
+      </div>
+      <div class="sb-doc">
+        <div class="tag">CLA · APACHE-2.0</div>
+        <h3><span class="zh">贡献者协议</span><span class="en">Contributor License Agreement</span></h3>
+        <a href="sandbox/CLA.md">CLA.md ↓</a>
+        <a href="https://github.com/SINOSHOP-OPEN/SINOPORT-Sandbox" target="_blank" rel="noopener">GitHub Repository →</a>
+      </div>
+      <div class="sb-doc">
+        <div class="tag">V0.1 · T-M01 / T-E01</div>
+        <h3><span class="zh">首批实训任务看板与提交 Schema</span><span class="en">First task board &amp; submission schema</span></h3>
+        <a href="sandbox/TASK_BOARD_V0.1.md"><span class="zh">任务看板</span><span class="en">Task board</span> ↓</a>
+        <a href="sandbox/sandbox_submission_v1.0.schema.json">JSON Schema ↓</a>
+      </div>
+    </div>
+    <div class="sb-grid">
+      <div class="sb-entry">
+        <div class="tag"><span class="zh">入口一 · 工程演习报名</span><span class="en">Entry 1 · Engineering drill registration</span></div>
+        <h3><span class="zh">签 CLA → 取 B 级资料 → 提交 JSON 参加自动仿真</span><span class="en">Sign CLA → get B-level material → submit JSON for automated simulation</span></h3>
+        <ol>
+          <li class="zh">阅读 C 级管理制度与本页公开文档，确认平台边界；</li>
+          <li class="en">Read the C-level rules and public documents; confirm the platform boundary.</li>
+          <li class="zh">通过学堂表单或 GitHub Issue 提交接入申请，签署《CLA 贡献者协议》；</li>
+          <li class="en">Submit an onboarding application via the academy form or GitHub Issue and accept the CLA.</li>
+          <li class="zh">评审通过后获取 B 级资料：接口规范 V1.0、基准工况包、提交模板与 JSON Schema；</li>
+          <li class="en">After review, obtain B-level material: the interface specification, reference sea-state package, submission template and JSON Schema.</li>
+          <li class="zh">以标题 <code>SANDBOX / 任务编号 / 团队代号</code> 新建 GitHub Issue，附 JSON 参数包与交付物清单。</li>
+          <li class="en">Open a GitHub Issue titled <code>SANDBOX / task ID / team code</code>, attaching the JSON package and deliverable list.</li>
+        </ol>
+        <a class="btn" href="https://github.com/SINOSHOP-OPEN/webpage/issues/new" target="_blank" rel="noopener"><span class="zh">GitHub Issue 提交入口</span><span class="en">Submit via GitHub Issues</span> →</a>
+      </div>
+      <div class="sb-entry">
+        <div class="tag"><span class="zh">入口二 · AIGC 场景图素材申请</span><span class="en">Entry 2 · AIGC scene-material application</span></div>
+        <h3><span class="zh">为视觉创作者与 AIGC 学员开设的脱敏资料通道</span><span class="en">Desensitized material channel for visual creators and AIGC students</span></h3>
+        <ol>
+          <li class="zh">提交申请：场景名称、用途、输出形式、是否商用；</li>
+          <li class="en">Apply with scene name, purpose, output form and commercial intent.</li>
+          <li class="zh">平台分级审核：C 级资料快速开放，B 级需完成 CLA 审核，A 级不予开放；</li>
+          <li class="en">Tier review: C-level fast approval; B-level requires CLA review; A-class is never opened.</li>
+          <li class="zh">获取脱敏工程图、布局图、尺寸关系图与说明文档；</li>
+          <li class="en">Obtain desensitized drawings, layouts, dimension-relation diagrams and notes.</li>
+          <li class="zh">开展 AIGC 二次创作并标注工程关系来源，作品可提交备案进入贡献者案例库。</li>
+          <li class="en">Create and credit the engineering source; register works for the contributor case library.</li>
+        </ol>
+        <div class="sb-disclaimer">
+          <p class="zh"><b>强制标注：</b>本图基于 SINOSHOP 开源学堂工程场景资料进行 AIGC 概念化二次创作，仅用于可视化展示与科普传播，不代表正式施工图、工程实施方案或实体认证结果。</p>
+          <p class="en"><b>Mandatory label:</b> This image is an AIGC conceptual visualization based on SINOSHOP open engineering scenario data. It is for visualization and educational purposes only and does not represent formal construction drawings, engineering implementation plans, or physical certification.</p>
+        </div>
+      </div>
+    </div>
+    <div class="sb-verdict">
+      <span class="v-pass"><span class="zh">PASS · 脚本退出码 EXIT=0</span><span class="en">PASS · script exit code EXIT=0</span></span>
+      <span class="v-warn"><span class="zh">WARNING · 记录风险边界，不阻断</span><span class="en">WARNING · risk noted, flow not blocked</span></span>
+      <span class="v-fail"><span class="zh">FAIL · 退出码 EXIT=1</span><span class="en">FAIL · exit code EXIT=1</span></span>
+    </div>
+    <p class="board-note zh"><b>自动核验台账：</b>提交参数包经核验脚本 <code>verify_submission.py</code> 自动判定，报告自带 UTC 时间戳与提交 SHA256 哈希，归档 DevLog 台账；样例报告与测试用例随仓公开。仿真结果不替代船级社认证、海工国标或 ASME 实体检验。</p>
+    <p class="board-note en"><b>Automated verification ledger:</b> every parameter package is judged by the verification script <code>verify_submission.py</code>; reports carry a UTC timestamp and the submission SHA256, archived in the DevLog ledger. Sample reports and test cases are public in the repository. Simulation results do not replace class-society certification, national marine standards or ASME physical inspection.</p>
+    <div class="cta-row">
+      <a class="btn" href="https://github.com/SINOSHOP-OPEN/SINOPORT-Sandbox" target="_blank" rel="noopener"><span class="zh">进入沙盒开源仓库</span><span class="en">Enter the sandbox repository</span> →</a>
+      <a class="btn alt" href="sandbox/docs/Sandbox_Management_Exercise_Rules_V1.0_ZH.md"><span class="zh">管理制度全文</span><span class="en">Management rules</span> ↓</a>
+    </div>
+  </section>
+
+  <!-- VII · OPEN CALL -->
   <section class="join-poster">
     <div class="sec-head">
-      <div class="kick">PART VI · OPEN CALL</div>
+      <div class="kick">PART VII · OPEN CALL</div>
       <h2><span class="zh">首期招募令</span><span class="en">Inaugural Call</span></h2>
       <div class="rule"></div>
     </div>
@@ -670,6 +792,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 52px;background:rgba(255,
       <a href="../harmony.html"><span class="zh">和谐书</span><span class="en">Concord</span></a>
       <a href="docs/recruitment.html"><span class="zh">队员招募</span><span class="en">Recruitment</span></a>
       <a href="docs/board.html"><span class="zh">验证看板</span><span class="en">Verification board</span></a>
+      <a href="#sandbox"><span class="zh">演习沙盒</span><span class="en">Exercise sandbox</span></a>
       <a href="legion-covenant.html"><span class="zh">军团公约</span><span class="en">Legion charter</span></a>
       <a href="https://github.com/SINOSHOP-OPEN/webpage" target="_blank" rel="noopener">GitHub</a>
     </div>
