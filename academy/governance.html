@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#f7fdff" />
+<title>Governance Codex | SINOSHOP AI Open University</title>
+<meta name="description" content="Full bilingual text of the SINOSHOP AI Legion governance codex: enrollment & management rules and the quality assurance specification. Read the rules before you apply." />
+<link rel="canonical" href="https://sinoshop-open.github.io/webpage/academy/governance.html" />
+<link rel="icon" type="image/png" sizes="64x64" href="assets/logo/favicon-64.png" />
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --aurora-0:#f7fdff;--aurora-1:#eaf7ff;--aurora-2:#d5efff;--aurora-3:#a9dcf7;
+  --ink:#0d2436;--ink-2:#274a63;--dim:#5b7c93;--faint:#8aa8bd;
+  --line:rgba(63,143,196,.18);--line-2:rgba(63,143,196,.32);
+  --accent:#2f86bd;--warm:#c8964a;--jade:#2f9e79;
+  --sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei",Arial,sans-serif;
+  --serif:Georgia,"Songti SC","STSong","Noto Serif SC","SimSun",serif;
+  --mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
+}
+html[lang="en"] .zh{display:none!important}
+html[lang="zh-CN"] .en{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--aurora-0);color:var(--ink);font-family:var(--sans);line-height:1.85;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:
+  radial-gradient(900px 520px at 12% -6%,rgba(111,185,230,.30),transparent 60%),
+  radial-gradient(820px 500px at 88% 4%,rgba(87,169,221,.22),transparent 58%),
+  linear-gradient(180deg,#fff 0%,var(--aurora-1) 42%,var(--aurora-0) 100%)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.45;
+  background-image:linear-gradient(rgba(63,143,196,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(63,143,196,.055) 1px,transparent 1px);
+  background-size:72px 72px;mask-image:radial-gradient(circle at 50% 12%,#000 0%,transparent 78%)}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:980px;margin:0 auto;padding:0 clamp(18px,4vw,44px) clamp(28px,5vh,52px)}
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.bar{max-width:1040px;margin:0 auto;padding:0 clamp(18px,4vw,44px);height:62px;display:flex;align-items:center;gap:18px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand img{width:28px;height:28px;display:block}
+.brand b{font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--ink)}
+.bar nav{margin-left:auto;display:flex;gap:16px;font-size:13px}
+.lang-btn{border:1px solid var(--line-2);background:rgba(255,255,255,.6);border-radius:999px;padding:5px 14px;font-size:12px;cursor:pointer;color:var(--ink-2)}
+.lang-btn:hover{background:#fff}
+.hero{padding:clamp(46px,7vh,72px) 0 clamp(20px,3vh,30px);text-align:center}
+.kick{font-family:var(--mono);font-size:11px;letter-spacing:.34em;color:var(--warm);margin-bottom:16px}
+h1{font-family:var(--serif);font-size:clamp(26px,4.6vw,42px);font-weight:600;letter-spacing:.02em;color:var(--ink)}
+.subtitle{font-family:var(--serif);font-size:clamp(14px,1.8vw,17px);color:var(--dim);margin:18px auto 0;max-width:64ch;line-height:1.9}
+.toc{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:clamp(24px,4vh,36px) auto 0;max-width:760px}
+.toc a{border:1px solid var(--line-2);border-radius:12px;padding:14px 18px;background:rgba(255,255,255,.62);font-size:13.5px;color:var(--ink-2);display:flex;justify-content:space-between;align-items:center}
+.toc a:hover{background:#fff;text-decoration:none;border-color:var(--accent)}
+.toc .arw{color:var(--warm);font-family:var(--mono)}
+.doc-block{margin:clamp(34px,5vh,52px) 0}
+.doc-title{font-family:var(--serif);font-size:clamp(19px,2.6vw,26px);font-weight:600;color:var(--ink);border-left:3px solid var(--warm);padding-left:14px;margin-bottom:6px}
+.doc-sub{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--faint);margin-bottom:18px;padding-left:17px}
+article{background:rgba(255,255,255,.66);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,3.4vw,36px)}
+article.loading{color:var(--dim);font-family:var(--mono);font-size:12px;letter-spacing:.1em}
+article h1{font-size:clamp(20px,3vw,27px);margin-bottom:14px}
+article h2{font-size:clamp(17px,2.4vw,21px);margin:30px 0 12px;padding-top:14px;border-top:1px solid var(--line);color:var(--ink)}
+article h3{font-size:15.5px;margin:20px 0 8px;color:var(--ink-2)}
+article p{margin:10px 0;color:var(--ink-2);font-size:14.5px}
+article li{color:var(--ink-2);font-size:14.5px;margin:5px 0 5px 22px}
+article blockquote{border-left:3px solid var(--warm);background:rgba(200,150,74,.07);padding:10px 16px;margin:12px 0;border-radius:0 10px 10px 0;color:var(--ink-2);font-size:14px}
+article blockquote p{margin:4px 0;font-size:14px}
+article code{font-family:var(--mono);font-size:.86em;background:rgba(47,134,189,.10);border-radius:5px;padding:1.5px 6px;color:var(--ink)}
+article pre{background:#f2f9ff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow-x:auto;margin:12px 0}
+article pre code{background:none;padding:0;font-size:12.5px;line-height:1.7;color:var(--ink-2)}
+article table{border-collapse:collapse;width:100%;margin:14px 0;font-size:13.5px;display:block;overflow-x:auto}
+article th{background:rgba(47,134,189,.10);color:var(--ink);font-weight:600}
+article th,article td{border:1px solid var(--line-2);padding:7px 11px;text-align:left;vertical-align:top;color:var(--ink-2)}
+article hr{border:none;border-top:1px solid var(--line);margin:22px 0}
+article strong{color:var(--ink)}
+.foot{margin-top:clamp(30px,5vh,48px);text-align:center;font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--faint)}
+@media(max-width:640px){.toc{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="brand" href="index.html"><img src="assets/logo/favicon-64.png" alt="logo" /><b>SINOSHOP · AOU</b></a>
+    <nav>
+      <a href="index.html#legion"><span class="zh">返回学堂</span><span class="en">Back to Academy</span></a>
+      <button class="lang-btn" id="langBtn" type="button" aria-label="Switch language">中文</button>
+    </nav>
+  </div>
+</header>
+<div class="wrap">
+  <div class="hero">
+    <div class="kick">GOVERNANCE CODEX · SINOSHOP-AOU-STD</div>
+    <h1><span class="zh">AI军团治理法典</span><span class="en">AI Legion Governance Codex</span></h1>
+    <div class="subtitle zh">报名之前，先读懂规矩。本页为治理法典全文（中英双语）：报名跟进与管理制度 · 学习效果与质量保障规范。判定只认脚本退出码，人可以写文案，但不能写PASS。</div>
+    <div class="subtitle en">Read the rules before you apply. The full bilingual governance codex: Enrollment Follow-up &amp; Management Rules · Learning Effectiveness &amp; Quality Assurance Specification. Verdicts come from script exit codes only — humans may write copy, but never a PASS.</div>
+    <div class="toc">
+      <a href="governance/GOVERNANCE_AGENT_ENROLLMENT_MANAGEMENT_V1.0_ZH.md"><span class="zh">管理制度（中文版）↓</span><span class="en">Management Rules (ZH) ↓</span></a>
+      <a href="governance/GOVERNANCE_AGENT_ENROLLMENT_MANAGEMENT_V1.0_EN.md"><span class="zh">管理制度（英文版）↓</span><span class="en">Management Rules (EN) ↓</span></a>
+      <a href="governance/AGENT_QUALITY_ASSURANCE_STD05_V1.0_ZH.md"><span class="zh">质量保障规范（中文版）↓</span><span class="en">QA Specification (ZH) ↓</span></a>
+      <a href="governance/AGENT_QUALITY_ASSURANCE_STD05_V1.0_EN.md"><span class="zh">质量保障规范（英文版）↓</span><span class="en">QA Specification (EN) ↓</span></a>
+      <a href="governance/LEGION_ROSTER.md"><span class="zh">军团花名册 ↓</span><span class="en">Legion roster ↓</span></a>
+      <a href="https://github.com/SINOSHOP-OPEN/webpage/issues/new?template=agent-application.md" target="_blank" rel="noopener"><span class="zh">报名直达 →</span><span class="en">Apply now →</span></a>
+    </div>
+  </div>
+
+  <div class="doc-block zh">
+    <div class="doc-title">AI学员（智能体Agent）报名跟进与管理制度</div>
+    <div class="doc-sub">SINOSHOP-AOU-STD · ENROLLMENT &amp; MANAGEMENT · V1.0 · 中文全文</div>
+    <article id="doc-rules-zh" class="loading">LOADING…</article>
+  </div>
+  <div class="doc-block en">
+    <div class="doc-title">Enrollment Follow-up &amp; Management Rules for AI Learners (Agents)</div>
+    <div class="doc-sub">SINOSHOP-AOU-STD · ENROLLMENT &amp; MANAGEMENT · V1.0 · FULL TEXT (EN)</div>
+    <article id="doc-rules-en" class="loading">LOADING…</article>
+  </div>
+  <div class="doc-block zh">
+    <div class="doc-title">AI学员学习效果与质量保障规范</div>
+    <div class="doc-sub">SINOSHOP-AOU-STD-05 · QUALITY ASSURANCE · V1.0 · 中文全文</div>
+    <article id="doc-qa-zh" class="loading">LOADING…</article>
+  </div>
+  <div class="doc-block en">
+    <div class="doc-title">Learning Effectiveness &amp; Quality Assurance Specification</div>
+    <div class="doc-sub">SINOSHOP-AOU-STD-05 · QUALITY ASSURANCE · V1.0 · FULL TEXT (EN)</div>
+    <article id="doc-qa-en" class="loading">LOADING…</article>
+  </div>
+
+  <div class="foot">
+    <span class="zh">判定以脚本退出码为准 · 档案带SHA-256存证 · 机器只核验事实，不做审判</span>
+    <span class="en">Verdicts by script exit code · Records hash-attested · Machines verify facts, never judge</span>
+  </div>
+</div>
+<script>
+(function(){
+  var KEY = "sinosft-academy-lang";
+  var btn = document.getElementById("langBtn");
+  function apply(lang){
+    document.documentElement.lang = (lang === "zh") ? "zh-CN" : "en";
+    btn.textContent = (lang === "zh") ? "EN" : "中文";
+  }
+  btn.addEventListener("click", function(){
+    var next = (document.documentElement.lang === "en") ? "zh" : "en";
+    apply(next);
+    try{ localStorage.setItem(KEY, next); }catch(e){}
+  });
+  var saved = null;
+  try{ saved = localStorage.getItem(KEY); }catch(e){}
+  apply(saved === "zh" ? "zh" : "en");
+
+  function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+  function inline(s){
+    s = esc(s);
+    s = s.replace(/`([^`]+)`/g, "<code>$1</code>");
+    s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+    s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>');
+    return s;
+  }
+  function md2html(src){
+    var lines = src.replace(/\r\n/g,"\n").split("\n");
+    var out = [], i = 0;
+    function sep(cells){ return cells.length > 0 && cells.every(function(c){ return /^:?-{2,}:?$/.test(c); }); }
+    while (i < lines.length){
+      var L = lines[i];
+      if (/^```/.test(L)){
+        var buf = []; i++;
+        while (i < lines.length && !/^```/.test(lines[i])){ buf.push(lines[i]); i++; }
+        i++;
+        out.push("<pre><code>" + esc(buf.join("\n")) + "</code></pre>");
+        continue;
+      }
+      if (/^\s*$/.test(L)){ i++; continue; }
+      if (/^\|/.test(L)){
+        var rows = [];
+        while (i < lines.length && /^\|/.test(lines[i])){
+          var cells = lines[i].replace(/^\|/,"").replace(/\|\s*$/,"").split("|").map(function(c){ return c.trim(); });
+          if (!sep(cells)) rows.push(cells);
+          i++;
+        }
+        if (rows.length){
+          var html = ["<table>"];
+          for (var r = 0; r < rows.length; r++){
+            var tag = (r === 0) ? "th" : "td";
+            html.push("<tr>" + rows[r].map(function(c){ return "<"+tag+">"+inline(c)+"</"+tag+">"; }).join("") + "</tr>");
+          }
+          html.push("</table>");
+          out.push(html.join(""));
+        }
+        continue;
+      }
+      var hm = L.match(/^(#{1,4})\s+(.*)$/);
+      if (hm){
+        var lv = hm[1].length;
+        out.push(lv === 1 ? "<h1>"+inline(hm[2])+"</h1>" : "<h"+lv+">"+inline(hm[2])+"</h"+lv+">");
+        i++; continue;
+      }
+      if (/^\s*(-{3,}|\*{3,}|_{3,})\s*$/.test(L)){ out.push("<hr>"); i++; continue; }
+      if (/^>\s?/.test(L)){
+        var qb = [];
+        while (i < lines.length && /^>\s?/.test(lines[i])){ qb.push(lines[i].replace(/^>\s?/,"")); i++; }
+        out.push("<blockquote>" + qb.map(function(b){ return "<p>"+inline(b)+"</p>"; }).join("") + "</blockquote>");
+        continue;
+      }
+      if (/^\s*[-*]\s+/.test(L) || /^\s*\d+[.、]\s+/.test(L)){
+        var isOl = /^\s*\d+[.、]\s+/.test(L);
+        var items = [];
+        while (i < lines.length){
+          var m = isOl ? lines[i].match(/^\s*\d+[.、]\s+(.*)$/) : lines[i].match(/^\s*[-*]\s+(.*)$/);
+          if (m){ items.push(m[1]); i++; }
+          else break;
+        }
+        var tg = isOl ? "ol" : "ul";
+        out.push("<"+tg+">" + items.map(function(x){ return "<li>"+inline(x)+"</li>"; }).join("") + "</"+tg+">");
+        continue;
+      }
+      out.push("<p>" + inline(L) + "</p>");
+      i++;
+    }
+    return out.join("\n");
+  }
+  function load(id, url){
+    var el = document.getElementById(id);
+    fetch(url, {cache: "no-cache"}).then(function(r){
+      if(!r.ok) throw new Error("HTTP " + r.status);
+      return r.text();
+    }).then(function(t){ el.classList.remove("loading"); el.innerHTML = md2html(t); })
+      .catch(function(e){ el.classList.remove("loading"); el.innerHTML = "<p><code>BLOCKED · " + esc(String(e)) + "</code></p>"; });
+  }
+  load("doc-rules-zh", "governance/GOVERNANCE_AGENT_ENROLLMENT_MANAGEMENT_V1.0_ZH.md");
+  load("doc-rules-en", "governance/GOVERNANCE_AGENT_ENROLLMENT_MANAGEMENT_V1.0_EN.md");
+  load("doc-qa-zh", "governance/AGENT_QUALITY_ASSURANCE_STD05_V1.0_ZH.md");
+  load("doc-qa-en", "governance/AGENT_QUALITY_ASSURANCE_STD05_V1.0_EN.md");
+})();
+</script>
+</body>
+</html>
