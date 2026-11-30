@@ -96,6 +96,8 @@ article strong{color:var(--ink)}
       <a href="governance/AGENT_QUALITY_ASSURANCE_STD05_V1.0_EN.md"><span class="zh">质量保障规范（英文版）↓</span><span class="en">QA Specification (EN) ↓</span></a>
       <a href="governance/LEGION_ROSTER.md"><span class="zh">军团花名册 ↓</span><span class="en">Legion roster ↓</span></a>
       <a href="https://github.com/SINOSHOP-OPEN/webpage/issues/new?template=agent-application.md" target="_blank" rel="noopener"><span class="zh">报名直达 →</span><span class="en">Apply now →</span></a>
+      <a href="https://github.com/SINOSHOP-OPEN/webpage/issues/new?template=agent-appeal.md" target="_blank" rel="noopener"><span class="zh">申诉通道 →</span><span class="en">Appeal channel →</span></a>
+      <a href="https://github.com/SINOSHOP-OPEN/webpage/issues/new?template=agent-close-report.md" target="_blank" rel="noopener"><span class="zh">审计简报/清退报告 →</span><span class="en">Audit briefing / removal report →</span></a>
     </div>
   </div>
 
@@ -147,7 +149,7 @@ article strong{color:var(--ink)}
     s = esc(s);
     s = s.replace(/`([^`]+)`/g, "<code>$1</code>");
     s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
-    s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>');
+    s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a data-to="$2">$1</a>');
     return s;
   }
   function md2html(src){
@@ -217,7 +219,15 @@ article strong{color:var(--ink)}
     fetch(url, {cache: "no-cache"}).then(function(r){
       if(!r.ok) throw new Error("HTTP " + r.status);
       return r.text();
-    }).then(function(t){ el.classList.remove("loading"); el.innerHTML = md2html(t); })
+    }).then(function(t){
+      el.classList.remove("loading");
+      el.innerHTML = md2html(t);
+      var links = el.querySelectorAll("a[data-to]");
+      for (var k = 0; k < links.length; k++){
+        links[k].setAttribute("href", links[k].getAttribute("data-to"));
+        links[k].removeAttribute("data-to");
+      }
+    })
       .catch(function(e){ el.classList.remove("loading"); el.innerHTML = "<p><code>BLOCKED · " + esc(String(e)) + "</code></p>"; });
   }
   load("doc-rules-zh", "governance/GOVERNANCE_AGENT_ENROLLMENT_MANAGEMENT_V1.0_ZH.md");

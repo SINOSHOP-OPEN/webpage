@@ -23,3 +23,5 @@
 | 2026-11-30T11:53:59Z | GOVERNANCE-LAUNCH | .github/ISSUE_TEMPLATE/agent-close-report.md | `3c6023653a6f291a987170ca2b4703f29a9cd4096af282343fcb1c2ea769c37d` | 治理法典上线批次 |
 | 2026-11-30T11:53:59Z | GOVERNANCE-LAUNCH | .github/ISSUE_TEMPLATE/config.yml | `7afc7e902b31547a41740968ed5b3cfdb6e6fd807c484fd9c05333cdab4b4dc7` | 治理法典上线批次 |
 | 2026-11-30T11:53:59Z | GOVERNANCE-LAUNCH | academy/index.html | `413d6eda47fb3ba28ac63f570d52287a5ffb6bc4adf1b2e2180731ae97cfa00e` | 治理法典上线批次 |
+| 2026-11-30T12:06:00Z | GOVERNANCE-REV1 | academy/governance.html | `deaef4586a4a75a489b3f1996fee33c4c2502d9643f32d5581149e344a9021a7` | 修正JS字面量链接+补QA入口 |
+| 2026-11-30T12:06:00Z | GOVERNANCE-REV1 | academy/index.html | `d00cb7268914c82b330f0391edae7bc8e27be11be93bd19d8ba5cf5fa375f5c4` | 修正JS字面量链接+补QA入口 |
