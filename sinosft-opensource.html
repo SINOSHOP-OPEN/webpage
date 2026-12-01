@@ -290,6 +290,7 @@ footer.sft-standalone-foot{display:block;margin-top:56px;padding:22px clamp(18px
     <p class="banner-claim"><strong>算得通 · 验得过 · 造得出</strong> —— 且敢把「做不到的」白纸黑字写在边界里。</p>
     <span class="banner-version">SinoSFT V2.1 · 2026-11-23 · 开源合作站 · 新增数据资产与判定体系</span>
   </div>
+<a class="lang-toggle" href="sinosft-opensource.en.html" style="position:fixed;top:12px;right:16px;z-index:99999;padding:6px 12px;border:1px solid #5ad7c8;border-radius:6px;background:rgba(6,18,28,.92);color:#eafcff;font:600 13px/1.2 system-ui,sans-serif;text-decoration:none;">[ English ]</a>
 </header>
 
 <main id="main" class="wrap">
@@ -560,7 +561,7 @@ python sim/energy_sim.py <span class="cm"># 工程能源</span></div>
   <div class="relay">
     <h3>▲ 验证 · 自己跑一遍</h3>
     <ul>
-      <li>512 项物理断言一键复现：<code>physics-assertions-512/run_all.py</code> —— 对本仓库公布的每个数字独立复算，全部通过退出码为 0。</li>
+      <li>512 项物理断言一键复现：<code>verify_submission.py</code> —— 对本仓库公布的每个数字独立复算，全部通过退出码为 0。</li>
       <li>宏观拓扑自洽验证：<code>verify/verify_sft_public_macro.py</code> —— 19 项断言，现场实跑判定。</li>
       <li>「人可以写文案，不能写 PASS」—— 所以 PASS 由脚本写。</li>
     </ul>

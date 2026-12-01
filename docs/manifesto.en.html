@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maritime Civilization Engineering Manifesto · SINOSHOP</title>
+<style>
+  :root{
+    --deep:#040b18; --mid:#071627; --panel:#0a1f33; --line:#13324c;
+    --emerald:#2ee6a8; --gold:#e8c27a; --ice:#dbeef8; --mute:#7ea4bf;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:radial-gradient(ellipse at 50% -12%, #0b2743 0%, var(--mid) 46%, var(--deep) 100%);
+    color:var(--ice);
+    font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;
+    line-height:1.95; overflow-x:hidden;
+  }
+  /* ─── 星空 ─── */
+  .stars,.stars2{position:fixed;inset:0;pointer-events:none;z-index:0}
+  .stars{background-image:
+    radial-gradient(1.6px 1.6px at 8% 18%, #fff8 50%, transparent 51%),
+    radial-gradient(1px 1px at 26% 6%, #fff6 50%, transparent 51%),
+    radial-gradient(1.3px 1.3px at 44% 24%, #fff7 50%, transparent 51%),
+    radial-gradient(1px 1px at 63% 12%, #fff5 50%, transparent 51%),
+    radial-gradient(1.8px 1.8px at 79% 28%, #fff8 50%, transparent 51%),
+    radial-gradient(1px 1px at 92% 8%, #fff6 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 15% 40%, #fff5 50%, transparent 51%),
+    radial-gradient(1px 1px at 55% 38%, #fff4 50%, transparent 51%);
+    animation:twinkle 7s ease-in-out infinite alternate}
+  .stars2{background-image:
+    radial-gradient(1px 1px at 33% 30%, #fff4 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 71% 20%, #fff5 50%, transparent 51%),
+    radial-gradient(1px 1px at 87% 36%, #fff3 50%, transparent 51%);
+    animation:twinkle 11s ease-in-out infinite alternate-reverse}
+  @keyframes twinkle{from{opacity:.45}to{opacity:.95}}
+  /* ─── 三层海浪 ─── */
+  .sea{position:fixed;left:0;right:0;bottom:0;pointer-events:none;z-index:0}
+  .sea svg{display:block;width:100%;height:150px}
+  .layer{transform-origin:center}
+  .l1{animation:sway 13s ease-in-out infinite alternate}
+  .l2{animation:sway 9s ease-in-out infinite alternate-reverse}
+  .l3{animation:sway 17s ease-in-out infinite alternate}
+  @keyframes sway{from{transform:translateX(-18px)}to{transform:translateX(18px)}}
+  main{position:relative;z-index:1;max-width:1060px;margin:0 auto;padding:0 26px 200px}
+  /* ─── 首屏 ─── */
+  header{text-align:center;padding:96px 0 60px}
+  .kicker{font-size:.8rem;letter-spacing:.55em;color:#5f9e86;margin-bottom:22px}
+  h1{font-size:clamp(2rem,5.4vw,3.3rem);font-weight:800;letter-spacing:.14em;
+     background:linear-gradient(100deg,#a9e7d3,var(--emerald) 42%,var(--gold) 96%);
+     -webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{margin-top:20px;font-size:clamp(.98rem,2.5vw,1.28rem);letter-spacing:.3em;color:var(--ice)}
+  .sub b{color:var(--gold);font-weight:700}
+  .rule{width:120px;height:1px;margin:34px auto 0;
+    background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+  /* ─── 章节 ─── */
+  section{margin:70px 0}
+  .head{display:flex;align-items:baseline;gap:18px;margin-bottom:20px}
+  .no{font-family:Georgia,serif;font-size:2.4rem;color:rgba(232,194,122,.3);font-weight:700;line-height:1}
+  h2{font-size:1.42rem;letter-spacing:.24em;color:#eff8ff;font-weight:700}
+  h2 span{color:var(--emerald)}
+  .card{background:linear-gradient(165deg,rgba(10,31,51,.86),rgba(6,20,33,.9));
+    border:1px solid var(--line);border-radius:16px;padding:32px 36px;
+    box-shadow:0 24px 60px -34px #000}
+  .card p{color:#c3dcec;margin-bottom:12px}
+  .card p:last-child{margin-bottom:0}
+  .em{color:var(--emerald);font-weight:700}
+  .gd{color:var(--gold);font-weight:700}
+  /* 30米常数 · 数字凯旋 */
+  .const{text-align:center;padding:44px 20px 30px;border-radius:20px;
+    background:radial-gradient(ellipse at 50% 30%, rgba(46,230,168,.09), transparent 68%);
+    border:1px solid rgba(46,230,168,.18)}
+  .const .n{font-size:clamp(3.6rem,10vw,6.4rem);font-weight:900;color:var(--emerald);
+    line-height:1;text-shadow:0 0 46px rgba(46,230,168,.4);letter-spacing:.04em}
+  .const .n small{font-size:.26em;color:#bfeee0;font-weight:700;letter-spacing:.3em;margin-left:.3em}
+  .const .t{margin-top:14px;color:var(--mute);letter-spacing:.3em;font-size:.92rem}
+  /* 六阶循环 */
+  .cycle{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:900px){.cycle{grid-template-columns:1fr 1fr}}
+  @media(max-width:600px){.cycle{grid-template-columns:1fr}}
+  .step{position:relative;background:linear-gradient(168deg,#0b2237,#071829);
+    border:1px solid var(--line);border-radius:14px;padding:24px 22px;
+    transition:transform .35s ease, border-color .35s ease}
+  .step:hover{transform:translateY(-6px);border-color:rgba(46,230,168,.45)}
+  .step h3{color:var(--emerald);font-size:1.06rem;letter-spacing:.16em;margin-bottom:9px}
+  .step h3 i{font-style:normal;color:#5b829c;font-family:Georgia,serif;margin-right:8px}
+  .step p{font-size:.9rem;color:#b4cfe0}
+  /* 三条宏观主张 */
+  .three{display:flex;flex-wrap:wrap;gap:14px}
+  .pill{flex:1 1 200px;border:1px solid rgba(232,194,122,.28);border-radius:12px;
+    padding:18px 16px;background:rgba(232,194,122,.05)}
+  .pill b{display:block;color:var(--gold);letter-spacing:.16em;margin-bottom:6px;font-size:1rem}
+  .pill span{color:#a9c6d9;font-size:.86rem}
+  /* 五大准则 */
+  .creed{list-style:none}
+  .creed li{padding:12px 0 12px 54px;position:relative;color:#c3dcec;
+    border-bottom:1px dashed rgba(19,50,76,.9)}
+  .creed li:last-child{border-bottom:none}
+  .creed li::before{content:"◆";position:absolute;left:12px;top:12px;color:var(--emerald);font-size:.8rem}
+  /* 尾诗 */
+  .poem{text-align:center;padding:60px 16px}
+  .poem p{font-size:clamp(1.05rem,2.9vw,1.45rem);letter-spacing:.34em;color:#eaf6ff;margin:10px 0}
+  .poem p b{color:var(--gold)}
+  footer{border-top:1px solid var(--line);margin-top:40px;padding:34px 0 20px;text-align:center;
+    color:var(--mute);font-size:.86rem;letter-spacing:.18em;line-height:2}
+  footer a{color:var(--emerald);text-decoration:none}
+  .fade{animation:fade .9s ease both}
+  @keyframes fade{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+  .d1{animation-delay:.12s}.d2{animation-delay:.24s}.d3{animation-delay:.36s}
+
+  /* ── 全站导航条 ── */
+  .xnav{position:sticky;top:0;z-index:80;
+    background:rgba(4,11,24,.84);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid #13324c}
+  .xnav-in{max-width:1040px;margin:0 auto;padding:11px 22px;display:flex;align-items:center;
+    gap:4px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;
+    font-size:13.5px;letter-spacing:.06em}
+  .xnav-in::-webkit-scrollbar{display:none}
+  .xnav a{color:#7ea4bf;text-decoration:none;white-space:nowrap;padding:5px 10px;
+    border-radius:7px;transition:color .25s ease,background .25s ease}
+  .xnav a:hover{color:#2ee6a8;background:color-mix(in srgb,#2ee6a8 10%,transparent)}
+  .xnav a.xnav-brand{color:#7ea4bf;letter-spacing:.24em;font-weight:600;font-size:12px;opacity:.8}
+  .xnav a.xnav-brand:hover{color:#2ee6a8;opacity:1}
+  .xnav .xnav-div{width:1px;height:13px;background:#13324c;margin:0 6px;flex:none}
+  .xnav a.on{color:#2ee6a8;box-shadow:inset 0 -1px 0 #2ee6a8;border-radius:7px 7px 0 0}
+  @media(max-width:640px){.xnav-in{font-size:12.5px;padding:9px 14px;gap:2px}}
+</style>
+<style>
+/* SFT-BRAND-CSS-v1 · global minimal identity · currentColor adapts to every theme */
+.sft-masthead{position:relative;z-index:61;display:flex;align-items:center;min-height:30px;padding:5px clamp(18px,4vw,44px);border-bottom:1px solid rgba(128,128,128,.32);background:transparent}
+.sft-brand{display:inline-flex;align-items:center;gap:9px;text-decoration:none!important;color:inherit;line-height:1;font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+.sft-brand:hover{text-decoration:none!important;opacity:.82}
+.sft-brand__sigil{position:relative;display:inline-block;width:18px;height:18px;flex:0 0 18px;border:1px solid currentColor;border-radius:50%;opacity:.88}
+.sft-brand__sigil i{position:absolute;inset:4px;display:block;border:1px solid currentColor;border-radius:50%;opacity:.62}
+.sft-brand__sigil::after{content:"";position:absolute;left:50%;top:50%;width:3px;height:3px;border-radius:50%;background:currentColor;transform:translate(-50%,-50%)}
+.sft-brand__word{font-size:12px;font-weight:700;letter-spacing:.16em}
+.sft-brand__sub{font-size:9px;letter-spacing:.18em;opacity:.62;padding-left:9px;border-left:1px solid currentColor}
+.sft-brand--foot .sft-brand__word{font-size:11px}
+.sft-brand--foot .sft-brand__sub{font-size:8px}
+.sft-signoff{display:block!important;margin:0 0 16px!important;padding:14px 0 0!important;border-top:1px solid rgba(128,128,128,.32)}
+footer.sft-standalone-foot{display:block;margin-top:56px;padding:22px clamp(18px,4vw,44px) 40px;border-top:1px solid rgba(128,128,128,.32);background:transparent;color:inherit}
+.sft-share-motto{max-width:900px;margin:0 auto 28px!important;text-align:center;font-size:14px;line-height:1.9;opacity:.84}
+.sft-share-motto .en{display:block;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:10.5px;letter-spacing:.06em;opacity:.72;margin-top:6px}
+@media (max-width:600px){.sft-brand__sub{display:none}}
+</style>
+
+<style>.lang-toggle{position:fixed;top:12px;right:16px;z-index:99999;padding:6px 12px;border:1px solid #5ad7c8;border-radius:6px;background:rgba(6,18,28,.92);color:#eafcff;font:600 13px/1.2 system-ui,sans-serif;text-decoration:none;}</style>
+</head>
+<body>
+<a class="lang-toggle" href="manifesto.html">[ 中文版 / Chinese ]</a>
+<!-- SFT-BRAND-HEAD-BEGIN -->
+<div class="sft-masthead"><a class="sft-brand sft-brand--top" href="../index.html" aria-label="SinoSFT Digital Builder · Back to site home"><span class="sft-brand__sigil" aria-hidden="true"><i></i></span><span class="sft-brand__word">SinoSFT</span><span class="sft-brand__sub">DIGITAL BUILDER</span></a></div>
+<!-- SFT-BRAND-HEAD-END -->
+
+<div class="stars"></div>
+<div class="stars2"></div>
+
+<div class="sea">
+  <svg viewBox="0 0 1440 150" preserveAspectRatio="none">
+    <path class="layer l3" d="M0,84 C220,44 460,116 700,80 C940,46 1180,110 1440,74 L1440,150 L0,150 Z" fill="#061523" opacity=".85"/>
+    <path class="layer l2" d="M0,100 C240,66 480,122 720,92 C960,64 1200,116 1440,88 L1440,150 L0,150 Z" fill="#081b2c" opacity=".9"/>
+    <path class="layer l1" d="M0,118 C260,90 520,132 760,110 C1000,90 1240,126 1440,106 L1440,150 L0,150 Z" fill="#0a2135"/>
+  </svg>
+</div>
+
+<nav class="xnav" aria-label="Site navigation">
+  <div class="xnav-in">
+    <a class="xnav-brand" href="../index.html">SINOSHOP</a>
+    <span class="xnav-div"></span>
+    <a href="../harmony.html">🕊️ Harmony for All Beings</a>
+    <a href="../docs/manifesto.html" class="on">📜 Engineering Manifesto</a>
+    <span class="xnav-div"></span>
+    <a href="../index.html">🌐 Official Showcase</a>
+    <a href="https://github.com/SINOSHOP-OPEN/SinoPORT" target="_blank" rel="noopener">🐙 GitHub Mirror Repository</a>
+  </div>
+</nav>
+<main>
+  <header>
+    <div class="kicker fade">S I N O S H O P · E N G I N E E R I N G   M A N I F E S T O</div>
+    <h1 class="fade d1">Maritime Civilization Engineering Manifesto</h1>
+    <div class="sub fade d2"><b>Sea generates power</b> · Power sustains ships · Ships build bridges · Bridges build cities · Cities benefit the people · <b>All beings are at peace</b></div>
+    <div class="rule fade d3"></div>
+  </header>
+
+  <section>
+    <div class="head"><div class="no">01</div><h2>Fivefold <span>Dilemmas</span></h2></div>
+    <div class="card">
+      <p>Human civilization faces five structural bottlenecks: technology ecosystems struggle to coordinate, urban construction is constrained by land resources,
+      development dividends are hard to share widely, material and spiritual development are out of balance, and asset systems lag behind the times.</p>
+      <p>SINOSHOP reshapes the underlying order of ecology, engineering, value, culture, and assets — <span class="em">building a closed value loop on the Five Principles of digital assets</span>.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="head"><div class="no">02</div><h2>The <span>30-Meter</span> Constant</h2></div>
+    <div class="const">
+      <div class="n">30<small>M</small></div>
+      <div class="t">Nature is the law; all things have measure — every scale in the domain is an integer multiple of thirty meters</div>
+    </div>
+    <div class="card" style="margin-top:22px">
+      <p>The standard unit is <span class="gd">thirty meters</span>; a hundred modules linked in series form a set, three thousand a formation. This constant is not an arbitrary round number,
+      but an <span class="em">engineering consensus baseline</span> converged upon by four lines of reasoning: fluid dynamics, structures, deep-sea construction, and safe evacuation.</p>
+      <p>Within each unit, a comprehensive utility gallery carries high-speed rail, freight, and road traffic; above it, arrays of escape capsules are evenly distributed,
+      so that evacuation capacity grows in step with crowd density — <span class="em">scale is safety</span>.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="head"><div class="no">03</div><h2>Six-Stage <span>Cycle</span></h2></div>
+    <div class="cycle">
+      <div class="step"><h3><i>I</i>Sea Generates Power</h3><p>Zero-carbon generation from tides, currents, waves, and thermal gradients, with a three-in-one conduit configuration and direct-drive units — drawing energy from the sea and using it to sustain the sea.</p></div>
+      <div class="step"><h3><i>II</i>Power Sustains Ships</h3><p>Self-generated green power drives a hydrogen fleet with zero emissions, integrating transport, generation, assembly, cleanup, operations, research, and trade in one.</p></div>
+      <div class="step"><h3><i>III</i>Ships Build Bridges</h3><p>An AI-enabled self-locking fleet reconfigures dynamically: a thoroughfare in normal conditions, switching formation and submerging as a whole in extreme sea states — overcoming rigidity with flexibility.</p></div>
+      <div class="step"><h3><i>IV</i>Bridges Build Cities</h3><p>Growing outward through a growth mechanism, with no land reclamation and no damage to tidal flats. Nine gates and a hundred blocks carry habitation; a stargazing terrace brings culture together.</p></div>
+      <div class="step"><h3><i>V</i>Cities Benefit the People</h3><p>A high-seas free-trade system advances alongside three types of digital assets — data rights confirmation, physical assets on-chain, and forward distribution of future value.</p></div>
+      <div class="step"><h3><i>VI</i>All Beings Are at Peace</h3><p>Escape capsules are within walking distance; luminous materials provide long-lasting lighting during power loss; tsunami mode guards the whole domain with multi-layer water-pressure buffering.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="head"><div class="no">04</div><h2>One Opening, Two Uses · <span>Regular Hexagonal Honeycomb</span></h2></div>
+    <div class="card">
+      <p>At the top of the shell wall, trusses form <span class="em">regular hexagonal honeycomb cells</span> with transparent panels inset —
+      ordinary days they are windows for passengers to view the sea; in an emergency the same opening becomes the passage for escape capsules to leave the shell.</p>
+      <p>The dual use <span class="gd">has no conversion mechanism</span>: in an emergency, people may not be able to operate any device.
+      The best mechanism is no mechanism.</p>
+      <p>The hexagon is nature's most economical form: enclosing the greatest space with the least material.
+      We bring this ancient wisdom into the deep sea — <span class="em">letting the structure learn thrift for itself</span>.</p>
+    </div>
+    <div class="three" style="margin-top:18px">
+      <div class="pill"><b>One Opening, Two Uses</b><span>Skylight and escape route share one opening — not by device, but by structure</span></div>
+      <div class="pill"><b>Honeycomb Cells</b><span>Greatest space from least material; self-supporting cells, interchangeable units</span></div>
+      <div class="pill"><b>Dual-System Escape</b><span>Walkway network and escape-capsule array are mutually redundant; compliance is assessed jointly, never claimed on a single system</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="head"><div class="no">05</div><h2>Materials <span>Awaken</span></h2></div>
+    <div class="card">
+      <p>Bamboo fiber, basalt, rice straw, and recycled high-density polyester are fused into a hexagonal smart mortise-and-tenon composite pipe wall.</p>
+      <p>The wall integrates power, optical fiber, heating, and acoustics into <span class="em">four networks in one</span>; temperature-controlled shape-memory alloy self-locking,
+      bolt-free rapid assembly, and <span class="em">long-life design</span>.</p>
+      <p>Shifting light and shadow with the current, sounding with the rhythm of the waves, emitting far-infrared at constant temperature for human well-being —
+      <span class="gd">engineering materials can have a body temperature too</span>.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="head"><div class="no">06</div><h2>Nature Is the <span>Law</span></h2></div>
+    <div class="card">
+      <p>A five-layer suspended mangrove breakwater system dissipates wave energy in stages, with no hard dike and no severing of tides.
+      It becomes a grove within a few years and sequesters carbon year after year — <span class="em">solving engineering problems by ecological means</span>.</p>
+      <p>AI monitors the marine environment across the whole domain, unmanned vessels recover surface plastics and oil, and waste is regenerated into engineering materials —
+      a sustainable loop of <span class="gd">healing the sea · regeneration · reuse</span>.</p>
+      <p>Suspension leaves the seabed undisturbed, and the breakwater lives with the sea like a mangrove — technology is the means, goodwill is the end.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="head"><div class="no">07</div><h2>Civilization's <span>Answer</span></h2></div>
+    <div class="card">
+      <p>Restoring ecology with zero-carbon energy, breaking land constraints with new cities at sea, sharing value through compliant digital assets,
+      releasing development dividends through open free trade, and balancing material and spiritual development through humanistic innovation — <span class="em">one integrated answer to the five dilemmas of our time</span>.</p>
+      <p>SINOSHOP is not a single project or business model, but a self-consistent civilization system of humanity and sea spanning
+      <span class="gd">ecology · energy · engineering · cities · trade · computing power · data · assets · future value</span>
+      across the whole domain.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="head"><div class="no">08</div><h2>Real Digital Assets · <span>Five Principles</span></h2></div>
+    <div class="card">
+      <ul class="creed">
+        <li>An independent, complete ecosystem, not attached to any single platform</li>
+        <li>Anchored in real scenarios, creating value sustainably</li>
+        <li>Independent computing power and algorithms, building a complete technology foundation</li>
+        <li>On-chain rights confirmation and attestation, with unique ownership and full traceability</li>
+        <li>Independent third-party clearing and settlement, with open and transparent revenue distribution</li>
+      </ul>
+    </div>
+    <div class="three" style="margin-top:18px">
+      <div class="pill"><b>RDA Real Data Assets</b><span>Native data from energy, ecology, computing, and operations — rights-confirmed, accumulated, continuously appreciating</span></div>
+      <div class="pill"><b>RWA Real-World Assets On-Chain</b><span>Digital rights confirmation of physical works, unlocking existing assets and enabling compliant circulation</span></div>
+      <div class="pill"><b>RMA Future Value Assets</b><span>Forward valuation of long-term value, with benefits distributed in advance</span></div>
+    </div>
+  </section>
+
+  <div class="poem">
+    <p>A hundred modules, a hundred links, three thousand meters — <b>one unified system, functions divided</b>.</p>
+    <p>One lineage, thirty meters through and through — <b>the sea city at last appears between heaven and earth</b>.</p>
+  </div>
+
+  <footer>
+<!-- SFT-BRAND-FOOT-BEGIN -->
+<div class="sft-signoff"><a class="sft-brand sft-brand--foot" href="../index.html" aria-label="SinoSFT Digital Builder · Back to site home"><span class="sft-brand__sigil" aria-hidden="true"><i></i></span><span class="sft-brand__word">SinoSFT</span><span class="sft-brand__sub">DIGITAL BUILDER</span></a></div>
+<!-- SFT-BRAND-FOOT-END -->
+
+    <div>SINOSHOP Suspended Port Tunnel &amp; Floating Bridge · Engineering Manifesto</div>
+    <div>Carrying the Way through craft · Benefiting all beings · Keep a good heart · Speak good words · Do good deeds</div>
+    <div style="margin-top:14px"><a href="https://gitee.com/sinoshop/SINOSFT">← Back to the SinoSFT repository</a></div>
+  </footer>
+</main>
+</body>
+</html>

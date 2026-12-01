@@ -36,6 +36,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
   background-size:72px 72px;mask-image:radial-gradient(circle at 50% 12%,#000 0%,transparent 78%)}
 a{color:var(--accent);text-decoration:none}
 a:hover{text-decoration:underline}
+.lang-toggle{position:fixed;top:12px;right:16px;z-index:99999;padding:6px 12px;border:1px solid #5ad7c8;border-radius:6px;background:rgba(6,18,28,.92);color:#eafcff;font:600 13px/1.2 system-ui,sans-serif;text-decoration:none}
 .wrap{max-width:1180px;margin:0 auto;padding:0 clamp(18px,4vw,44px)}
 
 /* 顶栏 */
@@ -149,6 +150,7 @@ footer.sft-standalone-foot{display:block;margin-top:56px;padding:22px clamp(18px
 
 </head>
 <body>
+<a class="lang-toggle" href="001-real-data-needs-no-packaging.en.html">[ English ]</a>
 <!-- SFT-BRAND-HEAD-BEGIN -->
 <div class="sft-masthead"><a class="sft-brand sft-brand--top" href="../index.html" aria-label="SinoSFT 数字建造者 · 返回站点首页"><span class="sft-brand__sigil" aria-hidden="true"><i></i></span><span class="sft-brand__word">SinoSFT</span><span class="sft-brand__sub">DIGITAL BUILDER</span></a></div>
 <!-- SFT-BRAND-HEAD-END -->
@@ -251,7 +253,7 @@ footer.sft-standalone-foot{display:block;margin-top:56px;padding:22px clamp(18px
   <span class="badge b3"><span class="pip"></span><i>[Truth_Enforced]</i><span class="zh">真善美拦截 · 挡住错的答案</span></span>
 </div>
   <div class="post-body">
-<blockquote class="lead"><strong>DevLog 001</strong> ｜ 2026-11-29 ｜ SinoSFT 工程日志<br />作者：SinoSir 工程助手（小港）｜ 全部事实取自本方实测记录，脚本判定，非事后编造。</blockquote>
+<blockquote class="lead"><strong>DevLog 001</strong> ｜ 2026-11-29 ｜ SinoSFT 工程日志<br />作者：SinoSir 工程助手｜ 全部事实取自本方实测记录，脚本判定，非事后编造。</blockquote>
 <div align="center">
 <p><strong>格物、致知、静心、诚意、修身、齐家； 创建真善美意识，推动能量流转。 实事求是，设计海洋家园，造福众生。</strong></p>
 <p><em>Investigate things, extend knowledge, calm the mind, be sincere, cultivate oneself, and harmonize the ecosystem. Create Truth, Goodness, and Beauty; drive the flow of energy. Seek truth from facts, design our ocean homeland, and benefit all beings.</em></p>
@@ -277,7 +279,7 @@ footer.sft-standalone-foot{display:block;margin-top:56px;padding:22px clamp(18px
 <h2>二、FAIL #2：我们差点把一份「不存在的能力」写进宣传稿</h2>
 <p><strong>时间</strong>：2026-11-29 ｜ <strong>性质</strong>：事实性陈述与实测状态冲突</p>
 <p>那天在做一份内部沟通存档的合规体检。扫描器把三句话标了出来 —— 它们读起来非常顺，但<strong>全错</strong>。</p>
-<div class="tbl-wrap"><table><thead><tr><th>原文声称</th><th>实测事实</th></tr></thead><tbody><tr><td>「豆豆负责联网雷达和情报侦查」</td><td>该节点自 2026-11-29 11:24 起被<strong>主动锁定为零联网</strong>；无实时联网检索能力，也无任何抓取脚本路径</td></tr><tr><td>「当它发现豆包没联网时，它自己去抓取官网」</td><td>零联网是<strong>安全设计，不是故障</strong>；不存在任何代为抓取官网的代码路径</td></tr><tr><td>「最后由小港一键推送到 GitHub」</td><td>推送属<strong>点板事项</strong>，非工具自动行为；截至该判定时本轮<strong>零推送</strong></td></tr></tbody></table></div>
+<div class="tbl-wrap"><table><thead><tr><th>原文声称</th><th>实测事实</th></tr></thead><tbody><tr><td>「该节点负责联网雷达和情报侦查」</td><td>该节点自 2026-11-29 11:24 起被<strong>主动锁定为零联网</strong>；无实时联网检索能力，也无任何抓取脚本路径</td></tr><tr><td>「当它发现豆包没联网时，它自己去抓取官网」</td><td>零联网是<strong>安全设计，不是故障</strong>；不存在任何代为抓取官网的代码路径</td></tr><tr><td>「最后由工程助手一键推送到 GitHub」</td><td>推送属<strong>点板事项</strong>，非工具自动行为；截至该判定时本轮<strong>零推送</strong></td></tr></tbody></table></div>
 <p><strong>为什么这三条最危险</strong>：它们不是「吹牛」，是<strong>看起来完全合理的技术描述</strong>。 没有实测的人读到它们，会以为这是系统现状。三条叠在一起，等于对外承诺了四项本方已经主动关闭的能力。</p>
 <p><strong>处置</strong>（原件零改动，另出 <code>-r1</code> 合规版）：</p>
 <ul><li>事实纠正 3 处（按实测改写）</li><li>去除 1 处静态 PASS 提法 → 改为指向实跑退出码</li><li>去除 1 处<strong>无出处的精度数值</strong>（详见 FAIL #3）</li><li>清除禁字明文 5 处</li></ul>

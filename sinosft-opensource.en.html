@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SinoSFT · Cross-Sea Submerged Floating Tunnel, Floating Bridge Homeland and Floating Harbour Engineering Technology (Open Collaboration Site)</title>
+<meta name="description" content="Standard general model plus demonstration engineering verification: a three-layer architecture of general rules, case values and verification status, with publishable result figures and reproducible self-attestation scripts. Open collaboration for engineers.">
+<meta name="keywords" content="submerged floating tunnel, floating structure, cross-sea corridor, modular construction, buoyancy-weight balance, dynamic load cancellation, extreme escape, digital rights confirmation, open source">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "SinoSFT Cross-Sea Submerged Floating Tunnel, Floating Bridge Homeland and Floating Harbour Engineering Technology V2.1",
+  "about": "submerged floating tunnel, floating structure, cross-sea corridor, modular construction, ocean homeland",
+  "datePublished": "2026-11-15",
+  "dateModified": "2026-11-23",
+  "version": "V2.1",
+  "keywords": "submerged floating tunnel, buoyancy-weight balance, dynamic load cancellation, extreme escape, digital rights confirmation, open source"
+}
+</script>
+<style>
+:root{
+  --layer-general:#1a5fb4;
+  --layer-case:#c64600;
+  --layer-verify:#26a269;
+  --state-proven:#26a269;
+  --state-budget:#e5a50a;
+  --state-pending:#c01c28;
+  --text-main:#1d1d1f;
+  --text-sub:#55555a;
+  --bg-page:#fafaf8;
+  --bg-card:#ffffff;
+  --bg-soft:#f2f4f8;
+  --border:#d8d8d4;
+  --accent-gold:#d9a93f;
+  --banner-grad:linear-gradient(135deg,#142640 0%,#20405e 55%,#1a3d54 100%);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --text-main:#e8e8e4;
+    --text-sub:#a9a9ad;
+    --bg-page:#141416;
+    --bg-card:#1e1e22;
+    --bg-soft:#24242a;
+    --border:#3a3a3e;
+    --layer-general:#5a9ce8;
+    --layer-case:#e88a4a;
+    --layer-verify:#4ac98a;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+h2.sec,section[id],h3{scroll-margin-top:110px}
+body{
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  color:var(--text-main);
+  background:var(--bg-page);
+  line-height:1.8;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--layer-general);text-decoration:none}
+a:hover{text-decoration:underline}
+.skip-link{
+  position:absolute;left:-9999px;top:0;background:var(--layer-general);color:#fff;
+  padding:.6rem 1rem;z-index:999;border-radius:0 0 6px 0;
+}
+.skip-link:focus{left:0}
+
+/* ===== Top Strategic Declaration Bar ===== */
+.strategic-banner{
+  position:sticky;top:0;z-index:100;
+  background:var(--banner-grad);color:#f2f3f5;
+  padding:.9rem 1.5rem;
+  box-shadow:0 2px 14px rgba(0,0,0,.18);
+}
+.banner-inner{max-width:1080px;margin:0 auto}
+.banner-quote{
+  margin:0;font-family:"Songti SC","STSong","SimSun",serif;
+  font-size:1.02rem;opacity:.88;letter-spacing:.02em;
+}
+.banner-sub{margin:.15rem 0 0;font-size:.82rem;opacity:.7}
+.banner-claim{margin:.5rem 0 0;font-size:1.05rem;font-weight:600}
+.banner-claim strong{color:var(--accent-gold);font-weight:700}
+.banner-version{
+  display:inline-block;margin-top:.35rem;font-size:.72rem;opacity:.75;
+  background:rgba(255,255,255,.08);padding:.1rem .6rem;border-radius:999px;
+}
+
+/* ===== Layout ===== */
+.wrap{max-width:1080px;margin:0 auto;padding:2rem 1.5rem 4rem}
+.hero{padding:2.5rem 0 1.5rem}
+.hero h1{
+  margin:0 0 .6rem;font-size:2rem;line-height:1.35;font-weight:800;
+  letter-spacing:.01em;
+}
+.hero .subtitle{color:var(--text-sub);font-size:1.05rem;margin:0 0 1.2rem}
+
+/* ===== Three-Layer Badges ===== */
+.badge{
+  display:inline-block;padding:.12em .55em;border-radius:4px;
+  font-size:.82em;font-weight:600;letter-spacing:.02em;vertical-align:middle;
+  line-height:1.5;white-space:nowrap;
+}
+.badge-general{background:#e8f0fb;color:var(--layer-general);border:1px solid var(--layer-general)}
+.badge-case{background:#fdf0e8;color:var(--layer-case);border:1px solid var(--layer-case)}
+.badge-verify{background:#e8f5ee;color:var(--layer-verify);border:1px solid var(--layer-verify)}
+@media (prefers-color-scheme: dark){
+  .badge-general{background:#12253c}.badge-case{background:#3a1f12}.badge-verify{background:#0f2a1d}
+}
+
+/* ===== Section Headings ===== */
+h2.sec{
+  font-size:1.5rem;margin:3rem 0 1.2rem;padding-bottom:.5rem;
+  border-bottom:2px solid var(--border);
+  position:relative;
+}
+h2.sec::after{
+  content:"";position:absolute;left:0;bottom:-2px;width:3.2rem;height:2px;
+  background:var(--layer-general);
+}
+h3{font-size:1.12rem;margin:1.6rem 0 .6rem}
+
+/* ===== Strategic Declaration Card ===== */
+.declare-card{
+  background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+  padding:1.4rem 1.6rem;margin:1.5rem 0;border-left:4px solid var(--accent-gold);
+}
+.declare-card p{margin:.4rem 0}
+.declare-card .q{font-family:"Songti SC","STSong","SimSun",serif;font-size:1.15rem;font-weight:600}
+
+/* ===== Nine-Question Accordion ===== */
+.qa-item{
+  border:1px solid var(--border);border-radius:10px;margin-bottom:.9rem;
+  background:var(--bg-card);overflow:hidden;
+}
+.qa-item summary{
+  cursor:pointer;padding:.95rem 1.2rem;font-weight:600;
+  list-style:none;display:flex;align-items:center;gap:.8rem;user-select:none;
+}
+.qa-item summary::-webkit-details-marker{display:none}
+.qa-item summary::after{
+  content:"＋";margin-left:auto;font-size:1.25rem;color:var(--layer-general);
+  transition:transform .2s;font-weight:400;
+}
+.qa-item[open] summary::after{content:"－"}
+.qa-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:1.9rem;height:1.9rem;border-radius:50%;
+  background:var(--layer-general);color:#fff;font-size:.86rem;flex-shrink:0;font-weight:700;
+}
+.qa-body{padding:.2rem 1.2rem 1.2rem;color:var(--text-main)}
+.qa-body p{margin:.6rem 0}
+.tech-list{margin:.4rem 0;padding-left:1.2rem}
+.tech-list li{margin:.45rem 0}
+.tech-list strong{color:var(--layer-case)}
+
+/* ===== Tables ===== */
+.table-wrap{overflow-x:auto;margin:1rem 0;background:var(--bg-card);border:1px solid var(--border);border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:.94rem}
+caption{caption-side:top;text-align:left;padding:.8rem 1rem;font-weight:700;font-size:.95rem;color:var(--text-sub)}
+th{background:var(--bg-soft);color:var(--text-main);padding:.7rem .9rem;text-align:left;font-weight:700;border-bottom:1px solid var(--border)}
+td{padding:.7rem .9rem;border-bottom:1px solid var(--border);vertical-align:top}
+tr:last-child td{border-bottom:none}
+.layer-table th{background:#1d1d1f;color:#fff}
+.layer-table .row-general{border-left:4px solid var(--layer-general)}
+.layer-table .row-case{border-left:4px solid var(--layer-case)}
+.layer-table .row-verify{border-left:4px solid var(--layer-verify)}
+
+/* Search toolbar */
+.toolbar{display:flex;gap:.6rem;align-items:center;margin:1rem 0;flex-wrap:wrap}
+.toolbar input,.toolbar select{
+  padding:.5rem .8rem;border:1px solid var(--border);border-radius:6px;
+  font-size:.9rem;background:var(--bg-card);color:var(--text-main);
+  min-width:180px;
+}
+.toolbar input:focus,.toolbar select:focus{outline:2px solid var(--layer-general);border-color:var(--layer-general)}
+
+/* ===== Quotable Quote Blocks ===== */
+.pull-quote{
+  border-left:4px solid var(--layer-general);background:var(--bg-soft);
+  padding:1.1rem 1.5rem;margin:1.6rem 0;font-size:1.08rem;position:relative;
+  border-radius:0 8px 8px 0;
+}
+.pull-quote p{margin:0;font-family:"Songti SC","STSong","SimSun",serif;font-weight:600}
+.pull-quote cite{display:block;margin-top:.4rem;font-size:.82rem;color:var(--text-sub);font-style:normal}
+.copy-btn{
+  position:absolute;top:.6rem;right:.6rem;font-size:.75rem;padding:.22rem .7rem;
+  border:1px solid var(--border);background:var(--bg-card);border-radius:4px;
+  cursor:pointer;opacity:0;transition:opacity .2s;color:var(--text-main);
+}
+.pull-quote:hover .copy-btn{opacity:1}
+
+/* ===== Licence Card + Relay Entry ===== */
+.license-card{
+  display:flex;gap:1rem;align-items:flex-start;
+  background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+  padding:1.2rem 1.5rem;margin:2rem 0;
+}
+.license-icon{font-size:1.8rem;line-height:1}
+.license-card p{margin:.2rem 0}
+.license-sub{color:var(--text-sub);font-size:.88rem}
+
+.relay{border:1px dashed var(--layer-verify);border-radius:12px;padding:1.3rem 1.5rem;margin:2rem 0;background:var(--bg-card)}
+.relay h3{margin-top:0;color:var(--layer-verify)}
+.relay ul{margin:.6rem 0;padding-left:1.3rem}
+.relay li{margin:.4rem 0}
+
+/* ===== Three Grades of Verdict Discipline ===== */
+.verdict-grade{display:flex;gap:.8rem;flex-wrap:wrap;margin:.8rem 0}
+.verdict-grade span{flex:1;min-width:180px;background:var(--bg-soft);border:1px solid var(--border);border-radius:8px;padding:.7rem .9rem;font-size:.88rem}
+.verdict-grade b{display:block;margin-bottom:.2rem}
+.cmd-block{background:var(--bg-soft);border:1px solid var(--border);border-radius:8px;padding:.9rem 1.1rem;margin:.8rem 0;overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.84rem;line-height:1.9;color:var(--text-main)}
+.cmd-block .cm{color:var(--text-sub)}
+
+/* ===== Footer ===== */
+footer.site{
+  border-top:1px solid var(--border);margin-top:3rem;padding:1.5rem 0;
+  color:var(--text-sub);font-size:.85rem;text-align:center;
+}
+footer.site .ver{font-weight:600;color:var(--text-main)}
+
+/* ===== Progress Bar + Back to Top ===== */
+.reading-progress{
+  position:fixed;top:0;left:0;height:3px;width:0;
+  background:var(--accent-gold);z-index:200;transition:width .08s linear;
+}
+.back-to-top{
+  position:fixed;right:1.4rem;bottom:1.4rem;width:2.6rem;height:2.6rem;
+  border-radius:50%;border:1px solid var(--border);background:var(--bg-card);
+  color:var(--text-main);font-size:1.2rem;cursor:pointer;opacity:0;
+  transition:opacity .25s;z-index:150;box-shadow:0 2px 10px rgba(0,0,0,.15);
+}
+.back-to-top.show{opacity:1}
+
+/* ===== Responsive ===== */
+@media (max-width:640px){
+  .hero h1{font-size:1.5rem}
+  .banner-quote{font-size:.92rem}
+  .strategic-banner{padding:.7rem 1rem}
+  .layer-table thead{display:none}
+  .layer-table,.layer-table tbody,.layer-table tr,.layer-table td{display:block;width:100%}
+  .layer-table tr{background:var(--bg-card);border-radius:8px;margin-bottom:.8rem;padding:.4rem 0}
+  .layer-table td{padding:.5rem .9rem;border:none}
+  .layer-table td::before{content:attr(data-label);display:block;font-size:.78rem;color:var(--text-sub);margin-bottom:.15rem}
+}
+
+/* ===== Print ===== */
+@media print{
+  .strategic-banner{position:static}
+  .back-to-top,.reading-progress,.copy-btn,.toolbar{display:none}
+  .qa-item{border:none}
+  .qa-item summary::after{content:""}
+  .qa-item .qa-body{display:block}
+  a{color:inherit}
+}
+</style>
+<style>
+/* SFT-BRAND-CSS-v1 · global minimal identity · currentColor adapts to every theme */
+.sft-masthead{position:relative;z-index:61;display:flex;align-items:center;min-height:30px;padding:5px clamp(18px,4vw,44px);border-bottom:1px solid rgba(128,128,128,.32);background:transparent}
+.sft-brand{display:inline-flex;align-items:center;gap:9px;text-decoration:none!important;color:inherit;line-height:1;font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+.sft-brand:hover{text-decoration:none!important;opacity:.82}
+.sft-brand__sigil{position:relative;display:inline-block;width:18px;height:18px;flex:0 0 18px;border:1px solid currentColor;border-radius:50%;opacity:.88}
+.sft-brand__sigil i{position:absolute;inset:4px;display:block;border:1px solid currentColor;border-radius:50%;opacity:.62}
+.sft-brand__sigil::after{content:"";position:absolute;left:50%;top:50%;width:3px;height:3px;border-radius:50%;background:currentColor;transform:translate(-50%,-50%)}
+.sft-brand__word{font-size:12px;font-weight:700;letter-spacing:.16em}
+.sft-brand__sub{font-size:9px;letter-spacing:.18em;opacity:.62;padding-left:9px;border-left:1px solid currentColor}
+.sft-brand--foot .sft-brand__word{font-size:11px}
+.sft-brand--foot .sft-brand__sub{font-size:8px}
+.sft-signoff{display:block!important;margin:0 0 16px!important;padding:14px 0 0!important;border-top:1px solid rgba(128,128,128,.32)}
+footer.sft-standalone-foot{display:block;margin-top:56px;padding:22px clamp(18px,4vw,44px) 40px;border-top:1px solid rgba(128,128,128,.32);background:transparent;color:inherit}
+.sft-share-motto{max-width:900px;margin:0 auto 28px!important;text-align:center;font-size:14px;line-height:1.9;opacity:.84}
+.sft-share-motto .en{display:block;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:10.5px;letter-spacing:.06em;opacity:.72;margin-top:6px}
+@media (max-width:600px){.sft-brand__sub{display:none}}
+</style>
+
+</head>
+<body>
+<!-- SFT-BRAND-HEAD-BEGIN -->
+<div class="sft-masthead"><a class="sft-brand sft-brand--top" href="index.html" aria-label="SinoSFT Digital Builder · Back to site home"><span class="sft-brand__sigil" aria-hidden="true"><i></i></span><span class="sft-brand__word">SinoSFT</span><span class="sft-brand__sub">DIGITAL BUILDER</span></a></div>
+<!-- SFT-BRAND-HEAD-END -->
+
+<a href="#main" class="skip-link">Skip to main content</a>
+<div class="reading-progress" aria-hidden="true"></div>
+
+<header class="strategic-banner">
+  <div class="banner-inner">
+    <p class="banner-quote">「"Could I but have ten million great mansions, to shelter all the poor of the world and make them smile."」</p>
+    <p class="banner-sub">Today, we modern people who understand engineering are trying to turn this line of poetry into thousands upon thousands of ocean-city homelands floating on the sea.</p>
+    <p class="banner-claim"><strong>Computable · Verifiable · Buildable</strong> —— And we dare to set down in black and white, within the boundaries, what cannot be done.</p>
+    <span class="banner-version">SinoSFT V2.1 · 2026-11-23 · Open Collaboration Site · New Data Assets and Verdict System</span>
+  </div>
+<a class="lang-toggle" href="sinosft-opensource.html" style="position:fixed;top:12px;right:16px;z-index:99999;padding:6px 12px;border:1px solid #5ad7c8;border-radius:6px;background:rgba(6,18,28,.92);color:#eafcff;font:600 13px/1.2 system-ui,sans-serif;text-decoration:none;">[ 中文版 / Chinese ]</a>
+</header>
+
+<main id="main" class="wrap">
+
+  <div class="hero">
+    <h1>Cross-Sea Submerged Floating Tunnel, Floating Bridge Homeland and Floating Harbour Engineering Technology</h1>
+    <p class="subtitle">An open collaboration entry point for engineers — a three-layer architecture, recognisable at a glance:<span class="badge badge-general">◆ Standard Cadence</span> general rules, <span class="badge badge-case">● Case Anchor</span> case values, <span class="badge badge-verify">▲ Verification Record</span> verification status.</p>
+  </div>
+
+  <aside class="license-card">
+    <div class="license-icon">⚖</div>
+    <div>
+      <p><strong>This material is released under CC BY 4.0</strong></p>
+      <p class="license-sub">You may freely copy, distribute, adapt and use it commercially, provided you credit the "SinoSFT Project" and link to this repository. Verification scripts and public data are in the open repository.</p>
+    </div>
+  </aside>
+
+  <div class="declare-card">
+    <p class="q">A thousand years ago, Du Fu wrote, "Could I but have ten million great mansions, to shelter all the poor of the world and make them smile."</p>
+    <p>Today, we modern people who understand engineering are trying to turn this line of poetry into thousands upon thousands of ocean-city homelands floating on the sea. This book is the engineering calculation record for this "floating homeland".</p>
+    <p><strong>We give the conclusions, not the underlying cards.</strong> What is published is the result figures and self-attestation scripts; force topology, assertion formulas, material mixes and tolerance systems are outside the public scope — for that part, deeper collaboration is welcome.</p>
+  </div>
+
+  <h2 class="sec" id="layer">Understand This Book in Three Minutes: The Three-Layer Architecture</h2>
+  <p>The book is organised in three layers; on any page you can tell at a glance which layer you are reading:</p>
+  <div class="table-wrap">
+    <table class="layer-table">
+      <thead>
+        <tr><th>What you are reading</th><th>Marker</th><th>Question answered</th><th>Typical chapters</th></tr>
+      </thead>
+      <tbody>
+        <tr class="row-general">
+          <td data-label="What you are reading">General rules</td>
+          <td data-label="Marker"><span class="badge badge-general">◆ Standard Cadence</span></td>
+          <td data-label="Question answered">How to do it (reusable across straits)</td>
+          <td data-label="Typical chapters">Standard modules, mechanisms, safety matrix</td>
+        </tr>
+        <tr class="row-case">
+          <td data-label="What you are reading">Case values</td>
+          <td data-label="Marker"><span class="badge badge-case">● Case Anchor</span></td>
+          <td data-label="Question answered">Why these values for the Qiongzhou Strait</td>
+          <td data-label="Typical chapters">Site selection, hydrology, geometry</td>
+        </tr>
+        <tr class="row-verify">
+          <td data-label="What you are reading">Verification status</td>
+          <td data-label="Marker"><span class="badge badge-verify">▲ Verification Record</span></td>
+          <td data-label="Question answered">Why believe it (proven / budgeted / pending verification)</td>
+          <td data-label="Typical chapters">Assertion scripts, boundary statements</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>The general layer explains "how"; the case layer explains "why this way under the specific conditions of the Qiongzhou Strait"; the verification layer explains "why believe".</strong> Together they form the complete expression of the "standard general model".</p>
+
+  <h2 class="sec" id="guide">Core Reading Guide · Nine Questions and Answers</h2>
+
+  <details class="qa-item" open>
+    <summary><span class="qa-num">1</span>What does the ocean homeland we build look like?</summary>
+    <div class="qa-body">
+      <p>We are not merely building a bridge over the sea; we are building an ocean-city homeland whose deck does not rise or fall and which floats at a constant height. It is assembled from seven independent transport tubes (four for roads, one for maglev, two for passenger and freight rail), floating like a submarine — vehicles run inside the tubes, ships pass above them, without mutual interference.</p>
+      <p>This book takes the Qiongzhou Strait as its demonstration case, marked <span class="badge badge-case">● Case Anchor</span>, and makes clear "where to build and what sea conditions to face".</p>
+    </div>
+  </details>
+
+  <details class="qa-item">
+    <summary><span class="qa-num">2</span>What method is used to build the ocean homeland?</summary>
+    <div class="qa-body">
+      <p>The nine core technologies that realise "the sea generates power, power sustains ships, ships build bridges, bridges build cities, cities benefit the people, and all beings dwell in peace":</p>
+      <ol class="tech-list">
+        <li><strong>A</strong> Floating mangrove breakwater wave-attenuation and power-generation technology — waves outside the breakwater are kept from the inside;</li>
+        <li><strong>B</strong> Constant-head tidal power technology for floating structures — zero energy consumption, self-adapting to tidal rise and fall, continuous generation;</li>
+        <li><strong>C</strong> LCS Dynamic Load Cancellation System technology — when a heavy train enters, deck heave is kept within the set envelope;</li>
+        <li><strong>D</strong> Flat elliptical cylindrical tunnel standard module — rail transit and road lanes share the same plane;</li>
+        <li><strong>E</strong> Segmented subsidence tsunami-avoidance system for composite pontoon structures — during the warning window the whole structure submerges to avoid danger, then restores traffic;</li>
+        <li><strong>F</strong> Floating timber-pile platform approach-bridge foundation system — suspended to resist earthquakes and reduce disaster impact;</li>
+        <li><strong>G</strong> Pumped storage, heat-release storage, hydrogen production and seawater desalination — regulation by a super-station combining multiple ocean energy sources;</li>
+        <li><strong>H</strong> Hydrogen chemical gas-generation buoyant escape cabin — one-way, segmented, non-return stairways coordinated with escape cabins, evacuating three thousand people per kilometre within three minutes;</li>
+        <li><strong>I</strong> Intelligent ventilation, daylighting and firefighting for long deep tunnels — water mist, water curtains, air curtains and zoned closing doors.</li>
+      </ol>
+    </div>
+  </details>
+
+  <details class="qa-item">
+    <summary><span class="qa-num">3</span>Under open-source rules for technology, how are rights confirmed?</summary>
+    <div class="qa-body">
+      <p>We explore the use of blockchain technology for digital attestation of technical knowledge. On a lawful basis, we record and protect free and independent digital attestations of the technologies contributed to the collaboration, laying a foundation for future RWA blockchain operations.</p>
+    </div>
+  </details>
+
+  <details class="qa-item">
+    <summary><span class="qa-num">4</span>When a heavy train bears down on it, does the bridge heave?</summary>
+    <div class="qa-body">
+      <p>No. Because we have installed a "hydraulic tumbler" inside the tubes. Before the train arrives, the dynamic counterweight system below has already "taken the hit". The deck barely heaves, and the high-speed train passes as if on level ground.</p>
+    </div>
+  </details>
+
+  <details class="qa-item">
+    <summary><span class="qa-num">5</span>How do you climb up when approaching the shore?</summary>
+    <div class="qa-body">
+      <p>If you connect directly from deep water to land, trains would slip on the gradient. So we select a land-side shore site and design an approach bridge, bringing rail tracks and road lanes onto the floating bridge at the same elevation; then a gentle slope lets the train glide smoothly down into the sea, with the top of the submerged floating tunnel below the surface.</p>
+      <p>Pedestrian approach bridges are provided on both sides of the transport approach, leading to the living platform. The pedestrian approach is fixed in height at the land end and floating at the bridge end, rising and falling slowly with the platform's storage tanks as day and night alternate.</p>
+    </div>
+  </details>
+
+  <details class="qa-item">
+    <summary><span class="qa-num">6</span>How are energy and aquaculture combined?</summary>
+    <div class="qa-body">
+      <p>This is a "circular ecology". The heat from the deep-sea computing centre serves as "floor heating" for the adjacent fish-farming tanks; solar panels cover the surface and collect rainwater, and surplus power is used to make hydrogen or desalinate seawater — nothing is wasted.</p>
+    </div>
+  </details>
+
+  <details class="qa-item">
+    <summary><span class="qa-num">7</span>If power fails, can people get out?</summary>
+    <div class="qa-body">
+      <p>This is our pride. Every standard module contains a hydrogen escape cabin that needs no electricity. Even in total darkness and a complete blackout, the buoyancy from hydrogen chemical gas generation can board three thousand people within three minutes, and then lift everyone safely to the surface. The escape stairways climb one way, with intermediate rest platforms at intervals and no return cross-checks, so crowds no longer flow against each other. Without waiting for rescue, people can float out to the surface on their own.</p>
+    </div>
+  </details>
+
+  <details class="qa-item">
+    <summary><span class="qa-num">8</span>What is the bottom line of this book?</summary>
+    <div class="qa-body">
+      <p>Seek truth from facts, and carry the way through technique. Every conclusion in the book is produced by machine assertions, marked <span class="badge badge-verify">▲ Verification Record</span>, and the data is backed by a registration number from the National Data Intellectual Property Administration. We have even set down in black and white, in our boundary statements, what "cannot yet be done" and what "awaits sea trials".</p>
+    </div>
+  </details>
+
+  <details class="qa-item">
+    <summary><span class="qa-num">9</span>How does a cross-sea corridor spanning customs zones prevent smuggling?</summary>
+    <div class="qa-body">
+      <p>The SinoSFT submerged floating tunnel and floating bridge homeland engineering system is equipped with an intelligent anti-smuggling system that comprehensively improves management security and efficiency.</p>
+    </div>
+  </details>
+
+  <h2 class="sec" id="overview">Reading Guide · Overall Overview</h2>
+  <p>Before entering the technical arguments of each chapter, look first at the overall picture of this "cross-sea submerged floating tunnel and floating bridge homeland": what it is made of, how it is connected and sealed, what keeps it stable, how it attenuates waves and resists typhoons, how corrosion is prevented, how ecology and escape are organised, how ventilation, firefighting and approach bridges are arranged, how the shipping lanes for large and small vessels are separated, and the combinational logic of "multiple standard submerged floating tunnel sections plus multiple floating bridge sections".</p>
+
+  <h3>Overall Composition: One Table to See It All</h3>
+  <div class="toolbar">
+    <input type="search" id="sys-search" placeholder="Search systems, functions…" aria-label="Search systems table">
+    <select id="sys-filter" aria-label="Filter by category">
+      <option value="">All categories</option>
+      <option value="structure">Main structure</option>
+      <option value="traffic">Transport</option>
+      <option value="energy">Energy</option>
+      <option value="safety">Safety</option>
+      <option value="ecology">Ecology</option>
+      <option value="governance">Governance</option>
+    </select>
+  </div>
+  <div class="table-wrap">
+    <table id="systems-table" class="data-table">
+      <caption>SinoSFT Submerged Floating Tunnel and Floating Bridge Homeland · Overview of Fourteen Systems</caption>
+      <thead>
+        <tr><th scope="col">System</th><th scope="col">Category</th><th scope="col">Function</th><th scope="col">Layer</th></tr>
+      </thead>
+      <tbody>
+        <tr data-cat="structure"><td>Flat elliptical cylinder standard module</td><td>Main structure</td><td>A universal unit on a twenty-seven-metre cadence; the major and minor axes form a geometric contract</td><td><span class="badge badge-general">◆ Standard Cadence</span></td></tr>
+        <tr data-cat="structure"><td>Mortise-and-tenon sealing connector</td><td>Main structure</td><td>Watertight butt-joint and self-locking force transfer between modules, dispensing with on-site hot work</td><td><span class="badge badge-general">◆ Standard Cadence</span></td></tr>
+        <tr data-cat="structure"><td>Self-floating, self-balancing system</td><td>Main structure</td><td>Each module achieves its own buoyancy-weight balance, so failures do not amplify</td><td><span class="badge badge-general">◆ Standard Cadence</span></td></tr>
+        <tr data-cat="traffic"><td>Seven-tube transport hub</td><td>Transport</td><td>Four road tubes + one maglev tube + two passenger and freight rail tubes, with vehicles running inside</td><td><span class="badge badge-general">◆ Standard Cadence</span></td></tr>
+        <tr data-cat="traffic"><td>Multi-section combined longitudinal profile</td><td>Transport</td><td>Floating bridge section — sloped section — deep-dive section in series, adapted to different sea areas</td><td><span class="badge badge-general">◆ Standard Cadence</span></td></tr>
+        <tr data-cat="energy"><td>Constant-head tidal power</td><td>Energy</td><td>Turning the process of "maintaining constancy" into an energy gain</td><td><span class="badge badge-general">◆ Standard Cadence</span></td></tr>
+        <tr data-cat="energy"><td>Dynamic load cancellation</td><td>Energy</td><td>A control paradigm moving from "after-the-fact compensation" to "before-the-fact prediction"<td><span class="badge badge-general">◆ Standard Cadence</span></td></tr>
+        <tr data-cat="safety"><td>Purely mechanical gravity self-closing gate</td><td>Safety</td><td>No power dependency; gravity is the trigger</td><td><span class="badge badge-general">◆ Standard Cadence</span></td></tr>
+        <tr data-cat="safety"><td>Hydrogen chemical gas-generation escape cabin</td><td>Safety</td><td>Fifty-six cabins per module, requiring neither power nor sensors</td><td><span class="badge badge-general">◆ Standard Cadence</span></td></tr>
+        <tr data-cat="safety"><td>Five-stage shock-absorption defence chain</td><td>Safety</td><td>Relay rather than overreach, dissipating energy stage by stage</td><td><span class="badge badge-general">◆ Standard Cadence</span></td></tr>
+        <tr data-cat="ecology"><td>Floating mangrove wave-attenuation belt</td><td>Ecology</td><td>Mimicking mangroves to attenuate waves and live with the sea</td><td><span class="badge badge-general">◆ Standard Cadence</span></td></tr>
+        <tr data-cat="ecology"><td>Deep-sea computing pod</td><td>Ecology</td><td>Turning cooling cost into an environmental asset, with waste heat supplying aquaculture</td><td><span class="badge badge-general">◆ Standard Cadence</span></td></tr>
+        <tr data-cat="ecology"><td>Deep-sea aquaculture pod</td><td>Ecology</td><td>Using the rigid tube as the wind-and-wave-resistant mother structure, with closed-loop circulation</td><td><span class="badge badge-general">◆ Standard Cadence</span></td></tr>
+        <tr data-cat="governance"><td>Digital attestation and rights confirmation</td><td>Governance</td><td>Open-source technology, digital attestation</td><td><span class="badge badge-verify">▲ Verification Record</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 class="sec" id="quotes">Quotable Lines</h2>
+
+  <blockquote class="pull-quote">
+    <p>People can write copy, but they cannot write PASS.</p>
+    <cite>— Origin of machine assertions</cite>
+    <button class="copy-btn" data-copy="People can write copy, but they cannot write PASS.">Copy</button>
+  </blockquote>
+
+  <blockquote class="pull-quote">
+    <p>The quality of fixed structures is fought for on site; the quality of floating structures is locked in at the factory.</p>
+    <cite>— The quality philosophy of intelligent construction</cite>
+    <button class="copy-btn" data-copy="The quality of fixed structures is fought for on site; the quality of floating structures is locked in at the factory.">Copy</button>
+  </blockquote>
+
+  <blockquote class="pull-quote">
+    <p>Inspection methods may be simplified because of the environment, but inspection criteria are never lowered on that account.</p>
+    <cite>— Closure quality gate</cite>
+    <button class="copy-btn" data-copy="Inspection methods may be simplified because of the environment, but inspection criteria are never lowered on that account.">Copy</button>
+  </blockquote>
+
+  <blockquote class="pull-quote">
+    <p>The difference between a safety system and promotional material lies not in how much capability it displays, but in how many gaps it dares to register.</p>
+    <cite>— Disclosure of unclosed items</cite>
+    <button class="copy-btn" data-copy="The difference between a safety system and promotional material lies not in how much capability it displays, but in how many gaps it dares to register.">Copy</button>
+  </blockquote>
+
+  <blockquote class="pull-quote">
+    <p>Traceability is for saving people, not for watching them.</p>
+    <cite>— Ethical boundary of unique-code traceability</cite>
+    <button class="copy-btn" data-copy="Traceability is for saving people, not for watching them.">Copy</button>
+  </blockquote>
+
+  <blockquote class="pull-quote">
+    <p>Numbers obey provenance, not narrative.</p>
+    <cite>— An act of self-correction</cite>
+    <button class="copy-btn" data-copy="Numbers obey provenance, not narrative.">Copy</button>
+  </blockquote>
+
+  <h2 class="sec" id="data-assets">Data Assets and Verdict System · Five-Domain Decision Simulation</h2>
+  <p>The recently added data asset layer organises five decision-oriented technical datasets — ventilation, daylighting and firefighting; surface buoyant evacuation and escape; engineering energy; dredging and dam foundations; and 6G integrated sensing and communication engineering — by semantic grade, Boolean verdict and rule anchor, making them storable, recomputable and traceable. Anyone can independently recompute using the same set of rules, and conclusions are judged only by scripts: <strong>people can write copy, but they cannot write PASS</strong>.</p>
+
+  <div class="table-wrap">
+    <table>
+      <caption>Five-Domain Decision-Oriented Datasets · Overview of the Public-Layer Verdict System</caption>
+      <thead>
+        <tr><th>Technical domain</th><th>Verdict model</th><th>Grade-matrix size</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Ventilation, daylighting and firefighting</td><td>5 Boolean verdicts · 15 rule anchors</td><td>1,944</td></tr>
+        <tr><td>Surface buoyant evacuation and escape</td><td>5 Boolean verdicts · 8 rule anchors · one-way, segmented, non-return basis (re-run in r3)</td><td>6,144 (including the T0 right-of-way rule addendum)</td></tr>
+        <tr><td>Engineering energy</td><td>5 Boolean verdicts · 9 rule anchors</td><td>18,432</td></tr>
+        <tr><td>Dredging and dam foundations</td><td>8 verdict models · 18 rule anchors</td><td>8,192</td></tr>
+        <tr><td>6G integrated sensing and communication engineering</td><td>6 Boolean verdicts · 10 rule anchors</td><td>27,648</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Across the five domains there are <strong>60 rule anchors, 29 Boolean verdicts and 8 verdict models, and more than sixty thousand graded verdict records</strong>. Each domain includes an independent final-check script and a per-item fingerprint list, and a zero exit code is the sole acceptance criterion.</p>
+
+  <div class="relay">
+    <h3>▲ Verdict Discipline · The Three Grades Must Not Be Mixed</h3>
+    <div class="verdict-grade">
+      <span><b>Proven</b> equations close or script judgement</span>
+      <span><b>Budgeted value</b> engineering estimate, must be quoted with a qualifier, not yet calibrated by measurement</span>
+      <span><b>Pending verification</b> known gap, registered with an ID</span>
+    </div>
+    <p>The three grades are the only common language across the whole system; mixing them invalidates the result. Every scan runs a discrimination test: erroneous samples are deliberately injected and the scanner must catch them — if it cannot, the scan is deemed invalid. The verdict matrix is a hard-rule stress-test set, and a low pass rate is an expected outcome used to demonstrate rule interception capability; it does not mean the engineering scheme is infeasible.</p>
+  </div>
+
+  <div class="relay">
+    <h3>◆ Run It Yourself · Code Simulation Verification Package</h3>
+    <ul>
+      <li>Four graded decision simulation engines (ventilation, daylighting and firefighting / dredging and dam foundations / evacuation and escape / engineering energy) use only the Python standard library, take semantic grade enumerations as input and contain no numerical engineering parameters. The evacuation engine has been revised to the one-way, segmented, non-return basis and re-run: all 6,144 matrix cases and 9 negative injections were caught.</li>
+      <li>The public-layer technical whitepaper (dataset-system edition) and dataset coding specification are in the open repository <code>datasets/</code>.</li>
+      <li>The escape stairways climb one way, with two straight runs in the same direction and one intermediate rest platform, and no return cross-check; public reproduction uses only semantic grades, and timing and throughput implementation parameters are excluded from the public package.</li>
+      <li>Reproduction commands and per-item SHA-256 fingerprints are in the package <code>SHA256SUMS.txt</code>; exit code 0 means all self-check assertions passed.</li>
+    </ul>
+    <div class="cmd-block">python sim/sft_vent_sim.py <span class="cm"># ventilation, daylighting and firefighting</span>
+python sim/sediment_sim.py <span class="cm"># dredging and dam foundations</span>
+python sim/evac_sim.py <span class="cm"># evacuation and escape · one-way, segmented, non-return basis</span>
+python sim/energy_sim.py <span class="cm"># engineering energy</span></div>
+  </div>
+
+  <div class="relay">
+    <h3>● Boundaries and Confidentiality · Stating It As It Is</h3>
+    <ul>
+      <li>This material verifies the reproducibility of verdict logic; it is not a design calculation record, does not replace fluid analysis, physical testing or field measurement, and is not a basis for structural safety or completion acceptance.</li>
+      <li>Core technologies may be named only qualitatively; implementation parameters, material mixes, control laws and calibration values remain permanently internal, appearing neither on public pages nor in commit history.</li>
+      <li>Conclusions may be cited externally only in graded and pass / restricted terms, and implementation parameters must not be reverse-engineered; the data conclusions are conceptual design-stage results and contain no real geographic coordinates.</li>
+      <li>The relevant national data intellectual property registration has been lawfully initiated and is still under review; application numbers and certificates for each domain are not in the public package, and the digital attestation can be verified separately.</li>
+    </ul>
+  </div>
+
+  <h2 class="sec" id="join">Join the Collaboration · Relay Entry Points</h2>
+
+  <div class="relay">
+    <h3>▲ Verification · Run It Yourself</h3>
+    <ul>
+      <li>One-command reproduction of 512 physical assertions: <code>verify_submission.py</code> — independently recomputes every figure published in this repository, with exit code 0 when all pass.</li>
+      <li>Macro-topology self-consistency verification: <code>verify/verify_sft_public_macro.py</code> — 19 assertions, judged by an on-site run.</li>
+      <li>"People can write copy, but they cannot write PASS" — so PASS is written by scripts.</li>
+    </ul>
+  </div>
+
+  <div class="relay">
+    <h3>◆ General Rules · Reusable</h3>
+    <ul>
+      <li>Standard module geometry, data tables and terms are in the open repository <code>README.md</code> and <code>docs/</code>.</li>
+      <li>The public summary of the three-tier module chain and eight-segment module coding is in <code>SINOSFT_编码规范_公开摘要.md</code>.</li>
+    </ul>
+  </div>
+
+  <div class="relay">
+    <h3>● Deeper Collaboration · The Part That Is Not Public</h3>
+    <ul>
+      <li>Force topology, core assertion formulas, material mixes and tolerance systems are controlled intellectual property, available only through collaboration.</li>
+      <li>On extreme micro-scale intersecting conditions we continue to optimise through open-source simulation — to know what we know, and to know what we do not know.</li>
+    </ul>
+  </div>
+
+  <div class="relay">
+    <h3>💬 Discussion and Errata</h3>
+    <ul>
+      <li>Open repository: <a href="https://gitee.com/sinoshop/SINOSFT" target="_blank" rel="noopener"><code>gitee.com/sinoshop/SINOSFT</code></a></li>
+      <li>Project website: <a href="https://sinoshop-open.github.io/webpage/" target="_blank" rel="noopener">sinoshop-open.github.io/webpage</a></li>
+      <li>Public Whitepaper：<a href="https://sinoshop-open.github.io/webpage/sinosft-whitepaper.html" target="_blank" rel="noopener">SINOSFT Public Whitepaper</a></li>
+      <li>Licence: CC BY 4.0 — credit the "SinoSFT Project"; free copying, adaptation and commercial use are permitted.</li>
+    </ul>
+  </div>
+
+  <footer class="site">
+<!-- SFT-BRAND-FOOT-BEGIN -->
+<div class="sft-signoff"><a class="sft-brand sft-brand--foot" href="index.html" aria-label="SinoSFT Digital Builder · Back to site home"><span class="sft-brand__sigil" aria-hidden="true"><i></i></span><span class="sft-brand__word">SinoSFT</span><span class="sft-brand__sub">DIGITAL BUILDER</span></a></div>
+<!-- SFT-BRAND-FOOT-END -->
+
+    <p class="ver">SinoSFT V2.1 · 2026-11-23 · Open Collaboration Site · New Data Assets and Verdict System</p>
+    <p>Cross-Sea Submerged Floating Tunnel, Floating Bridge Homeland and Floating Harbour Engineering Technology · Standard General Model + Demonstration Engineering Verification</p>
+    <p>We give the conclusions, not the underlying cards. · This page is provided under CC BY 4.0</p>
+  </footer>
+
+</main>
+
+<button class="back-to-top" aria-label="Back to top">↑</button>
+
+<script>
+// Reading progress bar
+(function(){
+  var bar=document.querySelector('.reading-progress');
+  var btn=document.querySelector('.back-to-top');
+  function onScroll(){
+    var h=document.documentElement;
+    var sc=h.scrollTop||document.body.scrollTop;
+    var max=h.scrollHeight-h.clientHeight;
+    var p=max>0?sc/max:0;
+    bar.style.width=(p*100)+'%';
+    if(sc>400)btn.classList.add('show');else btn.classList.remove('show');
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  btn.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
+  onScroll();
+})();
+
+// Table search + filter
+(function(){
+  var input=document.getElementById('sys-search');
+  var filter=document.getElementById('sys-filter');
+  var table=document.getElementById('systems-table');
+  if(!input||!table)return;
+  function apply(){
+    var q=input.value.toLowerCase();
+    var cat=filter.value;
+    table.querySelectorAll('tbody tr').forEach(function(tr){
+      var okTxt=tr.textContent.toLowerCase().includes(q);
+      var okCat=!cat||tr.getAttribute('data-cat')===cat;
+      tr.style.display=(okTxt&&okCat)?'':'none';
+    });
+  }
+  input.addEventListener('input',apply);
+  filter.addEventListener('change',apply);
+})();
+
+// One-click copy of quotable lines
+(function(){
+  document.querySelectorAll('.copy-btn').forEach(function(btn){
+    btn.addEventListener('click',async function(){
+      try{
+        await navigator.clipboard.writeText(btn.dataset.copy);
+        btn.textContent='Copied ✓';
+      }catch(e){
+        btn.textContent='Copy failed';
+      }
+      setTimeout(function(){btn.textContent='Copy'},1500);
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SINOSHOP Tidal Power Computing Depth-Keeping Bridge · Extreme Research Verification Project</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", system-ui, -apple-system, sans-serif;
+            background: #f5f8fc;
+            color: #1a2a3a;
+            line-height: 1.7;
+            padding: 2rem 1.5rem;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0, 20, 40, 0.08);
+            padding: 2.8rem 3rem;
+        }
+
+        /* Header */
+        .header {
+            border-bottom: 2px solid #eaf0f6;
+            padding-bottom: 1.8rem;
+            margin-bottom: 2.2rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+        .header-left h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: #0b2b4a;
+        }
+        .header-left .sub {
+            font-size: 1rem;
+            color: #2c5f8a;
+            font-weight: 500;
+            margin-top: 0.2rem;
+        }
+        .header-right {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.8rem 1.2rem;
+        }
+        .meta-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            background: #f1f6fe;
+            padding: 0.5rem 1.2rem;
+            border-radius: 60px;
+            font-size: 0.85rem;
+            color: #1a3c5e;
+        }
+        .lang-link {
+            background: #eaf0f6;
+            padding: 0.3rem 1rem;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        .lang-link a {
+            color: #1a5276;
+            text-decoration: none;
+        }
+        .lang-link a:hover {
+            text-decoration: underline;
+        }
+        .home-link {
+            background: #d4a540;
+            padding: 0.3rem 1rem;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        .home-link a {
+            color: #ffffff;
+            text-decoration: none;
+        }
+        .home-link a:hover {
+            text-decoration: underline;
+        }
+
+        /* Sections */
+        .section { margin-bottom: 2.5rem; }
+        .section-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #0b2b4a;
+            border-left: 6px solid #2e86c1;
+            padding-left: 1rem;
+            margin-bottom: 1.2rem;
+        }
+        .section-title-sm {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #1a3c5e;
+            margin: 1.6rem 0 0.8rem 0;
+        }
+        p { margin-bottom: 0.9rem; color: #1e2f40; }
+        strong { color: #0b2b4a; }
+
+        /* Card grid */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.2rem;
+            margin: 1rem 0 1.5rem 0;
+        }
+        .card {
+            background: #f8fafc;
+            border-radius: 16px;
+            padding: 1.2rem 1.5rem;
+            border: 1px solid #eaf0f6;
+        }
+        .card .label { font-weight: 600; color: #0b2b4a; display: block; margin-bottom: 0.2rem; }
+
+        /* Tables */
+        .table-wrap {
+            overflow-x: auto;
+            margin: 1rem 0 1.5rem 0;
+            border-radius: 14px;
+            border: 1px solid #e2e8f0;
+            background: #fafcff;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+            min-width: 600px;
+        }
+        th {
+            background: #1a3a5c;
+            color: #fff;
+            padding: 0.7rem 1rem;
+            text-align: left;
+        }
+        td {
+            padding: 0.6rem 1rem;
+            border-bottom: 1px solid #eef2f6;
+            vertical-align: top;
+        }
+        tr:last-child td { border-bottom: none; }
+        tr:nth-child(even) { background: #f8fafc; }
+
+        /* Tags */
+        .tag {
+            display: inline-block;
+            background: #dbeafe;
+            color: #1e3a8a;
+            padding: 0.1rem 0.7rem;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-right: 0.3rem;
+        }
+        .highlight {
+            background: #fef9e7;
+            padding: 0.1rem 0.4rem;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #7d6608;
+        }
+
+        /* Safety locks */
+        .lock-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 0.8rem;
+        }
+        .lock-item {
+            background: #f1f5f9;
+            padding: 0.6rem 1rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            border-left: 4px solid #2e86c1;
+        }
+
+        /* Footer links */
+        .footer-links {
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 2px solid #eaf0f6;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem 2.5rem;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .footer-links .left {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem 1.5rem;
+            align-items: center;
+        }
+        .footer-links a {
+            color: #1a5276;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            background: #f1f6fe;
+        }
+        .footer-links a:hover {
+            text-decoration: underline;
+            background: #e2eaf5;
+        }
+
+        @media (max-width: 720px) {
+            .container { padding: 1.5rem; }
+            .header { flex-direction: column; align-items: flex-start; gap: 0.8rem; }
+            .header h1 { font-size: 1.6rem; }
+            .grid-2 { grid-template-columns: 1fr; }
+            .lock-grid { grid-template-columns: 1fr 1fr; }
+            .header-right { width: 100%; }
+            .footer-links { flex-direction: column; align-items: flex-start; }
+        }
+        @media (max-width: 480px) {
+            .lock-grid { grid-template-columns: 1fr; }
+        }
+
+  /* Site-wide navigation bar */
+  .navbar {
+    display:flex; flex-wrap:wrap; gap:10px; align-items:center;
+    padding:12px 16px; margin:0 0 26px;
+    background:#0b2b5c; border-radius:14px;
+  }
+  .navbar a {
+    color:#cfe6fb; text-decoration:none; font-size:.9rem; font-weight:600;
+    padding:5px 14px; border-radius:20px; background:rgba(255,255,255,.10);
+    transition:background .15s;
+  }
+  .navbar a:hover { background:rgba(143,214,255,.28); color:#fff; }
+  .navbar .lang { margin-left:auto; background:#2a7faa; color:#fff; }
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%2304101d%22/%3E%3Cpath d=%22M12 44c6-12 14-18 20-18s14 6 20 18%22 fill=%22none%22 stroke=%22%231d9e75%22 stroke-width=%225%22 stroke-linecap=%22round%22/%3E%3Ccircle cx=%2232%22 cy=%2226%22 r=%224%22 fill=%22%23e8b45a%22/%3E%3C/svg%3E">
+<style>
+/* SFT-BRAND-CSS-v1 · global minimal identity · currentColor adapts to every theme */
+.sft-masthead{position:relative;z-index:61;display:flex;align-items:center;min-height:30px;padding:5px clamp(18px,4vw,44px);border-bottom:1px solid rgba(128,128,128,.32);background:transparent}
+.sft-brand{display:inline-flex;align-items:center;gap:9px;text-decoration:none!important;color:inherit;line-height:1;font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+.sft-brand:hover{text-decoration:none!important;opacity:.82}
+.sft-brand__sigil{position:relative;display:inline-block;width:18px;height:18px;flex:0 0 18px;border:1px solid currentColor;border-radius:50%;opacity:.88}
+.sft-brand__sigil i{position:absolute;inset:4px;display:block;border:1px solid currentColor;border-radius:50%;opacity:.62}
+.sft-brand__sigil::after{content:"";position:absolute;left:50%;top:50%;width:3px;height:3px;border-radius:50%;background:currentColor;transform:translate(-50%,-50%)}
+.sft-brand__word{font-size:12px;font-weight:700;letter-spacing:.16em}
+.sft-brand__sub{font-size:9px;letter-spacing:.18em;opacity:.62;padding-left:9px;border-left:1px solid currentColor}
+.sft-brand--foot .sft-brand__word{font-size:11px}
+.sft-brand--foot .sft-brand__sub{font-size:8px}
+.sft-signoff{display:block!important;margin:0 0 16px!important;padding:14px 0 0!important;border-top:1px solid rgba(128,128,128,.32)}
+footer.sft-standalone-foot{display:block;margin-top:56px;padding:22px clamp(18px,4vw,44px) 40px;border-top:1px solid rgba(128,128,128,.32);background:transparent;color:inherit}
+.sft-share-motto{max-width:900px;margin:0 auto 28px!important;text-align:center;font-size:14px;line-height:1.9;opacity:.84}
+.sft-share-motto .en{display:block;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:10.5px;letter-spacing:.06em;opacity:.72;margin-top:6px}
+@media (max-width:600px){.sft-brand__sub{display:none}}
+</style>
+<style>
+.lang-toggle{position:fixed;top:12px;right:16px;z-index:99999;padding:6px 12px;border:1px solid #5ad7c8;border-radius:6px;background:rgba(6,18,28,.92);color:#eafcff;font:600 13px/1.2 system-ui,sans-serif;text-decoration:none;}
+</style>
+
+</head>
+<body>
+<a class="lang-toggle" href="./sinotide-high-tide-power.html">[ 中文版 / Chinese ]</a>
+<!-- SFT-BRAND-HEAD-BEGIN -->
+<div class="sft-masthead"><a class="sft-brand sft-brand--top" href="index.html" aria-label="SinoSFT Digital Builder · Back to site home"><span class="sft-brand__sigil" aria-hidden="true"><i></i></span><span class="sft-brand__word">SinoSFT</span><span class="sft-brand__sub">DIGITAL BUILDER</span></a></div>
+<!-- SFT-BRAND-HEAD-END -->
+
+<div class="sn-bar"><div class="sn-bar-in"><a class="sn-brand" href="index.html">SINOSHOP · SINO<em>PORT</em><small>SINOPORT FLOATING PORT</small></a><nav class="sn-nav"><a href="https://gitee.com/sinoshop/Sinoport-public/tree/master/verify">Verification Code</a><a href="whitepaper.html">Technical Whitepaper</a><a href="sinotide-high-tide-power.html">Tidal Power</a><a href="docs/sandbox/chapter-01.html">Sandbox Notes</a><a href="index.html">Official Home</a><a href="https://gitee.com/sinoshop/SinoPORT">Gitee Repo</a><a href="https://github.com/SINOSHOP-OPEN/SinoPORT">GitHub Repo</a><a class="sn-cta" href="https://gitee.com/sinoshop/Sinoport-public/tree/master/verify">Verification Code</a></nav></div></div>
+  <div class="navbar">
+    <a href="index.html">🏠 Home</a>
+    <a href="sinotide-high-tide-power.en.html">🌊 Tidal Current Power</a>
+    <a href="https://github.com/SINOSHOP-OPEN/SinoPORT" target="_blank">🐛 Source</a>
+    <a class="lang" href="sinotide-high-tide-power.html">🇨🇳 中文版 / Chinese</a>
+  </div>
+<div class="container">
+
+    <!-- Header -->
+    <div class="header">
+        <div class="header-left">
+            <h1>Tidal Power Computing Depth-Keeping Bridge</h1>
+            <div class="sub">Extreme Research Verification and Demonstration Project · Technical Overview</div>
+        </div>
+        <div class="header-right">
+            <div class="meta-tags">
+                <span>📌 Version: V2.0</span>
+                <span>📅 2026-08-27</span>
+                <span>⚙️ Total Investment: (relative magnitude · pending quotation)</span>
+            </div>
+            <div class="home-link"><a href="https://www.sinosft.com/">🏠 Home</a></div>
+            <div class="lang-link"><a href="https://www.sinosft.com/sinotide-high-tide-power.html">🇨🇳 Chinese Version</a></div>
+        </div>
+    </div>
+
+    <!-- Executive Summary -->
+    <div class="section">
+        <div class="section-title">I. Executive Summary</div>
+        <p>This project aims to use the Qiantang River's natural cooling source and tidal energy to build the country's first integrated platform combining <strong>"computing temperature-controlled hosting + green energy output + extreme-environment research"</strong>. With the independently developed <strong>"dual-timescale adaptive depth-keeping suspension"</strong> technology, the design target is a comprehensive <strong>PUE ≤1.03</strong>, saving more than 30% energy compared with conventional data centers.</p>
+        <p>Total project investment is approximately <strong>(relative magnitude · pending quotation)</strong>, with estimated average annual net revenue (relative magnitude · pending quotation) and a static payback period of approximately <strong>1.9 years</strong>. The project is not only an innovative practice in green computing, but also a demonstration of digital RMB smart contracts in infrastructure.</p>
+        <div style="background: #f1f6fe; padding: 1rem 1.5rem; border-radius: 12px; margin-top: 0.8rem;">
+            <p style="margin-bottom: 0;"><strong>🎯 Core Requests</strong>: permit first · sandbox guidance · state capital leadership · dedicated task force support</p>
+        </div>
+    </div>
+
+    <!-- Strategic Value -->
+    <div class="section">
+        <div class="section-title">II. Strategic Value</div>
+        <div class="grid-2">
+            <div class="card"><span class="label">🔬 Reform Trailblazer</span>Drawing on the experience of the Hangzhou Bay Bridge, digital RMB smart contracts are introduced to achieve "dedicated funds, performance-based payment, and automatic settlement", creating a "Qiantang River model" for new-infrastructure investment and financing.</div>
+            <div class="card"><span class="label">💚 Industrial Closed Loop</span>Meeting Zhejiang Province's mandatory "PUE≤1.25" constraint, direct river-water cooling achieves PUE≤1.03, providing AI enterprises with green computing power at over 30% lower comprehensive cost.</div>
+            <div class="card"><span class="label">🌊 Research Breakthrough</span>Equipment reliability is verified in the real strong tidal-bore environment of the Qiantang River — tidal bore 3.5m, maximum tidal range 8.93m — filling the domestic gap in design specifications for engineering equipment in strong tidal-bore sea areas.</div>
+            <div class="card"><span class="label">🏆 Platform Uniqueness</span>The country's first commercial computing platform with "direct river-water cooling + direct drive by tidal green power", expected to become a landmark project for the integrated "ocean + computing" development of the Yangtze River Delta.</div>
+        </div>
+    </div>
+
+    <!-- Core Technical Solution -->
+    <div class="section">
+        <div class="section-title">III. Core Technical Solution</div>
+
+        <div class="section-title-sm">3.1 Dual-Timescale Adaptive Depth-Keeping Suspension</div>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>Timescale</th><th>Response mechanism</th><th>Function</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Fast response</strong></td><td>Floating wave-suppression wings passively absorb wave kinetic energy</td><td>Instantly calm wave disturbances and keep the platform stable</td></tr>
+                    <tr><td><strong>Hour-scale response</strong></td><td>Hydraulic low-pass filter automatically adjusts the tank body</td><td>Dynamically cancel the effect of tidal water-level rise and fall</td></tr>
+                    <tr><td><strong>Combined effect</strong></td><td>Levelness error <strong>&lt;1°</strong></td><td>Ensure stable operation of equipment rooms under extreme sea conditions</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="section-title-sm">3.2 Ten-Column Five-Wall I-Shaped Modular Design</div>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>Performance metric</th><th>Improvement</th></tr></thead>
+                <tbody>
+                    <tr><td>Bending moment</td><td>↓ 25%</td></tr>
+                    <tr><td>Flexural rigidity</td><td>↑ 4 times</td></tr>
+                    <tr><td>Joint shear capacity</td><td>↑ 30 times</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="section-title-sm">3.3 Multi-Tier Data Center Architecture</div>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>Tier</th><th>Function</th><th>PUE</th><th>Computing load</th></tr></thead>
+                <tbody>
+                    <tr><td>Top layer</td><td>Photovoltaic power generation</td><td>—</td><td>—</td></tr>
+                    <tr><td>Upper equipment room</td><td>High computing density</td><td>≤1.05</td><td>120 kW</td></tr>
+                    <tr><td>Middle equipment room</td><td>Medium computing density</td><td>≤1.02</td><td>25 kW</td></tr>
+                    <tr><td>Submerged equipment room</td><td>High-efficiency heat dissipation</td><td>≤1.01</td><td>265 kW</td></tr>
+                    <tr><td>Bottom layer</td><td>Constant-Head Tidal Power Module + energy storage</td><td>—</td><td>—</td></tr>
+                    <tr><td><strong>Combined effect</strong></td><td>Cascaded energy utilization</td><td><strong>≤1.03</strong></td><td><strong>410 kW</strong></td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="section-title-sm">3.4 Flood Discharge Safety</div>
+        <p>The floating bridge's flow-obstruction area is <strong>340 m²</strong>, representing only <strong>1.4%–2.3%</strong> of the flood-discharge cross-section (20000 m²), far below the 5% limit stipulated by the <em>Guidelines for Flood Risk Assessment of Construction Projects within River Management Zones</em>.</p>
+    </div>
+
+    <!-- Business Model -->
+    <div class="section">
+        <div class="section-title">IV. Business Model and Financial Model</div>
+
+        <div class="section-title-sm">4.1 Revenue Structure (Full-Production Year)</div>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>Revenue source</th><th>Amount (relative magnitude/year)</th><th>Share</th></tr></thead>
+                <tbody>
+                    <tr><td>AI computing temperature-controlled hosting</td><td>1230</td><td>47%</td></tr>
+                    <tr><td>Green computing output</td><td>820</td><td>32%</td></tr>
+                    <tr><td>Hardware extreme testing and certification</td><td>200</td><td>8%</td></tr>
+                    <tr><td>Digital raw data subscription</td><td>150</td><td>6%</td></tr>
+                    <tr><td><strong>Total</strong></td><td><strong>2400</strong></td><td><strong>—</strong></td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="section-title-sm">4.2 Financial Metrics</div>
+        <div class="grid-2">
+            <div class="card"><span class="label">💰 Total Investment</span>(relative magnitude · pending quotation)</div>
+            <div class="card"><span class="label">📈 Average Annual Net Revenue</span>≥ (relative magnitude · pending quotation)</div>
+            <div class="card"><span class="label">⏱️ Static Payback Period</span>approximately 1.9 years</div>
+            <div class="card"><span class="label">📊 IRR</span>approximately 28%</div>
+            <div class="card"><span class="label">📉 NPV (8% discount)</span>(relative magnitude · pending quotation)</div>
+            <div class="card"><span class="label">📉 Net Profit Margin</span>approximately 77%</div>
+        </div>
+
+        <div class="section-title-sm">4.3 Sensitivity Analysis</div>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>Scenario</th><th>Static payback period</th><th>IRR</th></tr></thead>
+                <tbody>
+                    <tr><td>Base case</td><td>1.9 years</td><td>28%</td></tr>
+                    <tr><td>Revenue down 10%</td><td>2.3 years</td><td>22%</td></tr>
+                    <tr><td>Cost up 10%</td><td>2.5 years</td><td>20%</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p>Overall assessment: the project retains good investment value even under conservative scenarios.</p>
+    </div>
+
+    <!-- Seven Layers of Safety and Sandbox -->
+    <div class="section">
+        <div class="section-title">V. Seven-Layer Safety Protection System</div>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>Layer</th><th>Protection measure</th><th>Function</th></tr></thead>
+                <tbody>
+                    <tr><td>①</td><td>Mangrove wave-attenuation dike</td><td>Wave height attenuation 55~75%</td></tr>
+                    <tr><td>②</td><td>Orthogonal permeable grid</td><td>Reduce wave impact force</td></tr>
+                    <tr><td>③</td><td>Five-direction spring power generation</td><td>Absorb wave kinetic energy</td></tr>
+                    <tr><td>④</td><td>Hydraulic damping</td><td>Suppress structural vibration</td></tr>
+                    <tr><td>⑤</td><td>Flexible limit</td><td>Control displacement range</td></tr>
+                    <tr><td>⑥</td><td>Joint protection layer</td><td>Multiple redundant protection</td></tr>
+                    <tr><td>⑦</td><td>Low-speed self-propelled hazard avoidance</td><td>72-hour early warning, 1.5-knot evasive maneuvering</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="section-title-sm">Sandbox Pilot · Five Safety Locks</div>
+        <div class="lock-grid">
+            <div class="lock-item"><strong>① Object Lock</strong><br>Limited to whitelisted AI enterprises and energy suppliers</div>
+            <div class="lock-item"><strong>② Amount Cap</strong><br>Single transaction ≤ half a million; daily cumulative ≤ two million</div>
+            <div class="lock-item"><strong>③ State Capital Cushion</strong><br>State partner provides a 20% risk reserve</div>
+            <div class="lock-item"><strong>④ Full Fund Custody</strong><br>Dedicated bank account custody, automatic smart-contract settlement</div>
+            <div class="lock-item"><strong>⑤ Code-Based Distribution</strong><br>Revenue distribution rules written into the contract, immutable</div>
+        </div>
+    </div>
+
+    <!-- Core Commitments -->
+    <div class="section">
+        <div class="section-title">VI. Core Commitments</div>
+        <div style="background: #f8fafc; padding: 1rem 1.8rem; border-radius: 12px; border-left: 4px solid #2e86c1; margin-bottom: 0.8rem;">
+            <p><strong>🔒 Upholding the flood safety red line:</strong> strictly enforce flood discharge safety standards, keep the flow-obstruction rate within 2.3%, and ensure no impact on the Qiantang River's flood discharge safety or tidal landscape.</p>
+        </div>
+        <div style="background: #f8fafc; padding: 1rem 1.8rem; border-radius: 12px; border-left: 4px solid #2e86c1; margin-bottom: 0.8rem;">
+            <p><strong>🌿 Upholding the ecological priority bottom line:</strong> adopt ecologically friendly designs such as mangrove wave-attenuation dikes, conduct regular eco-environmental monitoring, and ensure "zero negative impact" on aquatic ecology during construction and operation.</p>
+        </div>
+        <div style="background: #f8fafc; padding: 1rem 1.8rem; border-radius: 12px; border-left: 4px solid #2e86c1;">
+            <p><strong>🤝 Fulfilling a people-centered mission:</strong> project returns are directed first to technology R&D and regional public services, exploring a new model in which computing revenue gives back to public wellbeing.</p>
+        </div>
+    </div>
+
+    <!-- Contact and links at the bottom -->
+    <div class="footer-links">
+        <div class="left">
+            <a href="https://www.sinosft.com/">🏠 Home</a>
+            <a href="https://www.sinosft.com/sinotide-high-tide-power.html">🇨🇳 Chinese Version</a>
+            <a href="https://gitee.com/sinoshop/SinoPORT">💻 Gitee Open-Source Repository</a>
+            <a href="https://github.com/SINOSHOP-OPEN/SinoPORT">🐙 GitHub Mirror Repository</a>
+        </div>
+        <div>
+            <span style="font-size: 0.9rem; color: #475569;">
+                <strong>SINOSHOP Floating Port Team</strong> ·
+                <a href="https://gitee.com/sinoshop/SinoPORT" target="_blank" style="color: #1a5276; text-decoration: none;">Open Source</a>
+            </span>
+        </div>
+    </div>
+
+</div>
+<footer class="sn-foot">
+<!-- SFT-BRAND-FOOT-BEGIN -->
+<div class="sft-signoff"><a class="sft-brand sft-brand--foot" href="index.html" aria-label="SinoSFT Digital Builder · Back to site home"><span class="sft-brand__sigil" aria-hidden="true"><i></i></span><span class="sft-brand__word">SinoSFT</span><span class="sft-brand__sub">DIGITAL BUILDER</span></a></div>
+<!-- SFT-BRAND-FOOT-END -->
+<div class="sn-foot-in"><div class="sn-foot-brand"><div class="sn-motto">Use AI tools to express <em>truth, goodness, and beauty</em> and <em>wisdom</em>, and enjoy lasting joy</div><div class="sn-sub">SINOSHOP · SINO-PORT Floating Port Project Team · Conclusions may be given; underlying methods are not</div></div><div class="sn-foot-cols"><div class="sn-col"><h4>Site Series</h4><a href="https://gitee.com/sinoshop/Sinoport-public/tree/master/verify">Verification Code</a><a href="whitepaper.html">Technical Whitepaper</a><a href="sinotide-high-tide-power.html">Tidal Power</a><a href="docs/sandbox/chapter-01.html">Sandbox Notes</a><a href="index.html">Official Home</a></div><div class="sn-col"><h4>Verification &amp; Reproduction</h4><a href="https://gitee.com/sinoshop/sinoport-public/raw/master/verify/README.md">On-Site Reproduction · Verification Scripts</a><a href="https://gitee.com/sinoshop/SinoPORT">Gitee Main Repo</a><a href="https://github.com/SINOSHOP-OPEN/SinoPORT">GitHub Main Repo</a></div><div class="sn-col"><h4>Galaxy</h4><a href="https://gitee.com/sinoshop/sinosft">SinoSFT Cross-Sea Tunnel</a><a href="https://gitee.com/sinoshop/sinoship">SinoSHIP</a><a href="https://gitee.com/sinoshop/sinohotskin">SINOhotSKIN</a><a href="https://gitee.com/sinoshop/sinoshop-os">SINOSHOP-OS</a></div></div></div><div class="sn-line">Apache-2.0 · All site data and conclusions are subject to public reproducibility and do not constitute any form of rights grant or certification claim.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Technical Exchange Cases · An Ongoing Series</title>
+<style>
+  :root { --ink:#1b2733; --sub:#52606d; --line:#dfe6ec; --bg:#f7f9fb; --card:#ffffff; --accent:#2f6b73; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+         line-height:1.85; }
+  main { max-width:880px; margin:0 auto; padding:48px 24px 72px; }
+  header { border-bottom:1px solid var(--line); padding-bottom:28px; margin-bottom:36px; }
+  h1 { font-size:30px; font-weight:600; margin:0 0 12px; letter-spacing:.5px; }
+  .lead { color:var(--sub); font-size:15px; margin:0; }
+  h2 { font-size:19px; font-weight:600; margin:44px 0 14px;
+       padding-left:12px; border-left:3px solid var(--accent); }
+  p { margin:0 0 14px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:8px;
+          padding:24px 26px; margin:16px 0; }
+  ul { margin:10px 0 0; padding-left:22px; }
+  li { margin-bottom:10px; }
+  .muted { color:var(--sub); font-size:14px; }
+  .note { background:#eef4f5; border:1px solid #d6e4e6; border-radius:8px;
+          padding:18px 22px; font-size:14px; color:#34484c; }
+  a { color:var(--accent); text-decoration:none; border-bottom:1px solid #b9d0d3; }
+  a:hover { border-bottom-color:var(--accent); }
+  .index { list-style:none; padding:0; }
+  .index li { background:var(--card); border:1px solid var(--line); border-radius:8px;
+              padding:16px 20px; margin-bottom:12px; }
+  .index .tag { font-size:12px; color:var(--sub); letter-spacing:1px; }
+  footer { margin-top:56px; padding-top:22px; border-top:1px solid var(--line);
+           color:var(--sub); font-size:13px; }
+</style>
+<style>
+/* SFT-BRAND-CSS-v1 · global minimal identity · currentColor adapts to every theme */
+.sft-masthead{position:relative;z-index:61;display:flex;align-items:center;min-height:30px;padding:5px clamp(18px,4vw,44px);border-bottom:1px solid rgba(128,128,128,.32);background:transparent}
+.sft-brand{display:inline-flex;align-items:center;gap:9px;text-decoration:none!important;color:inherit;line-height:1;font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+.sft-brand:hover{text-decoration:none!important;opacity:.82}
+.sft-brand__sigil{position:relative;display:inline-block;width:18px;height:18px;flex:0 0 18px;border:1px solid currentColor;border-radius:50%;opacity:.88}
+.sft-brand__sigil i{position:absolute;inset:4px;display:block;border:1px solid currentColor;border-radius:50%;opacity:.62}
+.sft-brand__sigil::after{content:"";position:absolute;left:50%;top:50%;width:3px;height:3px;border-radius:50%;background:currentColor;transform:translate(-50%,-50%)}
+.sft-brand__word{font-size:12px;font-weight:700;letter-spacing:.16em}
+.sft-brand__sub{font-size:9px;letter-spacing:.18em;opacity:.62;padding-left:9px;border-left:1px solid currentColor}
+.sft-brand--foot .sft-brand__word{font-size:11px}
+.sft-brand--foot .sft-brand__sub{font-size:8px}
+.sft-signoff{display:block!important;margin:0 0 16px!important;padding:14px 0 0!important;border-top:1px solid rgba(128,128,128,.32)}
+footer.sft-standalone-foot{display:block;margin-top:56px;padding:22px clamp(18px,4vw,44px) 40px;border-top:1px solid rgba(128,128,128,.32);background:transparent;color:inherit}
+.sft-share-motto{max-width:900px;margin:0 auto 28px!important;text-align:center;font-size:14px;line-height:1.9;opacity:.84}
+.sft-share-motto .en{display:block;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:10.5px;letter-spacing:.06em;opacity:.72;margin-top:6px}
+@media (max-width:600px){.sft-brand__sub{display:none}}
+</style>
+<style>
+.lang-toggle{position:fixed;top:12px;right:16px;z-index:99999;padding:6px 12px;border:1px solid #5ad7c8;border-radius:6px;background:rgba(6,18,28,.92);color:#eafcff;font:600 13px/1.2 system-ui,sans-serif;text-decoration:none;}
+</style>
+
+</head>
+<body>
+<a class="lang-toggle" href="./index.html">[ 中文版 / Chinese ]</a>
+<!-- SFT-BRAND-HEAD-BEGIN -->
+<div class="sft-masthead"><a class="sft-brand sft-brand--top" href="../index.html" aria-label="SinoSFT Digital Builder · Back to site home"><span class="sft-brand__sigil" aria-hidden="true"><i></i></span><span class="sft-brand__word">SinoSFT</span><span class="sft-brand__sub">DIGITAL BUILDER</span></a></div>
+<!-- SFT-BRAND-HEAD-END -->
+
+<main>
+
+<header>
+  <h1>Technical Exchange Cases · An Ongoing Series</h1>
+  <p class="lead">This series collects retrospectives from engineering practice on "how to draw clear boundaries". Each article stands on its own; readers need no other material to read one through.</p>
+</header>
+
+<h2>What issues we are sorting out</h2>
+<div class="card">
+  <p>Several recurring questions worth clarifying with peers:</p>
+  <ul>
+    <li>How to delineate the respective responsibility boundaries of edge nodes and the data foundation so that they do not interfere with each other;</li>
+    <li>When open-source components are used in combination, how to identify license boundaries and avoid being tied into a single whole;</li>
+    <li>In digital attestation, what roles retrieval-and-reconciliation and anchoring should each take, so that neither passes itself off as the other;</li>
+    <li>How to make publicly reported result figures independently recomputable by anyone.</li>
+  </ul>
+  <p class="muted">These are problem domains, not solution releases. Engineers and developers concerned with edge control, data foundations, open-source compliance, and engineering verification are welcome to join the discussion, as are peers willing to independently recompute public results and offer differing views.</p>
+</div>
+
+<h2>What can be shared</h2>
+<div class="card">
+  <p>What can be shared is "how to draw boundaries", not "how to implement". The text discusses only functional positioning and division of responsibilities, not intra-layer implementation; all conclusions carry applicability conditions and are not extrapolated without limit.</p>
+  <p class="muted">This section provides no implementation paths, exact parameters, real operating-condition data, or intermediate curves from which core parameters could be inferred; simulation conclusions do not replace bench tests or sea trials.</p>
+</div>
+
+<h2>Attestation and applicability boundaries</h2>
+<div class="card">
+  <p>For publicly released code, models, and simulation results, we use hash pinning and trusted timestamp records to help verify content integrity and contribution provenance. Such records serve only traceability and reconciliation, and do not replace determinations of ownership; ownership and allocation of rights and interests are governed by the contributor agreement and applicable law, and specific compatibility conclusions require legal review.</p>
+  <p class="muted">The content of this series is community case sharing and an engineering retrospective, not a technical solution release, and does not constitute implementation advice, selection advice, or legal opinion. Third-party projects are referenced according to their official documentation; all cost figures are relative magnitudes, pending quotation. When citing this article, please retain the "community case sharing" label and the applicability-boundary statement in this section, and do not extract individual sentences as endorsements of performance or compliance.</p>
+</div>
+
+<h2>Case index</h2>
+<ul class="index">
+  <li>
+    <div class="tag">CASE 001</div>
+    <a href="./case-001.html">Data Layering and Boundary Delineation</a>
+    <div class="muted">Engineering retrospective on layering boundaries, license boundaries, and attestation boundaries</div>
+  </li>
+</ul>
+<p class="muted">Further cases will be added in sequence, each independent of the others.</p>
+
+<div class="note">
+  <strong>Applicability boundaries</strong>: This page states only "what is to be done and who is welcome to join". All statements are qualitative judgments within a defined envelope box and under given operating conditions, not extrapolated without limit; any engineering adoption requires independent completion of the corresponding verification.
+</div>
+
+<footer>
+<!-- SFT-BRAND-FOOT-BEGIN -->
+<div class="sft-signoff"><a class="sft-brand sft-brand--foot" href="../index.html" aria-label="SinoSFT Digital Builder · Back to site home"><span class="sft-brand__sigil" aria-hidden="true"><i></i></span><span class="sft-brand__word">SinoSFT</span><span class="sft-brand__sub">DIGITAL BUILDER</span></a></div>
+<!-- SFT-BRAND-FOOT-END -->
+
+  <p>Community case sharing · Engineering retrospective · Not a technical solution release</p>
+  <p class="muted">This article discloses no exact parameters, real operating-condition data, or intermediate curves from which core parameters could be inferred.</p>
+</footer>
+
+</main>
+</body>
+</html>

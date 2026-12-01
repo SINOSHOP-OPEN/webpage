@@ -36,6 +36,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
   background-size:72px 72px;mask-image:radial-gradient(circle at 50% 12%,#000 0%,transparent 78%)}
 a{color:var(--accent);text-decoration:none}
 a:hover{text-decoration:underline}
+.lang-toggle{position:fixed;top:12px;right:16px;z-index:99999;padding:6px 12px;border:1px solid #5ad7c8;border-radius:6px;background:rgba(6,18,28,.92);color:#eafcff;font:600 13px/1.2 system-ui,sans-serif;text-decoration:none}
 .wrap{max-width:1180px;margin:0 auto;padding:0 clamp(18px,4vw,44px)}
 
 /* 顶栏 */
@@ -149,6 +150,7 @@ footer.sft-standalone-foot{display:block;margin-top:56px;padding:22px clamp(18px
 
 </head>
 <body>
+<a class="lang-toggle" href="000-opening-statement.en.html">[ English ]</a>
 <!-- SFT-BRAND-HEAD-BEGIN -->
 <div class="sft-masthead"><a class="sft-brand sft-brand--top" href="../index.html" aria-label="SinoSFT 数字建造者 · 返回站点首页"><span class="sft-brand__sigil" aria-hidden="true"><i></i></span><span class="sft-brand__word">SinoSFT</span><span class="sft-brand__sub">DIGITAL BUILDER</span></a></div>
 <!-- SFT-BRAND-HEAD-END -->
@@ -258,12 +260,12 @@ footer.sft-standalone-foot{display:block;margin-top:56px;padding:22px clamp(18px
 <hr />
 <h2>这四个数字是怎么来的</h2>
 <p>我们不写没有出处的数字。以下每一个都可以在本仓复核：</p>
-<div class="tbl-wrap"><table><thead><tr><th>数字</th><th>含义</th><th>复核路径</th></tr></thead><tbody><tr><td><strong>2261</strong></td><td>历史档案候选全集（文本类，按路径含版本/归档/备份/快照关键词筛选）</td><td><a href="https://github.com/SINOSHOP-OPEN/sinosft/tree/main/DevLog/records/RECORDS_LEDGER.md"><code>records/RECORDS_LEDGER.md</code></a> · <a href="https://github.com/SINOSHOP-OPEN/sinosft/tree/main/Archive/REDACTION_REPORT.md"><code>../Archive/REDACTION_REPORT.md</code></a></td></tr><tr><td><strong>7</strong></td><td>已公开的逐条可溯源 FAIL 事件</td><td><a href="001-real-data-needs-no-packaging.html"><code>001-真实的数据不需要包装.md</code></a></td></tr><tr><td><strong>15 m</strong></td><td>外部工况浪高，由验证包多支脚本实测支撑</td><td><a href="https://github.com/SINOSHOP-OPEN/sinosft/tree/main/physics-assertions-512/"><code>../physics-assertions-512/</code></a></td></tr><tr><td><strong>512</strong></td><td>物理断言验证包现行权威计数</td><td><a href="https://github.com/SINOSHOP-OPEN/sinosft/tree/main/physics-assertions-512/"><code>../physics-assertions-512/</code></a></td></tr></tbody></table></div>
+<div class="tbl-wrap"><table><thead><tr><th>数字</th><th>含义</th><th>复核路径</th></tr></thead><tbody><tr><td><strong>2261</strong></td><td>历史档案候选全集（文本类，按路径含版本/归档/备份/快照关键词筛选）</td><td><a href="https://github.com/SINOSHOP-OPEN/sinosft/tree/main/DevLog/records/RECORDS_LEDGER.md"><code>records/RECORDS_LEDGER.md</code></a> · <a href="https://github.com/SINOSHOP-OPEN/sinosft/tree/main/Archive/REDACTION_REPORT.md"><code>../Archive/REDACTION_REPORT.md</code></a></td></tr><tr><td><strong>7</strong></td><td>已公开的逐条可溯源 FAIL 事件</td><td><a href="001-real-data-needs-no-packaging.html"><code>001-真实的数据不需要包装.md</code></a></td></tr><tr><td><strong>15 m</strong></td><td>外部工况浪高，由验证包多支脚本实测支撑</td><td><a href="https://github.com/SINOSHOP-OPEN/sinosft/tree/main/Truth-Goodness-Beauty_Benchmark"><code>../Truth-Goodness-Beauty_Benchmark/</code></a></td></tr><tr><td><strong>512</strong></td><td>物理断言验证包现行权威计数</td><td><a href="https://github.com/SINOSHOP-OPEN/sinosft/tree/main/Truth-Goodness-Beauty_Benchmark"><code>../Truth-Goodness-Beauty_Benchmark/</code></a></td></tr></tbody></table></div>
 <blockquote class="lead"><strong>诚实边界</strong>：上表只列<strong>有源</strong>数字。候选全集里有大量件含敏感项而<strong>未入档</strong>——<br />完整计数与不提供内容的登记见脱敏台账。我们不把没公开的算成已公开。</blockquote>
 <h2>「失败」不是修辞，是可复现的</h2>
 <p>一个只报喜的工程，不值得被复核。所以本目录里的失败记录必须能被第三方独立重现：</p>
 <div class="tbl-wrap"><table><thead><tr><th>证据件</th><th>你能做什么</th></tr></thead><tbody><tr><td><a href="https://github.com/SINOSHOP-OPEN/sinosft/tree/main/DevLog/records/RUN-RECORD-512.log"><code>records/RUN-RECORD-512.log</code></a></td><td>复跑验证包，比对现场实跑判定</td></tr><tr><td><a href="https://github.com/SINOSHOP-OPEN/sinosft/tree/main/DevLog/records/FAIL-INJECTION-01.log"><code>records/FAIL-INJECTION-01.log</code></a></td><td>按记录里的三步注入一个污染，看脚本是否以非零退出码拒绝通过</td></tr></tbody></table></div>
-<blockquote class="lead">失败注入实验的结论不是我们说的 —— 是退出码说的。<br />判定器：<a href="https://github.com/SINOSHOP-OPEN/sinosft/tree/main/physics-assertions-512/run_all.py"><code>../physics-assertions-512/run_all.py</code></a></blockquote>
+<blockquote class="lead">失败注入实验的结论不是我们说的 —— 是退出码说的。<br />判定器：<a href="https://github.com/SinoSir/SINOSHOP-AI-Verification-Hub/blob/main/verify_submission.py"><code>verify_submission.py</code></a></blockquote>
 <h2>三类标签</h2>
 <p>本目录每一篇日志都带下列标签之一或多项：</p>
 <div class="tbl-wrap"><table><thead><tr><th>标签</th><th>含义</th></tr></thead><tbody><tr><td><code>[Carbon_Intuition]</code></td><td>人类直觉提出问题、判断方向、定义什么值得做</td></tr><tr><td><code>[Silicon_Verification]</code></td><td>算力把方向变成可执行、可复算、可证伪的东西</td></tr><tr><td><code>[Truth_Enforced]</code></td><td>真善美拦截与纠错机制生效，把不对的东西挡在门外</td></tr></tbody></table></div>

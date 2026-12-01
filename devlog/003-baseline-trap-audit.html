@@ -36,6 +36,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
   background-size:72px 72px;mask-image:radial-gradient(circle at 50% 12%,#000 0%,transparent 78%)}
 a{color:var(--accent);text-decoration:none}
 a:hover{text-decoration:underline}
+.lang-toggle{position:fixed;top:12px;right:16px;z-index:99999;padding:6px 12px;border:1px solid #5ad7c8;border-radius:6px;background:rgba(6,18,28,.92);color:#eafcff;font:600 13px/1.2 system-ui,sans-serif;text-decoration:none}
 .wrap{max-width:1180px;margin:0 auto;padding:0 clamp(18px,4vw,44px)}
 
 /* 顶栏 */
@@ -150,6 +151,7 @@ footer.sft-standalone-foot{display:block;margin-top:56px;padding:22px clamp(18px
 
 </head>
 <body>
+<a class="lang-toggle" href="003-baseline-trap-audit.en.html">[ English ]</a>
 <!-- SFT-BRAND-HEAD-BEGIN -->
 <div class="sft-masthead"><a class="sft-brand sft-brand--top" href="../index.html" aria-label="SinoSFT 数字建造者 · 返回站点首页"><span class="sft-brand__sigil" aria-hidden="true"><i></i></span><span class="sft-brand__word">SinoSFT</span><span class="sft-brand__sub">DIGITAL BUILDER</span></a></div>
 <!-- SFT-BRAND-HEAD-END -->

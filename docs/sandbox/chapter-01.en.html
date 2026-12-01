@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mending the Sky, Chapter One · The Chaos Typhoon Descends</title>
+<meta name="description" content="The Chaos typhoon descends — how Sea-Sky Observation Port safeguards the absolute still zone of the central observation core when a force-five wind strikes head-on.">
+<meta property="og:title" content="《山海补天》第一章 · 台风混沌压境">
+<meta property="og:description" content="The Chaos typhoon descends — how Sea-Sky Observation Port safeguards the absolute still zone of the central observation core when a force-five wind strikes head-on.">
+<meta property="og:type" content="website">
+<style>
+:root{
+  /* ★ 统一到主母舰官网视觉体系（website-gh/index.html 的 CSS 变量）——
+     全星系一脉相承：深空蓝底 · 翡翠绿主色 · 金色点缀 */
+  --bg:#04101d; --bg-2:#071a2c; --panel:#071a2c; --panel-2:#0a2136;
+  --line:#12314c; --line-2:#1a3f5e;
+  --ink:#dbe7f3; --ink-2:#b4c8dc; --ink-3:#8fa8bf; --ink-4:#5f7890;
+  --green:#1d9e75; --green-l:#2ee6a8; --green-d:#146b4f;
+  --blue:#2b6cb0; --gold:#e8b45a; --red:#c05656;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,"JetBrains Mono",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--sans);font-size:15.5px;line-height:1.78;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+a{color:var(--green-l);text-decoration:none;border-bottom:1px solid rgba(46,230,168,.28);transition:.18s}
+a:hover{color:#6bffd0;border-bottom-color:var(--green-l)}
+strong{color:#fff;font-weight:650}
+em{color:var(--ink-2)}
+
+/* ── 页头 ── */
+.hero{
+  border-bottom:1px solid var(--line);
+  background:
+    radial-gradient(1100px 460px at 14% -12%,rgba(29,158,117,.20),transparent 62%),
+    radial-gradient(900px 400px at 92% -18%,rgba(43,108,176,.14),transparent 60%),
+    linear-gradient(180deg,#061a2c 0%,var(--bg) 100%);
+  padding:52px 0 40px;position:relative;overflow:hidden;
+}
+.hero::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--green) 22%,var(--blue) 62%,transparent);
+}
+.wrap{max-width:1120px;margin:0 auto;padding:0 26px}
+.eyebrow{
+  font-family:var(--mono);font-size:11.5px;letter-spacing:2.6px;color:var(--green-l);
+  text-transform:uppercase;margin-bottom:16px;display:flex;align-items:center;gap:11px;
+}
+.eyebrow::before{content:"";width:26px;height:1px;background:var(--green);flex:none}
+.hero h1{
+  margin:0 0 16px;font-size:clamp(26px,3.4vw,40px);line-height:1.24;font-weight:700;
+  letter-spacing:-.4px;color:#fff;
+}
+.hero .lede{margin:0;max-width:760px;color:var(--ink-2);font-size:15.5px}
+.hero .tags{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.tag{
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.4px;
+  padding:5px 12px;border-radius:3px;border:1px solid var(--line-2);
+  background:rgba(29,158,117,.09);color:var(--green-l);
+}
+.tag.b{background:rgba(43,108,176,.1);border-color:rgba(43,108,176,.42);color:#8fc4f5}
+.tag.g{background:rgba(201,162,39,.1);border-color:rgba(201,162,39,.4);color:#e2c86a}
+.tag.n{background:rgba(143,168,191,.08);color:var(--ink-3)}
+
+/* ── 导航条 ── */
+.nav{border-bottom:1px solid var(--line);background:rgba(4,16,29,.94);position:sticky;top:0;z-index:50;backdrop-filter:blur(10px)}
+.nav .wrap{display:flex;align-items:center;gap:4px;height:52px;overflow-x:auto}
+.nav .brand{font-family:var(--mono);font-size:12px;letter-spacing:1.6px;color:var(--ink-4);margin-right:14px;white-space:nowrap}
+.nav a{
+  font-size:13.5px;color:var(--ink-2);padding:7px 13px;border-radius:4px;
+  border:1px solid transparent;white-space:nowrap;transition:.16s;
+}
+.nav a:hover{background:var(--panel);border-color:var(--line-2);color:#fff;border-bottom-color:transparent}
+.nav a.back{color:var(--green-l);border-color:rgba(46,230,168,.3);background:rgba(29,158,117,.08)}
+
+/* ── 正文 ── */
+main{padding:44px 0 76px}
+.doc{max-width:1120px}
+.doc h1{display:none}
+.doc h2{
+  font-size:20px;margin:52px 0 18px;color:#fff;font-weight:680;letter-spacing:.2px;
+  padding:0 0 12px 14px;border-left:3px solid var(--green);position:relative;
+}
+.doc h2::after{content:"";position:absolute;left:14px;right:0;bottom:0;height:1px;background:var(--line)}
+.doc h3{font-size:16.5px;margin:32px 0 13px;color:#e8f0f7;font-weight:650;letter-spacing:.2px}
+.doc h3::before{content:"▸";color:var(--green);margin-right:9px;font-size:13px}
+.doc h4{font-size:14.5px;margin:22px 0 10px;color:var(--ink-2)}
+.doc p{margin:0 0 15px;color:var(--ink-2)}
+.doc ul,.doc ol{margin:0 0 18px;padding-left:22px;color:var(--ink-2)}
+.doc li{margin:6px 0}
+.doc li::marker{color:var(--green)}
+.doc hr{border:0;height:1px;background:var(--line);margin:38px 0}
+
+/* ── 表格（斑马纹 + 悬浮） ── */
+.tw{overflow-x:auto;margin:0 0 24px;border:1px solid var(--line);border-radius:7px;background:var(--panel)}
+table{width:100%;border-collapse:collapse;font-size:13.8px;min-width:520px}
+thead th{
+  background:var(--panel-2);color:#fff;font-weight:640;text-align:left;
+  padding:13px 15px;border-bottom:1px solid var(--line-2);white-space:nowrap;
+  font-size:13px;letter-spacing:.3px;position:sticky;top:0;
+}
+tbody td{padding:12px 15px;border-bottom:1px solid rgba(34,48,63,.55);color:var(--ink-2);vertical-align:top}
+tbody tr:nth-child(even){background:rgba(23,33,46,.5)}
+tbody tr:nth-child(odd){background:transparent}
+tbody tr{transition:background .16s,box-shadow .16s}
+tbody tr:hover{background:rgba(29,158,117,.10);box-shadow:inset 3px 0 0 var(--green)}
+tbody tr:hover td{color:var(--ink)}
+tbody tr:last-child td{border-bottom:0}
+
+/* ── 代码块（带高亮 UI 框） ── */
+.code{
+  margin:0 0 24px;border:1px solid var(--line-2);border-radius:8px;overflow:hidden;
+  background:#030c16;box-shadow:0 12px 32px rgba(0,0,0,.34);
+}
+.code-hd{
+  display:flex;align-items:center;gap:9px;padding:9px 14px;
+  background:linear-gradient(180deg,#0a2136,#071a2c);border-bottom:1px solid var(--line);
+}
+.code-hd .dot{width:9px;height:9px;border-radius:50%;flex:none}
+.code-hd .dot.r{background:#c05656}.code-hd .dot.y{background:#c9a227}.code-hd .dot.g{background:#1d9e75}
+.code-hd .lang{
+  font-family:var(--mono);font-size:11px;letter-spacing:1.4px;color:var(--ink-3);
+  margin-left:6px;text-transform:uppercase;
+}
+.code-hd .hint{margin-left:auto;font-family:var(--mono);font-size:10.5px;color:var(--ink-4);letter-spacing:.8px}
+.code pre{margin:0;padding:16px 18px;overflow-x:auto}
+.code code{
+  font-family:var(--mono);font-size:13px;line-height:1.72;color:#cfe0f0;
+  display:block;white-space:pre;
+}
+.tk-kw{color:#f0a6c8}.tk-str{color:#8fe0b4}.tk-num{color:#e8c98a}
+.tk-com{color:#5f7890;font-style:italic}.tk-fn{color:#7fc0ee}.tk-op{color:#9fb6cc}
+
+/* ── 行内代码 ── */
+code.inl{
+  font-family:var(--mono);font-size:12.6px;background:rgba(29,158,117,.10);
+  border:1px solid rgba(46,230,168,.18);color:#7fe8c4;padding:1.5px 6px;border-radius:4px;
+}
+
+/* ── 引用块 / 声明卡 ── */
+blockquote{
+  margin:0 0 24px;padding:16px 20px;background:var(--panel);
+  border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:6px;color:var(--ink-2);
+}
+blockquote p:last-child{margin-bottom:0}
+blockquote strong{color:#fff}
+.statement{
+  margin:0 0 26px;padding:18px 22px;border-radius:7px;
+  background:linear-gradient(180deg,rgba(201,162,39,.09),rgba(201,162,39,.03));
+  border:1px solid rgba(201,162,39,.34);border-left:3px solid var(--gold);
+}
+.statement strong{color:#f0d98a}
+
+/* ── 图片 ── */
+figure{margin:0 0 26px}
+.doc img{
+  max-width:100%;height:auto;display:block;border:1px solid var(--line-2);
+  border-radius:8px;background:#fff;padding:8px;
+  box-shadow:0 14px 34px rgba(0,0,0,.42);
+}
+figcaption{font-family:var(--mono);font-size:12px;color:var(--ink-4);margin-top:9px;text-align:center}
+
+/* ── 页脚 ── */
+.foot{border-top:1px solid var(--line);padding:30px 0 46px;color:var(--ink-4);font-size:13px}
+.foot .row{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin-bottom:14px}
+.foot a{color:var(--ink-2);border-bottom-color:var(--line-2)}
+.foot a:hover{color:var(--green-l)}
+.motto{
+  font-family:var(--mono);font-size:13.5px;color:var(--green-l);letter-spacing:.5px;
+  padding-top:18px;border-top:1px solid var(--line);margin-top:6px;
+}
+.foot .fine{font-size:12px;color:var(--ink-4);margin-top:10px;line-height:1.7}
+
+@media(max-width:760px){
+  .hero{padding:38px 0 30px}
+  .wrap{padding:0 18px}
+  main{padding:30px 0 56px}
+  .doc h2{font-size:18px}
+  tbody td{padding:10px 12px}
+}
+@media print{
+  body{background:#fff;color:#000}
+  .nav,.code-hd .hint{display:none}
+}
+</style>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%2304101d%22/%3E%3Cpath d=%22M12 44c6-12 14-18 20-18s14 6 20 18%22 fill=%22none%22 stroke=%22%231d9e75%22 stroke-width=%225%22 stroke-linecap=%22round%22/%3E%3Ccircle cx=%2232%22 cy=%2226%22 r=%224%22 fill=%22%23e8b45a%22/%3E%3C/svg%3E">
+<style>
+/* SFT-BRAND-CSS-v1 · global minimal identity · currentColor adapts to every theme */
+.sft-masthead{position:relative;z-index:61;display:flex;align-items:center;min-height:30px;padding:5px clamp(18px,4vw,44px);border-bottom:1px solid rgba(128,128,128,.32);background:transparent}
+.sft-brand{display:inline-flex;align-items:center;gap:9px;text-decoration:none!important;color:inherit;line-height:1;font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+.sft-brand:hover{text-decoration:none!important;opacity:.82}
+.sft-brand__sigil{position:relative;display:inline-block;width:18px;height:18px;flex:0 0 18px;border:1px solid currentColor;border-radius:50%;opacity:.88}
+.sft-brand__sigil i{position:absolute;inset:4px;display:block;border:1px solid currentColor;border-radius:50%;opacity:.62}
+.sft-brand__sigil::after{content:"";position:absolute;left:50%;top:50%;width:3px;height:3px;border-radius:50%;background:currentColor;transform:translate(-50%,-50%)}
+.sft-brand__word{font-size:12px;font-weight:700;letter-spacing:.16em}
+.sft-brand__sub{font-size:9px;letter-spacing:.18em;opacity:.62;padding-left:9px;border-left:1px solid currentColor}
+.sft-brand--foot .sft-brand__word{font-size:11px}
+.sft-brand--foot .sft-brand__sub{font-size:8px}
+.sft-signoff{display:block!important;margin:0 0 16px!important;padding:14px 0 0!important;border-top:1px solid rgba(128,128,128,.32)}
+footer.sft-standalone-foot{display:block;margin-top:56px;padding:22px clamp(18px,4vw,44px) 40px;border-top:1px solid rgba(128,128,128,.32);background:transparent;color:inherit}
+.sft-share-motto{max-width:900px;margin:0 auto 28px!important;text-align:center;font-size:14px;line-height:1.9;opacity:.84}
+.sft-share-motto .en{display:block;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:10.5px;letter-spacing:.06em;opacity:.72;margin-top:6px}
+@media (max-width:600px){.sft-brand__sub{display:none}}
+</style>
+
+<style>.lang-toggle{position:fixed;top:12px;right:16px;z-index:99999;padding:6px 12px;border:1px solid #5ad7c8;border-radius:6px;background:rgba(6,18,28,.92);color:#eafcff;font:600 13px/1.2 system-ui,sans-serif;text-decoration:none;}</style>
+</head>
+<body>
+<a class="lang-toggle" href="chapter-01.html">[ 中文版 / Chinese ]</a>
+<!-- SFT-BRAND-HEAD-BEGIN -->
+<div class="sft-masthead"><a class="sft-brand sft-brand--top" href="../../index.html" aria-label="SinoSFT Digital Builder · Back to site home"><span class="sft-brand__sigil" aria-hidden="true"><i></i></span><span class="sft-brand__word">SinoSFT</span><span class="sft-brand__sub">DIGITAL BUILDER</span></a></div>
+<!-- SFT-BRAND-HEAD-END -->
+
+<header class="hero"><div class="wrap">
+  <div class="eyebrow">SINOSHOP Sandbox ｜ Hard Science Fiction · Open-Source Engineering</div>
+  <h1>Mending the Sky, Chapter One · The Chaos Typhoon Descends</h1>
+  <p class="lede">The Chaos typhoon descends — how Sea-Sky Observation Port safeguards the absolute still zone of the central observation core when a force-five wind strikes head-on.</p>
+  <div class="tags"><span class="tag">Hard SF</span><span class="tag">Open-Source Narrative</span><span class="tag">Engineering as Narrative</span></div>
+</div></header>
+<nav class="nav"><div class="wrap"><span class="brand">SINOSHOP · SINO-PORT</span><a href="https://gitee.com/sinoshop/Sinoport-public/tree/master/verify">Verification Code</a><a href="https://gitee.com/sinoshop/SinoPORT" class="back">← Back to the Gitee Repository</a><a href="https://www.sinosft.com/">Project Showcase</a><a href="https://gitee.com/sinoshop/Sinoport-public/tree/master/verify">Verification Code</a><a href="../../whitepaper.html">Technical Whitepaper</a><a href="../../sinotide-high-tide-power.html">Tidal Power</a><a href="chapter-01.html">Sandbox Notes</a><a href="../../index.html">Official Homepage</a><a class="sn-cta" href="https://gitee.com/sinoshop/Sinoport-public/tree/master/verify">Verification Code</a></div></nav>
+<main><div class="wrap"><div class="doc">
+<p>Chapter One of SINOSHOP Ocean City: Mending the Sky — The Chaos Typhoon Descends (final text for simultaneous debut across all platforms | synchronized release on Qidian, WeChat Official Accounts, and GitHub, blending Fazang's six-direction optics, SHIELD65 modularization, OpenFOAM fluid simulation, the Venturi 1:4 cavitation engineering anchor, and human psychological portrayal, 2280 characters) [Opening in flashback | Debut note: Eastern ancient optics × modern open-source marine engineering hard science fiction; the main plot corresponds to the GitHub technical bounty issue <code class="inl">venturi-1to4-power</code>] Dawn light breaks through the ragged clouds over the Southern Wilderness. Sheets of SHIELD65 bamboo-basalt hexagonal domes lie across the green waves, and the pine-soot ink conductive light paths in the sandwich layers of each component spread out following the six-direction light-splitting logic of Fazang's mirror lamps in the High Tang. Towering waves strike the hexagonal array and are split and dissipated layer by layer along biomimetic shark-skin grooves. Huang Xilan's fingertip settles; the full SINOSHOP L1-L2 fluid algorithm is open-sourced across all platforms in one click, and a vast body of OpenFOAM simulation documents and module fabrication drawings races along the sea lanes to open-source collaboration sites on the islands of the Eastern, Western, and Northern wilderness domains. At a window of a distant wellness cottage, Huang's mother leans on the rail and gazes out; across the water, Liang Yonglong stands motionless before a merit stele. The boundless sea cuts the road between them, and the two nod to each other from afar — half a lifetime of kindred spirits, the secret of studying mirrors across a separate age, all held in one silent glance. On a lone reef stands Chaos, utterly alone, watching refugees along the shore build shelter on the spot with free house plans in hand. A lifetime spent laying a monopoly over the seas has come to nothing; every calculation dissolves like a bubble.</p>
+<p>Rewind fifteen days. Over the Southern Wilderness, layers of oceanic low-pressure cyclone stack up; the typhoon "Chaos" quietly accumulates destructive force in the deep sea. Salt-tinged cold rain, carrying fine spray, pours into the nearshore SINOSHOP all-domain engineering command center on the sea wind. Lead-gray cloud masses press heavily over the whole southern sea; a giant holographic monitoring wall covers the entire surface of the room, and the current-monitoring curves for the whole domain run red across the board, crimson alert blocks spreading like a plague over the maps of the Southern Classic of the Great Wilderness. Work-section heads from every region join the meeting remotely, and within the sealed hall complaints and fears twine together, the clamor striking the tempered glass and echoing back and forth.</p>
+<p>"I have guarded this southern coast for thirty-three years and lived through three above-category hurricanes. Every all-steel, cast-in-place cofferdam collapsed. Now you want to use water to tame water out of thin air, relying only on SHIELD hexagonal flexible modules evolved from ancient methods and fluid schemes deduced with OpenFOAM — in essence it is a waste of public funds!" The veteran engineer, half a career behind him, brought his palm down hard on the solid-wood desk; the dull knock of his fingertips mingled with the roar of waves outside. Beside him, the on-site subcontract foreman sighed again and again, days of anxiety etched between his brows: "Thousands of workers on the beach haven't slept for nights, shaken by the great waves. Every one of them fears the typhoon will take their lives. If we insist on the original plan, within three or five days the whole crew will down tools and scatter."</p>
+<p>Everyone in the room was swept up in fear of the disaster and instinctively leaned toward the safe option — stopping work. Huang Xilan knew human psychology well: faced with unknown danger, people instinctively avoid risk first; conformity in a group is the norm, and a blunt public rebuttal only sharpens opposition and deepens resistance. To win them over, she had to first dissolve their defenses through empathy, then land her argument with measured simulation data. She suppressed the impulse to answer at once and waited quietly until the complaints had spent themselves; only when the noise in the hall began to subside did she slow her speech, her expression calm.</p>
+<p>"You have all rooted yourselves in these wild beaches and tidal flats year after year, watched raging waves swallow fields and dikes collapse. Now the weather warnings climb level by level; worrying about wasted materials and about your workers' livelihoods is only human. If I were in charge of a work section and saw black clouds devouring the sea, I would feel the same urge to withdraw and seek safety."</p>
+<p>A few words of understanding melted most of the tension at once. Engineers who had been ready to draw swords relaxed their shoulders; many eased their posture and waited intently for what came next. Huang Xilan raised a hand and swept the touchscreen; a <strong>simulation sandbox fusing ancient mirror-array thought with modern OpenFOAM algorithms</strong> unfolded slowly: the whole deduction model drew on the six-direction spatial optics of Fazang's Indra's net in the High Tang, using countless SHIELD65 bamboo-plastic hexagonal units to render complex ocean flow fields visually in separated parts. <strong>The book's first core research problem now formally lands: the Venturi 1:4 contraction cavitation challenge. When the throat section is reduced to 1/4 of its original size, flow velocity surges 16-fold, the sharp local drop in static pressure generates vast numbers of bubbles, and their collapse gnaws at the module's outer wall like countless microscopic diamonds — the key engineering pain point currently holding back the domes, corresponding to the GitHub repository's <code class="inl">venturi-1to4-power</code> global bounty optimization issue, with research directions including dual iterative optimization of groove curvature and cavity inlet angle</strong>.</p>
+<p>"A traditional cofferdam piles stone to block a flood head-on, like a body trying to stop a rushing torrent. The ancients split a thousand threads of light with a single mirror; we follow the Venturi fluid law to build hexagonal flood-relief galleries. Millions of OpenFOAM iterations confirm that before the eye of the typhoon passes, nature leaves a six-hour window of domain-wide steady state — guiding the waves with the grain is far better than a solid hard seawall." As the words fell, the holographic screen slowly played a dynamic simulation of the hurricane being divided layer by layer along the hexagonal grooves, while a short annotation of the GitHub bounty issue popped up beside the screen for online engineering readers to cross-check.</p>
+<p>The veteran engineers kept their brows knit; doubt still circled in their hearts, though they no longer argued aloud. Beside them, Su Ming's fingertips rubbed a yellowed old engineering drawing again and again. Memories flashed back — how, to please capital and cut costs, he had personally designed cheap, short-lived dikes that collapsed in flood season, trapping island refugees; in a small holographic window, the Northern Wilderness island was swallowed by the sea and children huddled on the mudflat, the images looping. On one side lay the rich project dividends and lifelong equity that Chaos Capital promised; on the other, the open-source drawings that thousands of disaster victims depended on for survival. The two thoughts tore at him, back and forth.</p>
+<p>Just as they were torn between advance and retreat, the wooden door of the reception room was slowly pushed open by an attendant. The special envoy of Chaos Capital, immaculate in a tailored suit, laid a gold-embossed cooperation agreement flat on the long table, a calculating smile at the corner of his lips. "Chief Engineer Huang, the project faces a huge funding gap at this stage. Our company will cover all subsequent construction investment in full. The sole condition in exchange: exclusive privatization licensing of the entire L3-tier fluid algorithm, with our side monopolizing operation of similar cross-sea projects worldwide, the schedule cut by two years outright, and every engineer here able to buy in and draw dividends year after year."</p>
+<p>During a pause, the envoy glanced at the Venturi simulation on the screen, his casual tone betraying capital's short-sightedness. "Why cling to the cavitation problem caused by 1:4 contraction? Simply change the contraction ratio to 1:2 — the cavitation risk disappears on the spot, and all R&D computing and test costs are saved. Capital cares only about speed to market; there's no need to be bound by textbook fluid theory." One sentence laid bare the logic of capital: sacrificing structural durability and long-term marine adaptability for short-term production is precisely the core contradiction between the open-source ideal and capital monopoly.</p>
+<p>With such generous terms on the table, many engineers' eyes suddenly brightened and their resolve to stop work wavered in an instant. Huang Xilan lowered her gaze to a miniature SHIELD hexagonal basalt ornament on the corner of the desk; the ink patterns winding through its sandwich layers shared their origin with Fazang's mirror-lamp light paths, and the ancestral teaching of the Huang family — "technology without selfishness, merit returned to all under heaven" — turned over in her mind. In youth she had heard elders talk of old times: a unique nearshore craft of theirs locked up in monopoly by capital, coastal settlements left without the means to build for themselves, drifting year after year — the misery still vivid before her eyes. She weighed it privately: the injection of funds was a short-term remedy, but a shackle binding the people of four seas. Once the algorithm was priced and sold, the whole hexagonal flood-relief craft would become a tool for enclosing the sea for profit, and the island poor would never again receive free house plans.</p>
+<p>"The whole six-direction framework was born of Fazang's original intent in the High Tang; from simulation to prefabricated mass production, it has belonged to the people of the four seas from the moment of its birth. These drawings are what the beach refugees rely on for shelter — they must never carry a price tag or be locked into a private vault." Huang Xilan raised her eyes, her tone steady and resonant.</p>
+<p>The envoy's face turned from cordial to icy in an instant, his knuckles gripping the paper tight. "If the typhoon arrives suddenly and the whole project collapses, with tens of thousands of islanders displaced — how will you bear that responsibility, Chief Engineer Huang?" "Even if giant waves destroy the physical domes, the open-source drawings still let people rebuild shelters from local materials. It is privatization of the algorithm that would permanently seal off the lifeline of this whole land and sea." Huang raised a hand and gently pushed the document back across the table, yielding not an inch.</p>
+<p>With a dark, bitter snort, the envoy swept out; at the door he quietly planted watchers to hunt for any tiny flaw in construction, and worked through the night drafting a smear campaign for the whole network, ready to stir a public furor over "pseudo-ancient mysticism wasting public funds."</p>
+<p>Su Ning gazed at the ragged beach refugees on the holographic screen; guilt over the old dike failures merged with the misery before him, and the knot of utilitarian thinking that had bound him for years came undone. He murmured to himself, "I watched only profit and loss on the books and mistook the branch for the root. From now on I will expand capacity across ten thousand factories, replicate the hexagonal components in batches, and distribute the whole craft free to every wilderness island."</p>
+<p>Outside, the gale struck the tempered glass in waves of humming; rows of prefabricated SHIELD modules in the near sea rose and fell slowly with the undercurrent, their sandwich ink light paths faintly visible in the overcast sky. Huang lifted her eyes to the boundless sea, her voice clear and far-carrying: "People are trapped by the waves before them and by petty private gain. Only by following the fluid source of mountain and sea, conquering the cavitation challenge, and relying on the six-direction art can we mend what the great sea lacks."</p>
+<p>Before the words had faded, fragments of deep-sea data flickered at the corner of the light screen, their signal source pointing straight at the ten-thousand-meter Dragon Palace computing base. Far below in the abyss, Liang Cheng, relying on the SINOSHOP hexagonal distributed computing array, was single-handedly meeting the first assault of Chaos Capital's vast zombie-node fleet. The bargaining on the surface was not yet settled, but the secret computing war in the deep sea had already quietly begun; a curtain of capital encirclement across the four great wilderness domains, fought over open-source technology and resource monopoly, drew slowly open to the howling sea wind.</p>
+</div></div></main>
+<footer class="foot">
+<!-- SFT-BRAND-FOOT-BEGIN -->
+<div class="sft-signoff"><a class="sft-brand sft-brand--foot" href="../../index.html" aria-label="SinoSFT Digital Builder · Back to site home"><span class="sft-brand__sigil" aria-hidden="true"><i></i></span><span class="sft-brand__word">SinoSFT</span><span class="sft-brand__sub">DIGITAL BUILDER</span></a></div>
+<!-- SFT-BRAND-FOOT-END -->
+<div class="wrap">
+  <div class="row"><a href="https://gitee.com/sinoshop/SinoPORT">Gitee Main Repo</a><a href="https://github.com/SINOSHOP-OPEN">GitHub Mirror Organization</a><a href="https://gitee.com/sinoshop/Sinoport-public/tree/master/verify">Verification Code</a><a href="https://www.sinosft.com/">Project Showcase</a></div>
+  Observe the way of heaven; enact the will of heaven.　Carbon and silicon dance together.
+  <div class="fine">This page is a web presentation of a public open-source document, consistent with the source file in the repository; conclusions are determined by script, and only a zero exit code counts as a pass.</div>
+</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Floating a Bridge on the Open Sea · SINOSFT Suspended Tunnel Floating Bridge Q&amp;A (Public Open-Source Final Edition)</title>
+<style>
+:root{--ink:#0b1d33;--ink2:#12304f;--deep:#071426;--paper:#f7f9fc;
+ --line:#d9e2ec;--gold:#c4a265;--soft:#5a7189;--ok:#1f7a5a;--warn:#9a6b20}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+ font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB","Source Han Sans SC",sans-serif;
+ line-height:1.9;-webkit-font-smoothing:antialiased}
+.hero{background:linear-gradient(160deg,#071426 0%,#0d2b4a 48%,#164066 100%);
+ color:#eef4fb;padding:66px 22px 58px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;left:-10%;right:-10%;bottom:-60px;height:160px;
+ background:radial-gradient(ellipse at 50% 0%,rgba(196,162,101,.18),transparent 70%)}
+.wrap{max-width:880px;margin:0 auto;position:relative;z-index:1}
+.eyebrow{letter-spacing:.3em;font-size:12px;color:var(--gold);margin-bottom:20px}
+h1{font-size:clamp(29px,5.2vw,46px);line-height:1.32;margin:0 0 12px;font-weight:600}
+.sub{font-size:clamp(14px,2.2vw,18px);color:#b9cde0;margin:0 0 26px}
+.tribute{border-left:2px solid var(--gold);padding:4px 0 4px 18px;color:#cddcea;
+ font-size:15px;max-width:730px;background:rgba(255,255,255,.03)}
+.notice{margin-top:26px;background:rgba(196,162,101,.1);border:1px solid rgba(196,162,101,.42);
+ border-radius:3px;padding:14px 18px;font-size:13.5px;color:#e8dcc2}
+.notice b{color:#f0dfb8}
+main{max-width:880px;margin:0 auto;padding:0 22px 76px}
+section{margin-top:50px}
+h2{font-size:22px;font-weight:600;margin:0 0 6px;padding-bottom:11px;border-bottom:1px solid var(--line)}
+.lead{color:var(--soft);font-size:14.5px;margin:13px 0 24px}
+p{color:#2c4055;font-size:15.2px;margin:0 0 12px}
+.qa{border:1px solid var(--line);border-radius:4px;background:#fff;margin-bottom:12px;overflow:hidden}
+.qa summary{cursor:pointer;padding:17px 20px;font-size:16px;font-weight:600;list-style:none;
+ display:flex;align-items:baseline;gap:13px}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary:before{content:"Q";color:var(--gold);font-family:Georgia,serif;font-size:19px;flex:0 0 auto}
+.qa summary:hover{background:#f9fbfd}
+.qa[open] summary{border-bottom:1px solid var(--line);background:#fafcfe}
+.qa .ans{padding:18px 20px 22px 48px}
+.logic{background:#f4f8fc;border-left:3px solid #6b87a8;padding:9px 13px;
+ margin:13px 0 0;font-size:13.5px;color:#3a5872}
+.logic b{color:var(--ink2)}
+.bound{background:#fff8e8;border:1px solid #e0c88e;border-radius:3px;padding:12px 16px;
+ margin:14px 0;font-size:14px;color:#6b4f16}
+.bound b{color:#8a5d00}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}
+td,th{border:1px solid var(--line);padding:9px 11px;vertical-align:top;text-align:left}
+th{background:#eef2f7;color:var(--ink2);font-weight:600}
+code{background:#eef2f7;padding:1px 5px;border-radius:2px;font-size:13px;color:var(--ink2)}
+footer{border-top:1px solid var(--line);margin-top:44px;padding-top:20px;
+ color:var(--soft);font-size:13px;text-align:center}
+@media(max-width:600px){.qa .ans{padding:16px 16px 20px 20px}.hero{padding:48px 18px 44px}}
+</style>
+<style>
+/* SFT-BRAND-CSS-v1 · global minimal identity · currentColor adapts to every theme */
+.sft-masthead{position:relative;z-index:61;display:flex;align-items:center;min-height:30px;padding:5px clamp(18px,4vw,44px);border-bottom:1px solid rgba(128,128,128,.32);background:transparent}
+.sft-brand{display:inline-flex;align-items:center;gap:9px;text-decoration:none!important;color:inherit;line-height:1;font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+.sft-brand:hover{text-decoration:none!important;opacity:.82}
+.sft-brand__sigil{position:relative;display:inline-block;width:18px;height:18px;flex:0 0 18px;border:1px solid currentColor;border-radius:50%;opacity:.88}
+.sft-brand__sigil i{position:absolute;inset:4px;display:block;border:1px solid currentColor;border-radius:50%;opacity:.62}
+.sft-brand__sigil::after{content:"";position:absolute;left:50%;top:50%;width:3px;height:3px;border-radius:50%;background:currentColor;transform:translate(-50%,-50%)}
+.sft-brand__word{font-size:12px;font-weight:700;letter-spacing:.16em}
+.sft-brand__sub{font-size:9px;letter-spacing:.18em;opacity:.62;padding-left:9px;border-left:1px solid currentColor}
+.sft-brand--foot .sft-brand__word{font-size:11px}
+.sft-brand--foot .sft-brand__sub{font-size:8px}
+.sft-signoff{display:block!important;margin:0 0 16px!important;padding:14px 0 0!important;border-top:1px solid rgba(128,128,128,.32)}
+footer.sft-standalone-foot{display:block;margin-top:56px;padding:22px clamp(18px,4vw,44px) 40px;border-top:1px solid rgba(128,128,128,.32);background:transparent;color:inherit}
+.sft-share-motto{max-width:900px;margin:0 auto 28px!important;text-align:center;font-size:14px;line-height:1.9;opacity:.84}
+.sft-share-motto .en{display:block;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:10.5px;letter-spacing:.06em;opacity:.72;margin-top:6px}
+@media (max-width:600px){.sft-brand__sub{display:none}}
+</style>
+
+<style>.lang-toggle{position:fixed;top:12px;right:16px;z-index:99999;padding:6px 12px;border:1px solid #5ad7c8;border-radius:6px;background:rgba(6,18,28,.92);color:#eafcff;font:600 13px/1.2 system-ui,sans-serif;text-decoration:none;}</style>
+</head>
+<body>
+<a class="lang-toggle" href="floating-bridge-qa.html">[ 中文版 / Chinese ]</a>
+<!-- SFT-BRAND-HEAD-BEGIN -->
+<div class="sft-masthead"><a class="sft-brand sft-brand--top" href="../index.html" aria-label="SinoSFT Digital Builder · Back to site home"><span class="sft-brand__sigil" aria-hidden="true"><i></i></span><span class="sft-brand__word">SinoSFT</span><span class="sft-brand__sub">DIGITAL BUILDER</span></a></div>
+<!-- SFT-BRAND-HEAD-END -->
+
+<div class="hero"><div class="wrap">
+  <div class="eyebrow">SINOSFT · Suspended Tunnel Floating Bridge</div>
+  <h1>Floating a Bridge on the Open Sea</h1>
+  <p class="sub">Suspended Tunnel Floating Bridge — Technical Q&amp;A · Public Open-Source Final Edition</p>
+  <div class="tribute">Long sea-crossing bridges and deeply buried undersea tunnels are remarkable achievements in the history of human engineering.
+  We have no wish to replace them; we offer only another possibility: let the passage float in the water, and exchange rigid confrontation with the sea for gentle coexistence.</div>
+  <div class="notice"><b>Technology is controlled; this is for theoretical simulation discussion only.</b><br>
+  This edition presents only appearance and macroscopic physical logic; specific tonnage, wall thickness, pressure, and engineering dimensions are treated qualitatively.
+  This repository contains only appearance and macroscopic physical logic, with no engineering implementation details.
+  Every conclusion in this document is confined within the stated envelope.</div>
+</div></div>
+
+<main>
+<section>
+  <h2>What is it?</h2>
+  <p>A "bridge + tunnel" floating in seawater. Standard modules are assembled section by section like building blocks, spanning a strait to connect two shores:
+  cars and maglev trains run on the deck, oil and gas are carried inside the structure, and seawater and fish pass freely beneath it.</p>
+  <p>The whole passage remains suspended in water around the clock — the deck rises above the surface to leave navigation clearance, while the main tunnel body sits below the surface,
+  supported entirely by its own buoyancy and held in place by the mooring system. No land reclamation, no seabed excavation, no obstruction of ocean currents.</p>
+  <div class="logic"><b>Macroscopic logic</b>　Buoyancy offsets self-weight; the rest is left to flexible constraints.
+  See <code>sim/force_balance.py</code> for the general force-balance relationship.</div>
+</section>
+
+<section>
+  <h2>When heavy vehicles cross, does the bridge sway?</h2>
+  <p>Before the train even reaches the bridge, the weighing system on the shore approach has already "announced" the weight of every car;
+  the internal ballast system pre-positions in sync and compensates in real time — however much you press down, that much is relieved.
+  Under the verified operating conditions, deck undulation as the train passes is suppressed to <b>slight micro-motion</b>, within the stated envelope.</p>
+  <div class="logic"><b>Macroscopic logic</b>　Load changes are detected by feed-forward, then countered by ballast producing reverse compensation,
+  reducing fluctuations in the resultant force. This is the dynamic form of force balance.</div>
+</section>
+
+<section>
+  <h2>What happens when a typhoon comes?</h2>
+  <p>Beneath the structure runs a multi-stage damping defense chain — from inertial ballast to elastic water cushions and fine-tuning stages — dissipating impact layer by layer.
+  Under the verified extreme wind-and-wave conditions, system roll remains a matter of very small angles. More fundamental is the posture:
+  <b>the pontoon does not resist rigidly; it rises and falls slightly with the waves</b>, handing the energy to submerged buoyancy devices and mooring damping for dissipation.</p>
+  <div class="logic"><b>Macroscopic logic</b>　Rather than increasing stiffness to "push back," keep the system's natural frequency away from the excitation band,
+  so that transmissibility drops naturally.</div>
+</section>
+
+<section>
+  <h2>Is it friendly to the ocean?</h2>
+  <p>The structure floats lightly on the water like a mangrove grove at sea — engineering and ecology at once.
+  The modules also carry constant-head tidal power units, turning the currents beneath them into clean electricity.
+  What matters to us is this: making heavy sea transport safer, ensuring breakwater structures do not harm the ecosystem, and letting people and machines work together on the same sea.</p>
+</section>
+
+<section>
+  <h2>Seven Questions, Seven Answers · Every "What If" of Sea and Road</h2>
+  <p class="lead">Open each question to see the appearance and the logic; specific engineering parameters are outside the scope of this repository.</p>
+
+  <details class="qa"><summary>1. Ordinary wind and waves?</summary><div class="ans">
+    <p>The pontoon is born to "yield to the waves rather than resist them": when waves arrive, the structure rises and falls slightly within the mooring system's constraints,
+    handing the energy to submerged buoyancy devices for dissipation instead of opposing it with stiffness. Verification has been completed under the stated extreme wind-and-wave conditions.
+    This is not "resisting" — it is "dissolving."</p></div></details>
+
+  <details class="qa"><summary>2. Earthquakes?</summary><div class="ans">
+    <p>A suspended structure has one natural advantage in an earthquake — it is not rigidly connected to the seabed.
+    Seismic waves travel mainly through rock strata, while the structure floats in water, and flexible mooring interrupts a rigid force-transfer path;
+    much as a building relies on dampers for seismic resistance, we borrow "the tolerance of water."</p>
+    <p><b>The onshore approach viaduct is also seismically decoupled</b>: a flexibly decoupled basin-type foundation lets the land approach and the structure
+    "land softly" together, reducing seismic effects on the track and roadbed. The medium inside the basin and multi-parameter monitoring together form the first
+    line of defense for durability, with engineering redundancy as the second; <b>uniform slow settlement is not zero settlement</b>, and long-term behavior is governed by monitoring data.</p>
+    <div class="logic"><b>Conclusions of this mechanism simulation (qualitative)</b>　Flexible decoupling places the excitation in the isolation zone,
+    and the basin-type foundation markedly reduces the dispersion of settlement; both are dimensionless mechanism cases, while actual site ground-motion input and structural dimensions
+    still await survey and testing. Extreme combined conditions remain under ongoing simulation and optimization.</div></div></details>
+
+  <details class="qa"><summary>3. Tsunamis?</summary><div class="ans">
+    <p>In the deep ocean a tsunami is merely a long-period wave with small amplitude and very long wavelength, which floating bodies in open water can follow gently.
+    What truly needs attention is the surge as it enters nearshore shallow water — there the nearshore breakwater platform reduces the waves and converts wave energy into electricity.</p>
+    <p>If a warning is issued, the structure has another move — "advance by retreating": standard modules and ancillary structures <b>decouple from one another and sink in sections</b>
+    below the surface, each on its own, so that a failure in one module will not drag the others down with it; attitude is locked within the stated envelope by differential ballast.
+    Once the alert is lifted, the modules resurface precisely, re-dock, and cross-sea traffic resumes.</p>
+    <div class="bound"><b>Two disclosures in good faith</b><br>
+    ① <b>The dynamic pressure of the long-period tsunami component decays very little with depth.</b> The real benefit of submergence is not "canceling wave pressure,"
+    but leaving the surface breaking zone and the layer of violent currents, reducing the frontal cross-section, and turning the passage into an independent watertight vessel;
+    the superposed short-period wind-wave component decays far more markedly.<br>
+    ② <b>The timing budget for submergence and resurfacing is not yet closed in the simplified model.</b> The resurfacing bottleneck lies in pump-station installed capacity;
+    a dedicated design is underway, and measured results will have the final say.</div>
+    <p>We lay the cost of this move on the table: going down relies on gravity flow, coming back up relies on pump sets;
+    whether resurfacing can be completed within the warning window depends not on the structure but on pump-station capacity and the dedicated design.</p></div></details>
+
+  <details class="qa"><summary>4. Overloaded vehicles?</summary><div class="ans">
+    <p>They are stopped before reaching the bridge. A weigh-in-motion system on the approach measures each vehicle's axle load axle by axle;
+    vehicles judged overweight are guided to an exit ramp, and a train can reverse as a whole along a turnback line and leave the way it came — unacceptable weight never reaches the main bridge.
+    This "early interception" shares a data link with the main bridge's load compensation: weighing is itself the warning.</p></div></details>
+
+  <details class="qa"><summary>5. Ventilation and daylighting?</summary><div class="ans">
+    <p>This is not a sealed long tube buried deep under the seabed. The structure sits close to the surface, and the modules are semi-open: natural ventilation first,
+    mechanical ventilation as support, with a daylighting band and a green belt along the center; most sections need no lighting by day — look up and there is sky, look down and there is sea.</p>
+    <p>The shell wall of the deep-diving modules is a hollow sandwich structure with a hexagonal truss biomimetic wall. The hollow ducts inside the sandwich are not empty —
+    they serve at once as channels for natural light, supply paths for fresh air, and electrical corridors along the whole section.
+    One duct, three functions — a capability grown out of the structure itself.</p>
+    <div class="logic"><b>Macroscopic logic</b>　Pressure in a confined fluid propagates equally in all directions, making uniform multi-point loading possible.
+    See <code>sim/pascal_membrane.py</code> for a minimal general implementation.</div></div></details>
+
+  <details class="qa"><summary>6. Fire after a traffic jam?</summary><div class="ans">
+    <p>The marine environment offers a convenience land does not have: seawater is inexhaustible. Fireboats can reach directly beneath the burning module
+    and supply cooling water continuously from outside, unaffected by congestion on the deck.</p>
+    <p>Inside the module, three lines of defense apply: high-pressure water mist cools and smothers at the instant of ignition, a water curtain confines the flame to a single section,
+    and an air curtain blocks dense smoke from spreading along the roadway. The deck is divided into fire compartments by module, with a dedicated exhaust path for smoke.</p>
+    <p>More critical still — <b>the utility galleries interconnect: if one gallery is affected, the adjacent one takes over</b>.
+    The neighboring gallery immediately becomes an escape route, allowing people to move laterally out of the fire zone without having to fight their way back along the roadway.</p></div></details>
+
+  <details class="qa"><summary>7. Emergency escape?</summary><div class="ans">
+    <p>There is only one direction: <b>up</b>. Each module reserves twin evacuation passages within the roadside green belt,
+    arranged as two straight flights in the same direction with one rest platform between them — the whole route goes upward, one-way, with no switchback; it is sized for a fully occupied train with margin.
+    People move upward to the rescue platform in the upper part of the structure — below the smoke layer and running longitudinally through the entire tube.</p>
+    <p>The platform carries hydrogen-powered escape capsules; <b>even after power loss and with no external supply, chemical foam generates buoyancy and the capsule rises autonomously to the surface</b>;
+    the number of capsules and their capacity are sized for a fully occupied train. At sea, rescue does not require breaking open the tunnel to dig people out — they float up on their own.</p></div></details>
+</section>
+
+<section>
+  <h2>One Plain Truth</h2>
+  <p>Load compensation and the multi-stage damping chain have passed item-by-item simulation verification, backed by an independent check script;
+  the three metrics — deck undulation, water-cushion compression, and rail smoothness — all have analytical formulas that can be recomputed.</p>
+  <div class="bound"><b>Extreme combined conditions such as earthquakes and tsunamis remain under ongoing simulation and optimization</b>:
+  the timing budget for submergence and resurfacing, pump-station capacity, and stability when fully submerged all still lack a dedicated design;
+  evacuation capability is currently stated on the basis of script verification, and the stair passages are checked as one-way segmented routes with no switchback — we dare not claim higher goals until measured clearance is obtained.
+  We present the verification boundary honestly — safety at sea rests on verifiable rigor, not on fine-sounding slogans.</div>
+</section>
+
+<section>
+  <h2>Public Scope of This Repository</h2>
+  <table>
+    <tr><th>Category</th><th>Content</th><th>Location</th></tr>
+    <tr><td><b>A · Outreach</b></td><td>This Q&amp;A, descriptions of appearance and philosophy</td><td><code>docs/</code></td></tr>
+    <tr><td><b>B · Verification</b></td><td>Minimal framework and self-consistent assertions of macroscopic physical logic</td><td><code>sim/</code></td></tr>
+    <tr><td><b>C · Collaboration</b></td><td>Mechanisms for participation and discussion</td><td><code>CONTRIBUTING.md</code></td></tr>
+  </table>
+  <p><b>Outside the public scope</b>: engineering implementation details, material formulations, internal tolerance systems,
+  test criterion details, core control algorithms, and any internal assets.</p>
+  <div class="logic"><b>Public data ≠ public logic</b>　We give conclusions and recomputable general relationships, not the hidden hand.</div>
+</section>
+
+<footer>
+<!-- SFT-BRAND-FOOT-BEGIN -->
+<div class="sft-signoff"><a class="sft-brand sft-brand--foot" href="../index.html" aria-label="SinoSFT Digital Builder · Back to site home"><span class="sft-brand__sigil" aria-hidden="true"><i></i></span><span class="sft-brand__word">SinoSFT</span><span class="sft-brand__sub">DIGITAL BUILDER</span></a></div>
+<!-- SFT-BRAND-FOOT-END -->
+SINOSFT · Public Open-Source Final Edition · 2026-11-07<br>Technology is controlled; for theoretical simulation discussion only</footer>
+</main>
+</body>
+</html>

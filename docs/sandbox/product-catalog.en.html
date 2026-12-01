@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Product Catalog</title>
+<meta name="description" content="The productization catalog of the CHALLENGE-010 Wind Rider challenge — open interfaces, acceptance criteria, and knowledge bounty rules.">
+<meta property="og:title" content="Product Catalog">
+<meta property="og:description" content="The productization catalog of the CHALLENGE-010 Wind Rider challenge — open interfaces, acceptance criteria, and knowledge bounty rules.">
+<meta property="og:type" content="website">
+<style>
+:root{
+  /* ★ 统一到主母舰官网视觉体系（website-gh/index.html 的 CSS 变量）——
+     全星系一脉相承：深空蓝底 · 翡翠绿主色 · 金色点缀 */
+  --bg:#04101d; --bg-2:#071a2c; --panel:#071a2c; --panel-2:#0a2136;
+  --line:#12314c; --line-2:#1a3f5e;
+  --ink:#dbe7f3; --ink-2:#b4c8dc; --ink-3:#8fa8bf; --ink-4:#5f7890;
+  --green:#1d9e75; --green-l:#2ee6a8; --green-d:#146b4f;
+  --blue:#2b6cb0; --gold:#e8b45a; --red:#c05656;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,"JetBrains Mono",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--sans);font-size:15.5px;line-height:1.78;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+a{color:var(--green-l);text-decoration:none;border-bottom:1px solid rgba(46,230,168,.28);transition:.18s}
+a:hover{color:#6bffd0;border-bottom-color:var(--green-l)}
+strong{color:#fff;font-weight:650}
+em{color:var(--ink-2)}
+
+/* ── 页头 ── */
+.hero{
+  border-bottom:1px solid var(--line);
+  background:
+    radial-gradient(1100px 460px at 14% -12%,rgba(29,158,117,.20),transparent 62%),
+    radial-gradient(900px 400px at 92% -18%,rgba(43,108,176,.14),transparent 60%),
+    linear-gradient(180deg,#061a2c 0%,var(--bg) 100%);
+  padding:52px 0 40px;position:relative;overflow:hidden;
+}
+.hero::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--green) 22%,var(--blue) 62%,transparent);
+}
+.wrap{max-width:1120px;margin:0 auto;padding:0 26px}
+.eyebrow{
+  font-family:var(--mono);font-size:11.5px;letter-spacing:2.6px;color:var(--green-l);
+  text-transform:uppercase;margin-bottom:16px;display:flex;align-items:center;gap:11px;
+}
+.eyebrow::before{content:"";width:26px;height:1px;background:var(--green);flex:none}
+.hero h1{
+  margin:0 0 16px;font-size:clamp(26px,3.4vw,40px);line-height:1.24;font-weight:700;
+  letter-spacing:-.4px;color:#fff;
+}
+.hero .lede{margin:0;max-width:760px;color:var(--ink-2);font-size:15.5px}
+.hero .tags{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.tag{
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.4px;
+  padding:5px 12px;border-radius:3px;border:1px solid var(--line-2);
+  background:rgba(29,158,117,.09);color:var(--green-l);
+}
+.tag.b{background:rgba(43,108,176,.1);border-color:rgba(43,108,176,.42);color:#8fc4f5}
+.tag.g{background:rgba(201,162,39,.1);border-color:rgba(201,162,39,.4);color:#e2c86a}
+.tag.n{background:rgba(143,168,191,.08);color:var(--ink-3)}
+
+/* ── 导航条 ── */
+.nav{border-bottom:1px solid var(--line);background:rgba(4,16,29,.94);position:sticky;top:0;z-index:50;backdrop-filter:blur(10px)}
+.nav .wrap{display:flex;align-items:center;gap:4px;height:52px;overflow-x:auto}
+.nav .brand{font-family:var(--mono);font-size:12px;letter-spacing:1.6px;color:var(--ink-4);margin-right:14px;white-space:nowrap}
+.nav a{
+  font-size:13.5px;color:var(--ink-2);padding:7px 13px;border-radius:4px;
+  border:1px solid transparent;white-space:nowrap;transition:.16s;
+}
+.nav a:hover{background:var(--panel);border-color:var(--line-2);color:#fff;border-bottom-color:transparent}
+.nav a.back{color:var(--green-l);border-color:rgba(46,230,168,.3);background:rgba(29,158,117,.08)}
+
+/* ── 正文 ── */
+main{padding:44px 0 76px}
+.doc{max-width:1120px}
+.doc h1{display:none}
+.doc h2{
+  font-size:20px;margin:52px 0 18px;color:#fff;font-weight:680;letter-spacing:.2px;
+  padding:0 0 12px 14px;border-left:3px solid var(--green);position:relative;
+}
+.doc h2::after{content:"";position:absolute;left:14px;right:0;bottom:0;height:1px;background:var(--line)}
+.doc h3{font-size:16.5px;margin:32px 0 13px;color:#e8f0f7;font-weight:650;letter-spacing:.2px}
+.doc h3::before{content:"▸";color:var(--green);margin-right:9px;font-size:13px}
+.doc h4{font-size:14.5px;margin:22px 0 10px;color:var(--ink-2)}
+.doc p{margin:0 0 15px;color:var(--ink-2)}
+.doc ul,.doc ol{margin:0 0 18px;padding-left:22px;color:var(--ink-2)}
+.doc li{margin:6px 0}
+.doc li::marker{color:var(--green)}
+.doc hr{border:0;height:1px;background:var(--line);margin:38px 0}
+
+/* ── 表格（斑马纹 + 悬浮） ── */
+.tw{overflow-x:auto;margin:0 0 24px;border:1px solid var(--line);border-radius:7px;background:var(--panel)}
+table{width:100%;border-collapse:collapse;font-size:13.8px;min-width:520px}
+thead th{
+  background:var(--panel-2);color:#fff;font-weight:640;text-align:left;
+  padding:13px 15px;border-bottom:1px solid var(--line-2);white-space:nowrap;
+  font-size:13px;letter-spacing:.3px;position:sticky;top:0;
+}
+tbody td{padding:12px 15px;border-bottom:1px solid rgba(34,48,63,.55);color:var(--ink-2);vertical-align:top}
+tbody tr:nth-child(even){background:rgba(23,33,46,.5)}
+tbody tr:nth-child(odd){background:transparent}
+tbody tr{transition:background .16s,box-shadow .16s}
+tbody tr:hover{background:rgba(29,158,117,.10);box-shadow:inset 3px 0 0 var(--green)}
+tbody tr:hover td{color:var(--ink)}
+tbody tr:last-child td{border-bottom:0}
+
+/* ── 代码块（带高亮 UI 框） ── */
+.code{
+  margin:0 0 24px;border:1px solid var(--line-2);border-radius:8px;overflow:hidden;
+  background:#030c16;box-shadow:0 12px 32px rgba(0,0,0,.34);
+}
+.code-hd{
+  display:flex;align-items:center;gap:9px;padding:9px 14px;
+  background:linear-gradient(180deg,#0a2136,#071a2c);border-bottom:1px solid var(--line);
+}
+.code-hd .dot{width:9px;height:9px;border-radius:50%;flex:none}
+.code-hd .dot.r{background:#c05656}.code-hd .dot.y{background:#c9a227}.code-hd .dot.g{background:#1d9e75}
+.code-hd .lang{
+  font-family:var(--mono);font-size:11px;letter-spacing:1.4px;color:var(--ink-3);
+  margin-left:6px;text-transform:uppercase;
+}
+.code-hd .hint{margin-left:auto;font-family:var(--mono);font-size:10.5px;color:var(--ink-4);letter-spacing:.8px}
+.code pre{margin:0;padding:16px 18px;overflow-x:auto}
+.code code{
+  font-family:var(--mono);font-size:13px;line-height:1.72;color:#cfe0f0;
+  display:block;white-space:pre;
+}
+.tk-kw{color:#f0a6c8}.tk-str{color:#8fe0b4}.tk-num{color:#e8c98a}
+.tk-com{color:#5f7890;font-style:italic}.tk-fn{color:#7fc0ee}.tk-op{color:#9fb6cc}
+
+/* ── 行内代码 ── */
+code.inl{
+  font-family:var(--mono);font-size:12.6px;background:rgba(29,158,117,.10);
+  border:1px solid rgba(46,230,168,.18);color:#7fe8c4;padding:1.5px 6px;border-radius:4px;
+}
+
+/* ── 引用块 / 声明卡 ── */
+blockquote{
+  margin:0 0 24px;padding:16px 20px;background:var(--panel);
+  border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:6px;color:var(--ink-2);
+}
+blockquote p:last-child{margin-bottom:0}
+blockquote strong{color:#fff}
+.statement{
+  margin:0 0 26px;padding:18px 22px;border-radius:7px;
+  background:linear-gradient(180deg,rgba(201,162,39,.09),rgba(201,162,39,.03));
+  border:1px solid rgba(201,162,39,.34);border-left:3px solid var(--gold);
+}
+.statement strong{color:#f0d98a}
+
+/* ── 图片 ── */
+figure{margin:0 0 26px}
+.doc img{
+  max-width:100%;height:auto;display:block;border:1px solid var(--line-2);
+  border-radius:8px;background:#fff;padding:8px;
+  box-shadow:0 14px 34px rgba(0,0,0,.42);
+}
+figcaption{font-family:var(--mono);font-size:12px;color:var(--ink-4);margin-top:9px;text-align:center}
+
+/* ── 页脚 ── */
+.foot{border-top:1px solid var(--line);padding:30px 0 46px;color:var(--ink-4);font-size:13px}
+.foot .row{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin-bottom:14px}
+.foot a{color:var(--ink-2);border-bottom-color:var(--line-2)}
+.foot a:hover{color:var(--green-l)}
+.motto{
+  font-family:var(--mono);font-size:13.5px;color:var(--green-l);letter-spacing:.5px;
+  padding-top:18px;border-top:1px solid var(--line);margin-top:6px;
+}
+.foot .fine{font-size:12px;color:var(--ink-4);margin-top:10px;line-height:1.7}
+
+@media(max-width:760px){
+  .hero{padding:38px 0 30px}
+  .wrap{padding:0 18px}
+  main{padding:30px 0 56px}
+  .doc h2{font-size:18px}
+  tbody td{padding:10px 12px}
+}
+@media print{
+  body{background:#fff;color:#000}
+  .nav,.code-hd .hint{display:none}
+}
+</style>
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%2304101d%22/%3E%3Cpath d=%22M12 44c6-12 14-18 20-18s14 6 20 18%22 fill=%22none%22 stroke=%22%231d9e75%22 stroke-width=%225%22 stroke-linecap=%22round%22/%3E%3Ccircle cx=%2232%22 cy=%2226%22 r=%224%22 fill=%22%23e8b45a%22/%3E%3C/svg%3E">
+<style>
+/* SFT-BRAND-CSS-v1 · global minimal identity · currentColor adapts to every theme */
+.sft-masthead{position:relative;z-index:61;display:flex;align-items:center;min-height:30px;padding:5px clamp(18px,4vw,44px);border-bottom:1px solid rgba(128,128,128,.32);background:transparent}
+.sft-brand{display:inline-flex;align-items:center;gap:9px;text-decoration:none!important;color:inherit;line-height:1;font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+.sft-brand:hover{text-decoration:none!important;opacity:.82}
+.sft-brand__sigil{position:relative;display:inline-block;width:18px;height:18px;flex:0 0 18px;border:1px solid currentColor;border-radius:50%;opacity:.88}
+.sft-brand__sigil i{position:absolute;inset:4px;display:block;border:1px solid currentColor;border-radius:50%;opacity:.62}
+.sft-brand__sigil::after{content:"";position:absolute;left:50%;top:50%;width:3px;height:3px;border-radius:50%;background:currentColor;transform:translate(-50%,-50%)}
+.sft-brand__word{font-size:12px;font-weight:700;letter-spacing:.16em}
+.sft-brand__sub{font-size:9px;letter-spacing:.18em;opacity:.62;padding-left:9px;border-left:1px solid currentColor}
+.sft-brand--foot .sft-brand__word{font-size:11px}
+.sft-brand--foot .sft-brand__sub{font-size:8px}
+.sft-signoff{display:block!important;margin:0 0 16px!important;padding:14px 0 0!important;border-top:1px solid rgba(128,128,128,.32)}
+footer.sft-standalone-foot{display:block;margin-top:56px;padding:22px clamp(18px,4vw,44px) 40px;border-top:1px solid rgba(128,128,128,.32);background:transparent;color:inherit}
+.sft-share-motto{max-width:900px;margin:0 auto 28px!important;text-align:center;font-size:14px;line-height:1.9;opacity:.84}
+.sft-share-motto .en{display:block;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:10.5px;letter-spacing:.06em;opacity:.72;margin-top:6px}
+@media (max-width:600px){.sft-brand__sub{display:none}}
+</style>
+
+<style>.lang-toggle{position:fixed;top:12px;right:16px;z-index:99999;padding:6px 12px;border:1px solid #5ad7c8;border-radius:6px;background:rgba(6,18,28,.92);color:#eafcff;font:600 13px/1.2 system-ui,sans-serif;text-decoration:none;}</style>
+</head>
+<body>
+<a class="lang-toggle" href="product-catalog.html">[ 中文版 / Chinese ]</a>
+<!-- SFT-BRAND-HEAD-BEGIN -->
+<div class="sft-masthead"><a class="sft-brand sft-brand--top" href="../../index.html" aria-label="SinoSFT Digital Builder · Back to site home"><span class="sft-brand__sigil" aria-hidden="true"><i></i></span><span class="sft-brand__word">SinoSFT</span><span class="sft-brand__sub">DIGITAL BUILDER</span></a></div>
+<!-- SFT-BRAND-HEAD-END -->
+
+<header class="hero"><div class="wrap">
+  <div class="eyebrow">SINOSHOP Sandbox ｜ CHALLENGE-010 · Product Catalog</div>
+  <h1>Product Catalog</h1>
+  <p class="lede">The productization catalog of the CHALLENGE-010 Wind Rider challenge — open interfaces, acceptance criteria, and knowledge bounty rules.</p>
+  <div class="tags"><span class="tag">Product Catalog</span><span class="tag">Acceptance Criteria</span><span class="tag g">Knowledge Bounty</span><span class="tag">Open Co-Build</span></div>
+</div></header>
+<nav class="nav"><div class="wrap"><span class="brand">SINOSHOP · SINO-PORT</span><a href="https://gitee.com/sinoshop/Sinoport-public/tree/master/verify">Verification Code</a><a href="https://gitee.com/sinoshop/SinoPORT" class="back">← Back to the Gitee Repository</a><a href="https://www.sinosft.com/">Project Showcase</a><a href="https://gitee.com/sinoshop/Sinoport-public/tree/master/verify">Verification Code</a><a href="../../whitepaper.html">Technical Whitepaper</a><a href="../../sinotide-high-tide-power.html">Tidal Power</a><a href="chapter-01.html">Sandbox Notes</a><a href="../../index.html">Official Homepage</a><a class="sn-cta" href="https://gitee.com/sinoshop/Sinoport-public/tree/master/verify">Verification Code</a></div></nav>
+<main><div class="wrap"><div class="doc">
+<h1>SINOSHOP Core Standard Module Product Catalog</h1>
+<p><strong>Version</strong>: v1.0-Final (open-source technology and commercial supply-chain hedging edition) <strong>Code</strong>: SINOSHOP-R21A-PRODUCT-CATALOG-2026 <strong>Purpose</strong>: technical specifications and boundary selection guide for core standard modules, for engineering buyers worldwide</p>
+<h2>Module One: SHIELD-65 Regular-Hexagonal Bamboo-Plastic Basalt Composite Armor Panel</h2>
+<h3>Specifications</h3>
+<div class="tw"><table><thead><tr><th>Item</th><th>Parameter</th></tr></thead><tbody><tr><td>Code</td><td>SINOSHOP-R21A-SHIELD-65</td></tr><tr><td>Total thickness</td><td>65 cm</td></tr><tr><td>Core layer topology</td><td>63 cm thick, regular-hexagonal recessed sealed mortise-and-tenon clip gallery grid with 21 cm side length</td></tr><tr><td>Characteristic geometry</td><td>inscribed-circle diameter ~36.4 cm, diagonal 42 cm, spatial void ratio ≥ 70%</td></tr><tr><td>Frame and truss material</td><td>bamboo-plastic basalt fiber composite (BFPC) + densified lightweight steel truss</td></tr><tr><td>Outer skin (1 cm)</td><td>biomimetic lotus-leaf micro/nano superhydrophobic structure + biomimetic shark-skin micro-groove drag-reduction material</td></tr><tr><td>Inner skin (1 cm)</td><td>biomimetic rice-straw fiber porous, highly elastic, multi-layer hollow elastic damping composite</td></tr><tr><td>Buckling and shear strength</td><td>≥ 5 MPa (finite-element stress mesh-diffusion design)</td></tr><tr><td>Extreme weather tolerance</td><td>-100℃ to +80℃ (no low-temperature brittle transition)</td></tr><tr><td>Design service life</td><td>≥ 50 years (chemical passivation corrosion protection, naturally resistant to acid, alkali, and salt spray)</td></tr></tbody></table></div>
+<h3>Performance Advantages</h3>
+<ul><li><strong>Ultimate energy absorption</strong>: the regular-hexagonal honeycomb grid spreads stress waves from localized external impact outward in a mesh along 120° nodes; at the limit state, microscopic compression deformation of the hexagonal galleries actively absorbs 98% of destructive energy, locking the damage boundary so that "a local sacrifice never floods the whole vessel or bridge."</li><li><strong>Self-cleaning and dynamic drag reduction</strong>: the outer skin's hydrophobic contact angle ≥ 150° makes barnacles and algal spores detach 100% under flow scouring; shark-skin grooves suppress turbulent bursts in the boundary layer, stabilize laminar flow, and reduce friction drag by 8%-12%.</li><li><strong>Light weight and released self-weight</strong>: compared with solid steel structural bulkheads of equal compressive strength, this module's overall self-weight is reduced by 38%, and the released payload space can be converted one-for-one into bottom ambient-pressure hydrogen storage (LOHC/solid metal hydride) capacity.</li></ul>
+<h3>Application Scenarios</h3>
+<ul><li>Anti-erosion outer shells and partition bulkheads for R21A-MPV zero-fuel ocean-going giants and R21A-ARC polar icebreakers.</li><li>Compatible with R21A-standard fixed ocean-city breakwaters, sides of surface-skimming self-stabilizing floating bridges, protective shells of suspended-tunnel segments, and seismic shear walls of high-rise buildings.</li></ul>
+<h2>Module Two: SIPHON-21 Internal Anti-Seismic Siphon Energy-Dissipation Water Tank Module</h2>
+<h3>Specifications</h3>
+<div class="tw"><table><thead><tr><th>Item</th><th>Parameter</th></tr></thead><tbody><tr><td>Code</td><td>SINOSHOP-R21A-SIPHON-21</td></tr><tr><td>Spatial architecture</td><td>fully modular, embedded inside the SHIELD-65 regular-hexagonal hollow truss layer</td></tr><tr><td>Working fluid loop</td><td>closed-loop pure fresh water (Fluid B loop, with zero mechanical contact with seawater throughout)</td></tr><tr><td>Siphon throat contraction ratio</td><td>1:4 variable-section Venturi throat, flow velocity amplified 4-fold, fluid kinetic energy amplified 16-fold</td></tr><tr><td>Rated dynamic response</td><td>structural amplitude-variation damping rate ≥ 78.4%, actively absorbing ≥ 85% of resonance and water-hammer stress</td></tr><tr><td>Rated secondary generation power</td><td>under extreme sea states / typhoon loads, a single module can continuously contribute 4 MW - 5 MW of additional current</td></tr><tr><td>Core electromechanical structure</td><td>shaped carbon-fiber blade permanent-magnet high-frequency turbine generator set</td></tr><tr><td>Fluid stability assurance</td><td>integrated micro ultrasonic degassing device (preventing vaporization and flow interruption of the siphon fluid under extremely high-frequency alternating vibration)</td></tr><tr><td>Control and safety core</td><td>smart piezoelectric solenoid valve set (AI PID transient prediction model, burned into FPGA hardware-encrypted obfuscated firmware)</td></tr></tbody></table></div>
+<h3>Performance Advantages</h3>
+<ul><li><strong>Active dissipation, turning harm into benefit</strong>: rather than rigidly confronting typhoons or waves, this module uses the self-sustaining suction of the siphon effect to produce counter-damping. Destructive irregular strong vibration is converted into high-speed directional flow of closed-loop fresh water, protecting structural life while completing secondary energy capture.</li><li><strong>Cascaded grid connection with the main energy source</strong>: secondary high-frequency power captured by the module is fed into the ship/city-defense DC bus, prioritizing the high-pressure PEM electrolysis hydrogen matrix. When the main A/B tank generation system protective-derates under extreme sea states, this system automatically connects to the grid to fill the power gap, ensuring continuous operation of the storage air cushion and hydrogen production.</li><li><strong>Zero physical erosion</strong>: because the energy-transfer piston/diaphragm blocks the way, the expensive throat and blades never contact seawater, eliminating electrochemical corrosion and marine fouling at the source and raising the design service life to 50 years.</li></ul>
+<h2>Module Three: Fresh–Sea Isolation Kevlar Energy-Transfer Diaphragm Assembly</h2>
+<h3>Specifications</h3>
+<div class="tw"><table><thead><tr><th>Item</th><th>Parameter</th></tr></thead><tbody><tr><td>Code</td><td>SINOSHOP-R21A-MEMBRANE</td></tr><tr><td>Structural safety topology</td><td>three chambers, three-layer flexible isolation matrix (seawater zone - fluorinated-liquid buffer interlayer - pure fresh-water zone)</td></tr><tr><td>Outer/middle layer material</td><td>low-temperature-resistant highly elastic silicone-fluorine polyurethane composite membrane (no low-temperature brittleness at -50℃)</td></tr><tr><td>Core inner layer material</td><td>high-rigidity graphene-modified aramid (Kevlar) cross-woven transfer layer</td></tr><tr><td>Energy-transfer and mechanical performance</td><td>lossless pressure and pressure-energy transfer efficiency ≥ 99.5%, alternating fatigue cycle resistance ≥ 10⁸ cycles</td></tr><tr><td>Safety monitoring boundary</td><td>vacuum-designed interlayer with built-in high-sensitivity chemical tracer and moisture monitoring sensors</td></tr><tr><td>Manufacturing standard</td><td>integrated high-energy electron-beam welding at an offline clean base (a process that cannot be nondestructively disassembled or reverse-engineered)</td></tr></tbody></table></div>
+<h3>Performance Advantages</h3>
+<ul><li><strong>Absolute zero wetting and failure isolation</strong>: this assembly is the soul that maintains "zero mechanical aggression" across the entire power and dissipation loop. It blocks 100% of harmful external fluid; if the outer membrane is punctured by an extreme foreign object, the change in interlayer vacuum instantly triggers sensors, and the system isolates the failed single chamber within milliseconds, with load shared by adjacent hexagonal modules, supporting unlimited oceanic endurance.</li><li><strong>Process-secrecy barrier</strong>: the assembly has a unique anti-reverse-teardown design. If an unauthorized party forcibly cuts open the metal sealed shell, incoming air causes the trace chemical tracer inside to oxidize violently in an instant, dissolving the diaphragm substrate in a self-destructive manner and completely preventing technology leakage.</li></ul>
+<h2>Module Four: R21A-Fluid-Coupling Standard Quick-Connect Fluid Coupling</h2>
+<h3>Specifications</h3>
+<div class="tw"><table><thead><tr><th>Item</th><th>Parameter</th></tr></thead><tbody><tr><td>Code</td><td>SINOSHOP-R21A-Fluid-Coupling</td></tr><tr><td>Cascading operation standard</td><td>push-in ratchet self-locking structure (supporting Industry 4.0 onshore prefabrication and pre-assembly, and Lego-style offshore assembly)</td></tr><tr><td>Double self-sealing system</td><td>self-healing rubber swelling strip (auto-swells on contact with water to seal microscopic gaps) + high-fluorine O-ring bidirectional seal</td></tr><tr><td>Mechanical operating index</td><td>mating/unmating mechanical life ≥ 10,000 cycles, rated transient overload pressure tolerance 0 - 25 MPa</td></tr><tr><td>Material grading</td><td>316L austenitic stainless steel + BFPC (bamboo-plastic basalt) outward-expanding snap ring</td></tr><tr><td>Standard bore architecture</td><td>DN25 / DN50 / DN100 full-series standardized interfaces</td></tr></tbody></table></div>
+<h3>Performance Advantages and Cascading Standards</h3>
+<ul><li><strong>Cross-platform universal grid connection</strong>: as a standard energy and fluid interface (compatible with R21A-ES-01 energy and R21A-FW-01 fresh-water protocols), it lets a mobile R21A-MPV giant vessel, when berthed at a fixed ocean-city node, pump surplus onboard high-pressure hydrogen, low-boiling-point medium, or ultrapure fresh water back into the city microgrid with no risk and zero leakage — becoming the city's mobile energy station and emergency peak-shaving reservoir.</li></ul>
+<h2>5. Supply-Chain Security and Procurement Rules</h2>
+<p>To safeguard global consensus on the SINOSHOP ecosystem while locking down underlying commercial sovereignty, the following global franchise procurement act is established:</p>
+<ol><li><strong>Open structure, tightly held core</strong>: buyers may fabricate and weld SHIELD-65 basic steel truss plates, non-core hull shells, and tanks (such as localized conventional LOHC tanks) at local shipyards according to open drawings.</li></ol>
+<ol><li><strong>Designated-base supply of key components</strong>: all items affecting core performance — <strong>finished BFPC hexagonal galleries, R21A-SIPHON-21 control cabinets (with built-in FPGA encryption algorithm firmware), and MEMBRANE vacuum diaphragm assemblies</strong> — must be ordered uniformly from SINOSHOP's designated global manufacturing base (the Chinese base). Private substitution with counterfeit parts will trigger the AI digital-twin model's "control-chain logic break trap," leaving the system unable to guarantee stable sailing and energy-dissipation rates under extreme sea states.</li></ol>
+<h3>Minimum Order Quantity (MOQ) and Matching Ratios</h3>
+<ul><li><strong>SINOSHOP-R21A-SHIELD-65 standard panel</strong>: minimum order 10 panels, with dedicated mortise-and-tenon connectors supplied at a standard 1:4 ratio.</li><li><strong>SINOSHOP-R21A-SIPHON-21 module</strong>: minimum order 5 units, mandatorily paired 1:1 with an FPGA hardware-obfuscated encryption control cabinet.</li></ul>
+<h3>Procurement Contact Channel</h3>
+<p>SINOSHOP Global Supply Chain and R21A Standard Franchise Task Force: [enter your business contact email here]</p>
+<p><em>This selection specification was jointly compiled by Mr. Liang Zhenxiong and the SINOSHOP AI corps. Data and curves are finalized on the R21A main-net fluid–structure coupling digital-twin simulation system; the final right of interpretation for its hardware interfaces and mind paradigm belongs to SINOSHOP.</em></p>
+</div></div></main>
+<footer class="foot">
+<!-- SFT-BRAND-FOOT-BEGIN -->
+<div class="sft-signoff"><a class="sft-brand sft-brand--foot" href="../../index.html" aria-label="SinoSFT Digital Builder · Back to site home"><span class="sft-brand__sigil" aria-hidden="true"><i></i></span><span class="sft-brand__word">SinoSFT</span><span class="sft-brand__sub">DIGITAL BUILDER</span></a></div>
+<!-- SFT-BRAND-FOOT-END -->
+<div class="wrap">
+  <div class="row"><a href="https://gitee.com/sinoshop/SinoPORT">Gitee Main Repo</a><a href="https://github.com/SINOSHOP-OPEN">GitHub Mirror Organization</a><a href="https://gitee.com/sinoshop/Sinoport-public/tree/master/verify">Verification Code</a><a href="https://www.sinosft.com/">Project Showcase</a></div>
+  Observe the way of heaven; enact the will of heaven.　Carbon and silicon dance together.
+  <div class="fine">This page is a web presentation of a public open-source document, consistent with the source file in the repository; conclusions are determined by script, and only a zero exit code counts as a pass.</div>
+</div>
+</footer>
+</body>
+</html>
