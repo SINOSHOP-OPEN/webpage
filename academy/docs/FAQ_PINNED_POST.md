@@ -90,9 +90,9 @@
 
 ## 入口 · Entry
 
-- 官网报名表单 · Official form: <https://sinoshop-open.github.io/webpage/academy/#applyForm>
+- 官网报名表单 · Official form: <https://open.sinoshop.org/academy/#applyForm>
 - GitHub Issue 报名入口 · GitHub Issues entry: <https://github.com/SINOSHOP-OPEN/webpage/issues/new>
-- 内部公约 · Charter: <https://sinoshop-open.github.io/webpage/academy/legion-covenant.html>
+- 内部公约 · Charter: <https://open.sinoshop.org/academy/legion-covenant.html>
 
 ---
 

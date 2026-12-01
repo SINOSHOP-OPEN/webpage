@@ -1,6 +1,6 @@
 # SINOSHOP Open University · Marine Infrastructure Engineering Exercise Sandbox — Management Rules & Exercise Procedure Specification V1.0
 
-> Site: sinoshop-open.github.io. Aligned with: physics assertion scripts, SHA256 hash receipts, A/B/C data tiering, Apache-2.0, CLA, automated script verdicts (EXIT=0).
+> Site: open.sinoshop.org. Aligned with: physics assertion scripts, SHA256 hash receipts, A/B/C data tiering, Apache-2.0, CLA, automated script verdicts (EXIT=0).
 > Position: C-level public document, hosted in the academy section, to be used together with the *SINOPORT Modular Interface & Data Collaboration Specification V1.0*.
 > Core principles: **seek truth from facts, reproducible verification, clear rights and responsibilities, open co-building, honest boundaries.**
 

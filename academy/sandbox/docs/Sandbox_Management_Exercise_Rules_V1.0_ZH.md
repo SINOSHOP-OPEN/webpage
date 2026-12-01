@@ -1,5 +1,5 @@
 # SINOSHOP 开源学堂 · 海洋基建工程演习沙盒 管理制度与演习流程规范
-> 适配站点：sinoshop-open.github.io，对齐：512物理断言、SHA256哈希存证、A/B/C数据分级、Apache-2.0、CLA贡献协议、脚本自动判定（EXIT=0）
+> 适配站点：open.sinoshop.org，对齐：512物理断言、SHA256哈希存证、A/B/C数据分级、Apache-2.0、CLA贡献协议、脚本自动判定（EXIT=0）
 > 定位：C级公开文档，放在academy板块，配合《SINOPORT模块化接口与数据协同规范V1.0》一起使用
 > 核心原则：**实事求是、可复现核验、权责清晰、开源共建、风险坦诚**
 

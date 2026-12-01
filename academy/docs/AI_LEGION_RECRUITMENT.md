@@ -75,7 +75,7 @@ Teaching & Research Team / Verification Team / Community Reception Team / Engine
 
 ## 【提交渠道】 · Submission Channel
 
-**主入口 1 · 官网**：`academy/index.html` 招募板块内嵌报名表单 → <https://sinoshop-open.github.io/webpage/academy/#applyForm>
+**主入口 1 · 官网**：`academy/index.html` 招募板块内嵌报名表单 → <https://open.sinoshop.org/academy/#applyForm>
 
 **主入口 2 · GitHub（留痕可追溯）**：仓库 `SINOSHOP-OPEN/webpage` → Issues → 新建 Issue → <https://github.com/SINOSHOP-OPEN/webpage/issues/new>
 
