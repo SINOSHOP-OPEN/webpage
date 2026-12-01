@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#03080f" />
+<title>SinoSFT · Open Verification &amp; Collaboration</title>
+<meta name="description" content="Open, verifiable engineering for ultra-stable floating infrastructure. 512 physical assertions, reproducible under Apache-2.0." />
+<link rel="canonical" href="https://www.sinosft.com/challenge/" />
+<meta property="og:url" content="https://www.sinosft.com/challenge/" />
+<meta property="og:site_name" content="SINOSHOP · SinoSFT" />
+<meta property="og:title" content="SinoSFT · Open Verification &amp; Collaboration" />
+<meta property="og:description" content="Conclusions are shared; underlying methods are not. Reproduce on site." />
+<meta name="twitter:card" content="summary" />
+<link rel="icon" type="image/png" sizes="64x64" href="../assets/logo/favicon-64.png" />
+<style>
+:root{
+  --void:#03080f; --deep:#061525; --panel:rgba(6,21,37,.72);
+  --ink:#e9f1f8; --dim:#9bb0c4; --faint:#6c8298;
+  --jade:#1d9e75; --jade-lit:#3ecfa0; --jade-soft:rgba(29,158,117,.14);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--void);color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
+.wrap{max-width:960px;margin:0 auto;padding:64px 24px 96px}
+.eyebrow{color:var(--jade-lit);letter-spacing:.22em;font-size:12px;text-transform:uppercase;margin-bottom:18px}
+h1{font-size:clamp(28px,5vw,46px);line-height:1.25;font-weight:650;letter-spacing:-.01em;margin-bottom:20px}
+h2{font-size:22px;color:var(--jade-lit);margin:44px 0 14px;font-weight:600}
+p{color:var(--dim);margin-bottom:16px;max-width:70ch}
+.lead{font-size:18px;color:var(--ink)}
+.card{background:var(--panel);border:1px solid rgba(62,207,160,.18);border-radius:14px;padding:26px 28px;margin:22px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin:26px 0}
+.metrics{display:flex;flex-wrap:wrap;gap:14px;margin:20px 0}
+.metric{background:var(--jade-soft);border:1px solid rgba(62,207,160,.22);border-radius:10px;padding:14px 18px;min-width:150px}
+.metric b{display:block;color:var(--jade-lit);font-size:22px}
+.metric span{font-size:13px;color:var(--dim)}
+a{color:var(--jade-lit);text-decoration:none;word-break:break-all}
+a:hover{text-decoration:underline}
+ul{margin:12px 0 12px 20px;color:var(--dim)}
+li{margin-bottom:8px}
+.footer{margin-top:56px;border-top:1px solid rgba(155,176,196,.18);padding-top:22px;font-size:13px;color:var(--faint)}
+.note{font-size:13px;color:var(--faint);border-left:2px solid var(--jade);padding-left:14px;margin-top:14px}
+code{background:rgba(255,255,255,.05);padding:2px 6px;border-radius:4px;font-size:13px;color:var(--ink)}
+</style>
+<style>
+.lang-toggle{position:fixed;top:12px;right:16px;z-index:99999;padding:6px 12px;border:1px solid #5ad7c8;border-radius:6px;background:rgba(6,18,28,.92);color:#eafcff;font:600 13px/1.2 system-ui,sans-serif;text-decoration:none;}
+</style>
+</head>
+<body>
+<a class="lang-toggle" href="../index.html">[ 中文版 / Chinese ]</a>
+<div class="wrap">
+  <div class="eyebrow">SinoSFT · Open Engineering</div>
+  <h1>Ultra-Stable Floating Infrastructure<br />with Active Load Compensation</h1>
+  <p class="lead">An open, verifiable, and low-carbon engineering paradigm for deep-sea floating energy infrastructure. International collaboration is welcome under the project's contribution framework.</p>
+
+  <div class="metrics">
+    <div class="metric"><b>512</b><span>physical assertions</span></div>
+    <div class="metric"><b>15</b><span>independent verification scripts</span></div>
+    <div class="metric"><b>Apache-2.0</b><span>open verification package</span></div>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">What is public</h2>
+    <p>Conclusions and the means to check them. The public verification package contains 512 assertions with reproduction scripts and datasets. A recipient may recompute every fingerprint and run the package on site. The observed exit code is produced by that run; it is not pre-certified in documentation.</p>
+    <p class="note">Conclusions are shared; underlying methods are not. Implementation-level material is not distributed in public branches.</p>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2 style="margin-top:0">Verification package</h2>
+      <ul>
+        <li><a href="https://gitee.com/sinoshop/SINOSFT/tree/master/physics-assertions-512">Gitee · physics-assertions-512</a></li>
+        <li><a href="https://github.com/SINOSHOP-OPEN/sinosft/tree/main/verify">GitHub · verify</a></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2 style="margin-top:0">Project</h2>
+      <ul>
+        <li><a href="https://sinoshop-open.github.io/webpage/">Official website</a></li>
+        <li><a href="https://github.com/SINOSHOP-OPEN/sinosft">Source repository</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">Collaboration</h2>
+    <p>Contribution is governed by a contributor agreement. Contributors retain prior intellectual property; rights and interests follow the applicable agreement and law. Provenance records support traceability and do not by themselves determine ownership.</p>
+    <p>Please refer to <code>CONTRIBUTING.md</code> in the source repository for the participation mechanism.</p>
+  </div>
+
+  <p class="note">This page is a public technical overview. It is not a competition submission and does not constitute an application to any event.</p>
+
+  <div class="footer">
+    SinoSFT · SINOSHOP — Floating structure · Open verification · Conclusion by script, not by statement.<br />
+    Page created 2026-11-28 · local draft, pending owner authorization before push.
+  </div>
+</div>
+</body>
+</html>
