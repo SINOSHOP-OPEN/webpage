@@ -253,6 +253,11 @@ html[lang="en"] .foundation .mission p{text-align:left}
 .attest-flow{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;max-width:1060px;margin:clamp(18px,3vh,26px) auto 0}
 .attest-flow span{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-align:center;padding:12px 8px;border:1px solid var(--line-2);border-radius:5px;background:rgba(213,239,255,.4);color:var(--ink-2);line-height:1.7}
 .attest-creed{max-width:760px;margin:clamp(20px,3vh,30px) auto 0;text-align:center;font-family:var(--serif);font-size:clamp(15px,2.2vw,20px);line-height:1.9;color:var(--accent)}
+.merit-board{max-width:1060px;margin:clamp(22px,3.5vh,36px) auto 0;padding:22px 26px;border:1px solid var(--line-2);border-radius:8px;background:rgba(89,193,255,.045);text-align:center}
+.merit-kick{font-family:var(--mono);font-size:11px;letter-spacing:.3em;color:var(--accent);margin-bottom:8px}
+.merit-sub{font-size:13px;color:var(--ink-2);margin:0 0 10px;font-weight:600}
+.merit-note{max-width:880px;margin:0 auto 14px;font-family:var(--serif);font-size:12px;line-height:1.75;color:var(--dim)}
+.merit-empty{padding:14px;border:1px dashed var(--line-2);border-radius:6px;font-size:12.5px;color:var(--dim);letter-spacing:.04em}
 @media(max-width:820px){
   .arena-grid{grid-template-columns:1fr}
   .attest-flow{grid-template-columns:1fr}
@@ -876,6 +881,17 @@ footer{border-top:1px solid var(--line);padding:34px 0 52px;background:rgba(255,
     <p class="attest-creed"><span class="zh">在这里，你的每一分才华，都有不可篡改的数字记录。</span><span class="en">Here, every bit of your talent leaves an immutable digital record.</span></p>
     <p class="board-note zh"><b>机制说明：</b>任何接入沙盒跑通并过安检的成果，由存证脚本 <code>attest_submission.py</code> 自动生成时间戳与 SHA-256 哈希，追加写入 DevLog 台账；台账只追加、永不改写，任何人可凭哈希独立复核。安检不过即拒收、零写入。存证证明「何时持有何物」，权属划分以《CLA 贡献者协议》为准，存证不替代专利授权。</p>
     <p class="board-note en"><b>Mechanism:</b> every contribution that runs through the sandbox and passes security screening is automatically stamped by <code>attest_submission.py</code> — a UTC timestamp plus a SHA-256 hash appended to the append-only DevLog ledger. Anyone can independently verify a record by hash; failed screening means rejection with zero writes. Attestation proves "who held what, when"; IP ownership is governed by the Contributor License Agreement, and attestation does not replace patent grants.</p>
+
+    <!-- HALL OF MERIT:START -->
+    <div class="merit-board" id="merit-board">
+      <div class="merit-kick">HALL OF MERIT · 功勋榜</div>
+      <p class="merit-sub"><span class="zh">首批实训贡献者 · 预留展示台</span><span class="en">First training contributors · reserved showcase</span></p>
+      <p class="merit-note zh">本区域预留：待 3 名外部独立开发者完成 15 分钟 SV-001 实训并提交 Issue 复现反馈后，填充真实存证记录。展示字段为贡献者 ID、贡献简述、SHA-256 回执哈希与 UTC 时间戳；记录全部来自存证台账，不可手动改写，参与者可选择匿名展示，不展示 A 级原始文件。</p>
+      <p class="merit-note en">Reserved: real attestation records will be filled after three external developers complete the 15-minute SV-001 training and submit reproduction issues. Fields: contributor ID, contribution summary, SHA-256 receipt hash and UTC timestamp. All records come from the attestation ledger and cannot be manually edited; anonymous display is available and no Tier-A plaintext is shown.</p>
+      <div class="merit-empty"><span class="zh">静待全球海工创新者留下第一枚不可篡改的贡献印记</span><span class="en">Awaiting the first immutable contribution mark from innovators worldwide</span></div>
+    </div>
+    <!-- HALL OF MERIT:END -->
+
     <div class="cta-row">
       <a class="btn" href="https://github.com/SINOSHOP-OPEN/SINOPORT-Sandbox/blob/main/devlog/DEVLOG.md" target="_blank" rel="noopener"><span class="zh">查看存证台账</span><span class="en">View the ledger</span> →</a>
       <a class="btn alt" href="https://github.com/SINOSHOP-OPEN/SINOPORT-Sandbox/blob/main/verify/attest_submission.py" target="_blank" rel="noopener"><span class="zh">存证脚本源码</span><span class="en">Attestation script source</span> ↓</a>

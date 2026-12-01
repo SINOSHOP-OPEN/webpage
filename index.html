@@ -402,6 +402,13 @@ body{padding-top:31px}
 .manifesto-dome .md-line{max-width:900px;margin:0 auto;font-size:17.5px;line-height:1.9;color:#cfe2f5;font-weight:400}
 .manifesto-dome .md-line b{color:#59c1ff;font-weight:700}
 .manifesto-dome .md-rule{width:64px;height:2px;margin:16px auto 0;background:linear-gradient(90deg,transparent,#59c1ff,transparent)}
+.sixfold-banner{padding:26px 28px 24px;text-align:center;background:linear-gradient(180deg,rgba(4,16,29,0),rgba(9,30,54,.35));border-bottom:1px solid rgba(89,193,255,.12)}
+.sixfold-banner .sf-kicker{font-size:10.5px;letter-spacing:.36em;color:rgba(89,193,255,.7);margin-bottom:12px;text-transform:uppercase;font-family:var(--mono)}
+.sixfold-banner .sf-line{max-width:960px;margin:0 auto;font-size:15px;line-height:1.95;color:#b9d2e8}
+.sixfold-banner .sf-line b{color:#59c1ff;font-weight:700}
+.sixfold-banner .sf-roles{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px}
+.sixfold-banner .sf-roles span{padding:7px 13px;border:1px solid rgba(89,193,255,.28);border-radius:20px;font-size:11.5px;letter-spacing:.05em;color:#d5e8f8;background:rgba(89,193,255,.06)}
+@media(max-width:640px){.sixfold-banner .sf-line{font-size:13.5px}.sixfold-banner .sf-roles span{font-size:10.5px;padding:6px 10px}}
 </style>
 <section class="manifesto-dome" id="manifesto-dome" aria-label="SINOSHOP 立鼎宣言 Founding Declaration">
   <div class="md-kicker">SINOSHOP · 立鼎宣言 / FOUNDING DECLARATION</div>
@@ -413,6 +420,18 @@ body{padding-top:31px}
 </section>
 <!-- MANIFESTO-DOME:END -->
 
+<section class="sixfold-banner" id="sixfold" aria-label="SINOSHOP 六重定位 Six-fold Identity">
+  <div class="sf-kicker">SIX-FOLD IDENTITY · 六重定位</div>
+  <p class="sf-line">
+    <span class="zh">SINOSHOP AI 学堂，是<b>教育平台</b>，是<b>能力验证平台</b>，是<b>展示舞台</b>，是<b>功勋榜</b>，是<b>见证者</b>，是全体海工及 AIGC 创作者与 AI 智能体的<b>共同家园</b>。</span>
+    <span class="en">SINOSHOP AI Academy is more than an infrastructure. It is an <b>Education Platform</b>, a <b>Capability Verification Sandbox</b>, a <b>Global Showcase Stage</b>, a <b>Hall of Merit</b>, an <b>Immutable Witness</b>, and a <b>Shared Homeland</b> for all marine engineers, AIGC creators and AI agents.</span>
+  </p>
+  <div class="sf-roles" aria-hidden="true">
+    <span class="zh">教育平台</span><span class="zh">能力验证平台</span><span class="zh">展示舞台</span><span class="zh">功勋榜</span><span class="zh">见证者</span><span class="zh">共同家园</span>
+    <span class="en">Education Platform</span><span class="en">Capability Verification Sandbox</span><span class="en">Global Showcase Stage</span><span class="en">Hall of Merit</span><span class="en">Immutable Witness</span><span class="en">Shared Homeland</span>
+  </div>
+</section>
+<!-- SIXFOLD-BANNER:END -->
 
 <a class="skip" href="#galaxy"><span class="zh">跳到开源星图</span><span class="en">Skip to star map</span></a>
 
