@@ -125,6 +125,16 @@ html[lang="en"] .foundation .mission p{text-align:left}
 .duo .block{border:1px solid var(--line);border-radius:5px;background:rgba(255,255,255,.78);padding:clamp(20px,2.8vw,30px)}
 .duo .lbl{font-family:var(--mono);font-size:10px;letter-spacing:.24em;color:var(--faint);text-transform:uppercase;margin-bottom:12px}
 .duo p{font-family:var(--serif);font-size:clamp(14px,1.7vw,17px);line-height:1.85;color:var(--ink-2)}
+/* ── Founding Declaration — solemn, centered, generous whitespace ── */
+#declaration{text-align:center}
+#declaration .duo{grid-template-columns:1fr;gap:0;max-width:920px;margin:0 auto}
+#declaration .duo .block{border:0;background:transparent;padding:clamp(26px,4vw,44px) clamp(10px,3vw,34px);position:relative}
+#declaration .duo .block+.block{border-top:1px solid var(--line)}
+#declaration .duo .block:before{content:"";position:absolute;left:50%;top:0;transform:translateX(-50%);width:38px;height:2px;background:linear-gradient(90deg,transparent,rgba(200,150,74,.8),transparent)}
+#declaration .duo .block:first-child:before{top:auto;bottom:0}
+#declaration .duo .lbl{font-size:11px;letter-spacing:.36em;color:var(--warm);margin-bottom:16px}
+#declaration .duo p{font-family:var(--serif);font-size:clamp(17px,2.35vw,23px);line-height:2.05;color:var(--ink);font-weight:500;letter-spacing:.01em;max-width:46ch;margin:0 auto}
+#declaration .declaration-sigil{width:64px;height:64px;margin:6px auto clamp(20px,3vw,30px);border:1px solid rgba(200,150,74,.6);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--warm);font-family:var(--serif);font-size:24px;letter-spacing:0;box-shadow:inset 0 0 0 5px rgba(200,150,74,.08)}
 
 /* ── curriculum ── */
 .courses{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
@@ -133,6 +143,12 @@ html[lang="en"] .foundation .mission p{text-align:left}
 .course::before{content:"";position:absolute;left:0;top:0;width:3px;height:100%;background:var(--accent)}
 .course.c2::before{background:var(--jade)}
 .course.c3::before{background:var(--warm)}
+.course .badge{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:18px;border:1px solid var(--line-2);background:var(--aurora-0);position:relative}
+.course .badge i{display:block;width:38px;height:38px;border-radius:50%;font-family:var(--serif);font-style:normal;font-size:20px;font-weight:600;color:#fff;line-height:38px;text-align:center}
+.course.c1 .badge i{background:var(--accent)}
+.course.c2 .badge i{background:var(--jade)}
+.course.c3 .badge i{background:var(--warm)}
+.course .badge:after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px dashed var(--line-2)}
 .course .num{font-family:var(--mono);font-size:11px;letter-spacing:.24em;color:var(--faint)}
 .course h3{font-family:var(--serif);font-size:clamp(19px,2.3vw,24px);font-weight:600;color:var(--ink);margin:12px 0 12px;line-height:1.35}
 .course p{font-family:var(--serif);font-size:14px;color:var(--ink-2);line-height:1.85}
@@ -278,9 +294,15 @@ html[lang="en"] .foundation .mission p{text-align:left}
 .poster .quote p{font-family:var(--serif);font-size:clamp(15px,2vw,20px);line-height:1.8;color:#274a63}
 .poster .aud{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(22px,4vw,36px)}
 .poster .aud span{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.84);border:1px solid rgba(63,143,196,.4);color:#1f6c9c}
-.poster .cta{margin-top:clamp(22px,4vw,36px);display:inline-flex;align-items:center;gap:12px;padding:13px 24px;border-radius:3px;
+.poster .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(22px,4vw,36px)}
+.poster .cta{margin-top:0;display:inline-flex;align-items:center;gap:12px;padding:15px 26px;border-radius:3px;font-size:15px;box-shadow:0 14px 28px -18px rgba(15,52,78,.9);transition:transform .18s ease,box-shadow .18s ease}
+.poster .cta:hover{transform:translateY(-2px)}
+.poster .cta.alt{background:transparent;color:#1f6c9c;border:1px solid rgba(31,108,156,.55)}
+.poster .cta.alt:hover{background:rgba(255,255,255,.8)}
+.poster .cta-base{margin-top:clamp(22px,4vw,36px);display:inline-flex;align-items:center;gap:12px;padding:13px 24px;border-radius:3px;
   background:#0d2436;color:#eaf7ff;font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
 .poster .cta:hover{text-decoration:none;background:#274a63}
+.poster .cta.alt:hover{text-decoration:none;background:rgba(255,255,255,.85);color:#123b58}
 
 footer{border-top:1px solid var(--line);padding:34px 0 52px;background:rgba(255,255,255,.6)}
 .foot-in{max-width:1120px;margin:0 auto;padding:0 clamp(18px,4vw,44px);display:flex;flex-wrap:wrap;gap:18px 26px;align-items:center;justify-content:space-between}
@@ -410,6 +432,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 52px;background:rgba(255,
       <h2><span class="zh">创校宣言</span><span class="en">Founding Declaration</span></h2>
       <div class="rule"></div>
     </div>
+    <div class="declaration-sigil" aria-hidden="true"><span class="zh">真</span><span class="en">T</span></div>
     <div class="duo">
       <div class="block">
         <div class="lbl"><span class="zh">缘起 · ORIGIN</span><span class="en">Origin</span></div>
@@ -439,6 +462,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 52px;background:rgba(255,
     </div>
     <div class="courses">
       <article class="course c1">
+        <div class="badge" aria-hidden="true"><i><span class="zh">真</span><span class="en">T</span></i></div>
         <div class="num"><span class="zh">第一阶段 · 求真</span><span class="en">STAGE 01 · TRUTH</span></div>
         <h3><span class="zh">求真篇 · AI 的底线</span><span class="en">Seeking Truth — the Line AI Must Not Cross</span></h3>
         <p class="zh">基于公开的开发日志与 512 项可复现断言，教全球极客如何为 AI 加上「防造假约束」：<b>人可以写文案，但不能写 PASS。</b>结论一律由脚本实跑退出码判定，源缺失即报 BLOCKED。</p>
@@ -450,6 +474,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 52px;background:rgba(255,
         </div>
       </article>
       <article class="course c2">
+        <div class="badge" aria-hidden="true"><i><span class="zh">善</span><span class="en">G</span></i></div>
         <div class="num"><span class="zh">第二阶段 · 向善</span><span class="en">STAGE 02 · GOODNESS</span></div>
         <h3><span class="zh">向善篇 · 安全协同</span><span class="en">Pursuing Goodness — Safe Collaboration</span></h3>
         <p class="zh">开源 A/B/C 数据安全分级隔离机制，教大家如何安全、负责任地与 AI 协同开发：核心机密物理隔离，公开层充分共享，脱敏过滤在网关处生效——守护核心，正是为了让技术活得下去、造福得了人。</p>
@@ -457,6 +482,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 52px;background:rgba(255,
         <div class="tags"><span>A/B/C</span><span class="zh">网关脱敏</span><span class="en">Gateway redaction</span><span class="zh">物理隔离</span><span class="en">Physical segregation</span><span class="zh">负责任开源</span><span class="en">Responsible openness</span></div>
       </article>
       <article class="course c3">
+        <div class="badge" aria-hidden="true"><i><span class="zh">美</span><span class="en">B</span></i></div>
         <div class="num"><span class="zh">第三阶段 · 寻美</span><span class="en">STAGE 03 · BEAUTY</span></div>
         <h3><span class="zh">寻美篇 · 数字美学</span><span class="en">Seeking Beauty — A Digital Aesthetic</span></h3>
         <p class="zh">分享「碳硅共生」UI 设计规范与东方哲学文案：极简的版面、克制的留白、温润的措辞。培养 AI 时代的数字美学——让每一页网页、每一段文字都承载「各美其美，美美与共」的东方气韵。</p>
@@ -817,7 +843,10 @@ footer{border-top:1px solid var(--line);padding:34px 0 52px;background:rgba(255,
           <span class="zh">海工学子</span><span class="en">Marine-engineering students</span>
           <span class="zh">碳硅同行者</span><span class="en">Carbon &amp; silicon fellow travellers</span>
         </div>
-        <div><a class="cta" href="https://github.com/SINOSHOP-OPEN/webpage/issues/new?template=agent-application.md" target="_blank" rel="noopener"><span class="zh">GitHub Issue 报名</span><span class="en">Apply via GitHub Issues</span> <span class="arw">→</span></a></div>
+        <div class="cta-row">
+          <a class="cta" href="https://github.com/SINOSHOP-OPEN/webpage/issues/new?template=agent-application.md" target="_blank" rel="noopener"><span class="zh">GitHub Issue 报名</span><span class="en">Apply via GitHub Issues</span> <span class="arw">→</span></a>
+          <a class="cta alt" href="https://github.com/SinoSir/SINOSHOP-AI-Verification-Hub" target="_blank" rel="noopener"><span class="zh">进入 GitHub 开源仓库</span><span class="en">Enter the GitHub repository</span> <span class="arw">→</span></a>
+        </div>
       </div>
     </div>
   </section>
@@ -922,6 +951,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 52px;background:rgba(255,
       <a href="https://github.com/SINOSHOP-OPEN/webpage" target="_blank" rel="noopener">GitHub</a>
       <a href="https://github.com/SinoSir/SINOSHOP-AI-Verification-Hub/blob/main/docs/standards/UFIC_Spec.md" target="_blank" rel="noopener"><span class="zh">UFIC 唯一码规范</span><span class="en">UFIC specification</span></a>
       <a href="https://github.com/SinoSir/SINOSHOP-AI-Verification-Hub/blob/v1.0/manuscripts/001/README.md" target="_blank" rel="noopener"><span class="zh">工程师手记 #001</span><span class="en">Engineer's Note #001</span></a>
+      <a href="sandbox/TECH_ARENA_TASKS_V1.0.md"><span class="zh">大舞台首批挑战看板</span><span class="en">Tech Arena task board</span></a>
     </div>
   </div>
   <p class="foot-line zh">实事求是，精益求精，万无一失。 · 人可以写文案，但不能写 PASS。</p>
