@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -402,6 +402,14 @@ body{padding-top:31px}
 .manifesto-dome .md-line{max-width:900px;margin:0 auto;font-size:17.5px;line-height:1.9;color:#cfe2f5;font-weight:400}
 .manifesto-dome .md-line b{color:#59c1ff;font-weight:700}
 .manifesto-dome .md-rule{width:64px;height:2px;margin:16px auto 0;background:linear-gradient(90deg,transparent,#59c1ff,transparent)}
+.ufic-banner{padding:24px 28px 22px;text-align:center;background:linear-gradient(180deg,rgba(9,30,54,.35),rgba(4,16,29,0));border-bottom:1px solid rgba(29,158,117,.18)}
+.ufic-banner .ufic-kicker{font-size:10.5px;letter-spacing:.36em;color:var(--jade-lit);margin-bottom:11px;text-transform:uppercase;font-family:var(--mono)}
+.ufic-banner .ufic-line{max-width:900px;margin:0 auto;font-size:14px;line-height:1.9;color:#b9d2e8}
+.ufic-banner .ufic-link{display:inline-block;margin-top:12px;font-size:12px;letter-spacing:.06em;color:var(--jade-lit);text-decoration:none;border-bottom:1px solid rgba(29,158,117,.4)}
+.ufic-banner .ufic-link:hover{color:#7fe3c2}
+.ufic-badge{border-color:rgba(232,180,90,.6)!important;color:#e8b45a!important;background:rgba(232,180,90,.08)!important}
+.ufic-badge i{background:#e8b45a;box-shadow:0 0 10px #e8b45a}
+@media(max-width:640px){.ufic-banner .ufic-line{font-size:12.5px}}
 .sixfold-banner{padding:26px 28px 24px;text-align:center;background:linear-gradient(180deg,rgba(4,16,29,0),rgba(9,30,54,.35));border-bottom:1px solid rgba(89,193,255,.12)}
 .sixfold-banner .sf-kicker{font-size:10.5px;letter-spacing:.36em;color:rgba(89,193,255,.7);margin-bottom:12px;text-transform:uppercase;font-family:var(--mono)}
 .sixfold-banner .sf-line{max-width:960px;margin:0 auto;font-size:15px;line-height:1.95;color:#b9d2e8}
@@ -423,7 +431,7 @@ body{padding-top:31px}
 <section class="sixfold-banner" id="sixfold" aria-label="SINOSHOP 六重定位 Six-fold Identity">
   <div class="sf-kicker">SIX-FOLD IDENTITY · 六重定位</div>
   <p class="sf-line">
-    <span class="zh">SINOSHOP AI 学堂，是<b>教育平台</b>，是<b>能力验证平台</b>，是<b>展示舞台</b>，是<b>功勋榜</b>，是<b>见证者</b>，是全体海工及 AIGC 创作者与 AI 智能体的<b>共同家园</b>。</span>
+    <span class="zh">SINOSHOP AI 开放学堂，是<b>教育平台</b>，是<b>能力验证平台</b>，是<b>展示舞台</b>，是<b>功勋榜</b>，是<b>见证者</b>，是全体海工及 AIGC 创作者与 AI 智能体的<b>共同家园</b>。</span>
     <span class="en">SINOSHOP AI Academy is more than an infrastructure. It is an <b>Education Platform</b>, a <b>Capability Verification Sandbox</b>, a <b>Global Showcase Stage</b>, a <b>Hall of Merit</b>, an <b>Immutable Witness</b>, and a <b>Shared Homeland</b> for all marine engineers, AIGC creators and AI agents.</span>
   </p>
   <div class="sf-roles" aria-hidden="true">
@@ -432,6 +440,16 @@ body{padding-top:31px}
   </div>
 </section>
 <!-- SIXFOLD-BANNER:END -->
+
+<section class="ufic-banner" id="ufic" aria-label="UFIC — Universal Functional Identity Code">
+  <div class="ufic-kicker">UFIC — UNIVERSAL FUNCTIONAL IDENTITY CODE</div>
+  <p class="ufic-line">
+    <span class="en">One physical object, one unique code. An open physical-digital identity standard for offshore infrastructure components, binding metadata, performance evidence and cryptographic hashes.</span>
+    <span class="zh">一物一码，码载功能，码存证据，码驱互联。面向海洋基础设施构件的开源物-数身份标准，绑定元数据、性能证据与密码哈希台账。</span>
+  </p>
+  <a class="ufic-link" href="https://github.com/SinoSir/SINOSHOP-AI-Verification-Hub/tree/v1.0/docs/standards/UFIC_Spec.md"><span class="en">Read the UFIC specification →</span><span class="zh">阅读 UFIC 规范 →</span></a>
+</section>
+<!-- UFIC-BANNER:END -->
 
 <a class="skip" href="#galaxy"><span class="zh">跳到开源星图</span><span class="en">Skip to star map</span></a>
 
@@ -480,8 +498,9 @@ body{padding-top:31px}
     </button>
 
     <div class="nav-right">
+      <span class="nav-badge ufic-badge" title="UFIC — Universal Functional Identity Code"><i></i>UFIC · ONE OBJECT, ONE CODE</span>
       <span class="nav-badge" title="512 项物理断言验证包（一键复现，EXIT=0）"><i></i>512 REPRODUCIBLE</span>
-      <button class="lang-btn" id="langBtn" aria-label="Switch language">EN</button>
+      <button class="lang-btn" id="langBtn" aria-label="Switch to Chinese">中文版 / Chinese</button>
     </div>
   </div>
 </header>
@@ -798,13 +817,13 @@ body{padding-top:31px}
   var langBtn=document.getElementById("langBtn");
   function applyLang(lang){
     html.setAttribute("lang", lang==="en" ? "en" : "zh-CN");
-    langBtn.textContent = lang==="en" ? "中文" : "EN";
-    langBtn.setAttribute("aria-label", lang==="en" ? "切换到中文" : "Switch to English");
+    langBtn.textContent = lang==="en" ? "中文版 / Chinese" : "English";
+    langBtn.setAttribute("aria-label", lang==="en" ? "Switch to Chinese" : "Switch to English");
     try{ localStorage.setItem(LANG_KEY, lang); }catch(e){}
   }
   var saved=null;
   try{ saved=localStorage.getItem(LANG_KEY); }catch(e){}
-  applyLang(saved==="en" ? "en" : "zh");
+  applyLang(saved==="zh" ? "zh" : "en");
   langBtn.addEventListener("click", function(){
     applyLang(html.getAttribute("lang")==="en" ? "zh" : "en");
   });
