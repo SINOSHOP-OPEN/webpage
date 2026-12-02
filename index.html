@@ -207,6 +207,16 @@ br.mb{display:none}
 .hero-badges .ab{padding:13px 22px;font-size:12.5px;letter-spacing:.14em}
 .hero-badges .ab b{font-size:19px;color:#fff;letter-spacing:.02em;margin-right:2px}
 .hero-badges .ab.lead{border-color:rgba(29,158,117,.75);background:rgba(29,158,117,.14);box-shadow:0 0 0 1px rgba(29,158,117,.18),0 0 34px rgba(29,158,117,.18)}
+.hero-master{position:relative;z-index:2;margin:clamp(20px,3.4vh,36px) auto 0;max-width:680px;border:1px solid rgba(29,158,117,.42);background:linear-gradient(135deg,rgba(6,21,37,.82) 0%,rgba(3,8,15,.6) 100%);padding:12px}
+.hm-head{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:10px;font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;color:var(--jade-lit)}
+.hm-head .hm-id{color:var(--gold)}
+.hm-frame{position:relative;aspect-ratio:16/9;background:#03080f;overflow:hidden}
+.hm-frame video{width:100%;height:100%;object-fit:cover}
+.hm-stamp{position:absolute;left:0;right:0;bottom:0;padding:18px 12px 8px;background:linear-gradient(0deg,rgba(3,8,15,.94),rgba(3,8,15,0));font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:#e9f1f8;pointer-events:none;line-height:1.5}
+.hm-quote{margin-top:12px;text-align:center;font-family:var(--serif);font-size:clamp(14px,1.9vw,20px);line-height:1.6;color:#f5f9fd;letter-spacing:.04em}
+.hm-quote .en{display:block;margin-top:3px;font-family:Georgia,serif;font-style:italic;font-size:clamp(11.5px,1.45vw,15px);color:var(--gold-lit)}
+.hm-cta{display:inline-flex;align-items:center;justify-content:center;margin-top:10px;width:100%;font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--jade-lit)}
+.hm-cta:hover{color:var(--gold)}
 .ab{display:inline-flex;align-items:center;gap:10px;padding:10px 18px;border:1px solid rgba(29,158,117,.45);background:rgba(29,158,117,.09);font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;color:var(--jade-lit);white-space:nowrap}
 .ab.gold{border-color:rgba(217,178,106,.5);background:rgba(217,178,106,.09);color:var(--gold-lit)}
 .ab.ghost{border-color:var(--line-2);background:transparent;color:var(--dim)}
@@ -563,6 +573,19 @@ body{padding-top:31px}
       <span class="ab lead"><i></i><b>512</b> <span class="zh">项可复现物理断言 · 15 支脚本 · 现场实跑判定</span><span class="en">REPRODUCIBLE ASSERTIONS · 15 SCRIPTS · VERIFIED ON SITE</span></span>
       <span class="ab gold">现场实跑判定</span>
       <span class="ab ghost">APACHE-2.0</span>
+    </div>
+
+    <!-- ══════════ 镇馆之宝 · SV-VIS-001 ══════════ -->
+    <div class="hero-master reveal">
+      <div class="hm-head"><span class="hm-id">SV-VIS-001</span><span class="zh">AIGC 影城 · 镇馆首作</span><span class="en">AIGC STUDIO · MASTERPIECE</span></div>
+      <div class="hm-frame">
+        <video controls playsinline preload="none" poster="academy/aigc/assets/white-model.png" aria-label="SV-VIS-001 concept visualization">
+          <source src="academy/aigc/assets/hero-video.mp4" type="video/mp4" />
+        </video>
+        <div class="hm-stamp"><span class="zh">AIGC 概念可视化 · 非实体工程认证，不替代仿真校验与船级社审定</span><span class="en">AIGC Concept Visualization | Not an engineering certification, not a substitute for simulation &amp; classification society approval</span></div>
+      </div>
+      <p class="hm-quote"><span class="zh">在 15 米狂浪中稳如泰山。这是工程，也是艺术。</span><span class="en" lang="en">Steady as a mountain in 15-meter waves. This is engineering, and it is art.</span></p>
+      <a class="hm-cta" href="academy/aigc/"><span class="zh">进入 AIGC 影城 →</span><span class="en">ENTER THE AIGC STUDIO →</span></a>
     </div>
 
     <!-- ══════════ DevLog 入口 ══════════ -->
