@@ -1,3 +1,8 @@
+> 🚨 Visual Authenticity Redline · Highest Binding Rule (Captain, 2026-12-02)
+> Every teaching-demo visual must originate from an actual-spec FreeCAD solid base model and pass reproducible sandbox simulation with EXIT=0. AIGC must never invent structures: every column, deck and breakwater segment must be traceable to a real base-model entity.
+> Mandatory label: `This image is generated from FreeCAD model [MDL-XXXX], linked to assertion ID [AS-XXXX], simulation verdict EXIT=0`. No label, no publication (site / Release / pitch deck / community).
+> AIGC may refine only lighting, material, camera and composition. Geometry is locked to the upstream model. Every shape is computed, not imagined.
+
 # 🎬 SINOSHOP AIGC Creation Studio
 
 Open visual assets & concept visualization | **Class C Public · Remix Permitted · Engineering Certification Forgery Prohibited**
