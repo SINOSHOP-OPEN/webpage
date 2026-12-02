@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#f7fdff" />
+<title>开放工程仿真验证沙盒｜首批 32 组可复现断言 · SINOSHOP Open Lab</title>
+<meta name="description" content="SINOSHOP Open Lab - first 32 reproducible engineering simulation assertions with desensitized cases, a first lesson, and a free open licence." />
+<link rel="canonical" href="https://open.sinoshop.org/academy/open-lab/" />
+<link rel="icon" type="image/png" sizes="64x64" href="../assets/logo/favicon-64.png" />
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --aurora-0:#f7fdff; --aurora-1:#eaf7ff; --aurora-2:#d5efff;
+  --aurora-3:#a9dcf7; --aurora-4:#6fb9e6; --aurora-5:#3f8fc4;
+  --ink:#0d2436; --ink-2:#274a63; --dim:#5b7c93; --faint:#8aa8bd;
+  --line:rgba(63,143,196,.18); --line-2:rgba(63,143,196,.32);
+  --accent:#2f86bd; --accent-lit:#57a9dd; --warm:#c8964a; --jade:#2f9e79;
+  --sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei",Arial,sans-serif;
+  --serif:Georgia,"Songti SC","STSong","Noto Serif SC","SimSun",serif;
+  --mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
+}
+html[lang="en"] .zh{display:none!important}
+html[lang="zh-CN"] .en{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--aurora-0);color:var(--ink);font-family:var(--sans);line-height:1.85;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:
+  radial-gradient(900px 520px at 12% -6%,rgba(111,185,230,.30),transparent 60%),
+  radial-gradient(820px 500px at 88% 4%,rgba(87,169,221,.22),transparent 58%),
+  radial-gradient(700px 460px at 50% 100%,rgba(200,150,74,.10),transparent 62%),
+  linear-gradient(180deg,#ffffff 0%,var(--aurora-1) 40%,var(--aurora-0) 100%)}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.bar{max-width:1120px;margin:0 auto;padding:0 clamp(18px,4vw,44px);height:62px;display:flex;align-items:center;gap:18px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand img{width:28px;height:28px;display:block}
+.brand b{font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--ink)}
+.brand span{font-family:var(--serif);font-size:14px;color:var(--dim);letter-spacing:.05em}
+.navlink{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+.navlink a{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--dim);text-transform:uppercase}
+.navlink a:hover{color:var(--accent);text-decoration:none}
+.lang-btn{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--accent);background:rgba(213,239,255,.5);
+  border:1px solid var(--line-2);border-radius:999px;padding:5px 13px;cursor:pointer}
+.lang-btn:hover{background:#d5efff;border-color:var(--accent)}
+main{max-width:980px;margin:0 auto;padding:0 clamp(18px,4vw,44px)}
+.hero{padding:clamp(40px,7vh,72px) 0 clamp(20px,3vh,34px);text-align:center}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.34em;color:var(--accent);text-transform:uppercase}
+.hero h1{font-family:var(--serif);font-size:clamp(26px,4.4vw,44px);font-weight:600;line-height:1.2;color:var(--ink);margin:16px 0 10px}
+.hero .sub{font-family:var(--serif);font-size:clamp(13px,1.7vw,16px);color:var(--ink-2)}
+.hero .lead{font-family:var(--serif);font-size:clamp(12px,1.5vw,14px);color:var(--dim);margin:14px auto 0;max-width:760px}
+.creed-line{margin:16px auto 0;font-family:Georgia,serif;font-size:clamp(11px,1.3vw,13px);color:var(--faint);letter-spacing:.05em}
+.ver-badge{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:7px 18px;border:1px solid var(--line-2);border-radius:999px;
+  background:rgba(255,255,255,.85);font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:var(--dim);text-transform:uppercase}
+.ver-badge i{width:7px;height:7px;border-radius:50%;background:var(--jade);box-shadow:0 0 0 4px rgba(47,158,121,.16)}
+.entries{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:clamp(22px,3vh,32px)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 24px;border-radius:3px;background:var(--ink);color:#eaf7ff;
+  font-family:var(--mono);font-size:13px;letter-spacing:.04em;transition:background .2s ease}
+.btn:hover{text-decoration:none;background:var(--accent);color:#fff}
+.btn.alt{background:rgba(255,255,255,.92);color:var(--accent);border:1px solid var(--line-2)}
+.btn.alt:hover{background:#d5efff}
+section{padding:clamp(26px,4vh,44px) 0;border-top:1px solid var(--line)}
+.sec-head .kick{font-family:var(--mono);font-size:10.5px;letter-spacing:.36em;color:var(--warm);text-transform:uppercase;margin-bottom:12px}
+h2{font-family:var(--serif);font-size:clamp(20px,2.6vw,28px);font-weight:600;line-height:1.3;color:var(--ink)}
+h3{font-family:var(--serif);font-size:clamp(15px,1.9vw,19px);font-weight:600;color:var(--ink-2);margin:22px 0 8px}
+p{font-size:clamp(13px,1.5vw,15px);color:var(--ink-2);margin:12px 0}
+b{color:var(--ink)}
+ul{margin:12px 0 0 20px}
+li{font-size:clamp(13px,1.5vw,15px);color:var(--ink-2);margin:8px 0}
+.note{background:rgba(213,239,255,.55);border-left:3px solid var(--accent);padding:14px 18px;margin:18px 0;border-radius:0 4px 4px 0}
+.note b{color:var(--accent)}
+pre{background:#0d2436;color:#dceaf3;border-radius:6px;padding:16px 18px;overflow-x:auto;margin:12px 0 4px;
+  font-family:var(--mono);font-size:clamp(11px,1.3vw,12.5px);line-height:1.65}
+pre .pass{color:#7ee2b8}
+pre .fail{color:#ffab91}
+code{font-family:var(--mono);font-size:.92em;background:rgba(213,239,255,.6);padding:1px 5px;border-radius:3px;color:var(--ink-2)}
+pre code{background:none;padding:0;color:inherit}
+.tag{display:inline-block;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--dim);
+  border:1px solid var(--line-2);border-radius:999px;padding:4px 12px;margin:6px 6px 0 0}
+footer{border-top:1px solid var(--line);padding:30px 0 46px;text-align:center}
+.foot-line{font-family:var(--serif);font-size:12px;color:var(--faint);margin-top:10px}
+.back{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--dim)}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="brand"><img src="../assets/logo/favicon-64.png" alt="" /><b>SINOSHOP</b><span>· Open Lab</span></div>
+    <nav class="navlink" aria-label="Primary">
+      <a href="../"><span class="zh">返回学堂</span><span class="en">Academy</span></a>
+      <a href="#lesson"><span class="zh">首课</span><span class="en">Lesson One</span></a>
+      <a href="#boundary"><span class="zh">边界</span><span class="en">Boundary</span></a>
+      <button class="lang-btn" id="langBtn" aria-label="Switch language">EN</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="eyebrow">OPEN LAB · FIRST BATCH</div>
+    <h1><span class="zh">善乐生开放工程仿真验证沙盒｜首批 32 组可复现断言</span><span class="en">SINOSHOP Open Engineering Simulation Sandbox | First 32 Reproducible Assertions</span></h1>
+    <p class="sub"><span class="zh">学会验证，和学会生成同等重要。</span><span class="en">Learning to verify matters as much as learning to generate.</span></p>
+    <p class="lead zh">一份仿真结果，别人能否用同样的输入重新跑出来？结果出现偏差时，能否定位到具体的检查项？首批开放 32 组断言及配套脱敏算例，长期建设目标为 512 组。</p>
+    <p class="lead en">Can a simulation result be reproduced with the same input? Can a deviation be traced to a specific check? 32 assertions released in this first batch; 512 is the long-term target.</p>
+    <p class="creed-line zh">实事求是，精益求精，万无一失。</p>
+    <p class="creed-line en">Seek truth from facts, strive for perfection, and ensure absolute certainty.</p>
+    <div class="ver-badge"><i></i><span class="zh">首批 32 组 · 长期目标 512 组 · 可下载可运行</span><span class="en">32 released · 512 target · downloadable &amp; runnable</span></div>
+    <div class="entries">
+      <a class="btn" href="#lesson"><span class="zh">▶️ 运行第一个样例</span><span class="en">▶️ Run the first sample</span></a>
+      <a class="btn alt" href="https://github.com/SINOSHOP-OPEN/sinosft/releases/download/open-lab-first-32-v1.0/sinoshop-open-lab-first-32.zip" target="_blank" rel="noopener"><span class="zh">📦 下载首批 32 组断言</span><span class="en">📦 Download the first 32 assertions</span></a>
+    </div>
+  </div>
+
+  <section id="intro">
+    <div class="sec-head"><div class="kick">WHAT YOU GET</div><h2><span class="zh">今天就能拿到什么</span><span class="en">What you can get today</span></h2></div>
+    <p class="zh">SINOSHOP 善乐生 AI 开放学堂<span class="zh">首批开放 <b>32 组</b>工程仿真断言及配套脱敏算例</span>，覆盖基础水动力与结构容差校验。<b>长期建设目标为 512 组。</b>你可以在本地运行单个样例，也可以用 <code>run_all.py</code> 批量检查。</p>
+    <p class="en">SINOSHOP AI Open Academy releases <b>32 engineering simulation assertions with desensitized cases</b> in this first batch, covering basic hydrodynamics and structural tolerance checks. <b>The long-term target is 512.</b> Run a single case locally, or check all of them with <code>run_all.py</code>.</p>
+    <div class="note">
+      <p class="zh"><b>口径说明：</b>首批公开 32 组，长期建设目标 512 组。「512」为规划目标，当前可下载、可运行的是首批 32 组。术语统一以仓库实际统计「组」为准。</p>
+      <p class="en"><b>Scope note:</b> 32 released now, 512 as the long-term target. "512" is a roadmap goal; what is downloadable and runnable today is the first 32. Counting unit follows the repository's actual statistic: "assertions".</p>
+    </div>
+    <span class="tag">32 assertions</span><span class="tag">desensitized cases</span><span class="tag">run_all.py</span><span class="tag">Python 3 · stdlib only</span>
+  </section>
+
+  <section id="lesson">
+    <div class="sec-head"><div class="kick">LESSON ONE · 3 MINUTES</div><h2><span class="zh">第一次来，先跑一个样例</span><span class="en">First time here? Run one case</span></h2></div>
+    <p class="zh">查看预期结果，改动一项输入，再看核验报告指出了什么变化。首课提供一个正例和一个有意改动的反例，让你看到哪条断言通过、哪条失败，以及如何读报告。你只需要 Python 3，无需安装第三方库。</p>
+    <p class="en">See the expected result, change one input, then read what the report says. Lesson One gives one passing case and one intentionally modified counterexample, so you can see which assertion passes, which fails, and how to read the report. Only Python 3 is needed — no third-party packages.</p>
+
+    <h3><span class="zh">正例 · 全部值落在区间内</span><span class="en">Passing case · all values within band</span></h3>
+<pre><code>python3 assertions/e01_finite-and-bounded-normalized-values.py cases/case_e01.json
+
+<span class="pass">[PASS] E01 finite &amp; bounded normalized values | case=OPENLAB-E01
+        verified: all 5 value(s) are finite numbers within the inclusive band [0.0, 1.0]
+        scope: this PASS means ONLY that this assertion passed for this case under these inputs; it is NOT an engineering validation.</span></code></pre>
+    <p class="zh"><b>这份 PASS 验证了什么？</b>只说明一件事：算例里 5 个值都是有限数，且都落在 <code>[0.0, 1.0]</code> 内。仅此而已，不说明任何真实工程结构的强度、安全或可用性。</p>
+    <p class="en"><b>What did this PASS verify?</b> One thing only: the five values are finite and within <code>[0.0, 1.0]</code>. Nothing about real-world strength, safety, or fitness for use.</p>
+
+    <h3><span class="zh">反例 · 把第 3 个值改成 1.4</span><span class="en">Counterexample · change the third value to 1.4</span></h3>
+<pre><code>python3 assertions/e01_finite-and-bounded-normalized-values.py cases/case_e01_counterexample.json
+
+<span class="fail">[FAIL] E01 finite &amp; bounded normalized values | case=OPENLAB-E01-COUNTEREXAMPLE
+        checked 5 value(s) against band [0.0, 1.0]
+        unmet condition(s): index 2 value=1.4 is outside the inclusive band [0.0, 1.0]
+        meaning: a stated input condition was not met; no engineering conclusion is drawn.</span></code></pre>
+    <p class="zh"><b>这份 FAIL 说明了什么？</b>报告直接点名：第 2 号索引（从 0 开始，即第 3 个值）是 <code>1.4</code>，超出 <code>[0.0, 1.0]</code>。失败原因清晰、可定位、可复现。</p>
+    <p class="en"><b>What does this FAIL say?</b> It names the exact problem: index 2 (the third value, zero-based) is <code>1.4</code>, outside <code>[0.0, 1.0]</code>. Specific, locatable, reproducible.</p>
+    <div class="entries">
+      <a class="btn alt" href="https://github.com/SinoSir/SINOSHOP-AI-Verification-Hub/blob/main/open-lab/FIRST_LESSON.md" target="_blank" rel="noopener"><span class="zh">首课完整指南（中英）</span><span class="en">Full lesson guide (bilingual)</span></a>
+    </div>
+  </section>
+
+  <section id="boundary">
+    <div class="sec-head"><div class="kick">BOUNDARY · PINNED</div><h2><span class="zh">开源边界与使用声明</span><span class="en">Boundary and usage statement</span></h2></div>
+    <ul>
+      <li class="zh">本批资源免费开放，适用 CC BY 4.0 许可与仓库公布的贡献规则。</li>
+      <li class="en">This batch is free to use under CC BY 4.0 and the repository's published contribution rules.</li>
+      <li class="zh"><b>用于教学、结果复现与逻辑验证。脚本通过仅表示所运行的断言在指定样例和条件下通过。真实工程的设计、选型和安全验收须另行开展专业验证。</b></li>
+      <li class="en"><b>For teaching, result reproduction and logic verification. A script passing means ONLY that the assertion passed for the specified case and conditions. Real engineering design, selection, and safety acceptance require separate professional validation.</b></li>
+      <li class="zh">仅开放 C 级教学脱敏代码与归一化算例；核心控制策略、专属参数、原始海况真值不对外放出。</li>
+      <li class="en">Only Class-C teaching code and normalized cases are released; core control logic, proprietary parameters, and raw sea-state truth are withheld.</li>
+      <li class="zh">外部 PR 须经自动化检查和维护者审阅后方可合并；自动检查通过仅说明该次检查通过。</li>
+      <li class="en">External PRs must pass automated checks and maintainer review before merge; an automated check passing means only that that check passed.</li>
+      <li class="zh">经采纳的贡献可公开署名，并记录提交版本、哈希和登记时间；贡献授权与成果使用按仓库许可及贡献规则执行。</li>
+      <li class="en">Accepted contributions may be publicly credited, with version, hash and registration time recorded; licensing and use follow the repository's licence and contribution rules.</li>
+    </ul>
+    <p class="zh" style="margin-top:18px">发现算例偏差或逻辑问题，欢迎提交 Issue，附上算例版本、运行环境、预期结果与实际结果。Open Lab 仓库：<a href="https://github.com/SinoSir/SINOSHOP-AI-Verification-Hub/tree/main/open-lab" target="_blank" rel="noopener">github.com/SinoSir/SINOSHOP-AI-Verification-Hub/open-lab</a></p>
+    <p class="en" style="margin-top:18px">Found a deviation or logic issue? Open an Issue with the case version, environment, expected and actual results. Open Lab repo: <a href="https://github.com/SinoSir/SINOSHOP-AI-Verification-Hub/tree/main/open-lab" target="_blank" rel="noopener">github.com/SinoSir/SINOSHOP-AI-Verification-Hub/open-lab</a></p>
+  </section>
+</main>
+
+<footer>
+  <a class="back" href="../">← <span class="zh">返回学堂</span><span class="en">Back to Academy</span></a>
+  <p class="foot-line zh">实事求是，精益求精，万无一失。 · 人可以写文案，但不能写 PASS。</p>
+  <p class="foot-line en">Seek truth from facts, strive for perfection, and ensure absolute certainty. · Humans may write the prose, but must not write a PASS.</p>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var root = document.documentElement;
+  var btn = document.getElementById("langBtn");
+  var KEY = "sinosft-academy-lang";
+  function applyLang(lang){
+    var en = lang !== "zh";
+    root.setAttribute("lang", en ? "en" : "zh-CN");
+    btn.textContent = en ? "中文" : "EN";
+    btn.setAttribute("aria-label", en ? "切换到中文" : "Switch to English");
+    try{ localStorage.setItem(KEY, en ? "en" : "zh"); }catch(e){}
+  }
+  var saved = null;
+  try{ saved = localStorage.getItem(KEY); }catch(e){}
+  applyLang(saved === "zh" ? "zh" : "en");
+  btn.addEventListener("click", function(){
+    applyLang(root.getAttribute("lang") === "en" ? "zh" : "en");
+  });
+})();
+</script>
+</body>
+</html>
