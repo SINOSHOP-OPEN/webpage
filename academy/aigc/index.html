@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AIGC 影城｜开源底片与标准 Prompt 通道 · SINOSHOP 学堂</title>
+<meta name="description" content="开源 C 级工程场景资料、六张工业美学概念底片与八条标准 Prompt 模板，供全球视觉创作者直接取用。" />
+<link rel="canonical" href="https://open.sinoshop.org/academy/aigc/" />
+<link rel="icon" type="image/png" sizes="64x64" href="../assets/logo/favicon-64.png" />
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --aurora-0:#f7fdff; --aurora-1:#eaf7ff; --aurora-2:#d5efff;
+  --aurora-3:#a9dcf7; --aurora-4:#6fb9e6; --aurora-5:#3f8fc4;
+  --ink:#0d2436; --ink-2:#274a63; --dim:#5b7c93; --faint:#8aa8bd;
+  --line:rgba(63,143,196,.18); --line-2:rgba(63,143,196,.32);
+  --accent:#2f86bd; --warm:#c8964a; --jade:#2f9e79;
+  --sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei",Arial,sans-serif;
+  --serif:Georgia,"Songti SC","STSong","Noto Serif SC","SimSun",serif;
+  --mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
+}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--aurora-0);color:var(--ink);font-family:var(--sans);line-height:1.85;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:
+  radial-gradient(900px 520px at 12% -6%,rgba(111,185,230,.30),transparent 60%),
+  radial-gradient(820px 500px at 88% 4%,rgba(87,169,221,.22),transparent 58%),
+  linear-gradient(180deg,#fff 0%,var(--aurora-1) 40%,var(--aurora-0) 100%)}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.bar{max-width:1120px;margin:0 auto;padding:0 clamp(18px,4vw,44px);height:62px;display:flex;align-items:center;gap:18px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand img{width:28px;height:28px;display:block}
+.brand b{font-family:var(--mono);font-size:12px;letter-spacing:.12em}
+.brand span{font-family:var(--serif);font-size:14px;color:var(--dim)}
+.navlink{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--dim)}
+main{max-width:1040px;margin:0 auto;padding:0 clamp(18px,4vw,44px)}
+.hero{padding:clamp(40px,7vh,72px) 0 clamp(20px,3vh,34px);text-align:center}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.34em;color:var(--accent);text-transform:uppercase}
+h1{font-family:var(--serif);font-size:clamp(26px,4.4vw,44px);font-weight:600;line-height:1.2;margin:16px 0 10px}
+.sub{font-family:var(--serif);font-size:clamp(13px,1.7vw,16px);color:var(--ink-2)}
+.lead{font-size:clamp(12px,1.5vw,14px);color:var(--dim);margin:14px auto 0;max-width:780px}
+.badge{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:7px 18px;border:1px solid var(--line-2);border-radius:999px;background:rgba(255,255,255,.85);font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:var(--dim)}
+.badge i{width:7px;height:7px;border-radius:50%;background:var(--jade);box-shadow:0 0 0 4px rgba(47,158,121,.16)}
+.entries{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:3px;background:var(--ink);color:#eaf7ff;font-family:var(--mono);font-size:12.5px;letter-spacing:.04em;transition:background .2s}
+.btn:hover{background:var(--accent);color:#fff;text-decoration:none}
+.btn.alt{background:rgba(255,255,255,.92);color:var(--accent);border:1px solid var(--line-2)}
+.btn.alt:hover{background:#d5efff}
+section{padding:clamp(26px,4vh,44px) 0;border-top:1px solid var(--line)}
+.kick{font-family:var(--mono);font-size:10.5px;letter-spacing:.36em;color:var(--warm);margin-bottom:12px}
+h2{font-family:var(--serif);font-size:clamp(20px,2.6vw,28px);font-weight:600;margin-bottom:14px}
+h3{font-family:var(--serif);font-size:16px;color:var(--ink-2);margin:0 0 8px}
+p{font-size:clamp(13px,1.5vw,15px);color:var(--ink-2);margin:12px 0}
+ul{margin:12px 0 0 20px}
+li{font-size:clamp(13px,1.5vw,15px);color:var(--ink-2);margin:8px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-top:22px}
+.card{border:1px solid var(--line);border-radius:6px;background:rgba(255,255,255,.78);overflow:hidden;transition:box-shadow .2s,transform .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 36px rgba(13,36,54,.10)}
+.card img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
+.card .body{padding:14px 16px 18px}
+.card .tag{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--accent);text-transform:uppercase}
+.card p{font-size:12.5px;color:var(--dim);margin:6px 0 0}
+.prompt-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:20px}
+.prompt{border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:0 5px 5px 0;padding:14px 18px;background:rgba(255,255,255,.8)}
+.prompt .id{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:var(--warm)}
+.video-frame{position:relative;margin-top:20px;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#0d2436;box-shadow:0 18px 46px rgba(13,36,54,.12)}
+.video-frame video{display:block;width:100%;height:auto;max-height:560px;object-fit:contain}
+.disclaimer-stamp{position:absolute;right:14px;bottom:14px;padding:7px 14px;border:1px solid rgba(255,255,255,.55);border-radius:2px;background:rgba(13,36,54,.72);color:#eaf7ff;font-family:var(--mono);font-size:11px;letter-spacing:.08em;backdrop-filter:blur(4px)}
+.note{background:rgba(213,239,255,.55);border-left:3px solid var(--accent);padding:14px 18px;margin:18px 0;border-radius:0 4px 4px 0}
+.warn{background:rgba(200,150,74,.10);border-left:3px solid var(--warm);padding:14px 18px;margin:18px 0;border-radius:0 4px 4px 0}
+blockquote{border-left:3px solid var(--jade);padding:12px 18px;margin:16px 0;background:rgba(47,158,121,.06);color:var(--ink-2);font-family:var(--serif)}
+code{font-family:var(--mono);font-size:.92em;background:rgba(213,239,255,.6);padding:1px 5px;border-radius:3px}
+footer{border-top:1px solid var(--line);padding:30px 0 46px;text-align:center;font-family:var(--serif);font-size:12px;color:var(--faint)}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="brand"><img src="../assets/logo/favicon-64.png" alt="" /><b>SINOSHOP</b><span>· AIGC 影城</span></div>
+    <nav class="navlink"><a href="../">返回学堂</a><a href="#masterpiece">镇馆之宝</a><a href="#frames">底片库</a><a href="#prompts">Prompt</a><a href="#boundary">边界</a></nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="eyebrow">AIGC STUDIO · OPEN NEGATIVES</div>
+    <h1>开源底片与标准 Prompt 通道</h1>
+    <p class="sub">极简 · 极光蓝 · 东方科技美学</p>
+    <p class="lead">机器不替你剪片，但把最好的「底片」交到全球创作者手里。以下资料与图像均锚定公开工程场景定义，仅用于概念可视化与科普传播。</p>
+    <div class="badge"><i></i>C 级公开 · 可下载 · 可二次创作</div>
+    <div class="entries">
+      <a class="btn" href="#masterpiece">▶ 观看镇馆之宝 · 白模转大片</a>
+      <a class="btn alt" href="assets/AIGC应用场景_C级公开版.md" download>↓ 下载 C 级场景资料</a>
+      <a class="btn alt" href="prompts.md" download>↓ 下载 8 条标准 Prompt</a>
+    </div>
+  </div>
+
+  <section id="masterpiece">
+    <div class="kick">MASTERPIECE · WHITE MODEL TO CINEMA</div>
+    <h2>镇馆之宝｜白模转大片</h2>
+    <p>输入：FreeCAD 等轴测白模参考图 → 输出：5 秒概念视频。深蓝海面、极光蓝与纯白配色、外部工况巨浪对冲，结构保持稳定；仅作概念可视化，不是实体工程认证。</p>
+    <div class="video-frame">
+      <video controls playsinline preload="metadata" poster="assets/white-model.png">
+        <source src="assets/hero-video.mp4" type="video/mp4" />
+        您的浏览器不支持视频播放。
+      </video>
+      <div class="disclaimer-stamp">AIGC 概念可视化 · 非实体工程认证</div>
+    </div>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:16px">
+      <div class="card"><img src="assets/white-model.png" alt="白模参考图" /><div class="body"><div class="tag">INPUT · 参考图</div><h3>FreeCAD 白模</h3><p>灰色等轴测渲染，仅作结构参考。</p></div></div>
+      <div class="card"><div class="body"><div class="tag">OUTPUT · 5 秒视频</div><h3>概念大片</h3><p>极光蓝 / 纯白 / 深蓝海面 / 巨浪对冲。</p></div></div>
+    </div>
+    <div class="warn"><p><b>画面免责水印：</b>AIGC 概念可视化，非实体工程认证。视频为 AI 生成的概念演示，不是仿真断言结果，也不代表任何工程设计、选型或安全验收结论。</p></div>
+  </section>
+
+  <section id="frames">
+    <div class="kick">OPEN NEGATIVES</div>
+    <h2>六张工业美学底片</h2>
+    <p>全部标注为「教学演示样例」。画面只表现外观可见规格与空间关系，不含任何实现层参数。</p>
+    <div class="grid">
+      <div class="card"><img src="assets/floating-bridge-sample.png" alt="海面浮桥九段场景" /><div class="body"><div class="tag">FRAME 01 · 教学演示样例</div><h3>海面浮桥九段全景</h3><p>横向对称九段、两侧红树林防波堤、三段扁椭圆透明隧道。</p></div></div>
+      <div class="card"><img src="assets/submerged-tunnel.png" alt="悬浮隧道直通管" /><div class="body"><div class="tag">FRAME 02 · 教学演示样例</div><h3>悬浮隧道直通管</h3><p>扁椭圆透明外壳、轨道与公路同平面、轴向节拍模数。</p></div></div>
+      <div class="card"><img src="assets/transport-hub-island.png" alt="海上交通枢纽浮岛" /><div class="body"><div class="tag">FRAME 03 · 教学演示样例</div><h3>海上交通枢纽浮岛</h3><p>桥、隧、岛、堤联动的海上城市骨架与换乘水道。</p></div></div>
+      <div class="card"><img src="assets/mangrove-breakwater.png" alt="红树林消浪发电防波堤" /><div class="body"><div class="tag">FRAME 04 · 教学演示样例</div><h3>红树林消浪发电防波堤</h3><p>分段浮体、红树林阵列、风力与波浪能装置定性示意。</p></div></div>
+      <div class="card"><img src="assets/shore-approach-ramp.png" alt="陆地引桥与缓坡入海" /><div class="body"><div class="tag">FRAME 05 · 教学演示样例</div><h3>陆地引桥与缓坡入海</h3><p>同平面接入、缓坡潜入海面、两侧行人引桥。</p></div></div>
+      <div class="card"><img src="assets/dragon-boat-hotel.png" alt="环浮桥龙船酒店" /><div class="body"><div class="tag">FRAME 06 · 教学演示样例</div><h3>环浮桥慢速旋转龙船酒店</h3><p>舱段串联、弹性编组、观光与居住分层。</p></div></div>
+    </div>
+  </section>
+
+  <section id="prompts">
+    <div class="kick">STANDARD PROMPTS</div>
+    <h2>八条标准 Prompt 模板</h2>
+    <p>英文 Prompt 可直接复制到支持的图像模型。完整提示词与中文说明见 <a href="prompts.md">prompts.md</a>。</p>
+    <div class="prompt-list">
+      <div class="prompt"><div class="id">P-01</div><h3>海面浮桥九段全景</h3><p>横向九段、左右镜像、总宽 1188 米已公开外观数据。</p></div>
+      <div class="prompt"><div class="id">P-02</div><h3>悬浮隧道直通管剖视</h3><p>扁椭圆透明外壳、同平面轨道与公路、轴向节拍。</p></div>
+      <div class="prompt"><div class="id">P-03</div><h3>海上交通枢纽浮岛</h3><p>桥隧岛堤汇聚，浮动公交船换乘水道。</p></div>
+      <div class="prompt"><div class="id">P-04</div><h3>红树林消浪发电防波堤</h3><p>生态阵列 + 能源装置，工业极简定性与平渲染。</p></div>
+      <div class="prompt"><div class="id">P-05</div><h3>陆地引桥与缓坡入海</h3><p>同平面接入、列车顺滑潜入海面之下。</p></div>
+      <div class="prompt"><div class="id">P-06</div><h3>环浮桥龙船酒店</h3><p>舱段弹性编组、观光与居住分层。</p></div>
+      <div class="prompt"><div class="id">P-07</div><h3>主链条六节点概念图</h3><p>海生电 → 电养船 → 船搭桥 → 桥造城 → 城惠民 → 众生安。</p></div>
+      <div class="prompt"><div class="id">P-08</div><h3>极光蓝夜景变体</h3><p>同一场景夜间光照版本，用于封面与传播。</p></div>
+    </div>
+  </section>
+
+  <section id="workflow">
+    <div class="kick">WORKFLOW</div>
+    <h2>人工剪辑兜底</h2>
+    <ul>
+      <li>剪映网页端无官方自动化 API；实测接入状态为 <b>BLOCKED</b>，不手写 PASS。</li>
+      <li>剪映记为学堂 <b>AIGC 工具链能力</b>，不占 AI 军团 Agent 花名册席位，不独立报名、不独立发言。</li>
+      <li>可用工作流：下载底片 → 导入剪映网页版／桌面版 → 添加字幕与旁白 → 套用转场 → 导出教学短视频；由人类开发者署名提交。</li>
+    </ul>
+  </section>
+
+  <section id="cost">
+    <div class="kick">COST &amp; CONTROL</div>
+    <h2>成本与边界控制</h2>
+    <ul>
+      <li><b>本次调用</b>：白模净化图 1 张 + 5 秒视频 1 条，合计约 <b>55–110 积分</b>（图像约 5–10、视频约 50–100）。</li>
+      <li><b>本通道全流程</b>：6 张概念底片 + 白模 + 视频，累计约 <b>85–170 积分</b>。</li>
+      <li><b>批量可行性</b>：按单条 5 秒视频计，10 条约 500–1000 积分、50 条约 2500–5000 积分；单条耗时约 1–3 分钟。建议先小批量做视觉验收，再按配额放大。</li>
+      <li><b>接入口径</b>：火山引擎直连通道实测 BLOCKED（本机无 ARK / Doubao / Seedance 凭证），本通道使用已授权的多模态接口完成同等目标；不伪造 API 流转，不手写 PASS。</li>
+    </ul>
+  </section>
+
+  <section id="boundary">
+    <div class="kick">BOUNDARY</div>
+    <h2>取用边界与免责</h2>
+    <blockquote>本图基于 SINOSHOP 开源学堂工程场景资料进行 AIGC 概念化二次创作，仅用于可视化展示与科普传播，不代表正式施工图、工程实施方案或实体认证结果。</blockquote>
+    <div class="warn">
+      <p>本页所有场景为开源仿真验证原型概念可视化，不是工程级商用产品。脚本通过（EXIT=0）仅表示断言在指定样例与条件下通过，不等同于工程设计、选型或安全验收结论。结构关系、材料配比、控制律、真实成本为受控信息，不在本页公开；不得据此推导未授权的组合等式或闭合关系。工程性能结论必须关联对应断言 ID 与仿真日志哈希；人可以写文案，但不能写 PASS。Agent 不能独立提交任务，必须由人类开发者提交并承担责任。</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>SINOSHOP AI Open University · 碳硅共生 · 众生和谐</p>
+  <p>实事求是，精益求精，万无一失。</p>
+</footer>
+</body>
+</html>
