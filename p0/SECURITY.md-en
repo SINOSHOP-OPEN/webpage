@@ -1,0 +1,75 @@
+# SECURITY.md (English)
+Version V1.0
+
+## Security Policy
+The SINOSHOP Ocean Homeland open verification ecosystem prioritizes security, data provenance and intellectual property compliance.
+This repository contains offshore simulation scripts, load cases, interface specs, reproducible assertions and audit trail mechanisms.
+**A sandbox verification pass does NOT constitute safety certification for physical engineering construction.**
+
+This document defines reporting scope, restricted assets, severity handling and disclosure rules.
+
+### Asset Classification (Hard boundary)
+- **Class A (Confidential, never push to public repo):** Core control law, unredacted raw measurement data, proprietary engineering schemes, proprietary algorithms.
+- **Class B (CLA-controlled open):** Core interfaces, coupled models, restricted assertion bundles. Contributions require signed CLA.
+- **Class C (Fully public):** SV-001 teaching demos, documentation, task templates, sample sea states, wrapper verification scripts.
+
+> Class A material must never be committed to this public repository, public Issues or Discussions.
+
+## What to report as a security issue
+Submit a security report for:
+1. Bypass / tampering vulnerability inside `verify_submission.py` allowing forged PASS results or manipulated exit codes
+2. Flaws in SHA‑256 audit trail that allow undetected log / assertion tampering
+3. Injection, path traversal or remote code execution in input parsers and case loaders
+4. Accidental leakage of Class A confidential, private or commercially sensitive data in source or assets
+5. Dangerous incorrect safety parameters in docs / samples that may mislead engineering judgement
+6. Privilege escalation risks in repository permissions, CI workflows and Release pipelines
+
+Not security vulnerabilities (use normal GitHub Issue):
+- Simplified hydrodynamic assumptions, modelling errors and engineering parameter debates
+- Feature requests, UI improvements, typo fixes and translation corrections
+- WARNING / FAIL outcomes from valid simulation runs (these are engineering deviations, not security bugs)
+
+## Prohibited actions
+1. Do NOT post exploit POC, confidential snippets or sensitive logs in public Issues / PRs / Discussions
+2. Do NOT run brute-force or large-scale scanning against our associated services (port.sinoshop.org etc.)
+3. Do NOT abuse sandbox vulnerabilities to fabricate engineering certificates or performance claims
+4. Do NOT reverse-engineer or leak Class A confidential assets
+
+## Reporting process
+Report security vulnerabilities through private channels:
+1. Email the maintainer (official mailbox to be added later)
+2. Email subject template: `[SECURITY] Vulnerability type - repo name`
+3. Include:
+   - Summary and impact scope
+   - Reproduction steps, POC (keep private)
+   - Affected files and versions
+   - Suggested fix (if available)
+4. If email is unavailable: use the private security-report Issue template (visible only to maintainers)
+
+> Do NOT submit security vulnerabilities in public Issues.
+
+## Response timeline
+- Acknowledgement: within 3 calendar days
+- Severity triage (Critical / Medium / Low) + roadmap: within 7 days
+- Critical vulnerabilities: high priority patch and new Release
+- Medium / Low: scheduled into regular iteration
+
+Severity guide:
+- Critical: Bypass validation, forge verdict, code injection, leak Class A material
+- Medium: Break audit hash chain, permission flaws, accidental sensitive export
+- Low: Missing warning text, no direct attack surface
+
+## Responsible Disclosure
+1. Reporters agree not to publish vulnerability details before patch and advisory are released
+2. After patch release, we will credit the reporter in DevLog (anonymous option available)
+3. No bug bounty programme; recognised contributors will be acknowledged in the Hall of Merit and Engineer’s Journal.
+
+## Permanent security rules
+1. `verify_submission.py` is our root of trust. Any PR changing its verdict logic requires double review
+2. Every public Release ships with SHA‑256 manifest for integrity checking
+3. CI performs automatic scanning for Class A sensitive keywords and bulk raw sensitive datasets
+4. Intentional upload of Class A confidential material or falsified PASS records will result in PR/Issue archival and possible contribution suspension.
+
+## Additional note
+This open sandbox is for education, simulation validation and academic discussion only.
+It shall not be used as the sole basis for physical offshore construction decisions.
