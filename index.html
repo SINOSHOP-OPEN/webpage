@@ -217,6 +217,19 @@ br.mb{display:none}
 .hm-quote .en{display:block;margin-top:3px;font-family:Georgia,serif;font-style:italic;font-size:clamp(11.5px,1.45vw,15px);color:var(--gold-lit)}
 .hm-cta{display:inline-flex;align-items:center;justify-content:center;margin-top:10px;width:100%;font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--jade-lit)}
 .hm-cta:hover{color:var(--gold)}
+.hm-bound{margin-top:7px;text-align:center;font-size:11px;line-height:1.6;color:var(--dim);padding:0 8px}
+.factbase{padding:clamp(56px,8vh,96px) 0}
+.fact-table-wrap{overflow-x:auto;margin-top:26px}
+.fact-table{width:100%;border-collapse:collapse;font-size:13px;min-width:640px}
+.fact-table caption{text-align:left;font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;color:var(--gold);margin-bottom:12px}
+.fact-table th{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line-2);font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--gold-lit);font-weight:500}
+.fact-table td{padding:11px 14px;border-bottom:1px solid var(--line);color:var(--dim);vertical-align:top}
+.fact-table tr:hover td{color:var(--ink);background:rgba(29,158,117,.05)}
+.fact-sum{margin-top:18px;font-size:13px;color:var(--ink);line-height:1.9}
+.fact-sum b{color:var(--jade-lit);font-weight:600}
+.fact-cta{margin-top:18px}
+.fact-cta a{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--gold);border-bottom:1px solid rgba(217,178,106,.4);padding-bottom:3px}
+.fact-cta a:hover{color:var(--gold-lit)}
 .ab{display:inline-flex;align-items:center;gap:10px;padding:10px 18px;border:1px solid rgba(29,158,117,.45);background:rgba(29,158,117,.09);font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;color:var(--jade-lit);white-space:nowrap}
 .ab.gold{border-color:rgba(217,178,106,.5);background:rgba(217,178,106,.09);color:var(--gold-lit)}
 .ab.ghost{border-color:var(--line-2);background:transparent;color:var(--dim)}
@@ -579,12 +592,13 @@ body{padding-top:31px}
     <div class="hero-master reveal">
       <div class="hm-head"><span class="hm-id">SV-VIS-001</span><span class="zh">AIGC 影城 · 镇馆首作</span><span class="en">AIGC STUDIO · MASTERPIECE</span></div>
       <div class="hm-frame">
-        <video controls playsinline preload="none" poster="academy/aigc/assets/white-model.png" aria-label="SV-VIS-001 concept visualization">
+        <video controls playsinline preload="none" poster="academy/aigc/assets/pyramid-wave-modules.png" aria-label="SV-VIS-001 concept visualization">
           <source src="academy/aigc/assets/hero-video.mp4" type="video/mp4" />
         </video>
         <div class="hm-stamp"><span class="zh">AIGC 概念可视化 · 非实体工程认证，不替代仿真校验与船级社审定</span><span class="en">AIGC Concept Visualization | Not an engineering certification, not a substitute for simulation &amp; classification society approval</span></div>
       </div>
       <p class="hm-quote"><span class="zh">在 15 米狂浪中稳如泰山。这是工程，也是艺术。</span><span class="en" lang="en">Steady as a mountain in 15-meter waves. This is engineering, and it is art.</span></p>
+      <p class="hm-bound"><span class="zh">画面物理边界：外侧金字塔立方消浪发电模块迎击 15 米狂浪；381 米悬浮港区内波浪小于 0.5 米，悬浮屋安然无恙。</span><span class="en" lang="en">Physical boundary shown: outer pyramidal wave-dissipating modules meet 15-meter waves; inside the 381-meter harbor basin, waves stay under 0.5 meter and floating homes remain undisturbed.</span></p>
       <a class="hm-cta" href="academy/aigc/"><span class="zh">进入 AIGC 影城 →</span><span class="en">ENTER THE AIGC STUDIO →</span></a>
     </div>
 
@@ -618,6 +632,39 @@ body{padding-top:31px}
   <a class="hero-down" href="#galaxy" aria-label="向下浏览">
     <span>SCROLL</span><span>▾</span>
   </a>
+</section>
+
+<!-- ══════════ 一·b · 可信事实库 · 五域决策型数据集 ══════════ -->
+<section class="sec factbase" id="factbase">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <div class="sec-no">01 / TRUSTED FACTS</div>
+      <h2 class="zh">可信事实库 · 五域决策型数据集</h2>
+      <h2 class="en" lang="en">Trusted Facts · Five Decision Datasets</h2>
+      <p class="zh">五套决策型技术数据集，按语义档位、布尔判定与规则锚点组织——可入库、可复算、可追溯。结论只由脚本判定：人可以写文案，不能写 PASS。</p>
+      <p class="en" lang="en">Five decision-grade technical datasets, organized by semantic tiers, boolean verdicts and rule anchors — registrable, recomputable, traceable. Verdicts come only from scripts: humans may write copy, never write PASS.</p>
+    </header>
+    <div class="fact-table-wrap reveal">
+      <table class="fact-table">
+        <caption class="zh">五域决策型数据集 · 公开层判定体系总览（C 级公开资产）</caption>
+        <caption class="en" lang="en">Five decision datasets · public-layer verdict overview (Class C open asset)</caption>
+        <thead><tr>
+          <th class="zh">技术域</th><th class="en" lang="en">Domain</th>
+          <th class="zh">判定模型</th><th class="en" lang="en">Verdict model</th>
+          <th class="zh">档位矩阵规模</th><th class="en" lang="en">Tier matrix</th>
+        </tr></thead>
+        <tbody>
+          <tr><td class="zh">通风导光消防</td><td class="en" lang="en">Ventilation · daylight · fire</td><td><span class="zh">5 项布尔判定 · 15 条规则锚点</span><span class="en" lang="en">5 boolean verdicts · 15 rule anchors</span></td><td>1,944</td></tr>
+          <tr><td class="zh">海面浮升疏散救生</td><td class="en" lang="en">Surface escape &amp; rescue</td><td><span class="zh">5 项布尔判定 · 8 条规则锚点</span><span class="en" lang="en">5 boolean verdicts · 8 rule anchors</span></td><td>6,144</td></tr>
+          <tr><td class="zh">工程能源</td><td class="en" lang="en">Engineering energy</td><td><span class="zh">5 项布尔判定 · 9 条规则锚点</span><span class="en" lang="en">5 boolean verdicts · 9 rule anchors</span></td><td>18,432</td></tr>
+          <tr><td class="zh">清淤与坝基</td><td class="en" lang="en">Dredging &amp; dam foundation</td><td><span class="zh">8 个判定模型 · 18 条规则锚点</span><span class="en" lang="en">8 verdict models · 18 rule anchors</span></td><td>8,192</td></tr>
+          <tr><td class="zh">6G 通感工程</td><td class="en" lang="en">6G integrated sensing</td><td><span class="zh">6 项布尔判定 · 10 条规则锚点</span><span class="en" lang="en">6 boolean verdicts · 10 rule anchors</span></td><td>27,648</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fact-sum reveal"><span class="zh">五域合计：<b>60 条规则锚点</b>、29 项布尔判定与 8 个判定模型、<b>逾六万条档位化判定记录</b>。各域附独立终检脚本与逐件指纹清单，退出码为零是唯一验收判据。</span><span class="en" lang="en">Combined: <b>60 rule anchors</b>, 29 boolean verdicts, 8 verdict models and <b>over 60,000 tiered verdict records</b>. Each domain ships its own final-check script and fingerprint manifest; exit code zero is the sole acceptance criterion.</span></p>
+    <div class="fact-cta reveal"><a href="sinosft-opensource.html#data-assets"><span class="zh">查看数据资产与判定体系全文 →</span><span class="en" lang="en">Read the full data-assets &amp; verdicts dossier →</span></a></div>
+  </div>
 </section>
 
 <!-- ══════════ 二 · 开源星图 ══════════ -->
