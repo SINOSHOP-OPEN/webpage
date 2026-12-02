@@ -218,6 +218,10 @@ br.mb{display:none}
 .hm-cta{display:inline-flex;align-items:center;justify-content:center;margin-top:10px;width:100%;font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--jade-lit)}
 .hm-cta:hover{color:var(--gold)}
 .hm-bound{margin-top:7px;text-align:center;font-size:11px;line-height:1.6;color:var(--dim);padding:0 8px}
+.hm-figure{margin:6px 0 2px;border:1px solid rgba(29,158,117,.28);border-radius:3px;overflow:hidden;background:rgba(3,8,15,.5)}
+.hm-figure img{display:block;width:100%;height:auto}
+.hm-trace{margin-top:8px;text-align:center;font-family:var(--mono);font-size:10px;line-height:1.6;color:var(--jade-lit);padding:7px 8px;background:rgba(29,158,117,.08);border:1px solid rgba(29,158,117,.25);border-radius:3px;word-break:break-word}
+.hm-trace .en{display:block;margin-top:3px;color:var(--dim)}
 .factbase{padding:clamp(56px,8vh,96px) 0}
 .fact-table-wrap{overflow-x:auto;margin-top:26px}
 .fact-table{width:100%;border-collapse:collapse;font-size:13px;min-width:640px}
@@ -588,10 +592,12 @@ body{padding-top:31px}
       <span class="ab ghost">APACHE-2.0</span>
     </div>
 
-    <!-- ══════════ 视觉真伪红线 · 暂停上架 ══════════ -->
+    <!-- ══════════ 视觉真伪红线 · 溯源齐全首件 ══════════ -->
     <div class="hero-master reveal">
-      <div class="hm-head"><span class="hm-id">SV-VIS-001</span><span class="zh">暂停上架 · 溯源待补齐</span><span class="en">WITHDRAWN · TRACEABILITY PENDING</span></div>
-      <p class="hm-bound"><span class="zh">按船长 2026-12-02【视觉真伪红线】，本作品缺少 FreeCAD 模型编号、断言 ID 与可复现 EXIT=0 仿真回执三项溯源标注，已撤下网站展示。原素材完整归档，仅作内部视觉比对。Every shape is computed, not imagined.</span><span class="en" lang="en">Withdrawn under the Visual Authenticity Redline: model ID, assertion ID and reproducible EXIT=0 evidence are missing. Assets remain archived for internal review only.</span></p>
+      <div class="hm-head"><span class="hm-id">SV-VIS-001A</span><span class="zh">溯源齐全 · 已获准发布</span><span class="en">TRACEABILITY COMPLETE · APPROVED</span></div>
+      <figure class="hm-figure"><img src="academy/aigc/assets/breakwater-panorama-traceable.png" alt="悬浮港半圆防波堤阵列概念图，基于 FreeCAD R6 实体白模与可复现仿真断言" width="1536" height="1024" loading="lazy"></figure>
+      <p class="hm-bound"><span class="zh">半圆防波堤阵列全景。源自真实工程抽帧与 R6 实体白模，仅做光影材质美化，未增删任何构件。</span><span class="en" lang="en">Semicircular breakwater panorama, derived from an engineering frame and R6 solid models; lighting and material only, no geometry added or removed.</span></p>
+      <p class="hm-trace"><span class="zh">此图基于 FreeCAD 模型编号 [MDL-48cff2d7] 生成，对应断言 ID [AS-c3505f32]，仿真判定结果为 EXIT=0</span><span class="en" lang="en">Generated from FreeCAD model [MDL-48cff2d7], assertion [AS-c3505f32], simulation EXIT=0</span></p>
       <a class="hm-cta" href="academy/aigc/"><span class="zh">进入 AIGC 影城 →</span><span class="en">ENTER THE AIGC STUDIO →</span></a>
     </div>
 
