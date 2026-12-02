@@ -7,7 +7,7 @@ Our core principle: **AI-generated visuals serve only for conceptual outreach. E
 
 ## 📦 Asset library
 - **Masterpiece: `SV-VIS-001`** — Concept video of the SINOPORT floating port under a 15-meter wave condition, generated from a native FreeCAD white model. All exports carry mandatory bilingual disclaimer watermarks.
-- **6 industrial aesthetic base assets** — floating bridge panorama, submerged tunnel section, offshore hub island, mangrove wave-dissipating breakwater, shore approach ramp, circular floating hotel. Only exterior topology is exposed; Class A/B restricted engineering parameters remain confidential.
+- **6 industrial aesthetic base assets** — floating bridge panorama, submerged tunnel section, offshore hub island, mangrove wave-dissipating breakwater, shore approach ramp, circular floating hotel. All six are labeled **Concept Sketch**: they are not bound to an engineering model plus simulation evidence, so they must not be labeled Teaching Demo Sample. Only exterior topology is exposed; Class A/B restricted engineering parameters remain confidential.
 - **8 standardized prompts** — core offshore conditions, aurora-blue night variants, Ocean Homeland narrative. See `prompts.md`.
 
 ## 🌊 Physical boundary depicted in SV-VIS-001 (mandatory context)
@@ -16,10 +16,9 @@ Our core principle: **AI-generated visuals serve only for conceptual outreach. E
 
 > **EN**: The visual strictly separates outside from inside — outer pyramidal cubic wave-dissipating power modules meet 15-meter waves and hold them outside the defensive perimeter; within the 381-meter harbor basin, waves stay under 0.5 meter in near-still water, and floating homes remain undisturbed. This boundary is a public scenario setting for conceptual visualization only; it is not a physical engineering performance claim, and implementation parameters are not disclosed at this public layer.
 
-## ⚙️ Workflow & constraints
-- Editing pipeline: Jianying (CapCut) web has no official open API, marked `BLOCKED`. Fixed workflow: download assets → human manual editing → signed submission. No automated pipeline.
-- Model API status: Direct Volcengine access is currently `BLOCKED`; authorized multimodal endpoints are used. **Fabrication of call logs or API traces is strictly forbidden.**
-- Cost reference: one 5-second concept video consumes roughly 55–110 credits. Validate structure and style on small batches before scaling.
+## 📌 Labeling rule (mandatory)
+Only works generated from an actual-spec engineering model **and** backed by code simulation evidence (EXIT=0) may be labeled `Teaching Demo Sample`. Works that lack either condition are labeled `Concept Sketch`. The six base assets above currently meet neither condition.
+
 - **Correction record (2026-12-02)**: the original SV-VIS-001 visual wrongly showed large waves reaching the inner floating homes. Regenerated with the corrected physical boundary above; the superseded version is retained in local archive, not overwritten in history.
 
 ## 🛡️ Non-negotiable disclaimer
