@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#f7fdff" />
+<title>社区规范公示精简版 | Community Guidelines Brief | SINOSHOP</title>
+<meta name="description" content="SINOSHOP 开源社区内容安全规范公示精简版：AI 初审、单人人工终审、全程留痕、可申诉。" />
+<link rel="canonical" href="https://open.sinoshop.org/academy/community-guidelines-brief.html" />
+<meta property="og:title" content="社区规范公示精简版 | Community Guidelines Brief" />
+<meta property="og:url" content="https://open.sinoshop.org/academy/community-guidelines-brief.html" />
+<link rel="icon" type="image/png" sizes="64x64" href="assets/logo/favicon-64.png" />
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#f7fdff;--ink:#0d2436;--ink2:#274a63;--dim:#5b7c93;--line:rgba(63,143,196,.18);--line2:rgba(63,143,196,.32);--accent:#2f86bd;--warm:#c8964a;--jade:#2f9e79;--sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei",Arial,sans-serif;--serif:Georgia,"Songti SC","STSong","Noto Serif SC","SimSun",serif;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+html[lang="en"] .zh{display:none!important}html[lang="zh-CN"] .en{display:none!important}
+html{scroll-behavior:smooth}body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.85;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(900px 520px at 12% -6%,rgba(111,185,230,.30),transparent 60%),radial-gradient(820px 500px at 88% 4%,rgba(87,169,221,.22),transparent 58%),linear-gradient(180deg,#fff 0%,#eaf7ff 42%,var(--bg) 100%)}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:860px;margin:0 auto;padding:0 clamp(18px,4vw,44px) 56px}
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.bar{max-width:940px;margin:0 auto;padding:0 clamp(18px,4vw,44px);height:62px;display:flex;align-items:center;gap:16px}
+.brand{font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--ink)}
+.bar nav{margin-left:auto;display:flex;gap:14px;align-items:center;font-size:13px;flex-wrap:wrap}
+.lang-btn{border:1px solid var(--line2);background:rgba(255,255,255,.6);border-radius:999px;padding:5px 14px;font-size:12px;cursor:pointer;color:var(--ink2)}
+.hero{padding:clamp(44px,7vh,68px) 0 clamp(18px,3vh,28px);text-align:center}
+.kick{font-family:var(--mono);font-size:11px;letter-spacing:.32em;color:var(--warm);margin-bottom:14px}
+h1{font-family:var(--serif);font-size:clamp(25px,4.4vw,38px);font-weight:600;line-height:1.35}
+.subtitle{color:var(--dim);font-family:var(--serif);margin:16px auto 0;max-width:64ch}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0}
+.grid div,.panel{border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.72);padding:18px 20px}
+.grid b{font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--warm)}
+.grid p,.panel p,.panel li{color:var(--ink2);font-size:14px}
+.panel{margin:18px 0}.panel h2{font-family:var(--serif);font-size:20px;margin-bottom:10px;border-left:3px solid var(--warm);padding-left:12px}
+ul{margin-left:20px}li{margin:6px 0}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-flex;align-items:center;border:1px solid var(--accent);border-radius:999px;padding:9px 18px;background:var(--accent);color:#fff;font-size:13.5px}
+.btn.alt{background:rgba(255,255,255,.72);color:var(--ink2);border-color:var(--line2)}
+.btn:hover{text-decoration:none;opacity:.92}
+.foot{text-align:center;font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--faint);margin-top:28px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="brand" href="index.html">SINOSHOP · AOU</a>
+    <nav>
+      <a href="index.html#community"><span class="zh">返回交流区</span><span class="en">Back to community</span></a>
+      <a href="community-guidelines.html"><span class="zh">公约全文</span><span class="en">Full guidelines</span></a>
+      <button class="lang-btn" id="langBtn" type="button" aria-label="Switch language">English</button>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="hero">
+    <div class="kick">PUBLIC NOTICE · V1.0</div>
+    <h1><span class="zh">社区规范 · 公示精简版</span><span class="en">Community Guidelines · Brief Notice</span></h1>
+    <p class="subtitle zh">一屏读懂我们如何守护技术讨论：机器分诊、人工终审、全程留痕、申诉有门。</p>
+    <p class="subtitle en">A one-screen guide to how we protect technical discussion: machine triage, human final review, full traceability and an open appeal path.</p>
+    <div class="actions">
+      <a class="btn" href="community-guidelines.html"><span class="zh">阅读公约全文 →</span><span class="en">Read the full guidelines →</span></a>
+      <a class="btn alt" href="https://github.com/SINOSHOP-OPEN/SINOSHOP-Platform/issues/new?template=content-review-appeal.md" target="_blank" rel="noopener"><span class="zh">审核申诉 →</span><span class="en">Appeal a review →</span></a>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div><b>ALLOW</b><p><span class="zh">技术提问、代码反馈、算例复现、学术讨论：直接公开。</span><span class="en">Questions, code feedback, case reproduction and academic discussion: published directly.</span></p></div>
+    <div><b>REVIEW</b><p><span class="zh">外链、图片、语境模糊或新账号发言：隐藏待审，由唯一授权维护者终审。</span><span class="en">Links, images, ambiguous context or new accounts: held for the single authorised maintainer.</span></p></div>
+    <div><b>BLOCK</b><p><span class="zh">明确违规特征：隔离留痕，必须人工复审；机器不执行处置。</span><span class="en">Clear violation signals: isolated and recorded for mandatory human review; machines never act as judge.</span></p></div>
+  </div>
+
+  <section class="panel zh">
+    <h2>我们承诺</h2>
+    <ul>
+      <li>唯一主题：海洋工程、仿真验证、AI 开源、工程教育、家园科技建设。</li>
+      <li>AI 只做风险标记、分诊、隔离与日志记录，不删除、不封禁、不定性。</li>
+      <li>所有终审由一名授权维护者完成；拿不准的内容一律走 REVIEW。</li>
+      <li>审核全程留痕，规则透明，可申诉、可复盘。</li>
+      <li>学会生成，更要学会验证；技术求真，社区守规。</li>
+    </ul>
+  </section>
+
+  <section class="panel en">
+    <h2>Our commitments</h2>
+    <ul>
+      <li>One theme: marine engineering, simulation verification, open-source AI, engineering education and homeland technology.</li>
+      <li>AI only flags, triages, isolates and records; it never deletes, bans or determines a violation.</li>
+      <li>One authorised maintainer makes every final decision; uncertain content goes to REVIEW.</li>
+      <li>Every review is traceable, rule-transparent, appealable and reviewable.</li>
+      <li>Learn to generate, and learn to verify; pursue truth in technology and abide by community norms.</li>
+    </ul>
+  </section>
+
+  <div class="foot">
+    <span class="zh">机器分诊 · 人工终审 · 全程留痕 · 可申诉可复盘</span>
+    <span class="en">Machine triage · Human final review · Full traceability · Appealable and reviewable</span>
+  </div>
+</div>
+
+<script>
+(function(){
+  var KEY="sinosft-academy-lang",btn=document.getElementById("langBtn");
+  function apply(lang){document.documentElement.lang=(lang==="zh")?"zh-CN":"en";btn.textContent=(lang==="zh")?"English":"中文";try{localStorage.setItem(KEY,lang);}catch(e){}}
+  var saved="zh";try{saved=localStorage.getItem(KEY)||"zh";}catch(e){}apply(saved);
+  btn.addEventListener("click",function(){apply(document.documentElement.lang==="en"?"zh":"en");});
+})();
+</script>
+</body>
+</html>

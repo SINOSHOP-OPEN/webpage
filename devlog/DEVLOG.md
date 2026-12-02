@@ -32,3 +32,17 @@
 | 2026-11-30T13:02:40Z | DECLARATION-V1 | whitepaper.html | `e310cf4d4d6f15745c818abbe6f7a6d355110da99a8cdd956ad1c261f467b80e` | 白皮书扉页立鼎宣言 |
 | 2026-11-30T13:02:40Z | DECLARATION-V1 | sinosft-whitepaper.html | `5deb981785481077e4d56f48abef9530dd655a0d3a5155f3cec454a7a0b66b89` | SINOSFT白皮书扉页立鼎宣言 |
 | 2026-11-30T13:02:40Z | DECLARATION-V1 | README.md | `3e31d2e0b5e32ab592c6f4b44dacf8f4d71fd989fab6b54178ea265221d7f691` | 仓库README标题下置入立鼎宣言 |
+| 2026-12-02T04:20:37Z | CONTENT-P0 | academy/community-guidelines.html | `6353d9e6866c2d3d0e3a48b2bda77e0d09decd9d4f5367840a0692ab0d540988` | 社区公开公约中英双语页 |
+| 2026-12-02T04:20:37Z | CONTENT-P0 | academy/community-guidelines-brief.html | `43d0436436d40b3fb206c37f9ca973a8f34fec70fe5fec69f92cfc74aed78614` | 官网公示精简版中英双语页 |
+| 2026-12-02T04:20:37Z | CONTENT-P0 | index.html | `4ba61b68a1c84b651ac4eb9f686d8b7e4d8b099c4ad24953e496befd6c076d1f` | 首页新增社区规范入口 |
+| 2026-12-02T04:20:37Z | CONTENT-P0 | academy/index.html | `d75fea7c027f79d393dac807f89d18b529a401ac520f01de7caaf2a1f6b87cae` | 学堂首页新增社区规范入口 |
+| 2026-12-02T04:20:37Z | CONTENT-P0 | .github/workflows/content-review.yml | `d14e1ee2acd8cac2cf5a86a06a2d10c902dd22f8dfb4ce1f9a47d5c0b051a540` | AI 分诊 GitHub Action |
+| 2026-12-02T04:20:37Z | CONTENT-P0 | .github/scripts/content_triage.py | `7f4f1366a548e24e95d1dc77ec6765cce8d3d473a12f1f41a83b9a1101985814` | AI 分诊脚本 |
+| 2026-12-02T04:20:37Z | CONTENT-P0 | .github/ISSUE_TEMPLATE/content-review-appeal.md | `226ec888a7e897fe55976bb5b21125289b523568237e89228030b3704108032f` | 内容审核申诉模板 |
+| 2026-12-02T04:20:37Z | CONTENT-P0 | GOVERNANCE/CONTENT_REVIEW_ROLE.md | `486494567fd188cf0aee72103a5f94ed36b14df830762266125d627cc99496ee` | 单人复审维护者岗位 |
+| 2026-12-02T04:20:37Z | CONTENT-P0 | devlog/CONTENT_REVIEW_AUDIT_TEMPLATE.md | `7f92f3558e45ee981f359924e82ff6ef6a664af81ece7eae684d44649c0e56dd` | 内容审核存证台账模板 |
+| 2026-12-02T04:20:37Z | CONTENT-P0 | devlog/CONTENT_REVIEW_AUDIT.md | `014004a38165b74165cb8a5e836470f109a247794811f363e05c12210fac4c35` | 内容审核存证台账 |
+| 2026-12-02T04:20:37Z | DOMAIN-DISPLAY | README.md | `d558d0e9343eaec6a043d67258a344838c99b39002113b3224d283192c8f4d2e` | 仓库首页官方域名入口 |
+| 2026-12-02T04:20:37Z | DOMAIN-DISPLAY | README_CN.md | `6f2e3d66dc1d62606e31a276b9822ae95fdd47a6a4edfc1fb444cabb6bef3385` | 仓库首页官方域名入口（中文） |
+| 2026-12-02T04:20:37Z | DOMAIN-DISPLAY | devlog/index.html | `72b9688bf08492dcf5d5f8381c46c07e0c662253420cd9c3242c35bf84d88db8` | DevLog 内容审核存证入口 |
+| 2026-12-02T04:20:37Z | DOMAIN-DISPLAY | devlog/index.en.html | `b1059379ee540aa6d69d6c828a769d855168c831fa1ae3e37fdc9e1e1bade161` | DevLog 内容审核存证入口（英文） |

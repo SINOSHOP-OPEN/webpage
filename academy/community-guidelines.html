@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#f7fdff" />
+<title>社区公开公约 | SINOSHOP AI Open University</title>
+<meta name="description" content="SINOSHOP 开源社区公开公约：AI 初审、单人人工终审、全程留痕、可申诉可复盘。中英双语。" />
+<link rel="canonical" href="https://open.sinoshop.org/academy/community-guidelines.html" />
+<meta property="og:title" content="社区公开公约 | Community Guidelines | SINOSHOP" />
+<meta property="og:url" content="https://open.sinoshop.org/academy/community-guidelines.html" />
+<link rel="icon" type="image/png" sizes="64x64" href="assets/logo/favicon-64.png" />
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#f7fdff;--ink:#0d2436;--ink2:#274a63;--dim:#5b7c93;--faint:#8aa8bd;
+  --line:rgba(63,143,196,.18);--line2:rgba(63,143,196,.32);
+  --accent:#2f86bd;--warm:#c8964a;--jade:#2f9e79;
+  --sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei",Arial,sans-serif;
+  --serif:Georgia,"Songti SC","STSong","Noto Serif SC","SimSun",serif;
+  --mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
+}
+html[lang="en"] .zh{display:none!important}
+html[lang="zh-CN"] .en{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.85;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:
+  radial-gradient(900px 520px at 12% -6%,rgba(111,185,230,.30),transparent 60%),
+  radial-gradient(820px 500px at 88% 4%,rgba(87,169,221,.22),transparent 58%),
+  linear-gradient(180deg,#fff 0%,#eaf7ff 42%,var(--bg) 100%)}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:980px;margin:0 auto;padding:0 clamp(18px,4vw,44px) clamp(28px,5vh,52px)}
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.bar{max-width:1040px;margin:0 auto;padding:0 clamp(18px,4vw,44px);height:62px;display:flex;align-items:center;gap:18px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand img{width:28px;height:28px;display:block}
+.brand b{font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--ink)}
+.bar nav{margin-left:auto;display:flex;gap:16px;font-size:13px;align-items:center;flex-wrap:wrap}
+.lang-btn{border:1px solid var(--line2);background:rgba(255,255,255,.6);border-radius:999px;padding:5px 14px;font-size:12px;cursor:pointer;color:var(--ink2)}
+.hero{padding:clamp(46px,7vh,72px) 0 clamp(18px,3vh,28px);text-align:center}
+.kick{font-family:var(--mono);font-size:11px;letter-spacing:.34em;color:var(--warm);margin-bottom:16px}
+h1{font-family:var(--serif);font-size:clamp(26px,4.6vw,42px);font-weight:600;letter-spacing:.02em}
+.subtitle{font-family:var(--serif);font-size:clamp(14px,1.8vw,17px);color:var(--dim);margin:18px auto 0;max-width:68ch;line-height:1.9}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--accent);border-radius:999px;padding:9px 18px;background:var(--accent);color:#fff;font-size:13.5px}
+.btn:hover{text-decoration:none;opacity:.92}
+.btn.alt{background:rgba(255,255,255,.7);color:var(--ink2);border-color:var(--line2)}
+.card{background:rgba(255,255,255,.7);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,3.4vw,36px);margin:clamp(24px,4vh,36px) 0}
+h2{font-family:var(--serif);font-size:clamp(19px,2.6vw,26px);font-weight:600;border-left:3px solid var(--warm);padding-left:14px;margin-bottom:16px}
+h3{font-size:16px;color:var(--ink2);margin:22px 0 8px}
+p,li{color:var(--ink2);font-size:14.5px}
+ol{margin:6px 0 6px 22px}
+li{margin:9px 0}
+.rule{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.rule div{border:1px solid var(--line2);border-radius:12px;padding:14px 16px;background:rgba(255,255,255,.62)}
+.rule b{font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--warm)}
+.rule p{font-size:13.5px;margin:6px 0 0}
+blockquote{border-left:3px solid var(--jade);background:rgba(47,158,121,.07);padding:12px 16px;border-radius:0 10px 10px 0;margin:18px 0;color:var(--ink2)}
+.foot{margin-top:34px;text-align:center;font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--faint)}
+@media(max-width:700px){.rule{grid-template-columns:1fr}.bar nav{gap:10px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="brand" href="index.html"><img src="assets/logo/favicon-64.png" alt="logo" /><b>SINOSHOP · AOU</b></a>
+    <nav>
+      <a href="index.html#community"><span class="zh">返回交流区</span><span class="en">Back to community</span></a>
+      <a href="community-guidelines-brief.html"><span class="zh">公示精简版</span><span class="en">Brief notice</span></a>
+      <button class="lang-btn" id="langBtn" type="button" aria-label="Switch language">English</button>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="hero">
+    <div class="kick">COMMUNITY GUIDELINES · V1.0 · PUBLIC</div>
+    <h1><span class="zh">SINOSHOP 开源社区公开公约</span><span class="en">SINOSHOP Open Community Guidelines</span></h1>
+    <p class="subtitle zh">技术自由最大化，违规风险最小化。机器只做分诊与留痕，人工完成终审与处置；规则透明、可申诉、可复盘。</p>
+    <p class="subtitle en">Maximum freedom for technical exchange, minimum room for harmful content. Machines triage and record; people decide and act. The rules are transparent, appealable and reviewable.</p>
+    <div class="cta">
+      <a class="btn" href="community-guidelines-brief.html"><span class="zh">查看公示精简版 →</span><span class="en">View the brief notice →</span></a>
+      <a class="btn alt" href="https://github.com/SINOSHOP-OPEN/SINOSHOP-Platform/issues/new?template=content-review-appeal.md" target="_blank" rel="noopener"><span class="zh">提交审核申诉 →</span><span class="en">Submit a review appeal →</span></a>
+    </div>
+  </div>
+
+  <section class="card zh">
+    <h2>公开公约全文</h2>
+    <ol>
+      <li>本社区<strong>唯一主题</strong>：海洋工程、仿真验证、AI 开源、工程教育、家园科技建设。</li>
+      <li>社区采用「<strong>AI 初审 + 单人人工终审</strong>」安全机制，机器仅分诊，人工定结果。</li>
+      <li>尊重技术差异、尊重讨论自由，严禁引战、对立、攻击、违法、低俗、诈骗内容。</li>
+      <li>所有审核全程留痕、规则透明、可申诉、可复盘。</li>
+      <li><strong>学会生成，更要学会验证</strong>，技术求真、社区守规，共建干净可信的全球海洋开源生态。</li>
+    </ol>
+    <blockquote>AI 不执行删除、封禁或禁言；所有终审与处置均由授权维护者确认。</blockquote>
+  </section>
+
+  <section class="card en">
+    <h2>Full text of the public covenant</h2>
+    <ol>
+      <li>This community has <strong>one theme</strong>: marine engineering, simulation verification, open-source AI, engineering education and homeland technology.</li>
+      <li>We use <strong>AI preliminary review plus a single human final review</strong>. Machines triage; people decide.</li>
+      <li>We respect technical differences and open discussion, and do not accept provocation, confrontation, attacks, unlawful content, vulgar material or fraud.</li>
+      <li>Every review is traceable, rule-transparent, appealable and reviewable.</li>
+      <li><strong>Learn to generate, and learn to verify.</strong> Pursue truth in technology, abide by community norms, and build a clean, trustworthy global marine open-source ecosystem.</li>
+    </ol>
+    <blockquote>AI never deletes, bans or mutes. Every final decision and action is confirmed by an authorised maintainer.</blockquote>
+  </section>
+
+  <section class="card">
+    <h2><span class="zh">初审三分类</span><span class="en">Three triage outcomes</span></h2>
+    <div class="rule">
+      <div><b>ALLOW</b><p><span class="zh">正常技术讨论：公开展示，无需人工干预。</span><span class="en">Normal technical exchange: published directly, no manual step.</span></p></div>
+      <div><b>REVIEW</b><p><span class="zh">语境模糊或含外链：隐藏待审，进入单人复审队列。</span><span class="en">Ambiguous context or external links: held for the single-maintainer queue.</span></p></div>
+      <div><b>BLOCK</b><p><span class="zh">明确违规特征：隔离留痕，必须人工复审确认。</span><span class="en">Clear violation signals: isolated with an audit record, pending human review.</span></p></div>
+    </div>
+    <h3><span class="zh">边界说明</span><span class="en">Boundary note</span></h3>
+    <p class="zh">学术讨论不等于引战，事实引用不等于煽动对立，技术争议不等于人身攻击。拿不准的内容一律走 REVIEW 通道，不粗暴拦截。</p>
+    <p class="en">Academic analysis is not provocation; factual quotation is not incitement; technical debate is not a personal attack. Anything uncertain goes to REVIEW rather than a heavy-handed block.</p>
+  </section>
+
+  <div class="foot">
+    <span class="zh">机器分诊 · 人工终审 · 全程留痕 · 可申诉可复盘</span>
+    <span class="en">Machine triage · Human final review · Full traceability · Appealable and reviewable</span>
+  </div>
+</div>
+
+<script>
+(function(){
+  var KEY="sinosft-academy-lang";
+  var btn=document.getElementById("langBtn");
+  function apply(lang){
+    document.documentElement.lang=(lang==="zh")?"zh-CN":"en";
+    btn.textContent=(lang==="zh")?"English":"中文";
+    try{localStorage.setItem(KEY,lang);}catch(e){}
+  }
+  var saved="zh";
+  try{saved=localStorage.getItem(KEY)||"zh";}catch(e){}
+  apply(saved);
+  btn.addEventListener("click",function(){
+    apply(document.documentElement.lang==="en"?"zh":"en");
+  });
+})();
+</script>
+</body>
+</html>

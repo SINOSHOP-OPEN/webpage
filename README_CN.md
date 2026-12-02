@@ -1,13 +1,28 @@
 [ English ](README.md)
+<!-- OFFICIAL DOMAINS:BEGIN -->
+<table align="center">
+<tr>
+<td><b>🌊 官方域名 / Official domains</b></td>
+<td>权威主域 / Root domain: sinoshop.org</td>
+<td><a href="https://open.sinoshop.org">技术开源站 / Open site</a></td>
+<td><a href="https://ou.sinoshop.org">善乐生 AI 开放学堂 / AI Open University</a></td>
+<td><a href="https://www.sinosft.com">历史品牌入口 / Legacy brand entry</a> → <a href="https://open.sinoshop.org">open.sinoshop.org</a></td>
+</tr>
+<tr>
+<td colspan="5"><b>本仓库 / This repository:</b> <code>open.sinoshop.org · ou.sinoshop.org</code> · 代码仓入口 / Repo entries: <a href="https://sft.sinoshop.org">sft</a> · <a href="https://port.sinoshop.org">port</a> · <a href="https://ship.sinoshop.org">ship</a></td>
+</tr>
+</table>
+<!-- OFFICIAL DOMAINS:END -->
+
 
 <!-- SINOSHOP SYSTEM STRIP:BEGIN -->
 <table align="center">
 <tr>
 <td><b>🌊 SINOSHOP 星系</b></td>
-<td><a href="https://www.sinosft.com/">星系导航</a></td>
-<td><a href="https://www.sinosft.com/">官网</a></td>
+<td><a href="https://open.sinoshop.org/">星系导航</a></td>
+<td><a href="https://open.sinoshop.org/">官网</a></td>
 <td><a href="https://gitee.com/sinoshop/Sinoport-public/tree/master/verify">验证代码</a></td>
-<td><a href="https://www.sinosft.com/whitepaper.html">技术白皮书</a></td>
+<td><a href="https://open.sinoshop.org/whitepaper.html">技术白皮书</a></td>
 </tr>
 </table>
 <!-- SINOSHOP SYSTEM STRIP:END -->
@@ -170,8 +185,8 @@ SINOSHOP-SinoSFT-SinoPORT 体系提出的一种探索：针对个体化技术资
 
 <!-- SINOSFT VOW MD:END -->
 
-🌐 **在线展示页 / Live showcase**：[https://www.sinosft.com/](https://www.sinosft.com/)
-**108 秒技术展示片** —— [▶ 在线播放（GitHub Pages · 点开即看 · 无需下载）](https://www.sinosft.com/#film)
+🌐 **在线展示页 / Live showcase**：[https://open.sinoshop.org/](https://open.sinoshop.org/)
+**108 秒技术展示片** —— [▶ 在线播放（GitHub Pages · 点开即看 · 无需下载）](https://open.sinoshop.org/#film)
 
 **中文** —— SinoPORT 是一座**不靠打桩的海上浮港**：无桩基悬浮 + 柔性缓冲消浪，把极端海况转化为可用的电能。本仓库承载项目的中英双语展示门面：A 宣传 · B 验证 · C 交流。
 
@@ -205,7 +220,7 @@ SINOSHOP-SinoSFT-SinoPORT 体系提出的一种探索：针对个体化技术资
 |:--|:--|
 | 💻 [Gitee 主仓库](https://gitee.com/sinoshop/SinoPORT) | 开源主仓 · README / 白皮书 V2.0 / `verify/` |
 | 🐙 [GitHub 镜像仓库](https://github.com/SINOSHOP-OPEN/SinoPORT) | Mirror · same open core |
-| 🌐 [项目展示页](https://www.sinosft.com/) | 中英双语门面 · A / B / C |
+| 🌐 [项目展示页](https://open.sinoshop.org/) | 中英双语门面 · A / B / C |
 | 📦 [Gitee 公开仓](https://gitee.com/sinoshop/Sinoport-public) | 面向公众的展陈门面 · 创新定位 · 卷首/中卷/尾卷 |
 
 ## 《开源宣言》 · The Open-Source Manifesto
