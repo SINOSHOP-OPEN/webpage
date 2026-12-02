@@ -327,6 +327,71 @@ footer{border-top:1px solid var(--line);padding:34px 0 52px;background:rgba(255,
   .navlink{gap:12px}
   .board-table{min-width:620px}
 }
+
+/* ── P0 重构：行动优先首屏 / 主链条 / 资产看板 ── */
+.p0-hero{padding-top:clamp(30px,5vh,56px)}
+.p0-hero h1{font-family:var(--serif);font-size:clamp(28px,4.6vw,50px);font-weight:600;line-height:1.24;color:var(--ink);margin:14px 0 8px;letter-spacing:-.01em}
+.p0-hero h1 em{display:block;font-style:normal;font-size:clamp(16px,2.3vw,26px);font-weight:500;color:var(--accent);margin-top:8px;letter-spacing:.02em}
+.p0-chain-sub{font-family:var(--serif);font-size:clamp(15px,2.1vw,22px);letter-spacing:.08em;color:var(--ink-2);margin:10px 0 14px;line-height:1.7}
+.p0-lead{max-width:78ch;font-size:clamp(14px,1.5vw,16px);color:var(--dim);line-height:1.85;margin:0 0 18px}
+.p0-trust{display:inline-flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:10px 16px;border:1px solid var(--line-2);border-radius:3px;background:rgba(255,255,255,.72);font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;color:var(--ink-2);margin:2px 0 22px}
+.p0-trust .dot{width:7px;height:7px;border-radius:50%;background:var(--jade);box-shadow:0 0 0 4px rgba(47,158,121,.13)}
+.p0-ctas{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 16px}
+.p0-cta{display:inline-flex;align-items:center;gap:9px;padding:13px 22px;border-radius:3px;background:#fff;color:var(--ink);border:1px solid var(--line-2);font-size:14px;box-shadow:0 12px 26px -22px rgba(15,52,78,.85);transition:transform .18s ease,background .18s ease}
+.p0-cta:hover{transform:translateY(-2px);background:var(--aurora-1);text-decoration:none}
+.p0-cta.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+.p0-cta.primary:hover{background:var(--accent);border-color:var(--accent)}
+.p0-disclaimer{font-size:12px;color:var(--faint);line-height:1.7;max-width:88ch;margin:0 0 6px}
+.p0-hero .slogan,.p0-hero .dome-creed,.p0-hero .cobuild{margin-top:26px}
+
+.p0-chain,.p0-board,.p0-growth{padding-top:clamp(34px,6vh,64px)}
+.p0-steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:24px}
+.p0-step{appearance:none;border:1px solid var(--line-2);border-radius:4px;background:rgba(255,255,255,.8);padding:16px 12px;cursor:pointer;text-align:left;color:var(--ink);font-family:var(--sans);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.p0-step:hover{transform:translateY(-3px);border-color:var(--accent-lit);box-shadow:0 18px 36px -28px rgba(47,134,189,.9)}
+.p0-step:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.p0-step .n{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--accent)}
+.p0-step .t{display:block;font-family:var(--serif);font-size:clamp(14px,1.5vw,17px);font-weight:600;margin:8px 0 6px}
+.p0-step .d{display:block;font-size:12px;color:var(--dim);line-height:1.6}
+.p0-modal{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(13,36,54,.42)}
+.p0-modal[hidden]{display:none}
+.p0-modal-card{position:relative;max-width:560px;width:100%;max-height:86vh;overflow:auto;background:var(--aurora-0);border:1px solid var(--line-2);border-radius:6px;padding:clamp(22px,3vw,34px);box-shadow:0 40px 90px -40px rgba(13,36,54,.75)}
+.p0-modal-close{position:absolute;top:12px;right:14px;border:1px solid var(--line-2);background:#fff;color:var(--ink);border-radius:3px;width:34px;height:34px;cursor:pointer;font-size:18px;line-height:1}
+.p0-modal-card h3{font-family:var(--serif);font-size:clamp(20px,3vw,28px);font-weight:600;margin:6px 0 12px;color:var(--ink)}
+.p0-modal-card p{font-size:14px;color:var(--ink-2);line-height:1.8;margin:0 0 14px}
+.p0-modal-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.p0-modal-links a,.p0-modal-links span{display:inline-flex;align-items:center;padding:10px 16px;border-radius:3px;font-size:13px;background:var(--ink);color:#fff;text-decoration:none}
+.p0-modal-links a:hover{background:var(--accent)}
+.p0-modal-links span{background:rgba(255,255,255,.9);color:var(--dim);border:1px dashed var(--line-2)}
+.p0-modal-note{font-size:11.5px;color:var(--faint);border-top:1px solid var(--line);padding-top:12px;margin-top:18px}
+
+.p0-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:22px}
+.p0-metric{border:1px solid var(--line-2);border-radius:4px;background:rgba(255,255,255,.8);padding:20px}
+.p0-metric .v{font-family:var(--mono);font-size:clamp(22px,3vw,30px);color:var(--accent);letter-spacing:-.02em;line-height:1.2}
+.p0-metric .l{font-size:12px;color:var(--dim);margin-top:8px;line-height:1.6}
+.p0-scenes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:18px}
+.p0-scene{border:1px solid var(--line);border-radius:4px;background:rgba(255,255,255,.72);padding:20px}
+.p0-scene h3{font-family:var(--serif);font-size:18px;color:var(--ink);margin:0 0 10px}
+.p0-scene p{font-size:13px;color:var(--dim);line-height:1.75;margin:0 0 14px}
+.p0-scene a{display:inline-block;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:#fff;background:var(--accent);padding:9px 14px;border-radius:3px}
+.p0-scene a:hover{text-decoration:none;background:var(--ink)}
+.p0-scene .pending{display:inline-block;font-family:var(--mono);font-size:11.5px;color:var(--dim);background:rgba(255,255,255,.9);border:1px dashed var(--line-2);padding:9px 14px;border-radius:3px}
+
+.p0-growth-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:20px}
+.p0-growth-card{border-top:3px solid var(--accent-lit);background:rgba(255,255,255,.76);padding:20px;border-radius:0 0 4px 4px}
+.p0-growth-card .role{font-family:var(--serif);font-size:17px;color:var(--ink);font-weight:600}
+.p0-growth-card .stage{font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:.1em;margin-bottom:8px}
+.p0-growth-card p{font-size:13px;color:var(--dim);line-height:1.75;margin:8px 0 0}
+.p0-flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:20px;font-family:var(--mono);font-size:12px;color:var(--ink-2)}
+.p0-flow span{padding:8px 12px;border:1px solid var(--line-2);border-radius:999px;background:rgba(255,255,255,.8)}
+.p0-flow i{font-style:normal;color:var(--accent-lit)}
+
+@media(max-width:820px){
+  .p0-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .p0-cta{width:100%;justify-content:center}
+  .p0-trust{font-size:10.5px}
+}
+@media(max-width:460px){.p0-steps{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -355,11 +420,21 @@ footer{border-top:1px solid var(--line);padding:34px 0 52px;background:rgba(255,
 
 <main class="wrap">
 
-  <section class="hero">
+  <section class="hero p0-hero">
     <div class="eyebrow">SINOSHOP AI OPEN UNIVERSITY · EST. 2026</div>
-    <h1>SINOSHOP <em class="zh">AI 开放学堂</em><em class="en">AI Open University</em></h1>
-    <div class="subtitle zh">数字稷下学宫 · 碳硅共生 · 有教无类</div>
-    <div class="subtitle en">A Digital Jixia Academy for the Age of Carbon and Silicon</div>
+    <h1><span class="zh">SINOSHOP 善乐生 AI 开放学堂</span><span class="en">SINOSHOP AI Open University</span><em class="zh">全球首个可验证的 AI 海工实战平台</em><em class="en">The First Verifiable AI Marine Engineering Practice Platform</em></h1>
+    <div class="p0-chain-sub zh">海生电 · 电养船 · 船搭桥 · 桥造城 · 城惠民 · 众生安</div>
+    <div class="p0-chain-sub en">Ocean power · Powered ships · Ships build bridges · Bridges shape cities · Cities serve people · All beings abide in peace</div>
+    <p class="p0-lead zh">在真实海洋家园工程中，让小工程师、青年工程师、老工程师与 AI 智能体共同经历「意识 → 想法 → 合作 → 修正 → 结果」的完整成长闭环。教材是开发日志，课堂是正在建设的深蓝家园。</p>
+    <p class="p0-lead en">In the real work of building an ocean homeland, small, young and senior engineers work alongside AI agents through the full loop of awareness, ideas, collaboration, correction and results. The textbook is the development log; the classroom is the deep-blue homeland under construction.</p>
+    <div class="p0-trust"><i class="dot"></i><span class="zh">开放沙盒：首批 32 组断言可运行（目标 512） · 全流程可审计 · EXIT=0 为唯一 PASS 标准</span><span class="en">Open sandbox: 32 runnable assertions (target 512) · fully auditable · EXIT=0 is the only PASS criterion</span></div>
+    <div class="p0-ctas">
+      <a class="p0-cta primary" href="#sandbox">▶️ <span class="zh">运行第一个样例</span><span class="en">Run the first sample</span></a>
+      <a class="p0-cta" href="#arena">🎬 <span class="zh">进入 AIGC 创作影城</span><span class="en">Enter the AIGC studio</span></a>
+      <a class="p0-cta" href="https://github.com/SINOSHOP-OPEN/webpage/issues/new?template=agent-application.md" target="_blank" rel="noopener">🤖 <span class="zh">申请加入 AI 军团</span><span class="en">Apply to the AI Legion</span></a>
+    </div>
+    <p class="p0-disclaimer zh">全部内容为开源仿真验证原型，非工程级商用产品；仿真通过不代表实体工程认证。</p>
+    <p class="p0-disclaimer en">All content consists of open-source simulation prototypes, not engineering-grade commercial products; a passing simulation is not a physical engineering certification.</p>
     <div class="slogan">
       <p class="main en">Unlock symbiosis. Co-build the Ocean Homeland.</p>
       <p class="main zh">解锁共生，共建海洋家园。</p>
@@ -378,6 +453,72 @@ footer{border-top:1px solid var(--line);padding:34px 0 52px;background:rgba(255,
       <div class="seal-line"><span class="zh">最高协作共识 · 共生 · 奉献 · 本真光彩</span><span class="en">SUPREME CONSENSUS · SYMBIOSIS · DEVOTION · AUTHENTIC BRILLIANCE</span></div>
     </div>
   </section>
+
+  <!-- P0 · OCEAN HOMELAND MAIN CHAIN -->
+  <section class="p0-chain" id="main-chain">
+    <div class="sec-head">
+      <div class="kick">OCEAN HOMELAND MAIN CHAIN</div>
+      <h2><span class="zh">海洋家园主链条 · 六步可参与</span><span class="en">The Ocean Homeland Main Chain</span></h2>
+      <p><span class="zh">点击任一节点查看定位与入口。全部场景为开源仿真验证原型，非工程级商用产品。</span><span class="en">Select a node to see its role and entry point. All scenes are open-source simulation prototypes, not engineering-grade commercial products.</span></p>
+    </div>
+    <div class="p0-steps" id="chainSteps">
+      <button class="p0-step" type="button" data-step="0"><span class="n">01</span><span class="t zh">海生电</span><span class="t en">Ocean power</span><span class="d zh">恒定高度潮汐发电平台，海面稳高、消浪、供能</span><span class="d en">Tidal platform, stable surface, wave damping, power supply</span></button>
+      <button class="p0-step" type="button" data-step="1"><span class="n">02</span><span class="t zh">电养船</span><span class="t en">Powered ships</span><span class="d zh">海洋能动力运输船，绿色搬运与施工载体</span><span class="d en">Ocean-energy transport and construction vessel</span></button>
+      <button class="p0-step" type="button" data-step="2"><span class="n">03</span><span class="t zh">船搭桥</span><span class="t en">Ships build bridges</span><span class="d zh">以船为施工平台，拼接柔性浮桥与跨海悬浮隧道</span><span class="d en">Ships as platforms for floating bridges and submerged tunnels</span></button>
+      <button class="p0-step" type="button" data-step="3"><span class="n">04</span><span class="t zh">桥造城</span><span class="t en">Bridges shape cities</span><span class="d zh">港、桥、隧、岛汇入重载枢纽，形成海上城市骨架</span><span class="d en">Ports, bridges, tunnels and islands form an offshore city frame</span></button>
+      <button class="p0-step" type="button" data-step="4"><span class="n">05</span><span class="t zh">城惠民</span><span class="t en">Cities serve people</span><span class="d zh">人居、文旅、养殖、生态模块全面落地</span><span class="d en">Habitat, tourism, aquaculture and ecology modules</span></button>
+      <button class="p0-step" type="button" data-step="5"><span class="n">06</span><span class="t zh">众生安</span><span class="t en">All beings abide</span><span class="d zh">真善美伦理守护，碳硅共生，人与海洋长久和谐</span><span class="d en">Truth, Goodness, Beauty; carbon-silicon symbiosis; lasting harmony</span></button>
+    </div>
+    <div class="p0-modal" id="chainModal" hidden>
+      <div class="p0-modal-card" role="dialog" aria-modal="true" aria-labelledby="chainModalTitle">
+        <button class="p0-modal-close" type="button" id="chainModalClose" aria-label="Close">×</button>
+        <div class="kick" id="chainModalKick"></div>
+        <h3 id="chainModalTitle"></h3>
+        <p id="chainModalBody"></p>
+        <div class="p0-modal-links" id="chainModalLinks"></div>
+        <p class="p0-modal-note" id="chainModalNote"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- P0 · VERIFIABLE ASSET BOARD -->
+  <section class="p0-board" id="asset-board">
+    <div class="sec-head">
+      <div class="kick">VERIFIABLE ASSET BOARD</div>
+      <h2><span class="zh">可验证资产看板</span><span class="en">Verifiable Asset Board</span></h2>
+      <p><span class="zh">宏大叙事绑定可运行资产。所有结论由脚本退出码判定，人不写 PASS。</span><span class="en">Ambition is tied to runnable assets. Every verdict comes from a script exit code; humans do not write PASS.</span></p>
+    </div>
+    <div class="p0-metrics">
+      <div class="p0-metric"><div class="v">32</div><div class="l zh">已公开可运行断言组（长期目标 512）</div><div class="l en">Public runnable assertion groups (long-term target 512)</div></div>
+      <div class="p0-metric"><div class="v">EXIT=0</div><div class="l zh">唯一 PASS 判定标准；源缺失标记 BLOCKED</div><div class="l en">The only PASS criterion; missing sources marked BLOCKED</div></div>
+      <div class="p0-metric"><div class="v">AUDIT</div><div class="l zh">全流程可审计：开发日志与校验脚本公开</div><div class="l en">Fully auditable: public development log and verification scripts</div></div>
+    </div>
+    <div class="p0-scenes">
+      <div class="p0-scene"><h3 class="zh">SinoPORT 悬浮港</h3><h3 class="en">SinoPORT floating port</h3><p class="zh">当前进度：开源仿真验证原型，接口规范与样例可下载；实体工程认证不适用。</p><p class="en">Progress: open-source simulation prototype with public interface specs and samples; physical engineering certification does not apply.</p><a href="sandbox/docs/SINOPORT_Interface_Specification_V1.0_ZH.md" target="_blank" rel="noopener"><span class="zh">立即验证 →</span><span class="en">Verify now →</span></a></div>
+      <div class="p0-scene"><h3 class="zh">Tide 潮汐发电</h3><h3 class="en">Tide power platform</h3><p class="zh">当前进度：主题站点链路巡检未通过，暂标注「平台建设中」；以开源验证入口为准。</p><p class="en">Progress: thematic site link check failed; marked as under construction. Use the open verification entry.</p><span class="pending zh">平台建设中 · 以开放沙盒为准</span><span class="pending en">Under construction · use the open sandbox</span></div>
+      <div class="p0-scene"><h3 class="zh">Ship 运输船</h3><h3 class="en">Ship transport</h3><p class="zh">当前进度：主题站点链路巡检未通过，暂标注「平台建设中」；以开源验证入口为准。</p><p class="en">Progress: thematic site link check failed; marked as under construction. Use the open verification entry.</p><span class="pending zh">平台建设中 · 以开放沙盒为准</span><span class="pending en">Under construction · use the open sandbox</span></div>
+    </div>
+    <p class="p0-disclaimer zh" style="margin-top:16px">提示：以上全部为开源仿真验证原型，非工程级商用产品；脚本通过仅表示在指定样例与条件下通过。</p>
+    <p class="p0-disclaimer en" style="margin-top:16px">Note: all items above are open-source simulation prototypes, not engineering-grade commercial products; a passing script applies only to the stated sample and conditions.</p>
+  </section>
+
+  <!-- P0 · ENGINEER GROWTH MAP -->
+  <section class="p0-growth" id="growth-map">
+    <div class="sec-head">
+      <div class="kick">MULTI-GENERATION ENGINEER GROWTH MAP</div>
+      <h2><span class="zh">多代工程师成长地图</span><span class="en">Engineer Growth Map</span></h2>
+      <p><span class="zh">在主链条的真实任务中成长；五步实践闭环贯穿全部阶段。</span><span class="en">Grow through real tasks on the main chain; the five-step loop runs through every stage.</span></p>
+    </div>
+    <div class="p0-growth-grid">
+      <div class="p0-growth-card"><div class="stage">STAGE 01</div><div class="role zh">小小工程师 · 单模块</div><div class="role en">Small engineer · single module</div><p class="zh">从开放沙盒的首批断言开始，学会让脚本判定 PASS。</p><p class="en">Start with the first sandbox assertions and let scripts decide PASS.</p></div>
+      <div class="p0-growth-card"><div class="stage">STAGE 02</div><div class="role zh">青年工程师 · 跨系统</div><div class="role en">Young engineer · cross-system</div><p class="zh">参与港-电、港-船联动任务，在协作中修正错误。</p><p class="en">Join port-power and port-ship tasks and correct errors in collaboration.</p></div>
+      <div class="p0-growth-card"><div class="stage">STAGE 03</div><div class="role zh">老工程师 · 终审标准</div><div class="role en">Senior engineer · final standard</div><p class="zh">维护验证标准与审计链路，守护可复现的底线。</p><p class="en">Maintain verification standards and audit trails that keep results reproducible.</p></div>
+    </div>
+    <div class="p0-flow"><span class="zh">意识</span><span class="en">Awareness</span><i>→</i><span class="zh">想法</span><span class="en">Ideas</span><i>→</i><span class="zh">合作</span><span class="en">Collaboration</span><i>→</i><span class="zh">修正</span><span class="en">Correction</span><i>→</i><span class="zh">结果</span><span class="en">Results</span></div>
+    <p class="p0-disclaimer zh" style="margin-top:18px">AI 军团申请约束：Agent 必须由人类开发者提交，不可独立发起任务；申请入口标注开发者担责、五分队岗位与 1 个月审计试用。</p>
+    <p class="p0-disclaimer en" style="margin-top:18px">AI Legion rule: an agent must be submitted by its human developer and cannot apply on its own; the entry states developer responsibility, five squads and a one-month audit trial.</p>
+  </section>
+
 
   <!-- 0 · TEACHING ETHOS (flagship) -->
   <section class="ethos" id="ethos">
@@ -1048,6 +1189,71 @@ footer{border-top:1px solid var(--line);padding:34px 0 52px;background:rgba(255,
     try{ document.execCommand("copy"); }catch(e){}
   });
 })();
+
+(function(){
+  "use strict";
+  var modal = document.getElementById("chainModal");
+  var steps = document.getElementById("chainSteps");
+  if(!modal || !steps) return;
+  var data = [
+    {k:"01 · OCEAN POWER", zh:"海生电 · 恒定高度潮汐发电平台", en:"Ocean power · stable-height tidal platform",
+     bzh:"以恒定高度潮汐发电平台实现海面稳高、消浪与供能。该能力仅作定性描述，实现层参数不公开。",
+     ben:"A stable-height tidal platform provides a stable surface, wave damping and power. Only the concept is described; implementation parameters are not public.",
+     url:"https://github.com/SINOSHOP-OPEN/SINOSHOP-Platform", ut:"SINOSHOP-Platform"},
+    {k:"02 · POWERED SHIPS", zh:"电养船 · 海洋能动力运输船", en:"Powered ships · ocean-energy vessel",
+     bzh:"海洋能动力运输船，作为零外源补给的绿色搬运与施工载体（概念级描述）。",
+     ben:"An ocean-energy vessel for green transport and construction with no external resupply (concept-level).",
+     url:"", ut:""},
+    {k:"03 · SHIPS BUILD BRIDGES", zh:"船搭桥 · 柔性浮桥与跨海悬浮隧道", en:"Ships build bridges · floating bridges and submerged tunnels",
+     bzh:"以船为施工平台，拼接柔性浮桥与跨海悬浮隧道；当前为开源仿真验证原型。",
+     ben:"Ships serve as construction platforms for floating bridges and submerged tunnels; currently an open-source simulation prototype.",
+     url:"https://github.com/SINOSHOP-OPEN/SinoPORT", ut:"SinoPORT"},
+    {k:"04 · BRIDGES SHAPE CITIES", zh:"桥造城 · 重载枢纽与海上城市骨架", en:"Bridges shape cities · heavy hub and offshore frame",
+     bzh:"港、桥、隧、岛汇入重载枢纽，形成无桩基海上城市骨架（概念级描述）。",
+     ben:"Ports, bridges, tunnels and islands converge into a heavy hub forming a piled-less offshore city frame (concept-level).",
+     url:"https://github.com/SINOSHOP-OPEN/SINOPORT-Sandbox", ut:"Sandbox"},
+    {k:"05 · CITIES SERVE PEOPLE", zh:"城惠民 · 人居、文旅、养殖与生态", en:"Cities serve people · habitat, tourism, aquaculture, ecology",
+     bzh:"人居、文旅、养殖、生态模块面向民生落地；本章节为愿景说明，不代表已交付工程。",
+     ben:"Habitat, tourism, aquaculture and ecology modules serve daily life; this section is a vision statement, not a delivered project.",
+     url:"", ut:""},
+    {k:"06 · ALL BEINGS ABIDE", zh:"众生安 · 真善美伦理与碳硅共生", en:"All beings abide · ethics and symbiosis",
+     bzh:"以真善美伦理守护，追求碳硅共生与人与海洋的长久和谐；这是育人方向，不是工程承诺。",
+     ben:"Guided by Truth, Goodness and Beauty, pursuing carbon-silicon symbiosis and lasting harmony; an educational direction, not an engineering promise.",
+     url:"../manifesto.html", ut:"Manifesto"}
+  ];
+  function el(id){ return document.getElementById(id); }
+  function open(i){
+    var d = data[i]; if(!d) return;
+    var zh = document.documentElement.getAttribute("lang") !== "en";
+    el("chainModalKick").textContent = d.k;
+    el("chainModalTitle").textContent = zh ? d.zh : d.en;
+    el("chainModalBody").textContent = zh ? d.bzh : d.ben;
+    var links = el("chainModalLinks"); links.innerHTML = "";
+    if(d.url){
+      var a = document.createElement("a");
+      a.href = d.url; a.target = "_blank"; a.rel = "noopener";
+      a.textContent = (zh ? "进入开源仓库 · " : "Open repository · ") + d.ut + " ↗";
+      links.appendChild(a);
+    } else {
+      var s = document.createElement("span");
+      s.textContent = zh ? "平台建设中 · 以开放沙盒为准" : "Under construction · use the open sandbox";
+      links.appendChild(s);
+    }
+    el("chainModalNote").textContent = zh
+      ? "全部为开源仿真验证原型，非工程级商用产品；仿真通过不代表实体工程认证。"
+      : "All are open-source simulation prototypes, not engineering-grade commercial products; a passing simulation is not a physical engineering certification.";
+    modal.hidden = false;
+    el("chainModalClose").focus();
+  }
+  function close(){ modal.hidden = true; }
+  steps.addEventListener("click", function(e){
+    var b = e.target.closest(".p0-step"); if(!b) return; open(parseInt(b.getAttribute("data-step"),10));
+  });
+  el("chainModalClose").addEventListener("click", close);
+  modal.addEventListener("click", function(e){ if(e.target === modal) close(); });
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape" && !modal.hidden) close(); });
+})();
+
 </script>
 
 </body>
