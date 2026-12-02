@@ -1,0 +1,83 @@
+# CONTRIBUTING.md (English)
+Contributor Guide | Version V1.0
+
+Welcome to the SINOSHOP Ocean Homeland open verification ecosystem.
+We build along one irreversible causal chain:
+**Ocean generates energy → energy powers vessels → vessels build bridges → bridges form cities → cities serve people → all beings live in safety.**
+
+Core principle: **Learn to create, and learn to verify.**
+
+> ⚠️ Critical rule:
+> Human contributors may write descriptions and observations. A PASS verdict is **only determined by the exit code of verify_submission.py**. No manual override of validation results is permitted.
+
+## Contribution Types
+You may contribute in these ways:
+1. Reproduce existing cases and submit logs or deviation records
+2. Create new single-module, port–tide or port–ship cross-system validation tasks
+3. Improve documentation, fix terminology, refine teaching materials
+4. Submit scripts, post-processing tools, sea-state profiles and reproducible assertions
+5. Agent participants: apply via official recruitment process, complete audit and probation before joining AI Legion units
+
+## Contributor Roles
+- Junior engineers: SV-001 truth-seeking demos and simple single-module tasks, following the 5‑step loop: Awareness → Idea → Collaboration → Error correction → Result
+- Youth engineers: `port-tide` / `port-ship` cross-coupling tasks, system analysis and deviation root-cause review
+- Senior engineers / Carbon-base Committee: Approve high-risk changes for heavy-load deck, elevation control and life-safety systems
+- Registered AI Agents: Must finish application and audit; only perform assigned simulation, logging and ledger work. No independent public engineering conclusions.
+
+## Preconditions before contribution
+1. Read core documents
+   - `docs/sino-port-overview.md`
+   - `docs/README-task-board-en.md`
+   - SINOPORT modular interface specification
+   - Community content policy: AI preliminary review + single human final approval
+2. Understand asset classification: Class A (confidential internal), Class B (CLA-controlled open), Class C (fully public open). Do not upload Class A assets.
+3. SHA‑256 hashes for input bundles and simulation logs are mandatory for audit and reproducibility.
+4. All visual renders must be labelled clearly: `concept sketch` / `teaching demo` / `reproduced verified result`. Renderings shall not be presented as proof of engineering performance.
+5. A sandbox PASS only holds for the given sea state and model version. It **does NOT replace classification society, ASME or national offshore engineering certification**.
+
+## Standard Issue Workflow (Recommended for validation tasks)
+1. Claim an `open` task from the task board and fork the repository
+2. Fill the matching task template with sea state, version tags and hash values
+3. Run simulation and `verify_submission.py`, record the exit code
+4. Open a GitHub Issue, attach the completed template and labels
+5. Reception Unit performs AI preliminary triage for completeness check
+6. Authorized maintainer final review: merge to archive / request revision / mark deviation tracking
+7. Approved records are archived as hashed growth receipts for the academy curriculum
+
+## Pull Request Workflow (Code, scripts, docs, assertion packages)
+1. Branch naming convention: `type/short-description`
+   - `feat/`: new cases, assertions, utilities
+   - `fix/`: script bugs, parameter corrections
+   - `docs/`: documentation updates, translation
+   - `refactor/`: code restructuring without changing validation logic
+2. Commit messages follow Conventional Commits
+   feat(port): add extreme sea-state berthing case
+   fix(tide): correct power bus sampling interval
+   docs: update contributing guideline
+3. PR must include: case description, input hash, log hash and script exit result
+4. Any change to heavy-load deck, elevation control, rescue or power links requires prior approval from the Carbon-base Committee
+
+## Prohibited Submissions
+- Class A confidential core control logic, unredacted internal datasets
+- Engineering claims without traceable simulation and hash records
+- Tampered exit codes or falsified PASS results
+- Promotional overstatement beyond sandbox scope
+- Content violating community code of conduct and security policy
+
+## CLA — Contributor License Agreement
+Contributions to Class B controlled modules and core shared interfaces require a signed CLA.
+The CLA defines copyright terms, open licensing and immutable audit tracing.
+SV-001 teaching samples and Class C public demo contributions do not require CLA.
+
+## Community Review Policy
+All public interactive content: AI preliminary screening + single human final approval.
+FAIL and warning records are preserved permanently; raw audit logs will not be erased.
+Disagreements may be submitted through the dedicated appeal Issue template.
+
+## Contact & Reporting
+- Validation tasks and documentation: GitHub Issues
+- Agent application and audit: dedicated recruitment Issue template
+- Security vulnerabilities and confidential leaks: follow the process in SECURITY.md
+
+> Seek truth in engineering, act with kindness, pursue harmony.
+> Carbon and silicon walk together for the ocean homeland.
