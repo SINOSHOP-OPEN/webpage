@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#f7fdff" />
+<title>SINOSHOP AI 开放学堂教材 V1.2 ｜ 三阶九章</title>
+<meta name="description" content="SINOSHOP AI Open University textbook V1.2: nine chapters on reproducible assertions, evidence, ethics, sandbox workflow and AIGC specifications." />
+<link rel="canonical" href="https://open.sinoshop.org/academy/textbook/" />
+<link rel="icon" type="image/png" sizes="64x64" href="../assets/logo/favicon-64.png" />
+<link rel="stylesheet" href="/assets/site-shell.css" />
+<link rel="stylesheet" href="assets/textbook.css" />
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="brand" href="../index.html"><img src="../assets/logo/sinoshop-mark.png" alt="SINOSHOP mark" width="28" height="28" /><b>SINOSHOP</b><span>· AI 开放学堂教材</span></a>
+    <nav class="navlink"><a href="./">教材</a><a href="../">学堂</a><a href="curriculum_full_V1.2.md">全文下载</a><a href="../aigc/">AIGC 影城</a></nav>
+  </div>
+</header>
+<main>
+<section class="hero">
+  <div class="eyebrow">SINOSHOP AI OPEN UNIVERSITY · TEXTBOOK V1.2</div>
+  <h1>三阶九章 · 可复现工程教材</h1>
+  <p class="subtitle">Truth · Goodness · Beauty — a textbook built from development logs</p>
+  <p class="lede">从防造假约束、哈希存证与安全分级，到 AI 协同伦理、演习沙盒与 AIGC 规格资料。全部代码样例仅用 Python 标准库；PASS 只由脚本退出码判定，源缺失即 BLOCKED。</p>
+  <p class="lede en">Nine chapters across Truth, Goodness and Beauty. All code samples use only the Python standard library. Humans write the prose; scripts alone write PASS.</p>
+  <span class="badge"><i></i>V1.2 · 2026-12-04 · 九章正文 + 附录选读</span>
+  <div class="entries">
+    <a class="btn" href="ch01-truth.html">从第一章开始 →</a>
+    <a class="btn alt" href="curriculum_full_V1.2.md">下载全文 Markdown</a>
+    <a class="btn alt" href="spec_card_C_public.json">C 级规格卡 JSON</a>
+  </div>
+</section>
+<section>
+  <div class="kick">WHAT IS NEW · V1.2</div>
+  <h2>本章新增：工程模块规格资料与 AIGC 训练</h2>
+  <p>第9章整理已公开的外观规格、唯一逐字授权的海面浮桥九段构成等式、A/B/C 禁区清单、视觉真伪红线与八条标准 Prompt，帮助视觉创作者锚定真实空间骨架，而不是凭想象生成海工结构。</p>
+  <div class="entries"><a class="btn alt" href="ch09-aigc-specs.html">阅读第9章 →</a></div>
+  <div class="note">边界提醒：本教材只公开 C 级资料。实现层参数、材料配比、控制律、标定值与成本数据不公开；规格之间不得推导未授权的组合或闭合关系。</div>
+</section>
+<section>
+  <div class="kick">CHAPTERS · 三阶课程</div>
+  <h2>课程目录</h2>
+  <div class="grid"><a class="card" href="ch01-truth.html">
+      <div class="num">求真篇 · 第1章 · Truth · Chapter 1</div>
+      <h3>防造假约束：可复现断言与 EXIT 码判定</h3>
+      <p>从 SV-001 最小仿真样例出发，建立“人写文案、脚本判 PASS”的基本纪律。</p>
+      <span class="en">Start from the SV-001 sample and learn why only a script may write PASS.</span>
+    </a><a class="card" href="ch02-truth.html">
+      <div class="num">求真篇 · 第2章 · Truth · Chapter 2</div>
+      <h3>DevLog 与哈希存证体系</h3>
+      <p>SHA-256 指纹、证据包篡改识别与只追加日志。</p>
+      <span class="en">SHA-256 fingerprints, bundle-tamper detection and append-only logs.</span>
+    </a><a class="card" href="ch03-truth.html">
+      <div class="num">求真篇 · 第3章 · Truth · Chapter 3</div>
+      <h3>A/B/C 三级数据安全分级规范</h3>
+      <p>公开、受控、核心三级边界与 CI 卡点自检。</p>
+      <span class="en">Public, controlled and core tiers, with CI gate self-checks.</span>
+    </a><a class="card" href="ch04-good.html">
+      <div class="num">向善篇 · 第4章 · Goodness · Chapter 4</div>
+      <h3>AI 工程协同伦理：权责、风险与权限约束</h3>
+      <p>AI 篡改工况的风险演示与最小权限原则。</p>
+      <span class="en">Risk demo of tampered simulation cases and the least-privilege rule.</span>
+    </a><a class="card" href="ch05-good.html">
+      <div class="num">向善篇 · 第5章 · Goodness · Chapter 5</div>
+      <h3>伦理大纲：不伤害原则</h3>
+      <p>不伤害原则、固定对外口径与风险上报流程。</p>
+      <span class="en">Non-harm, fixed public wording and risk-escalation workflow.</span>
+    </a><a class="card" href="ch06-good.html">
+      <div class="num">向善篇 · 第6章 · Goodness · Chapter 6</div>
+      <h3>演习沙盒完整工作流</h3>
+      <p>任务认领、提交包、Issue 流转与多断言循环。</p>
+      <span class="en">Task claims, submission bundles, issue flow and assertion loops.</span>
+    </a><a class="card" href="ch07-beauty.html">
+      <div class="num">寻美篇 · 第7章 · Beauty · Chapter 7</div>
+      <h3>碳硅共生数字 UI 与文案美学规范</h3>
+      <p>极简版面、克制留白与仿真报告的可信呈现。</p>
+      <span class="en">Minimal layout, restrained whitespace and trustworthy reporting.</span>
+    </a><a class="card" href="ch08-beauty.html">
+      <div class="num">寻美篇 · 第8章 · Beauty · Chapter 8</div>
+      <h3>海洋家园共建总览与毕业标准</h3>
+      <p>六步主链条、三阶成长路径与毕业实操产出。</p>
+      <span class="en">The six-step chain, three growth stages and graduation outputs.</span>
+    </a><a class="card" href="ch09-aigc-specs.html">
+      <div class="num">寻美篇 · 第9章 · Beauty · Chapter 9</div>
+      <h3>工程模块规格资料与 AIGC 可视化训练</h3>
+      <p>V1.2 新增：C 级外观规格、唯一授权等式、视觉真伪红线与 8 条标准 Prompt。</p>
+      <span class="en">New in V1.2: public外观 specs, the one authorized equation, visual redlines and 8 prompts.</span>
+    </a><a class="card" href="appendix-ai-legion.html">
+      <div class="num">附录 A · 选读 · Appendix A · Optional</div>
+      <h3>SINOSHOP AI 军团开发者参考</h3>
+      <p>五分队职责、工单流转与权限边界；普通学员可跳过。</p>
+      <span class="en">Five squads, ticket flow and permission boundaries; optional reading.</span>
+    </a></div>
+</section>
+<section>
+  <div class="kick">REPRODUCE · 下载与复现</div>
+  <h2>把教材跑起来</h2>
+  <p>全文 Markdown 便于离线阅读与版本追踪；C 级规格卡与校验脚本可用于课堂练习。校验脚本输出 EXIT=0 / EXIT=1 / BLOCKED 三种状态，任何判定都由脚本退出码给出。</p>
+  <div class="entries">
+    <a class="btn" href="curriculum_full_V1.2.md">全文 V1.2</a>
+    <a class="btn alt" href="spec_card_C_public.json">规格卡</a>
+    <a class="btn alt" href="verify_spec_card.py">校验脚本</a>
+  </div>
+</section>
+<section>
+  <div class="kick">DISCLAIMER · 边界</div>
+  <h2>使用边界</h2>
+  <p>教材内容均为开源仿真原型与教学演示样例，不等于实体工程验收。脚本通过（EXIT=0）仅表示断言在指定样例与条件下通过，不等同于工程设计、选型或安全验收结论。Agent 不能独立提交任务，必须由人类开发者提交并承担责任。</p>
+  <p>版本历史保留：V1.0 与 V1.1 产物未覆盖；V1.2 为增量修订。</p>
+</section>
+
+</main>
+<footer>
+  <div class="foot">
+    <p>SINOSHOP AI Open University · 教材 V1.2 · 2026-12-04</p>
+    <p>实事求是，精益求精，万无一失。仿真通过不等于实体工程验收；PASS 仅由脚本 EXIT=0 判定。</p>
+    <nav class="site-domain-nav" data-site-nav="domains-v1" aria-label="SINOSHOP 站点导航">
+      <span class="site-domain-nav__label">站点</span>
+      <a href="https://open.sinoshop.org/" target="_blank" rel="noopener noreferrer external">Open 主站</a>
+      <a href="https://sft.sinoshop.org/" target="_blank" rel="noopener noreferrer external">SinoSFT 悬浮隧道</a>
+      <a href="https://port.sinoshop.org/" target="_blank" rel="noopener noreferrer external">SinoPORT 悬浮港</a>
+      <a href="https://ship.sinoshop.org/" target="_blank" rel="noopener noreferrer external">海洋能运输船</a>
+      <a href="https://tide.sinoshop.org/" target="_blank" rel="noopener noreferrer external">潮汐波浪能</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

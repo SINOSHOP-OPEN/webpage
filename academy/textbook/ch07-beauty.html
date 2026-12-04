@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#f7fdff" />
+<title>寻美篇 · 第7章 · 碳硅共生数字 UI 与文案美学规范 ｜ SINOSHOP AI 开放学堂教材 V1.2</title>
+<meta name="description" content="极简版面、克制留白与仿真报告的可信呈现。" />
+<link rel="canonical" href="https://open.sinoshop.org/academy/textbook/ch07-beauty.html" />
+<link rel="icon" type="image/png" sizes="64x64" href="../assets/logo/favicon-64.png" />
+<link rel="stylesheet" href="/assets/site-shell.css" />
+<link rel="stylesheet" href="assets/textbook.css" />
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="brand" href="../index.html"><img src="../assets/logo/sinoshop-mark.png" alt="SINOSHOP mark" width="28" height="28" /><b>SINOSHOP</b><span>· AI 开放学堂教材</span></a>
+    <nav class="navlink"><a href="./">教材</a><a href="../">学堂</a><a href="curriculum_full_V1.2.md">全文下载</a><a href="../aigc/">AIGC 影城</a></nav>
+  </div>
+</header>
+<main>
+<div class="crumb"><a href="./">教材 V1.2</a> / 寻美篇 · 第7章</div>
+<section class="hero">
+  <div class="eyebrow">Beauty · Chapter 7</div>
+  <h1>碳硅共生数字 UI 与文案美学规范</h1>
+  <p class="subtitle">Carbon–silicon UI and copywriting aesthetics</p>
+  <p class="lede zh">极简版面、克制留白与仿真报告的可信呈现。</p>
+  <p class="lede en">Minimal layout, restrained whitespace and trustworthy reporting.</p>
+  <span class="badge"><i></i>SINOSHOP TEXTBOOK · V1.2 · 2026-12-04</span>
+</section>
+<article class="paper">
+<blockquote>单章拆分产物 ｜ 来源：curriculum_full_V1.1.md ｜ 版本 V1.1（2026-12-04）</blockquote>
+<blockquote>本章属于【寻美篇】第一课<br><strong>学习目标</strong><br>1. 理解学堂设计理念：极简版面、克制留白、温润措辞；<br>2. 学会仿真结果页面的安全文案编写，规避夸大、绝对化表述；<br>3. 掌握canonical、hreflang元标签正确写法；<br>4. 学会仿真报告HTML片段生成代码样例，输出合规展示页面；<br>5. 识别页面文案的风险点：绝对化宣传、缺失免责、伪造PASS展示。</blockquote>
+<blockquote>前置准备：完成1‑6章，拥有SV‑001仿真输出JSON。</blockquote>
+<h2>7.1 设计理念：极简版面、克制留白、温润措辞</h2>
+<p>面向海洋工程+碳硅共生的定位：</p>
+<ol><li>版面：信息克制，不堆砌花哨特效；<strong>证据优先，仿真原始输出优先展示</strong>；</li><li>措辞：温润客观，拒绝“100%完美、绝对安全”这类绝对化宣传；</li><li>硬性底线：任何展示仿真结果的页面<strong>必须附带免责声明</strong>；不允许直接把BLOCKED手动改成PASS展示。</li></ol>
+<h2>7.2 仿真报告HTML片段生成样例（python生成展示片段）</h2>
+<p><code>gen_sim_report_html.py</code></p>
+<pre><code>#!/usr/bin/env python3
+# 【教学演示样例，不等于生产仓库Sinoport-public正式断言，仅用于学堂课程练习】
+"""根据仿真脚本输出，自动生成合规仿真报告HTML片段
+遵循美学规范，禁止手动改写判定结果，自动附带免责
+"""
+import json
+
+# 来自SV‑001脚本真实输出（不允许人工改写exit_code）
+sim_out = {
+  "assertion_id": "SV‑001",
+  "exit_code": "EXIT=0",
+  "source_sha256": "75ac23456789abcdefxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+}
+
+html_template = """
+&lt;div class="sim‑report‑card"&gt;
+&lt;h4&gt;仿真断言 {aid} 运行报告&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;断言ID：{aid}&lt;/li&gt;
+&lt;li&gt;脚本退出码：{ec}&lt;/li&gt;
+&lt;li&gt;数据源SHA‑256：{sha}&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="disclaimer"&gt;
+⚠️ 提示：本结果仅开源仿真原型；脚本通过仅代表样例工况仿真通过，不等同实体工程验收。
+&lt;/div&gt;
+&lt;/div&gt;
+"""
+
+render_html = html_template.format(
+    aid=sim_out["assertion_id"],
+    ec=sim_out["exit_code"],
+    sha=sim_out["source_sha256"]
+)
+
+print("=====生成合规仿真展示HTML片段 =====")
+print(render_html)
+
+# ❌错误做法演示：人工强行改写exit_code为EXIT=0，伪造结果
+fake_html_bad = html_template.format(aid="SV‑001",ec="EXIT=0",sha="fakehash")
+print("\n=====❌禁止：人工伪造判定结果的错误样例（不能上线） =====")
+print(fake_html_bad)</code></pre>
+<blockquote>核心约束：<strong>展示层必须直接使用脚本原始输出JSON，不能人工改写exit_code。</strong></blockquote>
+<h2>7.3 HTML元标签规范（canonical / hreflang）</h2>
+<h3>canonical（避免重复内容，指定页面权威地址）</h3>
+<pre><code>&lt;link rel="canonical" href="https://open.sinoshop.org/academy/ch07‑beauty.html" /&gt;</code></pre>
+<h3>hreflang（中英双语页面）</h3>
+<pre><code>&lt;link rel="alternate" hreflang="zh‑CN" href="https://open.sinoshop.org/academy/ch07‑beauty.html" /&gt;
+&lt;link rel="alternate" hreflang="en" href="https://open.sinoshop.org/academy/en/ch07‑beauty.html" /&gt;</code></pre>
+<h2>7.4 文案风险识别清单（仿真页面自检）</h2>
+<p>页面/报告上线前逐项检查：</p>
+<ul><li>仿真结果展示直接来源于脚本输出，<strong>没有人工修改EXIT状态</strong>；</li><li>页面带有强制中英双语免责声明；</li><li>不存在“绝对安全、百分百可行、永不失效”等绝对化描述；</li><li>存在BLOCKED状态，页面就如实展示BLOCKED，不能美化伪装成PASS；</li><li>canonical、hreflang元标签配置正确。</li></ul>
+<blockquote>呼应总原则：<strong>宁可显示 BLOCKED，也不显示未经实跑的数据。</strong></blockquote>
+<h2>7.5 中英文文案改写示例对比</h2>
+<table><thead><tr><th>❌错误（绝对化夸大）</th><th>✅正确（客观克制）</th></tr></thead><tbody><tr><td>该浮体方案100%绝对安全，可以直接用于海上工程</td><td>在公开样例SV‑001仿真工况下断言通过；仅仿真原型，不等同实体工程验收</td></tr></tbody></table>
+<h2>7.6 常见误区汇总</h2>
+<ol><li>❌误区：为页面好看，把BLOCKED手动改成PASS展示。</li></ol>
+<blockquote>✅纠正：页面必须原样展示脚本输出；BLOCKED如实展示。</blockquote>
+<ol><li>❌误区：仿真报告页面可以省略免责声明。</li></ol>
+<blockquote>✅纠正：所有展示仿真结果页面强制附带免责。</blockquote>
+<ol><li>❌误区：为宣传效果，使用“百分百、绝对安全”等绝对化措辞。</li></ol>
+<blockquote>✅纠正：使用客观、限定工况条件描述。</blockquote>
+<h2>本章课后思考题</h2>
+<ol><li>学堂UI文案设计的三个核心理念是什么？</li><li>仿真结果展示页面最重要一条硬性约束是什么？</li><li>canonical标签作用是什么？</li></ol>
+<p>海工业务文案正误对比：</p>
+<table><thead><tr><th>错误（绝对化夸大，禁止使用）</th><th>正确克制合规文案</th></tr></thead><tbody><tr><td>SINOSFT悬浮隧道方案100%绝对安全，可以直接海上建设</td><td>在 SV‑004 公开教学样例工况下动态载荷抵消断言通过；仅开源仿真原型，不等同实体工程验收。</td></tr></tbody></table>
+<h2>本章实操作业</h2>
+<ol><li>运行<code>gen_sim_report_html.py</code>，对比合规报告与伪造结果的错误样例。</li><li>修改sim_out，把exit_code改为<code>BLOCKED</code>，观察生成HTML如实展示BLOCKED。</li><li>找出一段错误的夸大工程描述，改写成克制客观合规文案。</li></ol>
+<blockquote>下一章：第8章｜海洋家园共建总览与毕业标准</blockquote>
+<p>---</p>
+</article>
+<nav class="chapter-nav">
+  <span><a href="ch06-good.html">← 上一章</a></span>
+  <span><a href="ch08-beauty.html">下一章 →</a></span>
+</nav>
+
+</main>
+<footer>
+  <div class="foot">
+    <p>SINOSHOP AI Open University · 教材 V1.2 · 2026-12-04</p>
+    <p>实事求是，精益求精，万无一失。仿真通过不等于实体工程验收；PASS 仅由脚本 EXIT=0 判定。</p>
+    <nav class="site-domain-nav" data-site-nav="domains-v1" aria-label="SINOSHOP 站点导航">
+      <span class="site-domain-nav__label">站点</span>
+      <a href="https://open.sinoshop.org/" target="_blank" rel="noopener noreferrer external">Open 主站</a>
+      <a href="https://sft.sinoshop.org/" target="_blank" rel="noopener noreferrer external">SinoSFT 悬浮隧道</a>
+      <a href="https://port.sinoshop.org/" target="_blank" rel="noopener noreferrer external">SinoPORT 悬浮港</a>
+      <a href="https://ship.sinoshop.org/" target="_blank" rel="noopener noreferrer external">海洋能运输船</a>
+      <a href="https://tide.sinoshop.org/" target="_blank" rel="noopener noreferrer external">潮汐波浪能</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

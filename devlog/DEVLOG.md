@@ -56,3 +56,8 @@
 | 2026-12-04T11:27:19Z | SUBDOMAIN-LAYOUT-20261204 | robots.txt + sitemap.xml（五域） | robots=96771399d821af03e5d8d49e3cfde73131bbf4c0c234b84b5466bd9ce93a1562 sitemap=edc4192cfff925ebc8b17a116b9408396870f8e0523f3c8c4b21d08f4372c7ce | 五域各自 robots 与 sitemap；ou 不建目录 |
 | 2026-12-04T11:27:19Z | SUBDOMAIN-LAYOUT-20261204 | verify/check_subdomain_layout.py | `463841b1f2497cde72a0785288bc8f6d8dce080993513ee67d65824c77f92b8b` | 新增 CI 结构卡点；实测 EXIT=0（61 页 + 4 子站） |
 | 2026-12-04T11:27:19Z | PUBLIC-DOC-20261204 | docs/disaster-recovery-public.md | `05f2d932a7ec63945ec790a2f3a09d88c013bebe168d0e18a453c8899a7b5075` | 公开说明改为五域视角，零运维细节，CI 三项 PASS |
+| 2026-12-04T12:31:55Z | TEXTBOOK-PUBLISH-20261204 | academy/textbook/index.html | `52acff46bd2c4ec472b535db4b4a2fde64ee67e04ef96def73c5bf949396f7ed` | V1.2 教材首页：三阶九章导航、版本证据、下载与边界声明；canonical 自指 |
+| 2026-12-04T12:31:55Z | TEXTBOOK-PUBLISH-20261204 | academy/textbook/ch09-aigc-specs.html | `defd086a92672205cb5809cb2705b3e20cdd79edf7ac1cadee0a5eb7598fa73a` | V1.2 新增第9章：C 级规格资料、视觉红线、8 条标准 Prompt |
+| 2026-12-04T12:31:55Z | TEXTBOOK-PUBLISH-20261204 | academy/textbook/curriculum_full_V1.2.md | `9bf6889097b884a8f9320b02bc10030266d0097b9fb4fc38dfed62789c74a3f9` | 教材全文下载源；与本地公开教材包哈希全等 |
+| 2026-12-04T12:31:55Z | TEXTBOOK-PUBLISH-20261204 | academy/index.html | `e12e3c47b615d007d056c5ee46ae31725690b55b285fe2c75c9e203835e28d9c` | 学堂首页新增教材全文入口（顶部导航 + 课程区） |
+| 2026-12-04T12:31:55Z | TEXTBOOK-PUBLISH-20261204 | sitemap.xml | `8c0bf9e29d3466662e7b9331ad6bb2a6ed00bc317992134ee4d1e1bd7014d4ad` | 新增教材首页、九章与附录 URL |

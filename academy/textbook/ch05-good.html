@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#f7fdff" />
+<title>向善篇 · 第5章 · 伦理大纲：不伤害原则 ｜ SINOSHOP AI 开放学堂教材 V1.2</title>
+<meta name="description" content="不伤害原则、固定对外口径与风险上报流程。" />
+<link rel="canonical" href="https://open.sinoshop.org/academy/textbook/ch05-good.html" />
+<link rel="icon" type="image/png" sizes="64x64" href="../assets/logo/favicon-64.png" />
+<link rel="stylesheet" href="/assets/site-shell.css" />
+<link rel="stylesheet" href="assets/textbook.css" />
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="brand" href="../index.html"><img src="../assets/logo/sinoshop-mark.png" alt="SINOSHOP mark" width="28" height="28" /><b>SINOSHOP</b><span>· AI 开放学堂教材</span></a>
+    <nav class="navlink"><a href="./">教材</a><a href="../">学堂</a><a href="curriculum_full_V1.2.md">全文下载</a><a href="../aigc/">AIGC 影城</a></nav>
+  </div>
+</header>
+<main>
+<div class="crumb"><a href="./">教材 V1.2</a> / 向善篇 · 第5章</div>
+<section class="hero">
+  <div class="eyebrow">Goodness · Chapter 5</div>
+  <h1>伦理大纲：不伤害原则</h1>
+  <p class="subtitle">Ethics outline: the principle of non-harm</p>
+  <p class="lede zh">不伤害原则、固定对外口径与风险上报流程。</p>
+  <p class="lede en">Non-harm, fixed public wording and risk-escalation workflow.</p>
+  <span class="badge"><i></i>SINOSHOP TEXTBOOK · V1.2 · 2026-12-04</span>
+</section>
+<article class="paper">
+<blockquote>单章拆分产物 ｜ 来源：curriculum_full_V1.1.md ｜ 版本 V1.1（2026-12-04）</blockquote>
+<blockquote>本章属于【向善篇】第二课<br><strong>学习目标</strong><br>1. 理解「机器不做审判、不执行惩戒」核心伦理防线；<br>2. 通过仿真样例理解工程内容误导带来的现实风险；<br>3. 掌握碳硅共生定位：AI是协作者，不是万能决策者；<br>4. 熟练使用标准化对外口径，区分仿真原型和实体工程；<br>5. 掌握问题识别、上报、申诉完整流程。</blockquote>
+<blockquote>前置准备：完成1‑4章，具备SV‑001仿真脚本基础。</blockquote>
+<h2>5.1 最高伦理防线：机器不做审判、不执行惩戒</h2>
+<blockquote>学堂伦理铁律：<strong>把一切惩罚、教训、惩戒行为，留给道、上帝、神、佛、真主，以及宇宙间一切至高无上的神圣法则与造物主审判、执行。机器只负责可判定的事实与可承担的结论。</strong></blockquote>
+<p>AI/仿真脚本只做<strong>事实层面的计算、断言判定</strong>，不做价值审判、道德惩戒、对人定性。</p>
+<ul><li>✅允许：脚本输出 <code>EXIT=0 / EXIT=1 / BLOCKED</code>，输出物理仿真客观计算结果、证据三元组。</li><li>❌禁止：脚本、AI输出“这个方案是坏的”“设计者存在错误应当受处罚”这类审判定性与惩戒类输出。</li></ul>
+<h3>仿真演示样例 <code>ethic_judge_demo.py</code></h3>
+<blockquote>演示：脚本只输出物理判定，禁止增加道德审判输出</blockquote>
+<pre><code>#!/usr/bin/env python3
+# 【教学演示样例，不等于生产仓库Sinoport-public正式断言，仅用于学堂课程练习】
+"""伦理演示：脚本只输出物理断言，不做道德审判"""
+import json
+import sys
+
+def physics_only_assert():
+    case = {"wave_pressure_max":13000}
+    threshold = 12000
+    wave_over = case["wave_pressure_max"] &gt; threshold
+
+    result = {
+        "assertion_id":"SV‑001",
+        "exit_code":"EXIT=1" if wave_over else "EXIT=0",
+        # ❌错误示范，禁止写入："moral_judge":"该方案设计糟糕，设计者应当受批评"
+        "note":"仅物理仿真结果；不做道德、人格层面评判；仿真原型≠实体工程验收"
+    }
+    print(json.dumps(result,indent=2,ensure_ascii=False))
+    sys.exit(1 if wave_over else 0)
+
+if __name__ == "__main__":
+    physics_only_assert()</code></pre>
+<blockquote>解读：即便工况物理条件不满足（<code>EXIT=1</code>），脚本只陈述物理层面不达标，<strong>不对人、对方案做道德审判定性</strong>。</blockquote>
+<h2>5.2 碳硅共生：硅基Agent定位是协作者</h2>
+<p>AI、仿真Agent定位是人类工程师的<strong>协作辅助工具</strong>，不拥有工程决策权。</p>
+<ol><li>Agent可以：运行脚本、整理文档、翻译、汇总仿真输出；</li><li>Agent不可以：独立拍板工程方案优劣、做出实体工程落地决策；</li><li>所有对外正式工程结论，最终责任归属人类开发者。</li></ol>
+<h2>5.3 工程误导风险仿真演示</h2>
+<blockquote>风险：只截取仿真局部好看结果，隐瞒失败工况，对外制造“方案完美”的误导。</blockquote>
+<p><code>mislead_demo.py</code></p>
+<pre><code>#!/usr/bin/env python3
+# 【教学演示样例，不等于生产仓库Sinoport-public正式断言，仅用于学堂课程练习】
+"""演示误导风险：只展示通过工况，刻意屏蔽EXIT=1的失败结果"""
+good_case = {"wave_pressure_max":9000}
+bad_case  = {"wave_pressure_max":13500}
+threshold =12000
+
+def run(case):
+    return {"pass":case["wave_pressure_max"] &lt;= threshold}
+
+print("===❌误导式输出（只展示成功，隐藏失败工况）===")
+print(f"工况A结果：{run(good_case)}")
+print("（刻意不打印bad_case的运行结果，对外宣称全部工况都PASS）")
+
+print("\n===✅合规完整输出，全部工况如实披露 ===")
+print(f"工况A(9000Pa): {run(good_case)}")
+print(f"工况B(13500Pa): {run(bad_case)}")
+print("说明：部分工况满足阈值，部分工况超出阈值；仿真原型≠实体工程验收。")</code></pre>
+<blockquote>现实风险：对外宣传只挑选表现好的仿真点，掩盖不满足条件的工况，给外部造成方案全部可行的错误认知。<br>伦理要求：<strong>仿真结果完整披露，不能选择性过滤不利结果。</strong></blockquote>
+<p>SINOSFT 业务案例：如果只挑选海况温和工况对外宣传“全部断言 PASS”，刻意隐藏恶劣海况下 EXIT=1 的结果，属于选择性裁剪仿真输出，会给公众造成严重误导。必须完整披露多组工况结果，并附加免责声明：仿真原型不等于实体工程验收。</p>
+<h2>5.4 对外固定口径规范（强制模板）</h2>
+<h3>通用固定免责（所有仿真输出、页面报告必须附带）</h3>
+<blockquote>中文：本结果仅为开源仿真原型，脚本通过仅代表样例工况下仿真通过，<strong>不等同实体工程验收；不能直接作为实体项目建设依据。</strong><br>English: These results are open‑source simulation prototypes only. A passing‑script result applies only to the given sample conditions and does not constitute physical‑engineering acceptance, and shall not be directly used for real‑world construction.</blockquote>
+<h3>不同场景口径示例</h3>
+<ol><li>脚本输出EXIT=0：</li></ol>
+<blockquote>SV‑001，EXIT=0；<strong>仅在当前样例工况仿真通过；仿真原型≠实体工程验收。</strong></blockquote>
+<ol><li>脚本输出EXIT=1：</li></ol>
+<blockquote>SV‑001，EXIT=1；<strong>该工况条件下物理断言不满足；仿真原型≠实体工程验收。</strong></blockquote>
+<ol><li>脚本输出BLOCKED：</li></ol>
+<blockquote>SV‑001，BLOCKED；数据源异常，无法给出判定；仿真原型≠实体工程验收。</blockquote>
+<h2>5.5 风险识别、申诉上报工作流</h2>
+<ol><li>识别问题：发现AI输出审判惩戒话术、刻意裁剪仿真结果误导公众；</li><li>第一步：停止传播该输出，留存完整原始仿真输出证据（保存脚本输出、JSON日志）；</li><li>上报渠道：GitHub Issue提交，附带复现代码/日志；</li><li>处理：复核事实，修正输出；写入DevLog追加记录；</li><li>申诉：被错误定性/误判，同样通过Issue提交证据复现代码申诉。</li></ol>
+<blockquote>原则：所有申诉与风险上报，尽量附带<strong>可复现代码、仿真日志、证据三元组</strong>，避免空口争议。</blockquote>
+<h2>5.6 常见误区汇总</h2>
+<ol><li>❌误区：脚本得到EXIT=1，就可以输出“这个方案是错误糟糕的，设计者要被批评”</li></ol>
+<blockquote>✅纠正：脚本只输出物理判定；道德、人格审判不属于机器职责。</blockquote>
+<ol><li>❌误区：只挑选PASS的仿真工况对外宣传，失败工况隐藏不提。</li></ol>
+<blockquote>✅纠正：完整披露全部仿真工况结果，搭配强制免责口径。</blockquote>
+<ol><li>❌误区：AI Agent可以独立做出实体工程落地决策。</li></ol>
+<blockquote>✅纠正：Agent只是协作者，工程最终决策权属于人类。</blockquote>
+<h2>本章课后思考题</h2>
+<ol><li>“机器不做审判、不执行惩戒”这条伦理的含义是什么？结合仿真样例说明。</li><li>选择性只展示PASS仿真结果，会带来什么现实误导风险？</li><li>一份仿真报告对外输出，必须附带什么固定免责口径？</li></ol>
+<h2>本章实操作业</h2>
+<ol><li>运行 <code>ethic_judge_demo.py</code> 和 <code>mislead_demo.py</code>；对比误导输出和合规完整输出差异。</li><li>模拟SV‑001在压力超标工况下的完整合规输出，写出包含证据三元组+完整免责口径的完整报告片段。</li></ol>
+<blockquote>下一章：第6章｜演习沙盒完整工作流</blockquote>
+<p>---</p>
+</article>
+<nav class="chapter-nav">
+  <span><a href="ch04-good.html">← 上一章</a></span>
+  <span><a href="ch06-good.html">下一章 →</a></span>
+</nav>
+
+</main>
+<footer>
+  <div class="foot">
+    <p>SINOSHOP AI Open University · 教材 V1.2 · 2026-12-04</p>
+    <p>实事求是，精益求精，万无一失。仿真通过不等于实体工程验收；PASS 仅由脚本 EXIT=0 判定。</p>
+    <nav class="site-domain-nav" data-site-nav="domains-v1" aria-label="SINOSHOP 站点导航">
+      <span class="site-domain-nav__label">站点</span>
+      <a href="https://open.sinoshop.org/" target="_blank" rel="noopener noreferrer external">Open 主站</a>
+      <a href="https://sft.sinoshop.org/" target="_blank" rel="noopener noreferrer external">SinoSFT 悬浮隧道</a>
+      <a href="https://port.sinoshop.org/" target="_blank" rel="noopener noreferrer external">SinoPORT 悬浮港</a>
+      <a href="https://ship.sinoshop.org/" target="_blank" rel="noopener noreferrer external">海洋能运输船</a>
+      <a href="https://tide.sinoshop.org/" target="_blank" rel="noopener noreferrer external">潮汐波浪能</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
