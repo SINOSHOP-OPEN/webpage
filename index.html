@@ -1,994 +1,355 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="theme-color" content="#03080f" />
-<title>SINOSHOP · 数字圣殿 ｜ 跨海悬浮隧道浮桥家园</title>
-<meta name="description" content="格物致知，静心，修身，齐家。设计海洋家园，造福众生。512 项物理断言验证包（一键复现，EXIT=0）。" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SINOSHOP Open — 海洋工程的可复现验证平台</title>
+<link rel="icon" type="image/png" href="assets/logo/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/logo/apple-touch-icon-180.png">
+<meta name="description" content="格物致知，设计海洋家园，造福众生。361 项物理断言验证包（一键复现，EXIT=0）。人可以写文案，但不能写 PASS。" />
 <link rel="canonical" href="https://open.sinoshop.org/" />
 <meta property="og:url" content="https://open.sinoshop.org/" />
 <meta property="og:site_name" content="SINOSHOP · SinoSFT 官网" />
 <meta property="og:image" content="https://open.sinoshop.org/assets/logo/sinoshop-medallion.png" />
 <meta name="twitter:card" content="summary" />
 <meta name="twitter:image" content="https://open.sinoshop.org/assets/logo/sinoshop-medallion.png" />
-<meta property="og:title" content="SINOSHOP · 数字圣殿 ｜ 跨海悬浮隧道浮桥家园" />
-<meta property="og:description" content="允许风为风，允许浪为浪。512 项物理断言验证包（一键复现，EXIT=0），结论由脚本判定。" />
-<script>document.documentElement.className+=" js";</script>
-<link rel="icon" type="image/png" sizes="64x64" href="assets/logo/favicon-64.png">
-<link rel="apple-touch-icon" sizes="180x180" href="assets/logo/apple-touch-icon-180.png">
+<meta property="og:title" content="SINOSHOP Open — 海洋工程的可复现验证平台" />
 <style>
-/* ══════════════════════════════════════════════════════════
-   SINOSHOP 数字圣殿 · 单页重构 2026-11-09
-   基调：深海蓝 → 黑洞黑；翡翠绿为主体光，旧金为礼仪光。
-   纪律：无外部依赖、无外部字体、无外部脚本 —— 离线可开。
-   ══════════════════════════════════════════════════════════ */
-:root{
-  --void:#03080f; --deep:#061525;
-  --panel-2:rgba(6,21,37,.72);
-  --ink:#e9f1f8; --dim:#9bb0c4; --faint:#6c8298;
-  --jade:#1d9e75; --jade-lit:#3ecfa0; --jade-soft:rgba(29,158,117,.14);
-  --gold:#d9b26a; --gold-lit:#f2d9a4; --gold-soft:rgba(217,178,106,.12);
-  --line:rgba(201,214,226,.12); --line-2:rgba(201,214,226,.2);
-  --serif:"Songti SC","STSong","Source Han Serif SC","Noto Serif SC","SimSun",Georgia,serif;
-  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
-  --mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
-  --nav-h:64px;
-}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{background:var(--void);color:var(--ink);font-family:var(--sans);line-height:1.8;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}
-img,video,svg{max-width:100%;display:block}
-::selection{background:rgba(29,158,117,.3);color:#fff}
-.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 28px}
-
-/* ── 双语：以 html[lang] 为唯一开关 ──
-   双语的 display 一律 !important —— 否则会被 .verse .v-line、
-   .q-desc 这类更高特异性的布局规则顶掉，中英文会一起上屏。 */
-html:not([lang="en"]) .en{display:none!important}
-html[lang="en"] .zh{display:none!important}
-html[lang="en"] p.en,html[lang="en"] div.en,html[lang="en"] h2.en,html[lang="en"] h3.en{display:block}
-
-
-.skip{position:absolute;left:-9999px;top:0;background:var(--jade);color:#00120c;padding:10px 16px;z-index:999}
-.skip:focus{left:12px;top:12px}
-:focus-visible{outline:1px solid var(--gold);outline-offset:3px}
-
-/* ══════════ 一 · 导航栏 ══════════ */
-.nav{
-  position:fixed;inset:0 0 auto 0;z-index:100;height:var(--nav-h);
-  background:rgba(3,8,15,.62);backdrop-filter:blur(16px) saturate(120%);
-  -webkit-backdrop-filter:blur(16px) saturate(120%);
-  border-bottom:1px solid rgba(201,214,226,.07);
-  transition:background .35s ease,border-color .35s ease,box-shadow .35s ease;
-}
-.nav.is-scrolled{background:rgba(3,8,15,.9);border-bottom-color:rgba(217,178,106,.18);box-shadow:0 10px 40px rgba(0,0,0,.5)}
-.nav-in{height:100%;max-width:1280px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:26px}
-.brand{display:flex;align-items:center;gap:10px;flex:0 0 auto}
-.brand-mark{width:31px;height:31px;display:grid;place-items:center;border-radius:50%;overflow:hidden;border:1px solid rgba(217,178,106,.55);background:rgba(255,255,255,.03);box-shadow:0 0 0 3px rgba(217,178,106,.07)}
-.brand-mark img{width:100%;height:100%;display:block}
-.brand-txt{font-size:13px;letter-spacing:.22em;color:var(--ink);font-weight:600}
-.brand-txt em{font-style:normal;color:var(--jade-lit);letter-spacing:.12em}
-.foot-mark{width:36px;height:36px;display:inline-block;vertical-align:-8px;margin-right:11px;opacity:.92}
-.nav-links{display:flex;align-items:center;gap:6px;margin-left:6px}
-.nl{
-  position:relative;display:inline-flex;align-items:center;gap:6px;
-  padding:8px 14px;font-size:13px;letter-spacing:.1em;color:var(--dim);
-  background:none;border:0;font-family:inherit;cursor:pointer;border-radius:2px;
-  transition:color .25s ease,background .25s ease;
-}
-.nl::after{content:"";position:absolute;left:14px;right:14px;bottom:4px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);transform:scaleX(0);transform-origin:center;transition:transform .3s ease}
-.nl:hover,.nl[aria-current="true"]{color:#fff}
-.nl:hover::after,.nl[aria-current="true"]::after{transform:scaleX(1)}
-.caret{width:9px;height:6px;color:var(--faint);transition:transform .3s ease,color .3s ease;flex:0 0 auto}
-.nl[aria-expanded="true"] .caret{transform:rotate(180deg);color:var(--gold)}
-.nav-right{margin-left:auto;display:flex;align-items:center;gap:12px}
-.nav-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid rgba(29,158,117,.55);background:rgba(29,158,117,.1);font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--jade-lit);white-space:nowrap}
-.nav-badge i{width:6px;height:6px;border-radius:50%;background:var(--jade-lit);box-shadow:0 0 10px var(--jade-lit);animation:pulse 2.4s ease-in-out infinite}
-.lang-btn{display:inline-flex;align-items:center;justify-content:center;min-width:46px;height:30px;padding:0 10px;border:1px solid rgba(217,178,106,.4);background:transparent;color:var(--gold);font-family:var(--mono);font-size:11px;letter-spacing:.14em;cursor:pointer;transition:background .25s ease,color .25s ease,border-color .25s ease}
-.lang-btn:hover{background:rgba(217,178,106,.14);color:var(--gold-lit);border-color:var(--gold)}
-
-/* 下拉：星图 */
-.drop-wrap{position:relative}
-.drop{
-  position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%) translateY(-6px);
-  width:min(560px,calc(100vw - 40px));background:rgba(4,12,22,.97);
-  border:1px solid rgba(217,178,106,.22);box-shadow:0 30px 80px rgba(0,0,0,.7);
-  padding:14px;opacity:0;visibility:hidden;pointer-events:none;
-  transition:opacity .28s ease,transform .28s ease,visibility .28s;
-  display:grid;grid-template-columns:1fr 1fr;gap:2px;
-}
-.drop.open{opacity:1;visibility:visible;pointer-events:auto;transform:translateX(-50%) translateY(0)}
-.drop a{display:flex;align-items:center;gap:10px;padding:11px 12px;font-size:12.5px;color:var(--dim);border:1px solid transparent;transition:background .2s ease,color .2s ease,border-color .2s ease}
-.drop a:hover{background:rgba(29,158,117,.09);border-color:rgba(29,158,117,.3);color:#fff}
-.drop a b{font-weight:500;letter-spacing:.04em}
-.drop a small{display:block;font-family:var(--mono);font-size:10px;color:var(--faint);letter-spacing:.06em}
-.drop .d-ic{width:22px;text-align:center;font-size:13px;opacity:.9}
-.drop .d-sep{grid-column:1 / -1;height:1px;background:var(--line);margin:8px 0}
-.drop .d-foot{grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:16px;padding:8px 12px 2px;font-size:11.5px;color:var(--faint)}
-.drop .d-foot a{display:inline;padding:0;color:var(--gold);background:none;border:0}
-.drop .d-foot a:hover{color:var(--gold-lit);background:none;border:0}
-
-
-/* ══════════ DevLog 入口 ══════════ */
-.devlog-entry{margin-top:clamp(20px,3.2vh,34px);display:flex;gap:14px;justify-content:center;align-items:stretch;flex-wrap:wrap;max-width:960px;margin-left:auto;margin-right:auto}
-.dl-card{flex:1 1 420px;min-width:300px;display:block;text-align:left;padding:22px 26px;border:1px solid rgba(217,178,106,.45);border-left:3px solid var(--gold);background:linear-gradient(135deg,rgba(217,178,106,.09) 0%,rgba(6,21,37,.5) 55%);transition:border-color .25s ease,transform .25s ease,box-shadow .25s ease}
-.dl-card:hover{border-color:rgba(217,178,106,.85);transform:translateY(-2px);box-shadow:0 14px 40px rgba(0,0,0,.45)}
-.dl-num{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.28em;color:var(--gold);margin-bottom:9px}
-.dl-t{display:block;font-family:var(--serif);font-weight:700;color:#f5f9fd;line-height:1.4}
-.dl-t.zh{font-size:clamp(17px,2vw,23px);letter-spacing:.06em}
-.dl-t.en{font-size:clamp(13px,1.4vw,16px);letter-spacing:.02em;color:var(--gold-lit);margin-top:4px;font-style:italic}
-.dl-d{display:block;font-size:13px;line-height:1.72;color:var(--dim);margin-top:10px}
-.dl-go{display:block;margin-top:13px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--jade-lit)}
-.dl-side{display:flex;flex-direction:column;gap:10px;flex:0 0 232px}
-.dl-mini{flex:1;display:flex;flex-direction:column;justify-content:center;gap:2px;padding:12px 15px;border:1px solid rgba(201,214,226,.16);background:rgba(6,21,37,.55);transition:border-color .22s ease,background .22s ease}
-.dl-mini:hover{border-color:rgba(62,207,160,.6);background:rgba(29,158,117,.12)}
-.dl-mini b{font-size:13.5px;color:var(--ink);font-weight:600}
-.dl-mini small{font-size:11px;color:var(--faint);letter-spacing:.02em}
-html:not([lang="en"]) .dl-card .en,html:not([lang="en"]) .dl-mini .en,html:not([lang="en"]) .dl-go .en{display:none!important}
-html[lang="en"] .dl-card .zh,html[lang="en"] .dl-mini .zh,html[lang="en"] .dl-go .zh{display:none!important}
-html[lang="en"] p.en,html[lang="en"] div.en,html[lang="en"] h2.en,html[lang="en"] h3.en{display:block}
-@media (max-width:760px){.dl-side{flex:1 1 100%}.devlog-entry{gap:10px}}
-
-/* ══════════ 二 · 精神内核穹顶 ══════════ */
-.dome{
-  position:relative;min-height:100vh;min-height:100svh;overflow:hidden;
-  display:flex;align-items:center;justify-content:center;
-  padding:calc(var(--nav-h) + 40px) 0 88px;
-  background:radial-gradient(ellipse 120% 78% at 50% 6%, #0d3450 0%, #082034 30%, #04101d 56%, #01060c 82%, #000 100%);
-}
-.dome::before{
-  content:"";position:absolute;inset:-10%;pointer-events:none;
-  background-image:
-    radial-gradient(1.4px 1.4px at 8% 18%, rgba(255,255,255,.85), transparent 60%),
-    radial-gradient(1.2px 1.2px at 22% 42%, rgba(190,225,255,.7), transparent 60%),
-    radial-gradient(1.6px 1.6px at 33% 12%, rgba(255,255,255,.9), transparent 60%),
-    radial-gradient(1px 1px at 46% 28%, rgba(210,235,255,.6), transparent 60%),
-    radial-gradient(1.5px 1.5px at 58% 8%, rgba(255,255,255,.75), transparent 60%),
-    radial-gradient(1.1px 1.1px at 67% 33%, rgba(200,230,255,.65), transparent 60%),
-    radial-gradient(1.7px 1.7px at 78% 15%, rgba(255,255,255,.8), transparent 60%),
-    radial-gradient(1.2px 1.2px at 88% 38%, rgba(190,220,255,.6), transparent 60%),
-    radial-gradient(1px 1px at 14% 66%, rgba(255,255,255,.5), transparent 60%),
-    radial-gradient(1.3px 1.3px at 72% 72%, rgba(210,235,255,.55), transparent 60%),
-    radial-gradient(1.1px 1.1px at 40% 84%, rgba(255,255,255,.45), transparent 60%),
-    radial-gradient(1.4px 1.4px at 92% 62%, rgba(200,230,255,.5), transparent 60%);
-  animation:twinkle 8s ease-in-out infinite alternate;
-}
-.dome::after{
-  content:"";position:absolute;left:50%;top:-38%;width:132%;aspect-ratio:1;transform:translateX(-50%);pointer-events:none;
-  background:radial-gradient(circle at 50% 50%, rgba(29,158,117,.1) 0%, rgba(29,158,117,.04) 32%, transparent 62%);
-  animation:breathe 12s ease-in-out infinite;
-}
-.dome-arc{position:absolute;left:50%;top:4%;width:min(1180px,150vw);transform:translateX(-50%);opacity:.5;pointer-events:none}
-.dome-arc path{fill:none;stroke:rgba(217,178,106,.28);stroke-width:.8}
-.dome-arc .tick{stroke:rgba(201,214,226,.18);stroke-width:.7}
-.ripples{position:absolute;left:50%;top:52%;width:0;height:0;pointer-events:none}
-.ripples span{position:absolute;left:0;top:0;width:min(760px,120vw);aspect-ratio:1;border-radius:50%;border:1px solid rgba(29,158,117,.22);transform:translate(-50%,-50%) scale(.28);animation:ripple 11s cubic-bezier(.2,.6,.3,1) infinite}
-.ripples span:nth-child(2){animation-delay:3.6s;border-color:rgba(29,158,117,.16)}
-.ripples span:nth-child(3){animation-delay:7.2s;border-color:rgba(217,178,106,.14)}
-.dome-in{position:relative;z-index:2;width:100%;max-width:960px;padding:0 28px;text-align:center}
-.kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.52em;color:rgba(217,178,106,.8);text-transform:uppercase;margin-bottom:clamp(26px,5vh,52px)}
-.dome-creed{margin:clamp(12px,2vh,20px) auto 0;max-width:76ch;font-family:Georgia,serif;font-style:italic;font-size:clamp(10px,1.15vw,13px);line-height:1.7;letter-spacing:.05em;color:rgba(217,178,106,.42);text-shadow:0 0 18px rgba(217,178,106,.18)}
-.dome-creed:hover{color:rgba(217,178,106,.72)}
-.dome-rule{width:1px;height:clamp(26px,4vh,44px);margin:0 auto;background:linear-gradient(180deg,transparent,rgba(217,178,106,.6),transparent)}
-.verse{margin:clamp(20px,3.4vh,34px) 0 0;font-family:var(--serif);font-weight:700;color:#f5f9fd}
-.verse .v-line{display:block;font-size:clamp(21px,3.9vw,44px);line-height:1.72;letter-spacing:.14em;text-shadow:0 1px 0 rgba(255,255,255,.12),0 2px 2px rgba(0,0,0,.75),0 0 42px rgba(120,200,255,.14)}
-.verse .v-line + .v-line{margin-top:.18em}
-br.mb{display:none}
-@media(max-width:520px){ br.mb{display:block} }
-.verse .v-em{color:var(--gold-lit);text-shadow:0 2px 2px rgba(0,0,0,.8),0 0 34px rgba(217,178,106,.35)}
-.dome-sub{margin-top:clamp(18px,3vh,26px);font-family:var(--mono);font-size:clamp(10.5px,1.2vw,12px);letter-spacing:.3em;color:rgba(155,176,196,.75)}
-
-/* 释义浮窗 · 卷轴 */
-.seal-wrap{position:relative;margin-top:clamp(24px,4.2vh,42px);display:flex;flex-direction:column;align-items:center}
-.seal{
-  position:relative;width:58px;height:58px;border-radius:50%;cursor:pointer;
-  background:radial-gradient(circle at 50% 38%, rgba(29,158,117,.34), rgba(3,8,15,.92) 70%);
-  border:1px solid rgba(217,178,106,.7);display:grid;place-items:center;
-  transition:box-shadow .4s ease,transform .4s ease,border-color .4s ease;
-}
-.seal svg{width:32px;height:32px;animation:spin 26s linear infinite}
-.seal::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:1px solid rgba(217,178,106,.28);animation:sealring 3.6s ease-in-out infinite}
-.seal:hover,.seal[aria-expanded="true"]{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 0 0 6px rgba(217,178,106,.07),0 0 34px rgba(29,158,117,.35)}
-.seal-hint{margin-top:12px;font-size:10.5px;letter-spacing:.28em;color:rgba(175,196,214,.78);font-family:var(--mono);transition:color .3s ease}
-.seal-wrap:hover .seal-hint{color:rgba(217,178,106,.85)}
-.scroll-panel{width:min(560px,100%);margin-top:0;max-height:0;overflow:hidden;opacity:0;transition:max-height .6s cubic-bezier(.2,.7,.3,1),opacity .45s ease,margin-top .45s ease;border:1px solid transparent}
-.scroll-panel.open{max-height:340px;opacity:1;margin-top:20px;border-color:rgba(217,178,106,.24)}
-.scroll-panel .sp-in{position:relative;padding:26px 30px;background:linear-gradient(180deg,rgba(8,26,42,.96),rgba(4,12,22,.96));border-top:1px solid rgba(217,178,106,.4);border-bottom:1px solid rgba(217,178,106,.16)}
-.scroll-panel .sp-in::before,.scroll-panel .sp-in::after{content:"";position:absolute;left:0;right:0;height:5px;background:linear-gradient(90deg,transparent,rgba(217,178,106,.28),transparent)}
-.scroll-panel .sp-in::before{top:-1px}
-.scroll-panel .sp-in::after{bottom:-1px}
-.scroll-panel .sp-q{font-family:var(--serif);font-size:clamp(17px,2.2vw,22px);letter-spacing:.2em;color:var(--gold-lit);line-height:1.9}
-.scroll-panel .sp-en{margin-top:10px;font-family:Georgia,serif;font-style:italic;font-size:12.5px;letter-spacing:.04em;color:rgba(155,176,196,.85)}
-
-/* 断言徽章组 */
-.hero-badges{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px;margin-top:clamp(30px,4.8vh,52px)}
-.hero-badges .ab{padding:13px 22px;font-size:12.5px;letter-spacing:.14em}
-.hero-badges .ab b{font-size:19px;color:#fff;letter-spacing:.02em;margin-right:2px}
-.hero-badges .ab.lead{border-color:rgba(29,158,117,.75);background:rgba(29,158,117,.14);box-shadow:0 0 0 1px rgba(29,158,117,.18),0 0 34px rgba(29,158,117,.18)}
-.hero-master{position:relative;z-index:2;margin:clamp(20px,3.4vh,36px) auto 0;max-width:680px;border:1px solid rgba(29,158,117,.42);background:linear-gradient(135deg,rgba(6,21,37,.82) 0%,rgba(3,8,15,.6) 100%);padding:12px}
-.hm-head{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:10px;font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;color:var(--jade-lit)}
-.hm-head .hm-id{color:var(--gold)}
-.hm-frame{position:relative;aspect-ratio:16/9;background:#03080f;overflow:hidden}
-.hm-frame video{width:100%;height:100%;object-fit:cover}
-.hm-stamp{position:absolute;left:0;right:0;bottom:0;padding:18px 12px 8px;background:linear-gradient(0deg,rgba(3,8,15,.94),rgba(3,8,15,0));font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:#e9f1f8;pointer-events:none;line-height:1.5}
-.hm-quote{margin-top:12px;text-align:center;font-family:var(--serif);font-size:clamp(14px,1.9vw,20px);line-height:1.6;color:#f5f9fd;letter-spacing:.04em}
-.hm-quote .en{display:block;margin-top:3px;font-family:Georgia,serif;font-style:italic;font-size:clamp(11.5px,1.45vw,15px);color:var(--gold-lit)}
-.hm-cta{display:inline-flex;align-items:center;justify-content:center;margin-top:10px;width:100%;font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--jade-lit)}
-.hm-cta:hover{color:var(--gold)}
-.hm-bound{margin-top:7px;text-align:center;font-size:11px;line-height:1.6;color:var(--dim);padding:0 8px}
-.hm-figure{margin:6px 0 2px;border:1px solid rgba(29,158,117,.28);border-radius:3px;overflow:hidden;background:rgba(3,8,15,.5)}
-.hm-figure img,.hm-figure video{display:block;width:100%;height:auto}
-.hm-trace{margin-top:8px;text-align:center;font-family:var(--mono);font-size:10px;line-height:1.6;color:var(--jade-lit);padding:7px 8px;background:rgba(29,158,117,.08);border:1px solid rgba(29,158,117,.25);border-radius:3px;word-break:break-word}
-.hm-trace .en{display:block;margin-top:3px;color:var(--dim)}
-.factbase{padding:clamp(56px,8vh,96px) 0}
-.fact-table-wrap{overflow-x:auto;margin-top:26px}
-.fact-table{width:100%;border-collapse:collapse;font-size:13px;min-width:640px}
-.fact-table caption{text-align:left;font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;color:var(--gold);margin-bottom:12px}
-.fact-table th{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line-2);font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--gold-lit);font-weight:500}
-.fact-table td{padding:11px 14px;border-bottom:1px solid var(--line);color:var(--dim);vertical-align:top}
-.fact-table tr:hover td{color:var(--ink);background:rgba(29,158,117,.05)}
-.fact-sum{margin-top:18px;font-size:13px;color:var(--ink);line-height:1.9}
-.fact-sum b{color:var(--jade-lit);font-weight:600}
-.fact-cta{margin-top:18px}
-.fact-cta a{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--gold);border-bottom:1px solid rgba(217,178,106,.4);padding-bottom:3px}
-.fact-cta a:hover{color:var(--gold-lit)}
-.ab{display:inline-flex;align-items:center;gap:10px;padding:10px 18px;border:1px solid rgba(29,158,117,.45);background:rgba(29,158,117,.09);font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;color:var(--jade-lit);white-space:nowrap}
-.ab.gold{border-color:rgba(217,178,106,.5);background:rgba(217,178,106,.09);color:var(--gold-lit)}
-.ab.ghost{border-color:var(--line-2);background:transparent;color:var(--dim)}
-.ab b{font-weight:700;font-size:13px;letter-spacing:.06em}
-.ab i{width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 10px currentColor;animation:pulse 2.4s ease-in-out infinite}
-.hero-down{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);z-index:2;font-family:var(--mono);font-size:10px;letter-spacing:.3em;color:rgba(155,176,196,.55);display:flex;flex-direction:column;align-items:center;gap:6px}
-.hero-down span:last-child{animation:float 2.6s ease-in-out infinite}
-
-/* ══════════ 三 · 星图 ══════════ */
-.sec{padding:clamp(72px,10vh,124px) 0;position:relative}
-.sec-head{max-width:760px;margin-bottom:clamp(34px,5vh,54px)}
-.sec-no{font-family:var(--mono);font-size:10.5px;letter-spacing:.42em;color:var(--jade);display:flex;align-items:center;gap:12px}
-.sec-no::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(29,158,117,.5),transparent)}
-.sec-head h2{margin-top:16px;font-family:var(--serif);font-size:clamp(24px,3.4vw,34px);font-weight:700;letter-spacing:.1em;color:#fff}
-.sec-head h2.en{font-family:Georgia,serif;letter-spacing:.01em}
-.sec-head p{margin-top:12px;font-size:14px;color:var(--dim);letter-spacing:.02em;max-width:660px}
-.sec-head p.en{font-family:Georgia,serif;font-size:13.5px;line-height:1.85}
-
-.starmap{background:linear-gradient(180deg,var(--void) 0%,#04101c 42%,#030c16 100%);border-top:1px solid rgba(201,214,226,.06)}
-.quad-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.q-card{position:relative;padding:30px 28px 26px;overflow:hidden;background:linear-gradient(180deg,rgba(10,33,54,.62),rgba(5,17,29,.5));border:1px solid var(--line);transition:transform .4s cubic-bezier(.2,.7,.3,1),border-color .4s ease,box-shadow .4s ease,background .4s ease}
-.q-card::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(29,158,117,.12),transparent 62%);transition:opacity .45s ease}
-.q-card::after{content:"";position:absolute;left:0;top:0;height:1px;width:100%;background:linear-gradient(90deg,transparent,var(--gold),transparent);transform:scaleX(0);transform-origin:left;transition:transform .55s cubic-bezier(.2,.7,.3,1)}
-.q-card:hover{transform:translateY(-4px);border-color:rgba(217,178,106,.45);box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 40px rgba(29,158,117,.09);background:linear-gradient(180deg,rgba(12,38,60,.8),rgba(5,17,29,.6))}
-.q-card:hover::before{opacity:1}
-.q-card:hover::after{transform:scaleX(1)}
-.q-top{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
-.q-roman{font-family:var(--serif);font-size:15px;color:var(--gold);letter-spacing:.1em;border:1px solid rgba(217,178,106,.35);padding:1px 8px}
-.q-top h3{font-size:17px;font-weight:600;letter-spacing:.12em;color:#fff}
-.q-top h3.en{letter-spacing:.02em;font-family:Georgia,serif;font-weight:600}
-.q-en{margin-left:auto;font-family:var(--mono);font-size:9.5px;letter-spacing:.24em;color:var(--faint)}
-.q-desc{margin-top:16px;font-size:13.5px;color:var(--dim);line-height:1.95;min-height:5.9em}
-.q-desc.en{font-family:Georgia,serif;font-size:13px;line-height:1.85}
-.q-stats{display:flex;gap:22px;margin-top:18px;padding-top:16px;border-top:1px dashed rgba(201,214,226,.12)}
-.q-stats div{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--faint)}
-.q-stats b{display:block;font-size:17px;color:var(--jade-lit);letter-spacing:.02em;margin-bottom:2px}
-.q-links{margin-top:18px;display:flex;flex-direction:column;gap:1px}
-.q-links a{display:flex;align-items:center;gap:10px;padding:9px 2px;font-size:12.5px;color:var(--dim);border-bottom:1px solid rgba(201,214,226,.06);transition:color .25s ease,padding-left .25s ease}
-.q-links a:last-child{border-bottom:0}
-.q-links a:hover{color:#fff;padding-left:8px}
-.q-links a .arw{margin-left:auto;color:var(--faint);font-size:11px;transition:color .25s ease,transform .25s ease}
-.q-links a:hover .arw{color:var(--gold);transform:translateX(2px)}
-
-/* ══════════ 四 · 技术矩阵 ══════════ */
-.tech-sec{background:#030c16;border-top:1px solid rgba(201,214,226,.06);border-bottom:1px solid rgba(201,214,226,.06)}
-.tri-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.t-card{padding:26px 24px;border:1px solid var(--line);background:rgba(6,21,37,.5);display:flex;flex-direction:column;transition:border-color .35s ease,background .35s ease,transform .35s ease}
-.t-card:hover{border-color:rgba(29,158,117,.4);background:rgba(9,30,48,.7);transform:translateY(-3px)}
-.t-tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.24em;color:var(--gold);margin-bottom:14px}
-.t-card.b .t-tag{color:var(--jade-lit)}
-.t-card h3{font-size:15.5px;font-weight:600;letter-spacing:.06em;color:#fff;line-height:1.6}
-.t-card h3.en{font-family:Georgia,serif;font-size:14.5px;letter-spacing:.01em;font-weight:600}
-.t-card p{margin-top:12px;font-size:12.8px;color:var(--dim);line-height:1.9}
-.t-card p.en{font-family:Georgia,serif;font-size:12.5px;line-height:1.85}
-.matrix{list-style:none;margin-top:22px;border-top:1px solid var(--line)}
-.matrix li{display:grid;grid-template-columns:56px 1fr auto;gap:16px;align-items:center;padding:16px 4px;border-bottom:1px solid rgba(201,214,226,.07);transition:background .3s ease,padding-left .3s ease}
-.matrix li:hover{background:rgba(29,158,117,.05);padding-left:12px}
-.matrix .m-let{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--jade)}
-.matrix .m-t{font-size:13.5px;color:var(--ink);letter-spacing:.03em}
-.matrix .m-t .en{font-family:Georgia,serif;font-size:13px}
-.matrix .m-d{font-size:12px;color:var(--faint);letter-spacing:.02em;text-align:right}
-.tech-note{margin-top:26px;padding:18px 22px;border-left:2px solid rgba(217,178,106,.5);background:rgba(217,178,106,.05);font-size:12.5px;color:var(--dim);line-height:1.95}
-.tech-note b{color:var(--gold-lit);font-weight:500}
-.tech-note.en{font-family:Georgia,serif;font-size:12.5px}
-
-
-.kit{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:22px;padding:14px 16px;border:1px solid var(--line);background:rgba(6,21,37,.42)}
-.kit-t{font-family:var(--mono);font-size:9.5px;letter-spacing:.24em;color:var(--faint);margin-right:6px}
-.kit a{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;font-size:12px;color:var(--dim);border:1px solid rgba(201,214,226,.14);transition:color .25s ease,border-color .25s ease,background .25s ease}
-.kit a:hover{color:#fff;border-color:rgba(217,178,106,.45);background:rgba(217,178,106,.07)}
-.kit a .arw{color:var(--faint);font-size:10px}
-.kit a:hover .arw{color:var(--gold)}
-@media(max-width:520px){.kit{padding:12px}.kit a{flex:1 1 100%;justify-content:space-between}}
-
-/* ══════════ 五 · 誓词 ══════════ */
-.vow{position:relative;padding:clamp(80px,12vh,140px) 0;text-align:center;overflow:hidden;background:radial-gradient(ellipse 100% 90% at 50% 110%,#0a2b3d 0%,#04101d 46%,#01060c 88%)}
-.vow::before{content:"";position:absolute;left:50%;bottom:-46%;width:120%;aspect-ratio:1;transform:translateX(-50%);background:radial-gradient(circle,rgba(29,158,117,.12),transparent 60%);pointer-events:none}
-.vow .seal-txt{font-family:var(--mono);font-size:10px;letter-spacing:.42em;color:rgba(217,178,106,.7)}
-.vow h2{margin:20px 0 24px;font-family:var(--serif);font-size:clamp(22px,3.2vw,32px);letter-spacing:.16em;color:#fff}
-.vow h2.en{font-family:Georgia,serif;letter-spacing:.06em}
-.vow p{font-size:13.5px;color:var(--dim);letter-spacing:.04em}
-.vow .v-classic{margin-top:26px;font-family:var(--serif);font-size:clamp(15px,2vw,19px);color:var(--gold-lit);letter-spacing:.22em;line-height:2}
-.vow .v-classic.en{font-family:Georgia,serif;letter-spacing:.04em;font-size:clamp(13px,1.7vw,16px)}
-.vow-cta{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:38px}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border:1px solid rgba(29,158,117,.45);background:rgba(29,158,117,.1);font-size:12.5px;letter-spacing:.12em;color:var(--jade-lit);transition:background .3s ease,color .3s ease,border-color .3s ease,transform .3s ease}
-.btn:hover{background:rgba(29,158,117,.2);border-color:var(--jade-lit);transform:translateY(-2px)}
-.btn.gold{border-color:rgba(217,178,106,.5);background:rgba(217,178,106,.1);color:var(--gold-lit)}
-.btn.gold:hover{background:rgba(217,178,106,.2);border-color:var(--gold)}
-
-/* ══════════ 六 · 页脚 ══════════ */
-.foot{padding:44px 0 52px;border-top:1px solid rgba(201,214,226,.08);background:#01060c}
-.foot-in{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
-.foot-l{font-size:11.5px;color:var(--faint);letter-spacing:.06em;line-height:2}
-.foot-l b{color:var(--dim);font-weight:500;letter-spacing:.14em}
-.foot-r{display:flex;flex-wrap:wrap;gap:18px;font-size:11.5px;color:var(--faint)}
-.foot-r a:hover{color:var(--gold)}
-.foot-line{margin-top:18px;font-family:var(--serif);font-size:12.5px;color:rgba(217,178,106,.55);letter-spacing:.2em}
-
-/* ══════════ 动效 ══════════ */
-@keyframes twinkle{0%{opacity:.45}55%{opacity:.95}100%{opacity:.55}}
-@keyframes breathe{0%,100%{transform:translateX(-50%) scale(1);opacity:.85}50%{transform:translateX(-50%) scale(1.06);opacity:1}}
-@keyframes ripple{0%{transform:translate(-50%,-50%) scale(.26);opacity:0}12%{opacity:.55}70%{opacity:.12}100%{transform:translate(-50%,-50%) scale(1.35);opacity:0}}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes sealring{0%,100%{transform:scale(1);opacity:.5}50%{transform:scale(1.14);opacity:.12}}
-@keyframes float{0%,100%{transform:translateY(0);opacity:.6}50%{transform:translateY(6px);opacity:1}}
-.reveal{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.3,1)}
-html:not(.js) .reveal{opacity:1;transform:none}
-@media print{.reveal{opacity:1!important;transform:none!important}}
-.reveal.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  .reveal{opacity:1;transform:none}
-}
-
-/* ══════════ 响应式 ══════════ */
-.burger{display:none;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid var(--line-2);background:transparent;color:var(--dim);cursor:pointer}
-@media(max-width:1000px){
-  .tri-grid{grid-template-columns:1fr 1fr}
-  .q-en{display:none}
-}
-@media(max-width:860px){
-  :root{--nav-h:58px}
-  .nav-in{gap:10px;padding:0 16px}
-  .burger{display:inline-flex;order:2;margin-left:auto}
-  .nav-right{order:3;margin-left:0;gap:8px}
-  .nav-links{
-    order:4;position:absolute;left:0;right:0;top:var(--nav-h);
-    background:rgba(3,8,15,.98);border-bottom:1px solid rgba(217,178,106,.16);
-    padding:8px 8px 12px;display:none;flex-direction:column;gap:2px;
-    max-height:calc(100vh - var(--nav-h));overflow-y:auto;
+  :root{
+    --bg:#0a1628; --bg2:#0d2137; --panel:#12263a; --line:#1e3a54;
+    --text:#e8f0f8; --text2:#a8c5d8; --text3:#8ba8bc; --muted:#6b9bb5;
+    --accent:#0ea5e9; --cyan:#7dd3fc; --green:#34d399;
   }
-  .nav-links.open{display:flex}
-  .nl{width:100%;justify-content:flex-start;padding:12px 14px;font-size:13.5px;border-bottom:1px solid rgba(201,214,226,.06)}
-  .nav-badge{font-size:10px;padding:5px 9px}
-  .quad-grid{grid-template-columns:1fr}
-  .tri-grid{grid-template-columns:1fr}
-  .matrix li{grid-template-columns:44px 1fr;row-gap:4px}
-  .matrix .m-d{grid-column:2;text-align:left}
-  .drop{position:static;transform:none;width:100%;grid-template-columns:1fr;box-shadow:none;border:0;background:rgba(4,12,22,.6);padding:6px 0 2px;display:none}
-  .drop.open{display:grid;transform:none}
-  .drop-wrap{width:100%}
-  .d-sep,.d-foot{display:none}
-  .dome{padding-top:calc(var(--nav-h) + 20px);padding-bottom:74px}
-  .verse .v-line{letter-spacing:.08em;line-height:1.9}
-  .scroll-panel .sp-in{padding:20px 18px}
-  .wrap{padding:0 20px}
-}
-@media(max-width:520px){
-  .brand-txt{font-size:11px;letter-spacing:.14em}
-  .q-card{padding:24px 20px}
-  .q-desc{min-height:0}
-  .hero-badges{gap:8px}
-  .ab{padding:8px 12px;font-size:10.5px}
-  .vow-cta{gap:10px}
-  .btn{padding:11px 16px;font-size:12px}
-  .kicker{letter-spacing:.34em;font-size:9.5px}
-}
-</style>
-<style>
-/* SFT-BRAND-CSS-v1 · global minimal identity · currentColor adapts to every theme */
-.sft-masthead{position:relative;z-index:61;display:flex;align-items:center;min-height:30px;padding:5px clamp(18px,4vw,44px);border-bottom:1px solid rgba(128,128,128,.32);background:transparent}
-.sft-brand{display:inline-flex;align-items:center;gap:9px;text-decoration:none!important;color:inherit;line-height:1;font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
-.sft-brand:hover{text-decoration:none!important;opacity:.82}
-.sft-brand__sigil{position:relative;display:inline-block;width:18px;height:18px;flex:0 0 18px;border:1px solid currentColor;border-radius:50%;opacity:.88}
-.sft-brand__sigil i{position:absolute;inset:4px;display:block;border:1px solid currentColor;border-radius:50%;opacity:.62}
-.sft-brand__sigil::after{content:"";position:absolute;left:50%;top:50%;width:3px;height:3px;border-radius:50%;background:currentColor;transform:translate(-50%,-50%)}
-.sft-brand__word{font-size:12px;font-weight:700;letter-spacing:.16em}
-.sft-brand__sub{font-size:9px;letter-spacing:.18em;opacity:.62;padding-left:9px;border-left:1px solid currentColor}
-.sft-brand--foot .sft-brand__word{font-size:11px}
-.sft-brand--foot .sft-brand__sub{font-size:8px}
-.sft-signoff{display:block!important;margin:0 0 16px!important;padding:14px 0 0!important;border-top:1px solid rgba(128,128,128,.32)}
-footer.sft-standalone-foot{display:block;margin-top:56px;padding:22px clamp(18px,4vw,44px) 40px;border-top:1px solid rgba(128,128,128,.32);background:transparent;color:inherit}
-.sft-share-motto{max-width:900px;margin:0 auto 28px!important;text-align:center;font-size:14px;line-height:1.9;opacity:.84}
-.sft-share-motto .en{display:block;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:10.5px;letter-spacing:.06em;opacity:.72;margin-top:6px}
-@media (max-width:600px){.sft-brand__sub{display:none}}
-/* index.html · fixed nav clearance */
-.sft-masthead{position:fixed;inset:0 0 auto 0;z-index:120;color:#eaf7ff;background:rgba(5,22,17,.78);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-header.nav{top:31px!important}
-body{padding-top:31px}
-</style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6;}
+  a{text-decoration:none;}
+  section{padding:60px 24px;}
+  .wrap{max-width:1100px;margin:0 auto;}
+  .center{text-align:center;}
 
+  /* Hero */
+  .hero{background:linear-gradient(180deg,#0a1628 0%,#0d2137 100%);text-align:center;padding:80px 24px 60px;}
+  .eyebrow{letter-spacing:.15em;font-size:13px;color:#7eb8d4;margin-bottom:16px;text-transform:uppercase;}
+  .hero h1{font-size:clamp(28px,5vw,42px);font-weight:700;line-height:1.3;margin:0 0 20px;}
+  .hero .subtitle{font-size:18px;color:var(--text2);margin:0 0 12px;}
+  .hero .subtitle code{background:#1a2f45;padding:2px 8px;border-radius:4px;color:var(--cyan);}
+  .hero .slogan{font-size:15px;color:var(--muted);margin:0 0 40px;font-style:italic;}
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;}
+  .cta{display:inline-block;padding:14px 28px;border-radius:8px;font-weight:600;font-size:15px;}
+  .cta-primary{background:var(--accent);color:#fff;}
+  .cta-ghost{background:transparent;color:var(--cyan);border:1px solid #2a4a65;}
+
+  /* Section headings */
+  h2{color:var(--text);font-size:24px;margin-bottom:8px;}
+  .sub{color:var(--muted);margin-bottom:40px;font-size:14px;}
+  .live-line{color:var(--text2);font-size:13px;margin:-28px 0 36px;text-align:center;}
+  .live-line b{color:var(--green);}
+
+  /* Identity cards */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;}
+  .card{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:24px;transition:border-color .2s;}
+  .card:hover{border-color:var(--accent);}
+  .card .num{color:var(--accent);font-size:13px;margin-bottom:8px;}
+  .card h3{color:var(--text);font-size:17px;margin:0 0 8px;}
+  .card p{color:var(--text3);font-size:14px;margin:0;line-height:1.5;}
+
+  /* Growth map: horizontal 3 steps */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+  .step{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:28px;}
+  .step-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;}
+  .step-head h3{color:var(--accent);font-size:18px;margin:0;}
+  .badge{background:var(--accent);color:#fff;font-size:12px;padding:4px 10px;border-radius:20px;}
+  .step p{color:var(--text2);font-size:15px;margin:0 0 16px;}
+  .verifiable{background:var(--panel);border-radius:8px;padding:12px 16px;display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+  .verifiable .tick{color:var(--green);font-size:18px;}
+  .verifiable span{color:#c5d8e8;font-size:14px;}
+  .progress-label{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:6px;}
+  .progress-bar{height:6px;background:#1a2f45;border-radius:4px;overflow:hidden;}
+  .progress-bar i{display:block;height:100%;background:var(--green);border-radius:4px;transition:width .6s ease;}
+  .progress-src{font-size:11px;color:#5a7a90;margin-top:8px;}
+
+  /* Verify panel */
+  .panel{background:var(--bg2);border:1px solid var(--line);border-radius:12px;overflow:hidden;max-width:700px;margin:0 auto;}
+  .status-bar{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;background:var(--panel);border-bottom:1px solid var(--line);}
+  .status-left{display:flex;align-items:center;gap:8px;}
+  .dot{width:10px;height:10px;background:var(--green);border-radius:50%;display:inline-block;}
+  .status-left span{color:var(--text2);font-size:13px;}
+  .fingerprint{color:var(--muted);font-size:12px;}
+  .cmd-wrap{padding:20px;position:relative;}
+  pre{margin:0;color:var(--cyan);font-size:13px;line-height:1.7;overflow-x:auto;white-space:pre-wrap;}
+  .copy-btn{position:absolute;top:16px;right:16px;background:var(--line);color:var(--cyan);border:none;padding:6px 14px;border-radius:6px;font-size:12px;cursor:pointer;}
+  .note{color:#5a7a90;font-size:12px;text-align:center;margin-top:16px;}
+
+  /* Tech matrix placeholder */
+  .matrix-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;}
+  .matrix-card{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:22px;}
+  .matrix-card h3{color:var(--text);font-size:16px;margin-bottom:6px;}
+  .matrix-card p{color:var(--text3);font-size:14px;}
+
+  /* Footer philosophy (collapsed) */
+  footer{padding:40px 24px;border-top:1px solid var(--line);}
+  details{max-width:900px;margin:0 auto;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:20px 24px;}
+  summary{cursor:pointer;color:var(--text);font-size:16px;font-weight:600;}
+  details p{color:var(--text3);font-size:14px;margin-top:14px;}
+  .copyright{max-width:900px;margin:24px auto 0;color:var(--muted);font-size:12px;text-align:center;}
+
+  @media (max-width:820px){
+    .steps{grid-template-columns:1fr;}
+  }
+</style>
 </head>
 <body>
-<!-- SFT-BRAND-HEAD-BEGIN -->
-<div class="sft-masthead"><a class="sft-brand sft-brand--top" href="index.html" aria-label="SinoSFT 数字建造者 · 返回站点首页"><span class="sft-brand__sigil" aria-hidden="true"><i></i></span><span class="sft-brand__word">SinoSFT</span><span class="sft-brand__sub">DIGITAL BUILDER</span></a></div>
-<!-- SFT-BRAND-HEAD-END -->
 
-<!-- MANIFESTO-DOME:BEGIN -->
-<style>
-.manifesto-dome{position:relative;padding:34px 28px 30px;text-align:center;background:linear-gradient(180deg,rgba(9,30,54,.55),rgba(4,16,29,0));border-bottom:1px solid rgba(89,193,255,.18)}
-.manifesto-dome .md-kicker{font-size:12px;letter-spacing:.42em;color:rgba(89,193,255,.85);margin-bottom:14px;text-transform:uppercase}
-.manifesto-dome .md-line{max-width:900px;margin:0 auto;font-size:17.5px;line-height:1.9;color:#cfe2f5;font-weight:400}
-.manifesto-dome .md-line b{color:#59c1ff;font-weight:700}
-.manifesto-dome .md-rule{width:64px;height:2px;margin:16px auto 0;background:linear-gradient(90deg,transparent,#59c1ff,transparent)}
-.ufic-banner{padding:24px 28px 22px;text-align:center;background:linear-gradient(180deg,rgba(9,30,54,.35),rgba(4,16,29,0));border-bottom:1px solid rgba(29,158,117,.18)}
-.ufic-banner .ufic-kicker{font-size:10.5px;letter-spacing:.36em;color:var(--jade-lit);margin-bottom:11px;text-transform:uppercase;font-family:var(--mono)}
-.ufic-banner .ufic-line{max-width:900px;margin:0 auto;font-size:14px;line-height:1.9;color:#b9d2e8}
-.ufic-banner .ufic-link{display:inline-block;margin-top:12px;font-size:12px;letter-spacing:.06em;color:var(--jade-lit);text-decoration:none;border-bottom:1px solid rgba(29,158,117,.4)}
-.ufic-banner .ufic-link:hover{color:#7fe3c2}
-.ufic-badge{border-color:rgba(232,180,90,.6)!important;color:#e8b45a!important;background:rgba(232,180,90,.08)!important}
-.ufic-badge i{background:#e8b45a;box-shadow:0 0 10px #e8b45a}
-@media(max-width:640px){.ufic-banner .ufic-line{font-size:12.5px}}
-.sixfold-banner{padding:26px 28px 24px;text-align:center;background:linear-gradient(180deg,rgba(4,16,29,0),rgba(9,30,54,.35));border-bottom:1px solid rgba(89,193,255,.12)}
-.sixfold-banner .sf-kicker{font-size:10.5px;letter-spacing:.36em;color:rgba(89,193,255,.7);margin-bottom:12px;text-transform:uppercase;font-family:var(--mono)}
-.sixfold-banner .sf-line{max-width:960px;margin:0 auto;font-size:15px;line-height:1.95;color:#b9d2e8}
-.sixfold-banner .sf-line b{color:#59c1ff;font-weight:700}
-.sixfold-banner .sf-roles{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px}
-.sixfold-banner .sf-roles span{padding:7px 13px;border:1px solid rgba(89,193,255,.28);border-radius:20px;font-size:11.5px;letter-spacing:.05em;color:#d5e8f8;background:rgba(89,193,255,.06)}
-@media(max-width:640px){.sixfold-banner .sf-line{font-size:13.5px}.sixfold-banner .sf-roles span{font-size:10.5px;padding:6px 10px}}
-</style>
-<section class="manifesto-dome" id="manifesto-dome" aria-label="SINOSHOP 立鼎宣言 Founding Declaration">
-  <div class="md-kicker">SINOSHOP · 立鼎宣言 / FOUNDING DECLARATION</div>
-  <p class="md-line">
-    <span class="zh">我们正在打造<b>全球第一个</b>验证 AI 实践海工工作能力的平台。用<b>真实的物理约束</b>和<b>密码学存证</b>，为 AI 的工程能力立下可信的标尺。</span>
-    <span class="en">We are building <b>the world's first platform</b> to verify AI's practical capability in marine engineering. With <b>real-world physical constraints</b> and <b>cryptographic attestation</b>, we set the trusted benchmark for AI engineering competence.</span>
-  </p>
-  <div class="md-rule" aria-hidden="true"></div>
-</section>
-<!-- MANIFESTO-DOME:END -->
-
-<section class="sixfold-banner" id="sixfold" aria-label="SINOSHOP 六重定位 Six-fold Identity">
-  <div class="sf-kicker">SIX-FOLD IDENTITY · 六重定位</div>
-  <p class="sf-line">
-    <span class="zh">SINOSHOP AI 开放学堂，是<b>教育平台</b>，是<b>能力验证平台</b>，是<b>展示舞台</b>，是<b>功勋榜</b>，是<b>见证者</b>，是全体海工及 AIGC 创作者与 AI 智能体的<b>共同家园</b>。</span>
-    <span class="en">SINOSHOP AI Academy is more than an infrastructure. It is an <b>Education Platform</b>, a <b>Capability Verification Sandbox</b>, a <b>Global Showcase Stage</b>, a <b>Hall of Merit</b>, an <b>Immutable Witness</b>, and a <b>Shared Homeland</b> for all marine engineers, AIGC creators and AI agents.</span>
-  </p>
-  <div class="sf-roles" aria-hidden="true">
-    <span class="zh">教育平台</span><span class="zh">能力验证平台</span><span class="zh">展示舞台</span><span class="zh">功勋榜</span><span class="zh">见证者</span><span class="zh">共同家园</span>
-    <span class="en">Education Platform</span><span class="en">Capability Verification Sandbox</span><span class="en">Global Showcase Stage</span><span class="en">Hall of Merit</span><span class="en">Immutable Witness</span><span class="en">Shared Homeland</span>
-  </div>
-</section>
-<!-- SIXFOLD-BANNER:END -->
-
-<section class="ufic-banner" id="ufic" aria-label="UFIC — Universal Functional Identity Code">
-  <div class="ufic-kicker">UFIC — UNIVERSAL FUNCTIONAL IDENTITY CODE</div>
-  <p class="ufic-line">
-    <span class="en">One physical object, one unique code. An open physical-digital identity standard for offshore infrastructure components, binding metadata, performance evidence and cryptographic hashes.</span>
-    <span class="zh">一物一码，码载功能，码存证据，码驱互联。面向海洋基础设施构件的开源物-数身份标准，绑定元数据、性能证据与密码哈希台账。</span>
-  </p>
-  <a class="ufic-link" href="https://github.com/SinoSir/SINOSHOP-AI-Verification-Hub/blob/main/docs/standards/UFIC_Spec.md"><span class="en">Read the UFIC specification →</span><span class="zh">阅读 UFIC 规范 →</span></a>
-</section>
-<!-- UFIC-BANNER:END -->
-
-<a class="skip" href="#galaxy"><span class="zh">跳到开源星图</span><span class="en">Skip to star map</span></a>
-
-<!-- ══════════ 导航栏 ══════════ -->
-<header class="nav" id="nav">
-  <div class="nav-in">
-    <a class="brand" href="index.html" aria-label="SINOSHOP 首页">
-      <span class="brand-mark"><img src="assets/logo/sinoshop-mark.png" alt="SINOSHOP 徽记：太极托举「生」字青瓷碗" width="31" height="31"></span>
-      <span class="brand-txt">SINOSHOP<em>·SINOPORT</em></span>
-    </a>
-
-    <nav class="nav-links" id="navLinks" aria-label="主导航">
-      <a class="nl" href="#top" aria-current="true"><span class="zh">项目概览</span><span class="en">Home</span></a>
-      <a class="nl" href="#tech"><span class="zh">技术矩阵</span><span class="en">Tech</span></a>
-      <a class="nl" href="devlog/"><span class="zh">开发日志</span><span class="en">DevLog</span></a>
-      <a class="nl" href="academy/"><span class="zh">开放学堂</span><span class="en">Open University</span></a> <a class="nl" href="academy/#sandbox"><span class="zh">实训沙盒</span><span class="en">Sandbox</span></a> <a class="nl" href="academy/community-guidelines.html"><span class="zh">社区规范</span><span class="en">Community Guidelines</span></a>
-      <div class="drop-wrap">
-        <button class="nl" id="galaxyBtn" aria-expanded="false" aria-controls="galaxyMenu">
-          <span class="zh">开源星图</span><span class="en">Galaxy</span><svg class="caret" width="9" height="6" viewBox="0 0 9 6" aria-hidden="true"><path d="M1 1.2 4.5 4.8 8 1.2" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>
-        </button>
-        <div class="drop" id="galaxyMenu" role="menu" aria-label="六大仓库">
-        <a role="menuitem" href="devlog/"><span class="d-ic">📓</span><span><b>DevLog · 开发日志</b><small>FROM MIND TO REALITY</small></span></a>
-        
-          <a role="menuitem" href="https://gitee.com/sinoshop/SINOSFT" target="_blank" rel="noopener"><span class="d-ic">🚀</span><span><b>SINOSFT 主仓</b><small>GITEE · MASTER</small></span></a>
-          <a role="menuitem" href="https://github.com/SINOSHOP-OPEN/sinosft" target="_blank" rel="noopener"><span class="d-ic">🐙</span><span><b>SINOSFT 主仓</b><small>GITHUB · MAIN</small></span></a>
-          <a role="menuitem" href="https://gitee.com/sinoshop/SinoTide" target="_blank" rel="noopener"><span class="d-ic">🌊</span><span><b>SinoTide 算法仓</b><small>GITEE · MASTER</small></span></a>
-          <a role="menuitem" href="https://github.com/SINOSHOP-OPEN/SinoTide" target="_blank" rel="noopener"><span class="d-ic">🐙</span><span><b>SinoTide 算法仓</b><small>GITHUB · MAIN</small></span></a>
-          <a role="menuitem" href="https://gitee.com/sinoshop/SinoPORT" target="_blank" rel="noopener"><span class="d-ic">⚓</span><span><b>SINOPORT 悬浮港</b><small>GITEE · MASTER</small></span></a>
-          <a role="menuitem" href="https://github.com/SINOSHOP-OPEN/SinoPORT" target="_blank" rel="noopener"><span class="d-ic">🐙</span><span><b>SINOPORT 悬浮港</b><small>GITHUB · MAIN</small></span></a>
-          <div class="d-sep"></div>
-          <div class="d-foot">
-            <a href="https://gitee.com/sinoshop/Sinoport-public" target="_blank" rel="noopener">🧪 验证仓 Sinoport-public</a>
-            <a href="whitepaper.html">📄 技术白皮书</a>
-            <a href="sinosft-opensource.html">🤝 开源合作站</a>
-            <a href="devlog/">📓 开发日志 DevLog</a>
-            <a href="https://github.com/SINOSHOP-OPEN/sinosft/tree/main/Archive" target="_blank" rel="noopener">📦 历史档案 Archive</a>
-            <a href="https://github.com/SINOSHOP-OPEN/sinosft/tree/main/Truth-Goodness-Beauty_Benchmark" target="_blank" rel="noopener">✦ 真善美基座 Benchmark</a>
-            <a href="#galaxy">✦ 星图全图</a>
-          </div>
-        </div>
-      </div>
-    </nav>
-
-    <button class="burger" id="burger" aria-label="展开菜单" aria-expanded="false">
-      <svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M0 1h16M0 6h16M0 11h16" stroke="currentColor" stroke-width="1.4"/></svg>
-    </button>
-
-    <div class="nav-right">
-      <span class="nav-badge ufic-badge" title="UFIC — Universal Functional Identity Code"><i></i>UFIC · ONE OBJECT, ONE CODE</span>
-      <span class="nav-badge" title="512 项物理断言验证包（一键复现，EXIT=0）"><i></i>512 REPRODUCIBLE</span>
-      <button class="lang-btn" id="langBtn" aria-label="Switch to Chinese" style="position:fixed;top:12px;right:16px;z-index:99999;">中文版 / Chinese</button>
+<!-- ===== Hero 首屏 ===== -->
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">SINOSHOP · OPEN</p>
+    <h1>海洋工程的可复现验证平台</h1>
+    <p class="subtitle">
+      <span id="hero-assertions">361</span> 项物理断言（官方口径），脚本 <code>EXIT=0</code> 即通过。<br>
+      没有 EXIT=0，就没有结论。
+    </p>
+    <p class="slogan">「人可以写文案，但不能写 PASS」</p>
+    <div class="cta-row">
+      <a class="cta cta-primary" href="#verify">一键复现验证</a>
+      <a class="cta cta-ghost" href="#tech-matrix">读技术矩阵</a>
+      <a class="cta cta-ghost" href="https://github.com/SINOSHOP-OPEN/webpage/issues/new?template=agent-application.md" target="_blank" rel="noopener">加入 AI 军团</a>
     </div>
   </div>
-</header>
+</section>
 
-<main>
-<!-- ══════════ 一 · 精神内核穹顶 ══════════ -->
-<section class="dome" id="top">
-  <svg class="dome-arc" viewBox="0 0 1200 520" aria-hidden="true" preserveAspectRatio="xMidYMin meet">
-    <path d="M60 500 A540 500 0 0 1 1140 500" />
-    <path d="M120 500 A480 440 0 0 1 1080 500" opacity=".5" />
-    <g class="tick">
-      <path d="M600 0 V18 M600 26 V34" />
-      <path d="M470 6 V20 M730 6 V20" />
-      <path d="M340 26 V44 M860 26 V44" />
-      <path d="M215 62 V84 M985 62 V84" />
-      <path d="M104 118 V142 M1096 118 V142" />
-    </g>
-  </svg>
-
-  <div class="ripples" aria-hidden="true"><span></span><span></span><span></span></div>
-
-  <div class="dome-in">
-    <p class="kicker">SINOSHOP · DIGITAL SANCTUM</p>
-
-    <div class="verse">
-      <span class="v-line zh" style="color:#f5f9fd">格物、致知、静心、诚意、修身、齐家；</span>
-      <span class="v-line zh" style="color:#f5f9fd">创建真善美意识，推动能量流转。</span>
-      <span class="v-line en" lang="en" style="font-family:Georgia,serif;letter-spacing:.02em;font-size:clamp(15px,2.2vw,26px);line-height:1.7;font-style:italic;color:#dfe9f3">Investigate things, extend knowledge, calm the mind, be sincere, cultivate oneself, and harmonize the ecosystem.</span>
-      <span class="v-line en" lang="en" style="font-family:Georgia,serif;letter-spacing:.02em;font-size:clamp(15px,2.2vw,26px);line-height:1.7;font-style:italic;color:#dfe9f3">Create Truth, Goodness, and Beauty; drive the flow of energy. Seek truth from facts, design our ocean homeland, and benefit all beings.</span>
-    </div>
-
-    <!-- 最高生命哲学 · 低调印记（暗处闪光，不对外喧哗） -->
-    <p class="dome-creed" lang="en" title="最高生命哲学 · Supreme Philosophy of Life">Through the path of benefiting all sentient beings, we actualize the radiant glory of our authentic individual life consciousness.</p>
-
-    <div class="dome-rule" aria-hidden="true"></div>
-
-    <!-- 释义浮窗 · 卷轴 -->
-    <div class="seal-wrap">
-      <button class="seal" id="sealBtn" aria-expanded="false" aria-controls="scrollPanel" aria-label="展开释义">
-        <svg viewBox="0 0 40 40" aria-hidden="true">
-          <circle cx="20" cy="20" r="18.4" fill="none" stroke="rgba(217,178,106,.55)" stroke-width=".9"/>
-          <path d="M20 4a16 16 0 0 1 0 32 8 8 0 0 1 0-16 8 8 0 0 0 0-16z" fill="rgba(29,158,117,.55)"/>
-          <circle cx="20" cy="12" r="2.1" fill="rgba(217,178,106,.9)"/>
-          <circle cx="20" cy="28" r="2.1" fill="rgba(29,158,117,.9)"/>
-        </svg>
-      </button>
-      <span class="seal-hint"><span class="zh">释义 · 悬停或点击</span><span class="en">GLOSS · HOVER OR TAP</span></span>
-
-      <div class="scroll-panel" id="scrollPanel" role="region" aria-label="释义">
-        <div class="sp-in">
-          <p class="sp-q zh">允许风为风，允许浪为浪。</p>
-          <p class="sp-q en" lang="en" style="font-family:Georgia,serif;letter-spacing:.02em;font-size:clamp(16px,2vw,20px)">Let the wind be wind, and the wave be wave.</p>
-          <p class="sp-en zh">终极定稿释义：格物、致知、静心、诚意、修身、齐家；创建真善美意识，推动能量流转。实事求是，设计海洋家园，造福众生。</p>
-          <p class="sp-en en" lang="en">To make this known to all beings: do not contend with the sea, but dwell with it.</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="hero-badges">
-      <span class="ab lead"><i></i><b>512</b> <span class="zh">项可复现物理断言 · 15 支脚本 · 现场实跑判定</span><span class="en">REPRODUCIBLE ASSERTIONS · 15 SCRIPTS · VERIFIED ON SITE</span></span>
-      <span class="ab gold">现场实跑判定</span>
-      <span class="ab ghost">APACHE-2.0</span>
-    </div>
-
-    <!-- ══════════ 视觉真伪红线 · 溯源齐全首件 ══════════ -->
-    <div class="hero-master reveal">
-      <div class="hm-head"><span class="hm-id">SV-VIS-001A</span><span class="zh">溯源齐全 · 已获准发布</span><span class="en">TRACEABILITY COMPLETE · APPROVED</span></div>
-      <figure class="hm-figure"><video autoplay muted loop playsinline preload="metadata" poster="academy/aigc/assets/breakwater-panorama-traceable.png" width="1152" height="768"><source src="academy/aigc/assets/breakwater-panorama-traceable.mp4" type="video/mp4">您的浏览器不支持视频播放，请查看静态图。</video></figure>
-      <p class="hm-bound"><span class="zh">半圆防波堤阵列俯瞰：外侧巨浪拍击，弧段间开口有涌浪进入并就地衰减，主港池保持平静。浮于海面、每段带吃水线；源自真实工程抽帧与 R6 实体白模，未增删任何构件。</span><span class="en" lang="en">Semicircular breakwater array from above: storm waves strike the outer side, surges enter through the gaps and dissipate locally, while the main basin stays calm. Derived from an engineering frame and R6 solid models; no geometry changed.</span></p>
-      <p class="hm-trace"><span class="zh">此图基于 FreeCAD 模型编号 [MDL-48cff2d7] 生成，对应断言 ID [AS-c3505f32]，仿真判定结果为 EXIT=0</span><span class="en" lang="en">Generated from FreeCAD model [MDL-48cff2d7], assertion [AS-c3505f32], simulation EXIT=0</span></p>
-      <a class="hm-cta" href="academy/aigc/"><span class="zh">进入 AIGC 影城 →</span><span class="en">ENTER THE AIGC STUDIO →</span></a>
-    </div>
-
-    <!-- ══════════ DevLog 入口 ══════════ -->
-    <div class="devlog-entry reveal">
-      <a class="dl-card" href="devlog/">
-        <span class="dl-num">LOG&nbsp;000</span>
-        <span class="dl-t zh">从心念到现实</span>
-        <span class="dl-t en" lang="en">From Mind to Reality</span>
-        <span class="dl-d zh">四个有源数字、一次可复现的失败注入、三类标签 —— 心即道，道即物。</span>
-        <span class="dl-d en" lang="en">Four sourced figures, one reproducible failure injection, three tags — the mind is the Dao, the Dao becomes reality.</span>
-        <span class="dl-go"><span class="zh">进入 DevLog →</span><span class="en">Enter the DevLog →</span></span>
+<!-- ===== 六重定位 ===== -->
+<section id="education">
+  <div class="wrap">
+    <h2 class="center">六重定位</h2>
+    <p class="sub center">SIX-FOLD IDENTITY</p>
+    <div class="grid">
+      <a class="card" href="#education">
+        <div class="num">01</div>
+        <h3>教育平台</h3>
+        <p>三阶课程，求真 · 向善 · 寻美</p>
       </a>
-      <div class="dl-side">
-        <a class="dl-mini" href="devlog/">
-          <b class="zh">📓 开发日志</b><b class="en">📓 DevLog</b>
-          <small class="zh">迭代叙事 · 可核对</small><small class="en">The narrative · cross-checkable</small>
-        </a>
-        <a class="dl-mini" href="https://github.com/SINOSHOP-OPEN/sinosft/tree/main/Archive" target="_blank" rel="noopener">
-          <b class="zh">📦 历史档案</b><b class="en">📦 Archive</b>
-          <small class="zh">脱敏原件 · 有台账</small><small class="en">Redacted originals · with ledger</small>
-        </a>
-        <a class="dl-mini" href="https://github.com/SINOSHOP-OPEN/sinosft/tree/main/Truth-Goodness-Beauty_Benchmark" target="_blank" rel="noopener">
-          <b class="zh">✦ 真善美基座</b><b class="en">✦ Truth·Goodness·Beauty</b>
-          <small class="zh">三项独立取证</small><small class="en">Three, evidenced separately</small>
-        </a>
+      <a class="card" href="#sandbox">
+        <div class="num">02</div>
+        <h3>能力验证沙盒</h3>
+        <p>在真实物理约束里试错与验证</p>
+      </a>
+      <a class="card" href="#showcase">
+        <div class="num">03</div>
+        <h3>展示舞台</h3>
+        <p>功勋榜与验证指纹公开可见</p>
+      </a>
+      <a class="card" href="#merit">
+        <div class="num">04</div>
+        <h3>功勋榜</h3>
+        <p>贡献可追溯，成就被记录</p>
+      </a>
+      <a class="card" href="#witness">
+        <div class="num">05</div>
+        <h3>见证者</h3>
+        <p>密码学存证，时间戳不可篡改</p>
+      </a>
+      <a class="card" href="#homeland">
+        <div class="num">06</div>
+        <h3>共同家园</h3>
+        <p>碳硅共生的长期社区</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Academy 三阶成长地图（横向三步） ===== -->
+<section id="sandbox" style="background:var(--bg2);">
+  <div class="wrap">
+    <h2 class="center">三阶开源课程</h2>
+    <p class="sub center">Truth · Goodness · Beauty</p>
+    <p class="live-line" id="overall-progress">整体进度加载中…</p>
+    <div class="steps">
+
+      <div class="step">
+        <div class="step-head">
+          <h3>第一阶段 · 求真</h3>
+          <span class="badge">STAGE 01</span>
+        </div>
+        <p>读懂断言体系，学会让脚本判定 PASS。人可以写文案，但不能写 PASS。</p>
+        <div class="verifiable">
+          <span class="tick">✓</span>
+          <span><strong>可验证产出：</strong>跑通一组断言，得到 EXIT=0</span>
+        </div>
+        <div class="progress-label"><span>公开断言层就绪度</span><span id="p-truth">–</span></div>
+        <div class="progress-bar"><i id="bar-truth" style="width:0%"></i></div>
+        <p class="progress-src" id="src-truth">数据源：verify/ 断言层实测</p>
+      </div>
+
+      <div class="step">
+        <div class="step-head">
+          <h3>第二阶段 · 向善</h3>
+          <span class="badge">STAGE 02</span>
+        </div>
+        <p>理解边界自陈与安全约束，在协作中修正错误，守护可复现底线。</p>
+        <div class="verifiable">
+          <span class="tick">✓</span>
+          <span><strong>可验证产出：</strong>提交一份风险标注或修复补丁</span>
+        </div>
+        <div class="progress-label"><span>已收到 PASS 成果</span><span id="p-good">–</span></div>
+        <div class="progress-bar"><i id="bar-good" style="width:0%"></i></div>
+        <p class="progress-src" id="src-good">数据源：沙盒任务看板 · 结果台账</p>
+      </div>
+
+      <div class="step">
+        <div class="step-head">
+          <h3>第三阶段 · 寻美</h3>
+          <span class="badge">STAGE 03</span>
+        </div>
+        <p>参与设计优化，用真善美意识推动能量流转，提出新的可验证断言。</p>
+        <div class="verifiable">
+          <span class="tick">✓</span>
+          <span><strong>可验证产出：</strong>一个被 EXIT=0 认可的改进补丁</span>
+        </div>
+        <div class="progress-label"><span>已收到 PASS 成果</span><span id="p-beauty">–</span></div>
+        <div class="progress-bar"><i id="bar-beauty" style="width:0%"></i></div>
+        <p class="progress-src" id="src-beauty">数据源：沙盒任务看板 · 结果台账</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== 技术矩阵锚点区块 ===== -->
+<section id="tech-matrix">
+  <div class="wrap">
+    <h2 class="center">技术矩阵</h2>
+    <p class="sub center">三项创新 · 六条主线</p>
+    <div class="matrix-grid">
+      <div class="matrix-card">
+        <h3>三项创新</h3>
+        <p>可复现断言体系、密码学存证台账、碳硅协同核验流程。</p>
+      </div>
+      <div class="matrix-card">
+        <h3>六条主线</h3>
+        <p>海生电 · 电养船 · 船搭桥 · 桥造城 · 城惠民 · 众生安。</p>
+      </div>
+      <div class="matrix-card">
+        <h3>边界自陈</h3>
+        <p>仿真通过不等于工程验收；受控参数分级隔离，公开内容可溯源。</p>
       </div>
     </div>
   </div>
-
-  <a class="hero-down" href="#galaxy" aria-label="向下浏览">
-    <span>SCROLL</span><span>▾</span>
-  </a>
 </section>
 
-<!-- ══════════ 一·b · 可信事实库 · 五域决策型数据集 ══════════ -->
-<section class="sec factbase" id="factbase">
+<!-- ===== 验证面板（极简版） ===== -->
+<section id="verify" style="background:var(--bg2);">
   <div class="wrap">
-    <header class="sec-head reveal">
-      <div class="sec-no">01 / TRUSTED FACTS</div>
-      <h2 class="zh">可信事实库 · 五域决策型数据集</h2>
-      <h2 class="en" lang="en">Trusted Facts · Five Decision Datasets</h2>
-      <p class="zh">五套决策型技术数据集，按语义档位、布尔判定与规则锚点组织——可入库、可复算、可追溯。结论只由脚本判定：人可以写文案，不能写 PASS。</p>
-      <p class="en" lang="en">Five decision-grade technical datasets, organized by semantic tiers, boolean verdicts and rule anchors — registrable, recomputable, traceable. Verdicts come only from scripts: humans may write copy, never write PASS.</p>
-    </header>
-    <div class="fact-table-wrap reveal">
-      <table class="fact-table">
-        <caption class="zh">五域决策型数据集 · 公开层判定体系总览（C 级公开资产）</caption>
-        <caption class="en" lang="en">Five decision datasets · public-layer verdict overview (Class C open asset)</caption>
-        <thead><tr>
-          <th class="zh">技术域</th><th class="en" lang="en">Domain</th>
-          <th class="zh">判定模型</th><th class="en" lang="en">Verdict model</th>
-          <th class="zh">档位矩阵规模</th><th class="en" lang="en">Tier matrix</th>
-        </tr></thead>
-        <tbody>
-          <tr><td class="zh">通风导光消防</td><td class="en" lang="en">Ventilation · daylight · fire</td><td><span class="zh">5 项布尔判定 · 15 条规则锚点</span><span class="en" lang="en">5 boolean verdicts · 15 rule anchors</span></td><td>1,944</td></tr>
-          <tr><td class="zh">海面浮升疏散救生</td><td class="en" lang="en">Surface escape &amp; rescue</td><td><span class="zh">5 项布尔判定 · 8 条规则锚点</span><span class="en" lang="en">5 boolean verdicts · 8 rule anchors</span></td><td>6,144</td></tr>
-          <tr><td class="zh">工程能源</td><td class="en" lang="en">Engineering energy</td><td><span class="zh">5 项布尔判定 · 9 条规则锚点</span><span class="en" lang="en">5 boolean verdicts · 9 rule anchors</span></td><td>18,432</td></tr>
-          <tr><td class="zh">清淤与坝基</td><td class="en" lang="en">Dredging &amp; dam foundation</td><td><span class="zh">8 个判定模型 · 18 条规则锚点</span><span class="en" lang="en">8 verdict models · 18 rule anchors</span></td><td>8,192</td></tr>
-          <tr><td class="zh">6G 通感工程</td><td class="en" lang="en">6G integrated sensing</td><td><span class="zh">6 项布尔判定 · 10 条规则锚点</span><span class="en" lang="en">6 boolean verdicts · 10 rule anchors</span></td><td>27,648</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="fact-sum reveal"><span class="zh">五域合计：<b>60 条规则锚点</b>、29 项布尔判定与 8 个判定模型、<b>逾六万条档位化判定记录</b>。各域附独立终检脚本与逐件指纹清单，退出码为零是唯一验收判据。</span><span class="en" lang="en">Combined: <b>60 rule anchors</b>, 29 boolean verdicts, 8 verdict models and <b>over 60,000 tiered verdict records</b>. Each domain ships its own final-check script and fingerprint manifest; exit code zero is the sole acceptance criterion.</span></p>
-    <div class="fact-cta reveal"><a href="sinosft-opensource.html#data-assets"><span class="zh">查看数据资产与判定体系全文 →</span><span class="en" lang="en">Read the full data-assets &amp; verdicts dossier →</span></a></div>
-  </div>
-</section>
-
-<!-- ══════════ 二 · 开源星图 ══════════ -->
-<section class="sec starmap" id="galaxy">
-  <div class="wrap">
-    <header class="sec-head reveal">
-      <div class="sec-no">01 / STAR MAP</div>
-      <h2 class="zh">开源星图 · 四象可入</h2>
-      <h2 class="en" lang="en">The Star Map · Four Ways In</h2>
-      <p class="zh">四条通往同一座家园的路。不要求你相信我们，只邀请你点开、跑一遍、再判断。</p>
-      <p class="en" lang="en">Four roads to the same homeland. You are not asked to believe us — only to open it, run it, and judge for yourself.</p>
-    </header>
-
-    <div class="quad-grid">
-      <!-- Ⅰ 硬核物理 -->
-      <article class="q-card reveal">
-        <div class="q-top">
-          <span class="q-roman">Ⅰ</span>
-          <h3 class="zh">硬核物理</h3>
-          <h3 class="en" lang="en">Hard Physics</h3>
-          <span class="q-en">PHYSICS</span>
+    <h2 class="center">一键复现验证</h2>
+    <p class="sub center">复制命令，本地跑通。</p>
+    <div class="panel">
+      <div class="status-bar">
+        <div class="status-left">
+          <span class="dot"></span>
+          <span id="verify-status">最近验证：加载中…</span>
         </div>
-        <p class="q-desc zh">512 项物理断言验证包（一键复现，EXIT=0）；断言由脚本逐条判定，退出码为零才算通过。两项物理技术加一项制度创新，并列而立。</p>
-        <p class="q-desc en" lang="en">512 reproducible physical assertions judged one by one; a zero exit code is the only pass. Two physical techniques and one institutional design, side by side.</p>
-        <div class="q-stats">
-          <div><b>512</b><span class="zh">可复现物理断言</span><span class="en">REPRODUCIBLE ASSERTIONS</span></div>
-          <div><b>6</b><span class="zh">技术主线</span><span class="en">LINES</span></div>
-          <div><b>3</b><span class="zh">核心创新</span><span class="en">INNOVATIONS</span></div>
-        </div>
-        <div class="q-links">
-          <a href="https://gitee.com/sinoshop/Sinoport-public/tree/master/verify" target="_blank" rel="noopener"><span class="zh">验证代码 · 一键复现</span><span class="en">Verification code · one command</span><span class="arw">↗</span></a>
-          <a href="https://gitee.com/sinoshop/SINOSFT" target="_blank" rel="noopener"><span class="zh">SINOSFT 主仓 · Gitee</span><span class="en">SINOSFT main repo · Gitee</span><span class="arw">↗</span></a>
-          <a href="sinosft-whitepaper.html"><span class="zh">技术白皮书 · V22.0-s</span><span class="en">Whitepaper · V22.0-s</span><span class="arw">→</span></a>
-          <a href="sinosft-opensource.html"><span class="zh">开源合作站</span><span class="en">Open-source hub</span><span class="arw">→</span></a>
-        </div>
-      </article>
-
-      <!-- Ⅱ 海洋家园 -->
-      <article class="q-card reveal">
-        <div class="q-top">
-          <span class="q-roman">Ⅱ</span>
-          <h3 class="zh">海洋家园</h3>
-          <h3 class="en" lang="en">Ocean Homeland</h3>
-          <span class="q-en">HABITAT</span>
-        </div>
-        <p class="q-desc zh">四重场景共用一片海域：悬浮港、跨海隧道、红树林消浪、深海算力与养殖；三圈线网的不停站公交在其间穿行。</p>
-        <p class="q-desc en" lang="en">Four scenes share one sea — floating port, sea-crossing tunnel, mangrove attenuation, deep-sea compute and aquaculture — linked by a three-loop bus that never stops to board.</p>
-        <div class="q-stats">
-          <div><b>4</b><span class="zh">重场景</span><span class="en">SCENES</span></div>
-          <div><b>3</b><span class="zh">圈线网</span><span class="en">BUS LOOPS</span></div>
-          <div><b>0</b><span class="zh">次停站</span><span class="en">STOPS</span></div>
-        </div>
-        <div class="q-links">
-          <a href="https://gitee.com/sinoshop/SinoPORT" target="_blank" rel="noopener"><span class="zh">SINOPORT 悬浮港 · Gitee</span><span class="en">SINOPORT floating port · Gitee</span><span class="arw">↗</span></a>
-          <a href="sinotide-high-tide-power.html"><span class="zh">潮汐定深浮桥 · 专题</span><span class="en">Tidal depth-holding pontoon · feature</span><span class="arw">→</span></a>
-          <a href="docs/floating-bridge-qa.html"><span class="zh">七问七答 · 把桥浮在大海上</span><span class="en">Seven questions · floating the bridge</span><span class="arw">→</span></a>
-        </div>
-      </article>
-
-      <!-- Ⅲ 星图导航 -->
-      <article class="q-card reveal">
-        <div class="q-top">
-          <span class="q-roman">Ⅲ</span>
-          <h3 class="zh">星图导航</h3>
-          <h3 class="en" lang="en">Galaxy Navigation</h3>
-          <span class="q-en">NAVIGATION</span>
-        </div>
-        <p class="q-desc zh">六大仓库、一官网、一白皮书、一验证仓。门门相通，从任何一扇进，都能走到全部。</p>
-        <p class="q-desc en" lang="en">Six repositories, one site, one whitepaper, one verification vault. Every door leads to all of them.</p>
-        <div class="q-stats">
-          <div><b>6</b><span class="zh">仓库</span><span class="en">REPOS</span></div>
-          <div><b>2</b><span class="zh">平台</span><span class="en">PLATFORMS</span></div>
-          <div><b>1</b><span class="zh">验证仓</span><span class="en">VAULT</span></div>
-        </div>
-        <div class="q-links">
-          <a href="https://gitee.com/sinoshop/SinoTide" target="_blank" rel="noopener"><span class="zh">SinoTide 算法仓 · Gitee</span><span class="en">SinoTide algorithm base · Gitee</span><span class="arw">↗</span></a>
-          <a href="https://github.com/SINOSHOP-OPEN/SinoPORT" target="_blank" rel="noopener"><span class="zh">SINOPORT · GitHub</span><span class="en">SINOPORT · GitHub</span><span class="arw">↗</span></a>
-          <a href="https://gitee.com/sinoshop/Sinoport-public" target="_blank" rel="noopener"><span class="zh">验证仓 Sinoport-public</span><span class="en">Verification vault Sinoport-public</span><span class="arw">↗</span></a>
-        </div>
-      </article>
-
-      <!-- Ⅳ 人文理念 -->
-      <article class="q-card reveal">
-        <div class="q-top">
-          <span class="q-roman">Ⅳ</span>
-          <h3 class="zh">人文理念</h3>
-          <h3 class="en" lang="en">Conviction</h3>
-          <span class="q-en">HUMANITIES</span>
-        </div>
-        <p class="q-desc zh">技术用来在深海里算平每一吨浮力，情怀用来在迷茫中点亮每一座灯塔。开源不是无偿奉献，是打破壁垒；确权不是闭门造车，是护航创新。</p>
-        <p class="q-desc en" lang="en">Technique balances every tonne of buoyancy in the deep; conviction lights a lighthouse in uncertain times. Open source breaks down walls; registration safeguards the dignity of innovation.</p>
-        <div class="q-stats">
-          <div><b>17</b><span class="zh">项数据知识产权</span><span class="en">DATA IP FILED</span></div>
-          <div><b>1</b><span class="zh">份和谐书</span><span class="en">CONCORD</span></div>
-          <div><b>∞</b><span class="zh">同行者</span><span class="en">FELLOWS</span></div>
-        </div>
-        <div class="q-links">
-          <a href="manifesto.html"><span class="zh">精神宣言 · 我们不是 AI，也不是神棍</span><span class="en">Spiritual declaration · we are not an AI, nor mystics</span><span class="arw">→</span></a>
-          <a href="harmony.html"><span class="zh">致众生和谐书</span><span class="en">A Letter of Concord to All Beings</span><span class="arw">→</span></a>
-          <a href="docs/manifesto.html"><span class="zh">工程宣言</span><span class="en">Engineering Manifesto</span><span class="arw">→</span></a>
-          <a href="license.html"><span class="zh">开源与数字确权</span><span class="en">Open source and digital provenance</span><span class="arw">→</span></a>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ══════════ 三 · 技术矩阵 ══════════ -->
-<section class="sec tech-sec" id="tech">
-  <div class="wrap">
-    <header class="sec-head reveal">
-      <div class="sec-no">02 / TECH MATRIX</div>
-      <h2 class="zh">技术矩阵 · 三项创新六条主线</h2>
-      <h2 class="en" lang="en">Tech Matrix · Three Innovations, Six Lines</h2>
-      <p class="zh">台面上只放机制层名称与结论数字；判据阈值、控制算法与工程几何配置归位开源验证代码库，不在公开宣传面。</p>
-      <p class="en" lang="en">Only mechanism-level names and conclusion figures appear here. Thresholds, control algorithms and engineering geometry stay with the open verification codebase.</p>
-    </header>
-
-    <div class="tri-grid">
-      <article class="t-card reveal">
-        <span class="t-tag">01 / PHYSICS</span>
-        <h3 class="zh">浮体高度恒定潮汐消浪发电</h3>
-        <h3 class="en" lang="en">Height-Stable Tidal Wave Attenuation</h3>
-        <p class="zh">借助海水自身维持浮体的工作高度，为潮汐消浪与发电的协同提供另一种可能。</p>
-        <p class="en" lang="en">Drawing on seawater itself to hold a working elevation, offering another route to combining wave attenuation with tidal power.</p>
-      </article>
-      <article class="t-card reveal">
-        <span class="t-tag b">02 / PHYSICS</span>
-        <h3 class="zh">动态载荷抵消</h3>
-        <h3 class="en" lang="en">Dynamic Load Cancellation</h3>
-        <p class="zh">面向重载动态载荷，在设定工况包络内抑制对悬浮轨道的形变影响；最终判据归独立复核与实测。</p>
-        <p class="en" lang="en">For heavy dynamic loads, restraining deformation within a defined envelope; the final word belongs to independent verification and field measurement.</p>
-      </article>
-      <article class="t-card reveal">
-        <span class="t-tag">03 / INSTITUTION</span>
-        <h3 class="zh">开源贡献的数字存证</h3>
-        <h3 class="en" lang="en">Digital Provenance of Open Contributions</h3>
-        <p class="zh">技术资产以哈希存证，让每一份开源贡献都有独立、可追溯的数字档案；相关国家数据知识产权登记已依法启动，尚在审核。</p>
-        <p class="en" lang="en">Technical assets registered as hashes, so each contribution keeps its own traceable record. The related national data-IP registration is lawfully filed and still under review.</p>
-      </article>
-    </div>
-
-    <ul class="matrix reveal" aria-label="六大技术主线">
-      <li><span class="m-let">A / 01</span><span class="m-t"><span class="zh">浮体高度恒定潮汐消浪发电</span><span class="en">Height-stable tidal wave-attenuation power</span></span><span class="m-d"><span class="zh">物理</span><span class="en">Physics</span></span></li>
-      <li><span class="m-let">B / 02</span><span class="m-t"><span class="zh">动态载荷抵消系统</span><span class="en">Dynamic load cancellation system</span></span><span class="m-d"><span class="zh">物理</span><span class="en">Physics</span></span></li>
-      <li><span class="m-let">C / 03</span><span class="m-t"><span class="zh">悬浮生态红树林平台消浪发电</span><span class="en">Floating mangrove platform for attenuation and power</span></span><span class="m-d"><span class="zh">生态</span><span class="en">Ecology</span></span></li>
-      <li><span class="m-let">D / 04</span><span class="m-t"><span class="zh">扁椭圆柱体深潜与生态融合</span><span class="en">Flat-elliptical submerged section, ecological passage</span></span><span class="m-d"><span class="zh">生态</span><span class="en">Ecology</span></span></li>
-      <li><span class="m-let">E / 05</span><span class="m-t"><span class="zh">内外压平衡与仿生中空自浮</span><span class="en">Pressure balance and bio-inspired hollow buoyancy</span></span><span class="m-d"><span class="zh">物理</span><span class="en">Physics</span></span></li>
-      <li><span class="m-let">F / 06</span><span class="m-t"><span class="zh">极限逃生矩阵</span><span class="en">Emergency egress matrix</span></span><span class="m-d"><span class="zh">安全</span><span class="en">Safety</span></span></li>
-    </ul>
-
-    <p class="tech-note zh"><b>边界照实说：</b>载荷补偿与五级减震链已逐项仿真验证，并有独立校验脚本背书；地震、海啸等极端复合工况仍在持续仿真优化，疏散能力按脚本判定口径表述，阶梯通道按单向分段不折返复核。空着的项目，我们留着不填。</p>
-    <p class="tech-note en" lang="en"><b>Stated plainly:</b> load cancellation and the five-tier damping chain are verified item by item with independent scripts; extreme combined events remain under open simulation, and egress capacity is stated only at the built-and-tested level. The blanks are left blank on purpose.</p>
-    <p class="tech-note zh"><b>数据资产层 · 新增：</b>五套决策型技术数据集 —— 通风导光消防、海面浮升疏散救生、工程能源、清淤与坝基、6G 通感工程 —— 按语义档位、布尔判定与规则锚点组织，合计逾六万条档位化判定记录，可入库、可复算、可追溯，结论只由脚本判定。</p>
-    <p class="tech-note en" lang="en"><b>Data-asset layer · new:</b> five decision-grade datasets — ventilation &amp; lighting fire safety, surface evacuation &amp; rescue, engineering energy, dredging &amp; dam foundation, and 6G integrated sensing — organised by semantic grades, Boolean verdicts and rule anchors, with over sixty thousand graded decision records, all reproducible and script-judged.</p>
-
-    <div class="kit reveal">
-      <span class="kit-t">EVALUATION KIT · 评审直链</span>
-      <a href="docs/media/papers/SINOPORT_Core_Physics_Report_V2.0.pdf" target="_blank" rel="noopener"><span class="zh">核心技术报告 V2.0 · 13 页</span><span class="en">Core physics report V2.0 · 13 pp</span><span class="arw">↗</span></a>
-      <a href="docs/media/video/SINOPORT_124s_Full_Safe_r5.mp4" target="_blank" rel="noopener"><span class="zh">124 秒演示视频</span><span class="en">124-second film</span><span class="arw">↗</span></a>
-      <a href="showcase/SINOPORT_Tech_Showcase_108s.mp4" target="_blank" rel="noopener"><span class="zh">108 秒技术展示片</span><span class="en">108-second showcase</span><span class="arw">↗</span></a>
-      <a href="whitepaper.html"><span class="zh">公开版白皮书</span><span class="en">Public whitepaper</span><span class="arw">→</span></a>
-      <a href="sinosft-opensource.html#data-assets"><span class="zh">数据资产与判定体系 · 五域仿真验证</span><span class="en">Data assets &amp; verdicts · five-domain simulation</span><span class="arw">→</span></a>
-    </div>
-  </div>
-</section>
-
-<!-- ══════════ 四 · 誓词 ══════════ -->
-<section class="vow" id="vow">
-  <div class="wrap reveal">
-    <p class="seal-txt">SINOSFT · THE VOW</p>
-    <h2 class="zh">众志成城，共赴深蓝</h2>
-    <h2 class="en" lang="en">United, We Sail into the Deep Blue</h2>
-    <p class="zh">欢迎全球的工程师、开源极客与同道中人，加入这场跨越百年的深蓝征程。</p>
-    <p class="en" lang="en">Engineers, open-source makers and fellow travellers everywhere are welcome on this century-spanning voyage.</p>
-    <p class="v-classic zh">观天之道，执天之行。贞忠昭日月，惠民播春秋。</p>
-    <p class="v-classic en" lang="en">Observe the Way of heaven, and act upon it. Integrity bright as sun and moon; bounty carried to the people.</p>
-    <div class="vow-cta">
-      <a class="btn gold" href="whitepaper.html"><span class="zh">读白皮书 →</span><span class="en">Read the whitepaper →</span></a>
-      <a class="btn" href="https://gitee.com/sinoshop/Sinoport-public/tree/master/verify" target="_blank" rel="noopener"><span class="zh">跑一遍验证 →</span><span class="en">Run the verification →</span></a>
-      <a class="btn" href="https://gitee.com/sinoshop/SINOSFT" target="_blank" rel="noopener"><span class="zh">进主仓 →</span><span class="en">Enter the main repo →</span></a>
-    </div>
-  </div>
-</section>
-</main>
-
-<footer class="foot">
-<!-- SFT-BRAND-FOOT-BEGIN -->
-<div class="sft-signoff"><a class="sft-brand sft-brand--foot" href="index.html" aria-label="SinoSFT 数字建造者 · 返回站点首页"><span class="sft-brand__sigil" aria-hidden="true"><i></i></span><span class="sft-brand__word">SinoSFT</span><span class="sft-brand__sub">DIGITAL BUILDER</span></a></div>
-<!-- SFT-BRAND-FOOT-END -->
-
-  <div class="wrap">
-    <div class="foot-in">
-      <div class="foot-l">
-        <img class="foot-mark" src="assets/logo/sinoshop-medallion.png" alt="" width="36" height="36"><b>SINOSHOP · SINO<em style="color:var(--jade-lit);font-style:normal">PORT</em></b><br>
-        <span class="zh">跨海悬浮隧道浮桥家园 · 数字孪生驱动的创新海洋能源基建 · Apache-2.0</span>
-        <span class="en">Sea-crossing floating tunnel bridge homeland · digital-twin-driven marine energy infrastructure · Apache-2.0</span>
+        <span class="fingerprint" id="verify-fp">指纹：–</span>
       </div>
-      <div class="foot-r">
-        <a href="https://sinoshop-ocean-homeland.app.workbuddy.host/?sharecode=EZGT4RHULR" target="_blank" rel="noopener"><span class="zh">开源共创宣传页</span><span class="en">Co-Creation Page</span></a>
-        <a href="#top"><span class="zh">回到穹顶</span><span class="en">Back to the dome</span></a>
-        <a href="manifesto.html"><span class="zh">精神宣言</span><span class="en">Declaration</span></a>
-        <a href="harmony.html"><span class="zh">和谐书</span><span class="en">Concord</span></a>
-        <a href="license.html"><span class="zh">许可与确权</span><span class="en">Licence</span></a>
-        <a href="academy/community-guidelines.html"><span class="zh">社区规范 / Community Guidelines</span><span class="en">Community Guidelines / 社区规范</span></a>
-        <a href="academy/"><span class="zh">开放学堂</span><span class="en">Open University</span></a> <a href="academy/#sandbox"><span class="zh">实训沙盒</span><span class="en">Sandbox</span></a>
-        <a href="https://github.com/SINOSHOP-OPEN/webpage" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://github.com/SinoSir/SINOSHOP-AI-Verification-Hub" target="_blank" rel="noopener"><span class="zh">开源社区跳转</span><span class="en">Open Community</span></a>
-        <a href="https://github.com/SinoSir/SINOSHOP-AI-Verification-Hub/blob/main/docs/standards/UFIC_Spec.md" target="_blank" rel="noopener"><span class="zh">UFIC 唯一码规范</span><span class="en">UFIC specification</span></a>
-        <a href="https://github.com/SinoSir/SINOSHOP-AI-Verification-Hub/blob/v1.0/manuscripts/001/README.md" target="_blank" rel="noopener"><span class="zh">工程师手记 #001</span><span class="en">Engineer's Note #001</span></a>
+      <div class="cmd-wrap">
+        <pre id="verify-cmd">git clone https://gitee.com/sinoshop/Sinoport-public.git
+cd Sinoport-public/verify
+python run_all_public_verifications.py</pre>
+        <button class="copy-btn" id="copy-btn">复制命令</button>
       </div>
     </div>
-    <p class="foot-line">人可以写文案，但不能写 PASS。 · <span class="zh">实事求是，无远弗届。</span><span class="en">Seek truth from facts; reach beyond every distance.</span></p>
+    <p class="note">官方口径 361 项物理断言 · 15 条验证主线清单见仓库 <code>MANIFEST_public_assertions.md</code> · 脚本通过仅表示在指定样例条件下通过</p>
   </div>
+</section>
+
+<!-- ===== 页脚：哲学段落（默认折叠） ===== -->
+<footer>
+  <details>
+    <summary>为什么是道法自然</summary>
+    <p>
+      海洋工程不与自然对抗，而是顺应潮汐、波浪与洋流的规律组织结构与能源。
+      求真，是让结论服从脚本与证据；向善，是在协作中守住边界与不伤害原则；
+      寻美，是在可验证的前提下追求克制、协调与长久共生。
+      碳硅共生，最终指向人与海洋、人与 AI 的长期和谐。
+    </p>
+  </details>
+  <p class="copyright">SINOSHOP Open · 开源仿真原型，非工程验收图纸 · Learn to create, and learn to verify.</p>
 </footer>
 
 <script>
-(function(){
-  "use strict";
-  var html=document.documentElement;
-  var LANG_KEY="sinoshop-lang";
+  // ===== 真实数据注入（静态刷新数据，来源见注释） =====
+  // 来源：python run_all_public_verifications.py（2026-12-04 实跑）
+  //   EXIT=0；对外口径 361 项断言全部通过；运行时实测 519 项；15 条主线全 PASS
+  // 指纹：verify/run_all_public_verifications.py sha256 前 8 位 e7f25f23
+  //       verify/MANIFEST_public_assertions.md sha256 前 8 位 563286cc
+  // 进度：沙盒任务看板 3 项验证任务 + Tech Arena 6 大招募令 = 9 项公开挑战，PASS 成果 0 项
+  var SITE_DATA = {
+    updated: "2026-12-04",
+    exit_code: 0,
+    assertions_official: 361,
+    assertions_runtime: 519,
+    tracks_total: 15,
+    tracks_pass: 15,
+    challenges_open: 9,
+    challenges_pass: 0,
+    fp_runner: "e7f25f23",
+    fp_manifest: "563286cc"
+  };
 
-  /* ── 语言：EN / CN ── */
-  var langBtn=document.getElementById("langBtn");
-  function applyLang(lang){
-    html.setAttribute("lang", lang==="en" ? "en" : "zh-CN");
-    langBtn.textContent = lang==="en" ? "中文版 / Chinese" : "English";
-    langBtn.setAttribute("aria-label", lang==="en" ? "Switch to Chinese" : "Switch to English");
-    try{ localStorage.setItem(LANG_KEY, lang); }catch(e){}
-  }
-  var saved=null;
-  try{ saved=localStorage.getItem(LANG_KEY); }catch(e){}
-  applyLang(saved==="zh" ? "zh" : "en");
-  langBtn.addEventListener("click", function(){
-    applyLang(html.getAttribute("lang")==="en" ? "zh" : "en");
-  });
+  (function render(){
+    var d = SITE_DATA;
+    // 验证面板状态灯与指纹
+    var st = document.getElementById('verify-status');
+    st.textContent = '最近验证：EXIT=' + d.exit_code + ' · ' + d.assertions_official +
+      ' 项断言全部通过 · ' + d.tracks_pass + '/' + d.tracks_total + ' 条主线（' + d.updated + ' 实测 ' + d.assertions_runtime + ' 项）';
+    document.getElementById('verify-fp').textContent =
+      '指纹：' + d.fp_runner + '（运行器）· ' + d.fp_manifest + '（清单）';
+    document.getElementById('hero-assertions').textContent = d.assertions_official;
 
-  /* ── 星图下拉 ── */
-  var gBtn=document.getElementById("galaxyBtn"),
-      gMenu=document.getElementById("galaxyMenu");
-  function closeMenu(){
-    gMenu.classList.remove("open");
-    gBtn.setAttribute("aria-expanded","false");
-  }
-  gBtn.addEventListener("click", function(e){
-    e.stopPropagation();
-    var open=gMenu.classList.toggle("open");
-    gBtn.setAttribute("aria-expanded", open ? "true" : "false");
-  });
-  document.addEventListener("click", function(e){
-    if(!gMenu.contains(e.target) && !gBtn.contains(e.target)){ closeMenu(); }
-  });
-  document.addEventListener("keydown", function(e){ if(e.key==="Escape"){ closeMenu(); } });
-  gMenu.addEventListener("click", function(e){ if(e.target.closest("a")){ closeMenu(); } });
+    // 三阶进度
+    var pct = function(a, b){ return b > 0 ? Math.round(a / b * 10000) / 100 : 0; };
+    var truthPct = pct(d.tracks_pass, d.tracks_total);
+    var overallPct = pct(d.challenges_pass, d.challenges_open);
 
-  /* ── 移动端菜单 ── */
-  var burger=document.getElementById("burger"),
-      navLinks=document.getElementById("navLinks");
-  burger.addEventListener("click", function(){
-    var open=navLinks.classList.toggle("open");
-    burger.setAttribute("aria-expanded", open ? "true" : "false");
-  });
-  navLinks.addEventListener("click", function(e){
-    if(e.target.closest("a") && window.matchMedia("(max-width:860px)").matches){
-      navLinks.classList.remove("open");
-      burger.setAttribute("aria-expanded","false");
+    document.getElementById('p-truth').textContent = truthPct + '%（' + d.tracks_pass + '/' + d.tracks_total + ' 主线）';
+    document.getElementById('bar-truth').style.width = truthPct + '%';
+    document.getElementById('src-truth').textContent =
+      '数据源：verify/ 断言层 ' + d.updated + ' 实跑（EXIT=' + d.exit_code + '）';
+
+    document.getElementById('p-good').textContent = overallPct + '%（' + d.challenges_pass + '/' + d.challenges_open + ' 项）';
+    document.getElementById('bar-good').style.width = overallPct + '%';
+    document.getElementById('src-good').textContent =
+      '数据源：沙盒任务看板 3 项 + Tech Arena 6 招募令（' + d.updated + '）';
+
+    document.getElementById('p-beauty').textContent = overallPct + '%（' + d.challenges_pass + '/' + d.challenges_open + ' 项）';
+    document.getElementById('bar-beauty').style.width = overallPct + '%';
+    document.getElementById('src-beauty').textContent =
+      '数据源：沙盒任务看板 3 项 + Tech Arena 6 招募令（' + d.updated + '）';
+
+    document.getElementById('overall-progress').innerHTML =
+      '整体进度：<b>' + overallPct + '%</b>（已收到 PASS 成果 ' + d.challenges_pass + '/' + d.challenges_open +
+      ' 项挑战）· 平台断言层就绪 <b>' + truthPct + '%</b>（15/15 主线 EXIT=' + d.exit_code +
+      '）· 数据更新于 ' + d.updated;
+  })();
+
+  // 复制命令（原生 Clipboard API）
+  document.getElementById('copy-btn').addEventListener('click', function(){
+    var text = document.getElementById('verify-cmd').innerText;
+    var btn = this;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function(){
+        btn.innerText = '已复制';
+        setTimeout(function(){ btn.innerText = '复制命令'; }, 2000);
+      });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      document.execCommand('copy'); document.body.removeChild(ta);
+      btn.innerText = '已复制';
+      setTimeout(function(){ btn.innerText = '复制命令'; }, 2000);
     }
   });
-
-  /* ── 释义卷轴 ── */
-  var sealBtn=document.getElementById("sealBtn"),
-      panel=document.getElementById("scrollPanel");
-  function setPanel(open){
-    panel.classList.toggle("open", open);
-    sealBtn.setAttribute("aria-expanded", open ? "true" : "false");
-  }
-  sealBtn.addEventListener("click", function(e){
-    e.stopPropagation();
-    setPanel(!panel.classList.contains("open"));
-  });
-  if(window.matchMedia("(hover:hover) and (pointer:fine)").matches){
-    var wrap=sealBtn.parentElement;
-    wrap.addEventListener("mouseenter", function(){ setPanel(true); });
-    wrap.addEventListener("mouseleave", function(){ setPanel(false); });
-  }
-  document.addEventListener("click", function(e){
-    if(!panel.contains(e.target) && !sealBtn.contains(e.target)){ setPanel(false); }
-  });
-
-  /* ── 吸顶状态与导航高亮 ── */
-  var nav=document.getElementById("nav");
-  var sections=[].slice.call(document.querySelectorAll("section[id]"));
-  function onScroll(){
-    nav.classList.toggle("is-scrolled", window.scrollY>12);
-    var mid=window.scrollY + window.innerHeight*0.34, current="top";
-    sections.forEach(function(s){ if(s.offsetTop<=mid){ current=s.id; } });
-    [].forEach.call(document.querySelectorAll(".nav-links .nl[href^='#']"), function(a){
-      a.setAttribute("aria-current", a.getAttribute("href")==="#"+current ? "true" : "false");
-    });
-  }
-  window.addEventListener("scroll", onScroll, {passive:true});
-  onScroll();
-
-  /* ── 进入视口渐显 ── */
-  var items=document.querySelectorAll(".reveal");
-  if("IntersectionObserver" in window){
-    var io=new IntersectionObserver(function(entries){
-      entries.forEach(function(en){
-        if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); }
-      });
-    },{threshold:.12,rootMargin:"0px 0px -40px 0px"});
-    items.forEach(function(el){ io.observe(el); });
-  }else{
-    items.forEach(function(el){ el.classList.add("in"); });
-  }
-
-  /* ── 卡片微光跟随鼠标 ── */
-  [].forEach.call(document.querySelectorAll(".q-card"), function(card){
-    card.addEventListener("mousemove", function(e){
-      var r=card.getBoundingClientRect();
-      card.style.setProperty("--mx", ((e.clientX-r.left)/r.width*100).toFixed(1)+"%");
-      card.style.setProperty("--my", ((e.clientY-r.top)/r.height*100).toFixed(1)+"%");
-    });
-  });
-})();
 </script>
+
 </body>
 </html>
