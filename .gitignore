@@ -3,6 +3,10 @@
 *.r0
 index_001_backup_restored.html
 
+# 本地上传就绪快照（不入库，仅待命直接上传）
+dist/
+DIST_READY_MANIFEST_20261204.md
+
 # 临时产物
 _ffmpeg*
 _*.log

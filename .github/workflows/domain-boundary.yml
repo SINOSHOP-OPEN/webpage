@@ -22,3 +22,6 @@ jobs:
 
       - name: Run brand domain isolation check
         run: python verify/check_domain_boundary.py
+
+      - name: Run operational detail leak check
+        run: python verify/check_ops_leak.py
