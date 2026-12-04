@@ -1,0 +1,24 @@
+name: Domain Boundary Check
+run-name: Verify brand domain isolation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  domain-boundary:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run brand domain isolation check
+        run: python verify/check_domain_boundary.py

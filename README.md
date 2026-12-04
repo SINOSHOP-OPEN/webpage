@@ -6,7 +6,7 @@
 <td>权威主域 / Root domain: sinoshop.org</td>
 <td><a href="https://open.sinoshop.org">技术开源站 / Open site</a></td>
 <td><a href="https://open.sinoshop.org/academy/">善乐生 AI 开放学堂 / AI Open University</a></td>
-<td><a href="https://www.sinosft.com">历史品牌入口 / Legacy brand entry</a> → <a href="https://open.sinoshop.org">open.sinoshop.org</a></td>
+<td>品牌边界：开源内容仅在 sinoshop.org 体系发布 / Brand boundary: open content lives only under sinoshop.org</td>
 </tr>
 <tr>
 <td colspan="5"><b>本仓库 / This repository:</b> <code>open.sinoshop.org</code> · 学堂入口 / Academy: <a href="https://open.sinoshop.org/academy/">https://open.sinoshop.org/academy/</a> · 代码仓入口 / Repo entries: <a href="https://sft.sinoshop.org">sft</a> · <a href="https://port.sinoshop.org">port</a> · <a href="https://ship.sinoshop.org">ship</a></td>

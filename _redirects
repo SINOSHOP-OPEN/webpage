@@ -1,0 +1,3 @@
+# Cloudflare Pages redirects — SINOSHOP Open
+# 旧域名 ou.sinoshop.org 统一 301 到主站首页（船长 2026-12-04 裁定）
+ou.sinoshop.org/*  https://open.sinoshop.org/  301
