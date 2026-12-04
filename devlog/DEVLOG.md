@@ -46,3 +46,5 @@
 | 2026-12-02T04:20:37Z | DOMAIN-DISPLAY | README_CN.md | `6f2e3d66dc1d62606e31a276b9822ae95fdd47a6a4edfc1fb444cabb6bef3385` | 仓库首页官方域名入口（中文） |
 | 2026-12-02T04:20:37Z | DOMAIN-DISPLAY | devlog/index.html | `72b9688bf08492dcf5d5f8381c46c07e0c662253420cd9c3242c35bf84d88db8` | DevLog 内容审核存证入口 |
 | 2026-12-02T04:20:37Z | DOMAIN-DISPLAY | devlog/index.en.html | `b1059379ee540aa6d69d6c828a769d855168c831fa1ae3e37fdc9e1e1bade161` | DevLog 内容审核存证入口（英文） |
+| 2026-12-04T08:22:17Z | DOMAIN-VERIFY-20261204 | _private/域名资产台账_20261204.md | `d475f607434792880da2534da2df6566ac023653c92d552174ad7e0d85b6ba9c` | Cloudflare A/B/C/D curl 验收：A/B PASS，C(ou仍/academy/)与D(mirror 404) FAIL |
+| 2026-12-04T10:46:18Z | ARCH-REFACTOR-20261204 | docs/ops/disaster-recovery.md + _private/domain_check.sh V2.0 | disaster=ae0c10e9c040b56a script=e0d88838058082ef | GitHub Pages 底座实测确认（status=built/cname=open.sinoshop.org/线上SHA=raw）；废弃 open-gh 镜像；脚本移除 D 项；B 项复测暴露主机默认页 FAIL |

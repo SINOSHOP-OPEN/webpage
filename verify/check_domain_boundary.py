@@ -14,7 +14,8 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FORBIDDEN = ("sinosft.com", "sinoshop.com")
-SKIP_DIRS = {".git", "node_modules", "_archive", "__pycache__"}
+SKIP_DIRS = {".git", "node_modules", "_archive", "__pycache__", "dist"}
+# dist/ 为本地就绪快照（已 gitignore，非发布源），其内脚本副本含域名字符串属自检样本，不计入公开物料命中
 TEXT_EXT = {".html", ".md", ".txt", ".json", ".yaml", ".yml", ".js", ".py", ".css"}
 
 
