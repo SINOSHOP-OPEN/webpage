@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#f7fdff" />
+<title>全套教材 V1.2 资料总览 ｜ SINOSHOP AI 开放学堂</title>
+<meta name="description" content="A reader's overview of the SINOSHOP AI Open University textbook V1.2: three tiers, nine chapters, reproducible simulations and public boundaries." />
+<link rel="canonical" href="https://open.sinoshop.org/academy/textbook/overview.html" />
+<link rel="icon" type="image/png" sizes="64x64" href="../assets/logo/favicon-64.png" />
+<link rel="stylesheet" href="/assets/site-shell.css" />
+<link rel="stylesheet" href="assets/textbook.css" />
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="brand" href="../index.html"><img src="../assets/logo/sinoshop-mark.png" alt="SINOSHOP mark" width="28" height="28" /><b>SINOSHOP</b><span>· AI 开放学堂教材</span></a>
+    <nav class="navlink"><a href="./">教材首页</a><a href="overview.html">资料总览</a><a href="../">学堂</a><a href="curriculum_full_V1.2.md">全文下载</a><a href="../aigc/">AIGC 影城</a></nav>
+  </div>
+</header>
+<main>
+<div class="crumb"><a href="./">教材</a> / 资料总览</div>
+<section class="hero">
+  <div class="eyebrow">TEXTBOOK V1.2 · READER'S OVERVIEW</div>
+  <h1>全套教材 V1.2 · 资料总览</h1>
+  <p class="subtitle">一页看懂这套教材的结构、纪律与读法</p>
+  <p class="lede">这套教材面向海洋工程学习者、仿真工程师与 AI/Agent 开发者。全部内容围绕可复现的物理断言、证据存证、数据分级与协同伦理展开：代码样例只用 Python 标准库，判定只由脚本退出码给出。</p>
+  <p class="lede en">Three tiers, nine chapters, one discipline: humans write the prose, scripts alone write PASS.</p>
+  <span class="badge"><i></i>V1.2 · 2026-12-04 · 九章正文 + 附录选读</span>
+  <div class="entries">
+    <a class="btn" href="ch01-truth.html">从第一章开始 →</a>
+    <a class="btn alt" href="curriculum_full_V1.2.md">下载全文 Markdown</a>
+    <a class="btn alt" href="overview.md">下载本页 Markdown</a>
+  </div>
+</section>
+
+<section>
+  <div class="kick">WHAT IT IS · 这套教材是什么</div>
+  <h2>一座以断言为地基的开放学堂</h2>
+  <p>教材以静态站点对外发布，内容全部为 C 级公开资料。每个结论都配一个可运行的最小教学仿真样例，读者可以自己改参数、观察退出码、对照证据指纹，而不是只读一段叙述。</p>
+  <div class="paper">
+    <h3>教材定位</h3>
+    <ul>
+      <li>面向人群：海工学习者、仿真工程师、AI / Agent 开发者、AIGC 视觉创作者。</li>
+      <li>组织方式：求真篇、向善篇、寻美篇三阶，加附录 A 选读与 V1.2 新增第 9 章。</li>
+      <li>技术底座：静态站点发布；教材源码与页面内容逐文件哈希可核。</li>
+      <li>公开边界：只输出 C 级资料，受控底层参数不进入任何前端页面。</li>
+    </ul>
+  </div>
+  <div class="note">重要声明：全部仿真内容都是开源仿真原型与教学演示，不等同实体工程验收，不可直接作为实体建设依据。</div>
+</section>
+
+<section>
+  <div class="kick">THREE TIERS · 三阶课程</div>
+  <h2>求真 · 向善 · 寻美</h2>
+  <div class="grid">
+    <a class="card" href="ch01-truth.html">
+      <div class="num">求真篇 · 第 1–3 章 · Truth</div>
+      <h3>证据与物理断言</h3>
+      <p>防造假约束与 EXIT 码判定、DevLog 与哈希存证、A/B/C 三级数据分级。</p>
+      <span class="en">Assertion, exit codes, append-only logs and data tiers.</span>
+    </a>
+    <a class="card" href="ch04-good.html">
+      <div class="num">向善篇 · 第 4–6 章 · Goodness</div>
+      <h3>协同伦理与演习沙盒</h3>
+      <p>权责与权限约束、不伤害原则、完整可复现的仿真提交闭环。</p>
+      <span class="en">Least privilege, non-harm and the sandbox workflow.</span>
+    </a>
+    <a class="card" href="ch07-beauty.html">
+      <div class="num">寻美篇 · 第 7–9 章 · Beauty</div>
+      <h3>美学、共建与规格训练</h3>
+      <p>UI 与文案美学、毕业标准，以及 V1.2 新增的工程规格与 AIGC 可视化训练。</p>
+      <span class="en">Trustworthy UI, graduation outputs and AIGC specification training.</span>
+    </a>
+  </div>
+  <div class="paper">
+    <h3>逐章速览</h3>
+    <table>
+      <tr><th>章</th><th>主题</th><th>读者能带走的能力</th></tr>
+      <tr><td>1</td><td>防造假约束：可复现断言与 EXIT 码</td><td>用 SV-001 建立“人写文案、脚本判 PASS”的纪律；认识证据三元组。</td></tr>
+      <tr><td>2</td><td>DevLog 与哈希存证体系</td><td>用 SHA-256 做证据指纹，识别证据包篡改，理解只追加日志。</td></tr>
+      <tr><td>3</td><td>A/B/C 三级数据安全分级</td><td>分清公开、受控、核心三级边界，做人工自检与机器扫描。</td></tr>
+      <tr><td>4</td><td>AI 工程协同伦理</td><td>识别 AI 篡改工况制造虚假 PASS 的风险，落实最小权限。</td></tr>
+      <tr><td>5</td><td>伦理大纲：不伤害原则</td><td>机器只做物理计算，不做道德审判；禁止选择性展示有利结果。</td></tr>
+      <tr><td>6</td><td>演习沙盒完整工作流</td><td>从意识、想法、合作、修正到结果的完整提交闭环与 Issue 模板。</td></tr>
+      <tr><td>7</td><td>碳硅共生数字 UI 与文案美学</td><td>原样呈现脚本输出，拒绝绝对化夸大，掌握 canonical/hreflang 规范。</td></tr>
+      <tr><td>8</td><td>海洋家园共建总览与毕业标准</td><td>理解六步主链条与三阶成长路径，以实操产出作为毕业标准。</td></tr>
+      <tr><td>9</td><td>工程模块规格资料与 AIGC 训练</td><td>用公开外观规格卡锚定真实空间骨架，按溯源规则生成视觉作品。</td></tr>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="kick">SIX RULES · 贯穿全书的纪律</div>
+  <h2>六条统一铁律</h2>
+  <div class="paper">
+    <ol>
+      <li><b>人可以写文案，但不能写 PASS。</b>PASS 仅由脚本 EXIT=0 判定；数据源缺失标记 BLOCKED。</li>
+      <li><b>DevLog 只追加。</b>审计日志绝不修改或删除历史记录，SHA-256 哈希做证据指纹。</li>
+      <li><b>数据三级隔离。</b>A 级核心机密物理隔离；B 级受控材料需签署贡献者协议；C 级对外公开。</li>
+      <li><b>强制免责。</b>所有对外页面与仿真报告都写明：开源仿真原型不等于实体工程验收。</li>
+      <li><b>静态发布。</b>站点以静态源站底座对外服务，前端只呈现 C 级内容。</li>
+      <li><b>人类承担责任。</b>AI 只做辅助，工程判定交给可复现脚本，最终责任由人类承担。</li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <div class="kick">SANDBOX · 教学仿真样例</div>
+  <h2>六个可运行的最小样例</h2>
+  <p>全部脚本只用 Python 标准库，配套脱敏 C 级工况 JSON。它们对应真实海工课题的教学抽象，观察证据三元组 <code>assertion_id / exit_code / source_sha256</code> 即可完成一次完整练习。</p>
+  <div class="grid">
+    <div class="card"><div class="num">SV-001 · SINOPORT</div><h3>浮体波浪载荷断言</h3><p>第 1 章主线样例，贯穿全书。</p></div>
+    <div class="card"><div class="num">SV-002 · SINOSFT</div><h3>锚索涡激振动归一化幅值</h3><p>学习证据包篡改识别。</p></div>
+    <div class="card"><div class="num">SV-003 · TIDE</div><h3>潮汐发电浮体偏移校验</h3><p>相对指标表示的工况判定。</p></div>
+    <div class="card"><div class="num">SV-004 · SINOSFT</div><h3>动态载荷抵消残余比值</h3><p>观察“篡改数字制造 PASS”。</p></div>
+    <div class="card"><div class="num">SV-005 · SINOSFT</div><h3>悬浮隧道疏散时序</h3><p>时序类断言与 BLOCKED 处理。</p></div>
+    <div class="card"><div class="num">SV-006 · SINOSFT</div><h3>隧道活塞效应风速校验</h3><p>多断言循环练习。</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="kick">WHO READS WHAT · 受众与读法</div>
+  <h2>三类读者，三条路径</h2>
+  <div class="paper">
+    <ul>
+      <li><b>普通海工学员：</b>读第 1–8 章正文，跳过附录 A；学习仿真、证据、伦理并完成实操作业。</li>
+      <li><b>Agent 开发者：</b>读完正文后，再读附录 A，理解五分队、权限边界与工单流转。</li>
+      <li><b>AIGC 视觉创作者：</b>重点读第 9 章，掌握公开外观规格卡、禁区清单与溯源标注规范。</li>
+    </ul>
+    <h3>毕业实操要求</h3>
+    <ol>
+      <li>跑通 SV-001 与 SV-002，拿到完整证据三元组；</li>
+      <li>理解 A/B/C 分级、证据包与只追加日志；</li>
+      <li>生成一份演习沙盒仿真提交包；</li>
+      <li>输出一份合规的仿真 HTML 报告片段。</li>
+    </ol>
+    <p>毕业不看卷面分数，只看可复现实操产出。所有产物需要通过公开层的敏感扫描，遵守三级分级规则。</p>
+  </div>
+</section>
+
+<section>
+  <div class="kick">DELIVERABLES · 交付物清单</div>
+  <h2>这套教材包含什么</h2>
+  <div class="paper">
+    <ul>
+      <li><code>curriculum_full_V1.2.md</code>：完整总合集，阅读与归档源文件。</li>
+      <li><code>ch01-truth.md</code> ～ <code>ch09-aigc-specs.md</code>：九个单章源文件，可编译为独立网页。</li>
+      <li><code>appendix-ai-legion.md</code>：附录 A，Agent 开发者选读。</li>
+      <li>SV-001 ～ SV-006 教学脚本与第 9 章规格校验脚本，配套脱敏 JSON 工况样例。</li>
+      <li><code>spec_card_C_public.json</code>：C 级公开外观规格卡；<code>verify_spec_card.py</code> 输出 EXIT=0 / EXIT=1 / BLOCKED 三态。</li>
+      <li>单章 HTML 阅读页、全文下载、指纹清单与本总览页。</li>
+    </ul>
+    <h3>快速上手</h3>
+    <pre><code># 离线阅读总合集，或在教材页逐章阅读
+# 运行一个教学样例（标准库，无需第三方依赖）
+python sv001_demo.py sv001_case.json
+# 观察输出：assertion_id / exit_code / source_sha256</code></pre>
+  </div>
+</section>
+
+<section>
+  <div class="kick">BOUNDARY · 使用边界</div>
+  <h2>公开什么，不公开什么</h2>
+  <div class="paper">
+    <p>本教材只公开 C 级资料。实现层参数、材料配比、控制律、标定值、成本数据以及 A/B 级受控材料不在本教材和公开页面中分发。需要受控材料的贡献者，请按贡献者协议流程申请。</p>
+    <p>规格之间不得推导未授权的组合或闭合关系；唯一逐字授权的组合等式只作外观场景参考。视觉作品按概念草图、教学演示样例、已复现验证结果三档标注，避免把概念图误读成验证结论。</p>
+    <p>版本历史保留：V1.0 与 V1.1 产物未覆盖；V1.2 为增量修订。脚本通过（EXIT=0）仅表示断言在指定样例与条件下通过，不等同于工程设计、选型或安全验收结论。</p>
+  </div>
+</section>
+
+</main>
+<footer>
+  <div class="foot">
+    <p>SINOSHOP AI Open University · 教材 V1.2 资料总览 · 2026-12-04</p>
+    <p>实事求是，精益求精，万无一失。仿真通过不等于实体工程验收；PASS 仅由脚本 EXIT=0 判定。</p>
+    <nav class="site-domain-nav" data-site-nav="domains-v1" aria-label="SINOSHOP 站点导航">
+      <span class="site-domain-nav__label">站点</span>
+      <a href="https://open.sinoshop.org/" target="_blank" rel="noopener noreferrer external">Open 主站</a>
+      <a href="https://sft.sinoshop.org/" target="_blank" rel="noopener noreferrer external">SinoSFT 悬浮隧道</a>
+      <a href="https://port.sinoshop.org/" target="_blank" rel="noopener noreferrer external">SinoPORT 悬浮港</a>
+      <a href="https://ship.sinoshop.org/" target="_blank" rel="noopener noreferrer external">海洋能运输船</a>
+      <a href="https://tide.sinoshop.org/" target="_blank" rel="noopener noreferrer external">潮汐波浪能</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

@@ -61,3 +61,7 @@
 | 2026-12-04T12:31:55Z | TEXTBOOK-PUBLISH-20261204 | academy/textbook/curriculum_full_V1.2.md | `9bf6889097b884a8f9320b02bc10030266d0097b9fb4fc38dfed62789c74a3f9` | 教材全文下载源；与本地公开教材包哈希全等 |
 | 2026-12-04T12:31:55Z | TEXTBOOK-PUBLISH-20261204 | academy/index.html | `e12e3c47b615d007d056c5ee46ae31725690b55b285fe2c75c9e203835e28d9c` | 学堂首页新增教材全文入口（顶部导航 + 课程区） |
 | 2026-12-04T12:31:55Z | TEXTBOOK-PUBLISH-20261204 | sitemap.xml | `8c0bf9e29d3466662e7b9331ad6bb2a6ed00bc317992134ee4d1e1bd7014d4ad` | 新增教材首页、九章与附录 URL |
+| 2026-12-04T12:47:25Z | TEXTBOOK-OVERVIEW-20261204 | academy/textbook/overview.html | `e1fc037877dff53a078ea025858f6aab677d02bbbae865a1205efbf34c9fa57f` | 全套教材 V1.2 资料总览公开版：由内部总结脱敏改写，剥离运维操作层细节，面向读者呈现三阶九章/六条铁律/样例/边界 |
+| 2026-12-04T12:47:25Z | TEXTBOOK-OVERVIEW-20261204 | academy/textbook/overview.md | `7e4acfe7008957c1df36c5284c9b01d69c0afc367b3fbf49469b5c4d343c78f9` | 总览 Markdown 下载源，与 HTML 内容一致 |
+| 2026-12-04T12:47:25Z | TEXTBOOK-OVERVIEW-20261204 | academy/textbook/index.html | `1b43f079a95e477dbe92cda483a9ed915d651c2a46bd12590faf70874da6b220` | 教材首页新增资料总览入口（导航 + 首屏按钮） |
+| 2026-12-04T12:47:25Z | TEXTBOOK-OVERVIEW-20261204 | sitemap.xml | `ec7996e1c1c7ffa3854bbef2a39477e7af4cc77497306fa070406b8aa40c9f4f` | 新增 overview.html URL；CI 三项门禁 PASS |
