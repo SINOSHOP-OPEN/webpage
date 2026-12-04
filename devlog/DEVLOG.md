@@ -48,3 +48,11 @@
 | 2026-12-02T04:20:37Z | DOMAIN-DISPLAY | devlog/index.en.html | `b1059379ee540aa6d69d6c828a769d855168c831fa1ae3e37fdc9e1e1bade161` | DevLog 内容审核存证入口（英文） |
 | 2026-12-04T08:22:17Z | DOMAIN-VERIFY-20261204 | _private/域名资产台账_20261204.md | `d475f607434792880da2534da2df6566ac023653c92d552174ad7e0d85b6ba9c` | Cloudflare A/B/C/D curl 验收：A/B PASS，C(ou仍/academy/)与D(mirror 404) FAIL |
 | 2026-12-04T10:46:18Z | ARCH-REFACTOR-20261204 | 私有运维库预案 + _private/domain_check.sh V2.0 | disaster=ae0c10e9c040b56a script=cb29341db55c4cf0 | GitHub Pages 底座实测确认（线上内容与公开源码一致）；废弃 open-gh 镜像；脚本移除 D 项；B 项复测暴露主机默认页 FAIL。完整预案仅存私有库，公开版见 docs/disaster-recovery-public.md |
+| 2026-12-04T11:27:19Z | SUBDOMAIN-LAYOUT-20261204 | assets/site-shell.css | `cdf3c1cfc17ed67680686baebe29811423305898e7e432bad28c32d1fe6a06e9` | 61 页统一子域名导航与专题版式；ou 不在导航中 |
+| 2026-12-04T11:27:19Z | SUBDOMAIN-LAYOUT-20261204 | sft/index.html | `af6a2506ed4e77e7b66e224713dca1a6d4dfca3014622c0e97ab3f1293cc38fc` | SinoSFT 专题入口，canonical 自指 |
+| 2026-12-04T11:27:19Z | SUBDOMAIN-LAYOUT-20261204 | port/index.html | `bb3fedf307b23a7bec6291972cfc8fedcc12d4cc74077b2fceebcde92db16803` | SinoPORT 专题入口，canonical 自指 |
+| 2026-12-04T11:27:19Z | SUBDOMAIN-LAYOUT-20261204 | ship/index.html | `df7e30fcbf1817bf9b904f23863daee7e116af301e58efadf7dc4cf3ef242057` | 海洋能运输船专题入口，canonical 自指 |
+| 2026-12-04T11:27:19Z | SUBDOMAIN-LAYOUT-20261204 | tide/index.html | `21fd47e32673f130968feb36e3c349e27bad982c04d051ec24c7d6e617739f67` | 潮汐波浪能专题入口，canonical 自指 |
+| 2026-12-04T11:27:19Z | SUBDOMAIN-LAYOUT-20261204 | robots.txt + sitemap.xml（五域） | robots=96771399d821af03e5d8d49e3cfde73131bbf4c0c234b84b5466bd9ce93a1562 sitemap=edc4192cfff925ebc8b17a116b9408396870f8e0523f3c8c4b21d08f4372c7ce | 五域各自 robots 与 sitemap；ou 不建目录 |
+| 2026-12-04T11:27:19Z | SUBDOMAIN-LAYOUT-20261204 | verify/check_subdomain_layout.py | `463841b1f2497cde72a0785288bc8f6d8dce080993513ee67d65824c77f92b8b` | 新增 CI 结构卡点；实测 EXIT=0（61 页 + 4 子站） |
+| 2026-12-04T11:27:19Z | PUBLIC-DOC-20261204 | docs/disaster-recovery-public.md | `05f2d932a7ec63945ec790a2f3a09d88c013bebe168d0e18a453c8899a7b5075` | 公开说明改为五域视角，零运维细节，CI 三项 PASS |

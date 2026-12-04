@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sft.sinoshop.org/sitemap.xml

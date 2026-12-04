@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://open.sinoshop.org/sitemap.xml
+Sitemap: https://sft.sinoshop.org/sitemap.xml
+Sitemap: https://port.sinoshop.org/sitemap.xml
+Sitemap: https://ship.sinoshop.org/sitemap.xml
+Sitemap: https://tide.sinoshop.org/sitemap.xml

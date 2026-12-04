@@ -25,3 +25,6 @@ jobs:
 
       - name: Run operational detail leak check
         run: python verify/check_ops_leak.py
+
+      - name: Run single-source subdomain layout check
+        run: python verify/check_subdomain_layout.py

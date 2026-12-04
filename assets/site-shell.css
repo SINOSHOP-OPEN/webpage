@@ -1,0 +1,124 @@
+/* SINOSHOP shared site shell — domain navigation +专题子站版式 */
+:root{
+  --shell-bg:#08182a;
+  --shell-panel:#10263b;
+  --shell-line:#1f3c55;
+  --shell-text:#e8f2fa;
+  --shell-muted:#9dbdd1;
+  --shell-accent:#38bdf8;
+  --shell-green:#34d399;
+}
+
+/* 全站子域名导航：所有页面统一，ou 不出现 */
+.site-domain-nav{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px 14px;
+  margin-top:22px;
+  padding-top:18px;
+  border-top:1px solid rgba(125,211,252,.18);
+  font-size:13px;
+}
+.site-domain-nav__label{
+  color:#6f9bb5;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  margin-right:2px;
+}
+.site-domain-nav a{
+  color:#bfe6fb;
+  border-bottom:1px solid transparent;
+  transition:color .2s,border-color .2s;
+}
+.site-domain-nav a:hover,
+.site-domain-nav a:focus-visible{
+  color:#fff;
+  border-color:var(--shell-accent);
+  outline:none;
+}
+
+/* 专题子站 */
+.subpage{
+  min-height:100vh;
+  background:
+    radial-gradient(circle at 12% 8%,rgba(56,189,248,.14),transparent 34%),
+    radial-gradient(circle at 88% 22%,rgba(52,211,153,.08),transparent 30%),
+    var(--shell-bg);
+  color:var(--shell-text);
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+  line-height:1.65;
+}
+.subpage .wrap{max-width:1040px;margin:0 auto;padding:0 24px;}
+.subpage header{padding:64px 0 30px;}
+.subpage .eyebrow{
+  color:var(--shell-accent);
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  font-size:12px;
+  margin-bottom:12px;
+}
+.subpage h1{
+  font-size:clamp(30px,5vw,46px);
+  line-height:1.18;
+  margin:0 0 14px;
+  letter-spacing:-.02em;
+}
+.subpage .lede{
+  color:var(--shell-muted);
+  font-size:17px;
+  max-width:720px;
+  margin:0;
+}
+.subpage .evidence{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  margin-top:24px;
+  padding:10px 16px;
+  border:1px solid rgba(52,211,153,.35);
+  border-radius:999px;
+  background:rgba(52,211,153,.07);
+  color:#b9f3df;
+  font-size:13px;
+}
+.subpage .evidence b{color:var(--shell-green);}
+.subpage main{padding:8px 0 56px;}
+.subpage .grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:16px;
+}
+.subpage .card{
+  background:linear-gradient(180deg,rgba(16,38,59,.96),rgba(10,28,46,.96));
+  border:1px solid var(--shell-line);
+  border-radius:14px;
+  padding:24px;
+}
+.subpage .card h2{font-size:18px;margin:0 0 10px;}
+.subpage .card p{color:var(--shell-muted);font-size:14px;margin:0 0 16px;}
+.subpage .btn{
+  display:inline-block;
+  padding:9px 16px;
+  border-radius:8px;
+  background:var(--shell-accent);
+  color:#041523;
+  font-weight:650;
+  font-size:13px;
+}
+.subpage .btn.alt{
+  background:transparent;
+  color:#bfe6fb;
+  border:1px solid var(--shell-line);
+}
+.subpage footer{
+  padding:28px 0 48px;
+  border-top:1px solid rgba(125,211,252,.12);
+  color:#7398ae;
+  font-size:12px;
+}
+.subpage footer p{margin:0;}
+@media (max-width:640px){
+  .subpage header{padding-top:42px;}
+  .subpage .grid{grid-template-columns:1fr;}
+}
