@@ -46,21 +46,21 @@ This specification is **for theoretical simulation verification inside the sandb
 The reference base is a flat-elliptic segmented float module with standardized mounting stations.
 
 External mounting envelope per station:
-- Maximum outer outline: 2.7 m (L) × 2.1 m (W) × 1.8 m (H)
+- Maximum outer outline: 2.7m (L) × 2.1m (W) × 1.8m (H)
 - Positioning datum: 4 × M24 anchor points bound to the reference coordinate system, fixed
-- Safety clearance: minimum 0.15 m around the mounting unit to avoid wave-slamming interference
+- Safety clearance: minimum 0.15m around the mounting unit to avoid wave-slamming interference
 - Constraint rule: the mounting unit must stay within the envelope; external users may not modify the base geometry or truss layout. Out-of-envelope submissions return `FAIL` directly from the verification script.
 
 ### 2.2 Mass and center-of-gravity constraints
 
 - Total mass limit per station: 3500 kg
-- CG offset limits relative to the station datum center: horizontal ≤ 0.25 m; vertical ≤ 0.3 m
+- CG offset limits relative to the station datum center: horizontal ≤ 0.25m; vertical ≤ 0.3m
 
 Script logic: exceeding any limit returns `FAIL` automatically, emits a stability warning record and writes it into the results ledger.
 
 ### 2.3 Material-specimen interface (anti-corrosion / fatigue simulation)
 
-Standard specimen size for coatings and composites: 150 mm × 150 mm × 6–20 mm, with standard clamping-tool boundary definitions, used for seawater-corrosion and fatigue assertion simulations.
+Standard specimen size for coatings and composites: 150mm × 150mm × 6–20mm, with standard clamping-tool boundary definitions, used for seawater-corrosion and fatigue assertion simulations.
 
 ## 3 Mechanical and hydrodynamic boundaries (assertion library interface)
 
@@ -71,7 +71,7 @@ Submissions must provide the following parameters in full as assertion-script in
 3. Hydrodynamics: drag coefficient Cd, lift coefficient Cl
 4. Dynamics: natural frequency, for VIV resonance screening
 
-Built-in resonance risk band (dominant wave frequency of the project sea area): 0.12 Hz – 0.45 Hz.
+Built-in resonance risk band (dominant wave frequency of the project sea area): 0.12Hz – 0.45Hz.
 
 Rule: if the natural frequency falls inside the band, the script marks `WARNING` (high resonance risk), keeps the full record without rejecting the submission, and states the risk boundary explicitly in the report.
 
@@ -105,15 +105,15 @@ A machine-verifiable JSON Schema is provided at `schema/sandbox_submission_v1.0.
 
 > Sea-state definitions are archived in the DevLog; every change bumps the version number.
 
-- State A | Endurance sea: wave height 2.5 m, period 6 s, current 0.8 m/s
-- State B | Heavy-weather reference sea: wave height 15 m, period 12 s, current 1.5 m/s (default for first-batch training tasks)
+- State A | Endurance sea: wave height 2.5m, period 6s, current 0.8m/s
+- State B | Heavy-weather reference sea: wave height 15m, period 12s, current 1.5m/s (default for first-batch training tasks)
 - State C | Tsunami short-duration impact: open to mid/advanced training tasks only
 - Corrosion boundary: seawater salinity 35‰, temperature 25 °C, iterative electrochemical corrosion model
 
 ## 6 Verdict rules (aligned with the site EXIT=0 mechanism)
 
 - `PASS`: geometry, CG and resonance checks all pass and performance meets thresholds; script exit code `EXIT=0`
-- `WARNING`: parameters within limits but near a boundary (e.g. frequency within 0.05 Hz of the resonance band); the report states the risk boundary, the record is kept, the flow is not blocked
+- `WARNING`: parameters within limits but near a boundary (e.g. frequency within 0.05Hz of the resonance band); the report states the risk boundary, the record is kept, the flow is not blocked
 - `FAIL`: envelope violation, overweight, CG violation or missing mandatory parameters; script exit code `EXIT=1`
 
 ## 7 Version, hash and change management

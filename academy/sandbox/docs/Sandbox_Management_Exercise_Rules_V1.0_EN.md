@@ -114,13 +114,13 @@ AIGC students may apply for reference material of the following engineering scen
 
 1. **Sea floating bridge and transport hub scenes**
    - overall layout of the sea floating bridge
-   - traffic zone 189 m wide
-   - living platforms, each 189 m wide
+   - traffic zone 189m wide
+   - living platforms, each 189m wide
    - offshore transport-hub floating island
    - water-lane scene of rail floating buses with stop-free automatic transfer
 2. **Mangrove breakwater scenes**
    - mangrove breakwaters on both sides of the floating bridge
-   - each side 300 m wide
+   - each side 300m wide
    - coordinated layout of the mangrove wave-dissipating platform and the floating bridge
 3. **Floating tunnel through-tube scenes**
    - interior space of the floating tunnel through-tube

@@ -16,7 +16,7 @@
 
 **Prompt (EN)**:
 ```
-Wide cinematic aerial panorama of a modular floating sea bridge, 1,188 meters total width, strictly symmetrical nine-segment layout, long mangrove-covered floating breakwaters with wind turbines at both ends, narrow water channels, three flattened elliptical transparent shells arranged left / center / right with wide horizontal axis and low vertical profile, the central shell revealing a multi-lane transit hub where rail and road share one level, clean ramps descending toward the sea, aurora blue and pearl white palette, minimalist Eastern industrial design, dawn light, high-detail architectural visualization, no text, no numbers, no logos, no watermark
+Wide cinematic aerial panorama of a modular floating sea bridge, 1,188meters total width, strictly symmetrical nine-segment layout, long mangrove-covered floating breakwaters with wind turbines at both ends, narrow water channels, three flattened elliptical transparent shells arranged left / center / right with wide horizontal axis and low vertical profile, the central shell revealing a multi-lane transit hub where rail and road share one level, clean ramps descending toward the sea, aurora blue and pearl white palette, minimalist Eastern industrial design, dawn light, high-detail architectural visualization, no text, no numbers, no logos, no watermark
 ```
 
 ---

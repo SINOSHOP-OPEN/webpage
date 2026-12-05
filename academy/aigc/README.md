@@ -18,9 +18,9 @@ Our core principle: **AI-generated visuals serve only for conceptual outreach. E
 
 ## 🌊 Physical boundary depicted in SV-VIS-001 (mandatory context)
 
-> **中文**：画面严格区分内外——外侧金字塔立方消浪发电模块迎击 15 米狂浪，将巨浪拦截于防护圈之外；381 米悬浮港区内波浪小于 0.5 米，处于静水状态，悬浮屋安然无恙。此边界为公开场景设定，仅作概念可视化；不代表实体工程性能结论，具体工程参数不在本公开层提供。
+> **中文**：画面严格区分内外——外侧金字塔立方消浪发电模块迎击 15 米狂浪，将巨浪拦截于防护圈之外；381 米悬浮港区内波浪小于 0.5米，处于静水状态，悬浮屋安然无恙。此边界为公开场景设定，仅作概念可视化；不代表实体工程性能结论，具体工程参数不在本公开层提供。
 
-> **EN**: The visual strictly separates outside from inside — outer pyramidal cubic wave-dissipating power modules meet 15-meter waves and hold them outside the defensive perimeter; within the 381-meter harbor basin, waves stay under 0.5 meter in near-still water, and floating homes remain undisturbed. This boundary is a public scenario setting for conceptual visualization only; it is not a physical engineering performance claim, and implementation parameters are not disclosed at this public layer.
+> **EN**: The visual strictly separates outside from inside — outer pyramidal cubic wave-dissipating power modules meet 15-meter waves and hold them outside the defensive perimeter; within the 381-meter harbor basin, waves stay under 0.5meter in near-still water, and floating homes remain undisturbed. This boundary is a public scenario setting for conceptual visualization only; it is not a physical engineering performance claim, and implementation parameters are not disclosed at this public layer.
 
 ## 📌 Labeling rule (mandatory)
 Only works generated from an actual-spec engineering model **and** backed by code simulation evidence (EXIT=0) may be labeled `Teaching Demo Sample`. Works that lack either condition are labeled `Concept Sketch`. The six base assets above currently meet neither condition.

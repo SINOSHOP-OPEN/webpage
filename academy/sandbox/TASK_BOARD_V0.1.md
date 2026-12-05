@@ -9,7 +9,7 @@
 ## 任务一 · 材料任务 T-M01｜Materials Task
 
 **不同弹性模量复合材料浮体，15 米浪高工况形变校核**
-**Deformation check of composite floating bodies with different elastic moduli under the 15 m wave sea state**
+**Deformation check of composite floating bodies with different elastic moduli under the 15m wave sea state**
 
 | 项目 | 要求 |
 |---|---|
