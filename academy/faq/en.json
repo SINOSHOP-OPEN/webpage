@@ -321,9 +321,6 @@
     "hydrogen‑powered‑life‑capsule‑chemical‑foam‑generate‑buoyancy‑autonomous‑ascent‑toward‑sea‑surface‑above‑30‑metre‑water‑depth‑starry‑sea‑sky‑scenery‑underwater‑fish‑view‑pure‑concept‑scene‑no‑physical‑open‑sea‑measurement": [
       "Q107"
     ],
-    "sea‑surface‑floating‑bridge‑total‑span‑1188‑metre‑three‑oblate‑cylinder‑transparent‑sightseeing‑tunnel‑300‑metre‑suspended‑breakwater‑platform‑day‑rise‑night‑fall‑slow‑floating‑landscape‑astronomical‑ruler‑star‑observatory‑heart‑heaven‑garden‑nine‑gates‑hundred‑wards‑marine‑dujiangyan‑flow‑splitting‑spur‑stabilising‑foundation‑floating‑pillar‑all‑concept‑scenarios": [
-      "Q108"
-    ],
     "AI Open Academy": [
       "Q1"
     ],
@@ -501,7 +498,6 @@
       "Q58"
     ],
     "Suspended breakwater": [
-      "Q108",
       "Q18",
       "Q35",
       "Q85"
@@ -650,6 +646,11 @@
     "Cryptographic hash fingerprint": [
       "Q6",
       "Q62"
+    ],
+    "Truth Lesson,prerequisite signal,evidence triple registration,issue template,interface planned": [
+      "Q108",
+      "Q3",
+      "Q1"
     ]
   },
   "qa_bank": {
@@ -1082,11 +1083,11 @@
       "answer": "56 hydrogen‑powered life‑capsules require no external power supply. Activated chemical‑foam generates buoyancy for autonomous ascent toward sea‑surface above 30‑metre water depth for rescue‑waiting. Travelling‑zone and life‑platform area provide visual access toward overhead “Starry‑Sea‑Sky” scenery plus underwater fish‑view. Pure conceptual‑scene description without open‑sea physical‑measurement."
     },
     "Q108": {
-      "question": "Summary of creative‑application scenarios",
-      "answer": "Total span of sea‑surface floating‑bridge =1188m, incorporating three oblate‑cylinder transparent sightseeing tunnels. Suspended breakwater platforms of 300m width are installed on both left‑right sides. Water‑charging / discharging cycles of pumped‑hydro tanks produce slow “day‑rise‑night‑fall” floating landscape for platforms. Central plaza of hub‑floating‑island features astronomical measuring‑ruler, star‑observatory and Heart‑Heaven Garden. Residential districts on both sides are named Nine‑Gates‑Hundred‑Wards. Longitudinal‑end landmarks include Marine‑Dujiangyan, Marine‑Flow‑Splitting‑Spur and Stabilising‑Foundation Floating‑Pillars. All contents are conceptual scenes."
+      "question": "How does the Truth Lesson connect to the AI teacher prerequisite signal?",
+      "answer": "The only credential for the Truth Lesson is a local script EXIT=0 plus the evidence triple: assertion ID, EXIT code and source SHA-256 hash. A submission form / issue template (interface planned, to be switched after release) records that credential. Once the planned submit endpoint is implemented, it may generate a simulation-assertion prerequisite signal so students are no longer asked to finish the primer before asking the AI teacher. Before that endpoint exists, the signal is not effective and must not be claimed. Boundary: research loop | construction not started | no real-sea trial section | simulation prototype is not physical engineering acceptance | internal parameters withheld."
     }
   },
-  "description": "SINOSHOP‑AI‑Academy‑FAQ‑V1.4 full library (EN); keyword_map + qa_bank; 108 QIDs mapped 1:1; mandatory boundary notices completed; lightweight keyword retrieval to reduce compute cost.",
-  "version": "V1.4",
+  "description": "SINOSHOP‑AI‑Academy‑FAQ‑V1.4-r2 full library (EN); keyword_map + qa_bank; 108 QIDs mapped 1:1; Q108 replaced by Truth Lesson & prerequisite signal entry; mandatory boundary notice on all entries; lightweight keyword search.",
+  "version": "V1.4-r2",
   "create_date": "2026-12-05"
 }

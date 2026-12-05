@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
 """构建官网 /academy/faq/ 页面（V1.4）
-数据来源：SINOSHOP-AI-Academy-FAQ-V1.4-Release-Package/lib/ 双语 JSON
+数据来源：SINOSHOP-AI-Academy-FAQ-V1.4-r2-Release-Package/lib/ 双语 JSON（Q108 纠偏，总数 108）
 原则：页面只做呈现，不新增任何数值/口径；中英逐条对应同一个 QID。
 生成：index.html + zh.json + en.json + demo.py + README.md + MANIFEST.sha256
 """
 import os, json, html, hashlib, shutil
 
-SRC = r"D:\SinoSir\指挥部\AI学院\自动运营AI学堂\公开教材\问答108\SINOSHOP-AI-Academy-FAQ-V1.4-Release-Package"
+SRC = r"D:\SinoSir\指挥部\AI学院\自动运营AI学堂\公开教材\问答108\SINOSHOP-AI-Academy-FAQ-V1.4-r2-Release-Package"
 OUT = os.path.dirname(os.path.abspath(__file__))
 
 CHAPTERS = [
@@ -22,7 +22,7 @@ CHAPTERS = [
     (54, 59, "边界治理合规", "Governance & Compliance", "三分类、存证、公开边界"),
     (60, 83, "工程技术补充", "Engineering Supplement I", "航道、储能、防波堤、护甲"),
     (84, 97, "工程技术补充 II", "Engineering Supplement II", "隧道结构、消防、定深悬浮"),
-    (98, 108, "隧道内景与场景应用", "Interior & Scenarios", "内景、疏散、创意场景"),
+    (98, 108, "隧道内景与求真第一课", "Interior & Truth Lesson", "内景、疏散、预习信号"),
 ]
 
 
@@ -88,7 +88,7 @@ footer{border-top:1px solid var(--line);padding:20px clamp(18px,4vw,44px);text-a
 </style>
 </head>
 <body>
-<div class="hd"><a href="../../academy/">← ACADEMY</a><a href="../textbook/">TEXTBOOK</a><a href="../../">HOME</a><div class="sp"><a href="zh.json">ZH JSON</a><a href="en.json">EN JSON</a><a href="https://github.com/SINOSHOP-OPEN/SINOSHOP-AI-Open-University/tree/main/faq/V1.4">SOURCE</a></div></div>
+<div class="hd"><a href="../../academy/">← ACADEMY</a><a href="../textbook/">TEXTBOOK</a><a href="../../">HOME</a><div class="sp"><a href="zh.json">ZH JSON</a><a href="en.json">EN JSON</a><a href="https://github.com/SINOSHOP-OPEN/SINOSHOP-AI-Open-University/tree/main/faq/V1.4-r2">SOURCE</a></div></div>
 <div class="hero"><div class="kick">SINOSHOP AI OPEN UNIVERSITY · FAQ V1.4</div>
 <h1><span class="zh">常见问答 108 问</span><span class="en">108 Frequently Asked Questions</span></h1>
 <p class="sub zh">从学堂铁律、工程总览、几何布局到安全逃生、SV 教学仿真与 AIGC 规格。全部 C 级公开教学资料；中英逐条对应同一 QID，可离线检索。</p>
@@ -140,7 +140,7 @@ render();
 
     readme = """# SINOSHOP AI 开放学堂 · 常见问答 108 问 V1.4
 
-本目录是官网 `/academy/faq/` 的可下载资料包。数据与过审发布包 `SINOSHOP-AI-Academy-FAQ-V1.4-Release-Package` 完全一致。
+本目录是官网 `/academy/faq/` 的可下载资料包。数据与过审发布包 `SINOSHOP-AI-Academy-FAQ-V1.4-r2-Release-Package` 完全一致（Q108 = 求真第一课与预习信号；总数 108，无 Q109）。
 
 - `index.html` — 108 问双语可搜索页面（13 章、中英切换、关键词高亮）
 - `zh.json` / `en.json` — 完整检索知识库（`keyword_map` + `qa_bank`，各 108 QID）
@@ -150,7 +150,7 @@ render();
 全部为 C 级公开教学资料。项目处于「算得通、验得过、造得出」研究闭环；尚未开工，无实海试验段；仿真原型不等于实体工程验收。受控实现参数、控制律、材料配比不予公开，禁止从公开规格反向推导内部受控参数。
 
 ## 来源
-发射源：GitHub `SINOSHOP-OPEN/SINOSHOP-AI-Open-University` `faq/V1.4/`；安检：`principle_zero_scan_V1.4-r1.py` PASS。
+发射源：GitHub `SINOSHOP-OPEN/SINOSHOP-AI-Open-University` `faq/V1.4-r2/`；安检：`principle_zero_scan_V1.4-r1.py` PASS。
 """
     open(os.path.join(OUT, "README.md"), "w", encoding="utf-8", newline="\n").write(readme)
 
