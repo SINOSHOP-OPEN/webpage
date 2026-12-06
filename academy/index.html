@@ -342,6 +342,11 @@ footer{border-top:1px solid var(--line);padding:34px 0 52px;background:rgba(255,
 .p0-cta.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
 .p0-cta.primary:hover{background:var(--accent);border-color:var(--accent)}
 .p0-disclaimer{font-size:12px;color:var(--faint);line-height:1.7;max-width:88ch;margin:0 0 6px}
+.qa-entry-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:3px;border:1px solid var(--line-2);background:rgba(255,255,255,.78);color:var(--ink);font-family:var(--mono);font-size:11px;letter-spacing:.06em;font-weight:700;white-space:nowrap}
+.qa-entry-btn:hover{background:var(--aurora-1);text-decoration:none}
+.p0-hero-visual{margin:18px auto 22px;max-width:1080px;border:1px solid var(--line-2);border-radius:6px;overflow:hidden;background:rgba(255,255,255,.7);box-shadow:0 24px 60px -40px rgba(13,36,54,.65)}
+.p0-hero-visual img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.p0-hero-visual figcaption{padding:10px 14px;font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--faint);background:rgba(255,255,255,.85)}
 .p0-hero .slogan,.p0-hero .dome-creed,.p0-hero .cobuild{margin-top:26px}
 
 .p0-chain,.p0-board,.p0-growth{padding-top:clamp(34px,6vh,64px)}
@@ -416,6 +421,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 52px;background:rgba(255,
       <a href="#community"><span class="zh">交流区</span><span class="en">Community</span></a>
       <a href="community-guidelines.html"><span class="zh">社区规范</span><span class="en">Guidelines</span></a>
       <a href="#join"><span class="zh">招募令</span><span class="en">Open Call</span></a>
+      <a href="faq/" class="qa-entry-btn" title="海洋家园问答 / Ocean Homeland Q&A（问答 108）"><span aria-hidden="true">📖</span><span class="zh">海洋家园问答</span><span class="en">OCEAN HOMELAND Q&A</span></a>
       <a href="#" class="ask-ai-btn" id="askAiNav" type="button" title="问AI工程师 / Ask AI Engineer" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:3px;background:#0b3d5c;color:#fff;font-family:var(--mono);font-size:11px;letter-spacing:.06em;font-weight:700;white-space:nowrap;box-shadow:0 3px 12px -4px #0b3d5c;"><span aria-hidden="true">⚓</span><span class="zh">问AI工程师</span><span class="en">ASK AI ENGINEER</span></a>
       <button class="lang-btn" id="langBtn" type="button" aria-label="Switch to Chinese" style="position:fixed;top:12px;right:16px;z-index:99999;">中文版 / Chinese</button>
     </nav>
@@ -440,6 +446,10 @@ footer{border-top:1px solid var(--line);padding:34px 0 52px;background:rgba(255,
     </div>
     <p class="p0-disclaimer zh">全部内容为开源仿真验证原型，非工程级商用产品；仿真通过不代表实体工程认证。</p>
     <p class="p0-disclaimer en">All content consists of open-source simulation prototypes, not engineering-grade commercial products; a passing simulation is not a physical engineering certification.</p>
+    <figure class="p0-hero-visual">
+      <img src="aigc/assets/standard_floating_bridge_v5.png" alt="标准海面浮桥规格尺寸布局俯视实景图 V5" width="1536" height="1024" />
+      <figcaption><span class="zh">经典图 · 标准海面浮桥规格尺寸布局俯视实景图 V5（外观可见规格示意）</span><span class="en">Classic view · Standard sea floating bridge, top-down exterior spec layout V5</span></figcaption>
+    </figure>
     <div class="slogan">
       <p class="main en">Unlock symbiosis. Co-build the Ocean Homeland.</p>
       <p class="main zh">解锁共生，共建海洋家园。</p>
