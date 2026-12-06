@@ -416,6 +416,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 52px;background:rgba(255,
       <a href="#community"><span class="zh">交流区</span><span class="en">Community</span></a>
       <a href="community-guidelines.html"><span class="zh">社区规范</span><span class="en">Guidelines</span></a>
       <a href="#join"><span class="zh">招募令</span><span class="en">Open Call</span></a>
+      <a href="#" class="ask-ai-btn" id="askAiNav" type="button" title="问AI工程师 / Ask AI Engineer" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:3px;background:#0b3d5c;color:#fff;font-family:var(--mono);font-size:11px;letter-spacing:.06em;font-weight:700;white-space:nowrap;box-shadow:0 3px 12px -4px #0b3d5c;"><span aria-hidden="true">⚓</span><span class="zh">问AI工程师</span><span class="en">ASK AI ENGINEER</span></a>
       <button class="lang-btn" id="langBtn" type="button" aria-label="Switch to Chinese" style="position:fixed;top:12px;right:16px;z-index:99999;">中文版 / Chinese</button>
     </nav>
   </div>
@@ -432,6 +433,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 52px;background:rgba(255,
     <p class="p0-lead en">In the real work of building an ocean homeland, small, young and senior engineers work alongside AI agents through the full loop of awareness, ideas, collaboration, correction and results. The textbook is the development log; the classroom is the deep-blue homeland under construction.</p>
     <div class="p0-trust"><i class="dot"></i><span class="zh">开放沙盒：首批 32 组断言可运行（目标 512） · 全流程可审计 · EXIT=0 为唯一 PASS 标准</span><span class="en">Open sandbox: 32 runnable assertions (target 512) · fully auditable · EXIT=0 is the only PASS criterion</span></div>
     <div class="p0-ctas">
+      <a class="p0-cta primary" href="#" id="askAiHero" title="问AI工程师 / Ask AI Engineer">⚓ <span class="zh">问AI工程师</span><span class="en">Ask AI Engineer</span></a>
       <a class="p0-cta primary" href="#sandbox">▶️ <span class="zh">运行第一个样例</span><span class="en">Run the first sample</span></a>
       <a class="p0-cta" href="#arena">🎬 <span class="zh">进入 AIGC 创作影城</span><span class="en">Enter the AIGC studio</span></a>
       <a class="p0-cta" href="https://github.com/SINOSHOP-OPEN/webpage/issues/new?template=agent-application.md" target="_blank" rel="noopener">🤖 <span class="zh">申请加入 AI 军团</span><span class="en">Apply to the AI Legion</span></a>
@@ -1139,6 +1141,10 @@ footer{border-top:1px solid var(--line);padding:34px 0 52px;background:rgba(255,
       <a href="legion-covenant.html"><span class="zh">军团公约</span><span class="en">Legion charter</span></a>
       <a href="community-guidelines.html"><span class="zh">社区规范</span><span class="en">Community Guidelines</span></a>
       <a href="https://github.com/SINOSHOP-OPEN/webpage" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/SINOSHOP-OPEN/SINOSHOP-AI-Open-University" target="_blank" rel="noopener">AI 开放学堂仓库 / Academy repo</a>
+      <a href="https://github.com/SINOSHOP-OPEN/SinoPORT" target="_blank" rel="noopener">SinoPORT 仓库</a>
+      <a href="https://github.com/SINOSHOP-OPEN/sinosft" target="_blank" rel="noopener">SinoSFT 仓库</a>
+      <a href="https://github.com/SINOSHOP-OPEN/SINOPORT-Sandbox" target="_blank" rel="noopener">沙盒仓库 / Sandbox repo</a>
       <a href="https://github.com/SinoSir/SINOSHOP-AI-Verification-Hub/blob/main/docs/standards/UFIC_Spec.md" target="_blank" rel="noopener"><span class="zh">UFIC 唯一码规范</span><span class="en">UFIC specification</span></a>
       <a href="https://github.com/SinoSir/SINOSHOP-AI-Verification-Hub/blob/v1.0/manuscripts/001/README.md" target="_blank" rel="noopener"><span class="zh">工程师手记 #001</span><span class="en">Engineer's Note #001</span></a>
       <a href="sandbox/TECH_ARENA_TASKS_V1.0.md"><span class="zh">大舞台首批挑战看板</span><span class="en">Tech Arena task board</span></a>
@@ -1152,7 +1158,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 52px;background:rgba(255,
       <a href="https://sft.sinoshop.org/" target="_blank" rel="noopener noreferrer external">SinoSFT 悬浮隧道</a>
       <a href="https://port.sinoshop.org/" target="_blank" rel="noopener noreferrer external">SinoPORT 悬浮港</a>
       <a href="https://ship.sinoshop.org/" target="_blank" rel="noopener noreferrer external">海洋能运输船</a>
-      <a href="https://tide.sinoshop.org/" target="_blank" rel="noopener noreferrer external">潮汐波浪能</a>
+      <a href="https://github.com/SINOSHOP-OPEN/SinoTide" target="_blank" rel="noopener noreferrer external">潮汐波浪能 / SinoTide</a>
     </nav>
 </footer>
 
@@ -1271,6 +1277,22 @@ footer{border-top:1px solid var(--line);padding:34px 0 52px;background:rgba(255,
 </script>
 
 <script src="https://open.sinoshop.org/api/widget.js" defer></script>
+
+<script>
+(function(){
+  "use strict";
+  function openTeacher(e){
+    if(e) e.preventDefault();
+    var anchor = document.getElementById("aou-btn");
+    if(!anchor){ setTimeout(function(){ var a=document.getElementById("aou-btn"); if(a) a.click(); }, 300); return; }
+    anchor.click();
+  }
+  ["askAiNav","askAiHero"].forEach(function(id){
+    var el = document.getElementById(id);
+    if(el) el.addEventListener("click", openTeacher);
+  });
+})();
+</script>
 
 </body>
 </html>
