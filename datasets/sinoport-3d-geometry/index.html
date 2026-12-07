@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#f7fdff" />
+<title>SINOSHOP 悬浮港可移动模块三维几何数据集 · 登记与核验入口</title>
+<meta name="keywords" content="SINOSHOP,跨海悬浮隧道,浮桥,悬浮港,海洋家园,AI 开放学堂,三维几何数据集,数据知识产权登记证书,SINOPORT,可移动模块,参数化建模,NPZ,无证书不公开" />
+<meta name="description" content="SINOPORT 悬浮港可移动模块三维几何数据集：数据知识产权登记信息、平台核验入口与使用边界。" />
+<link rel="canonical" href="https://open.sinoshop.org/datasets/sinoport-3d-geometry/" />
+<meta property="og:title" content="SINOSHOP 悬浮港可移动模块三维几何数据集 · 登记与核验入口" />
+<meta property="og:url" content="https://open.sinoshop.org/datasets/sinoport-3d-geometry/" />
+<meta property="og:site_name" content="SINOSHOP · SinoSFT 官网" />
+<meta property="og:description" content="SINOPORT 悬浮港可移动模块三维几何数据集：数据知识产权登记信息、平台核验入口与使用边界。" />
+<meta property="og:image" content="https://open.sinoshop.org/assets/logo/sinoshop-medallion.png" />
+<meta name="twitter:card" content="summary" />
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/logo/favicon-64.png" />
+<link rel="stylesheet" href="/assets/site-shell.css" />
+<style>
+*{box-sizing:border-box}
+:root{--bg:#f7fdff;--ink:#0d2436;--ink2:#274a63;--dim:#5b7c93;--line:rgba(63,143,196,.18);--line2:rgba(63,143,196,.32);--accent:#2f86bd;--warm:#c8964a;--jade:#2f9e79;--red:#c01c28;--sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei",Arial,sans-serif;--serif:Georgia,"Songti SC","STSong","Noto Serif SC",SimSun,serif;--mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.85;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(18px,4vw,44px)}
+.kick{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--warm);text-transform:uppercase}
+h1{font-size:clamp(24px,3.2vw,40px);line-height:1.24;margin:12px 0 10px}
+h2{font-size:clamp(18px,1.6vw,25px);margin:34px 0 12px}
+.lead{color:var(--ink2);font-size:clamp(14px,1.15vw,17px);max-width:900px}
+.hero{padding:38px 0 24px;border-bottom:1px solid var(--line)}
+.notice-top{background:linear-gradient(180deg,#c01c28,#a3161f);color:#fff;padding:16px clamp(18px,4vw,44px);text-align:center}
+.notice-top .inner{max-width:1120px;margin:0 auto;display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap}
+.notice-top .stamp{font-family:var(--mono);font-size:11px;letter-spacing:.18em;border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:4px 12px;white-space:nowrap}
+.notice-top .msg{font-size:clamp(14px,1.3vw,17px);font-weight:600}
+.notice-top .sub{font-size:12.5px;opacity:.9}
+.badge{display:inline-block;margin:6px 6px 0 0;padding:5px 12px;border:1px solid var(--line);border-radius:999px;font-family:var(--mono);font-size:11px;color:var(--ink2);background:#fff}
+.card{margin:20px 0;padding:24px clamp(18px,3vw,30px);border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:0 8px 24px rgba(13,36,54,.05)}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:12px 22px;margin:14px 0}
+.kv div{border-left:2px solid var(--line2);padding-left:12px}
+.kv b{display:block;font-family:var(--mono);font-size:12px;color:var(--dim);font-weight:400}
+.kv span{font-size:15px;color:var(--ink2)}
+.btn{display:inline-block;margin:6px 10px 0 0;padding:11px 20px;border-radius:999px;border:1px solid var(--accent);background:var(--accent);color:#fff;text-decoration:none;font-size:14px}
+.btn.alt{background:#fff;color:var(--accent)}
+.btn:hover{filter:brightness(1.06)}
+ul{padding-left:20px}li{margin:6px 0}
+a{color:var(--accent)}
+pre{background:#08182a;color:#dbe7f3;padding:14px 16px;border-radius:10px;overflow-x:auto;font-size:12.5px;line-height:1.6}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--dim);font-weight:500;font-size:13px}
+code{font-family:var(--mono);font-size:12.5px;background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:1px 5px;word-break:break-all}
+footer{border-top:1px solid var(--line);padding:26px 0 44px;color:var(--ink2);font-size:13px}
+</style>
+</head>
+<body>
+<div class="notice-top" role="note" aria-label="公开边界声明">
+  <div class="inner">
+    <span class="stamp">PUBLIC BOUNDARY</span>
+    <span class="msg">本平台所有公开数据集，均已获得数据知识产权登记证书。无证书，不公开。</span>
+    <span class="sub">无证书的数据条目不进入公开区，也不提供下载。</span>
+  </div>
+</div>
+
+<div class="wrap hero">
+  <div class="kick">SINOSHOP DATASET · REGISTERED</div>
+  <h1>SINOPORT 悬浮港可移动模块<br />三维几何数据集</h1>
+  <p class="lead">SINOPORT Floating Harbour Movable-Module 3D Geometry Dataset。由 Blender 无头模式结合 NumPy 参数化建模生成，含 13 个 NPZ 文件，每个文件记录顶点坐标、三角面元索引、顶点色彩与生长阶段状态，属可完整复现的确定性参数化几何成果。</p>
+  <span class="badge">已登记</span>
+  <span class="badge">数据知识产权登记完成</span>
+  <span class="badge">NPZ</span>
+</div>
+
+<div class="wrap">
+  <h2>逐个功能模块 · 登记与散列</h2>
+  <p class="lead">上表为登记对象所含的全部 13 个功能模块，逐个列出其文件、规模与 SHA-256 散列。全部模块同属本证书登记对象《SINOPORT悬浮港可移动模块三维几何数据集》，共用同一数据登记号与平台证书编号，散列校验清单见 <a href="package/SHA256SUMS.txt">SHA256SUMS.txt</a>。</p>
+  <div class="card">
+    <div class="kv">
+      <div><b>模块总数</b><span>13 个 NPZ</span></div>
+      <div><b>顶点合计</b><span>396,276</span></div>
+      <div><b>三角面元合计</b><span>192,612</span></div>
+      <div><b>总体积</b><span>约 1.23 MB</span></div>
+    </div>
+  </div>
+    <div class="card">
+      <h3 style="margin:0 0 4px;font-size:17px">1. 冰面桥梁　<span style="font-family:var(--mono);font-size:12px;color:var(--dim);font-weight:400">ICE-BRIDGE</span></h3>
+      <p class="sub" style="margin:0 0 12px">冰面桥梁几何模块</p>
+      <div class="kv">
+        <div><b>登记覆盖</b><span>本证书登记对象含本模块</span></div>
+        <div><b>文件</b><span><code>v10_ICE-BRIDGE.npz</code>（8,691 字节）</span></div>
+        <div><b>顶点 / 面元</b><span>2,160 / 1,080</span></div>
+        <div><b>SHA-256</b><span><code>05cda7475e6e97274d5db0b819e8156b21a95004b040556f46842f08a605cf12</code></span></div>
+      </div>
+      <p style="font-size:13px;color:var(--dim);margin:10px 0 0"><a href="package/v10_ICE-BRIDGE.npz" download>下载本模块 NPZ</a></p>
+    </div>
+    <div class="card">
+      <h3 style="margin:0 0 4px;font-size:17px">2. 冰面灯光　<span style="font-family:var(--mono);font-size:12px;color:var(--dim);font-weight:400">ICE-LIGHT</span></h3>
+      <p class="sub" style="margin:0 0 12px">冰面景观灯光模块</p>
+      <div class="kv">
+        <div><b>登记覆盖</b><span>本证书登记对象含本模块</span></div>
+        <div><b>文件</b><span><code>v10_ICE-LIGHT.npz</code>（31,519 字节）</span></div>
+        <div><b>顶点 / 面元</b><span>4,800 / 5,600</span></div>
+        <div><b>SHA-256</b><span><code>305e8f41ab4ffabc234a49a1150a1f91d673f851c0f5e4c182b28acd27feea99</code></span></div>
+      </div>
+      <p style="font-size:13px;color:var(--dim);margin:10px 0 0"><a href="package/v10_ICE-LIGHT.npz" download>下载本模块 NPZ</a></p>
+    </div>
+    <div class="card">
+      <h3 style="margin:0 0 4px;font-size:17px">3. 冰面市集　<span style="font-family:var(--mono);font-size:12px;color:var(--dim);font-weight:400">ICE-MARKET</span></h3>
+      <p class="sub" style="margin:0 0 12px">冰面市集模块</p>
+      <div class="kv">
+        <div><b>登记覆盖</b><span>本证书登记对象含本模块</span></div>
+        <div><b>文件</b><span><code>v10_ICE-MARKET.npz</code>（24,550 字节）</span></div>
+        <div><b>顶点 / 面元</b><span>6,660 / 2,800</span></div>
+        <div><b>SHA-256</b><span><code>e8bb1cc39ffcacfb2af94a94140fc1824605b5e3673fc6ecdc225d296c6b99fd</code></span></div>
+      </div>
+      <p style="font-size:13px;color:var(--dim);margin:10px 0 0"><a href="package/v10_ICE-MARKET.npz" download>下载本模块 NPZ</a></p>
+    </div>
+    <div class="card">
+      <h3 style="margin:0 0 4px;font-size:17px">4. 冰面广场　<span style="font-family:var(--mono);font-size:12px;color:var(--dim);font-weight:400">ICE-PLAZA</span></h3>
+      <p class="sub" style="margin:0 0 12px">冰面广场模块</p>
+      <div class="kv">
+        <div><b>登记覆盖</b><span>本证书登记对象含本模块</span></div>
+        <div><b>文件</b><span><code>v10_ICE-PLAZA.npz</code>（5,112 字节）</span></div>
+        <div><b>顶点 / 面元</b><span>1,128 / 564</span></div>
+        <div><b>SHA-256</b><span><code>22803afd467561a54aec363b07231d8e75de3abf633b729fc825c6de8ccf851e</code></span></div>
+      </div>
+      <p style="font-size:13px;color:var(--dim);margin:10px 0 0"><a href="package/v10_ICE-PLAZA.npz" download>下载本模块 NPZ</a></p>
+    </div>
+    <div class="card">
+      <h3 style="margin:0 0 4px;font-size:17px">5. 冰面溜冰场　<span style="font-family:var(--mono);font-size:12px;color:var(--dim);font-weight:400">ICE-RINK</span></h3>
+      <p class="sub" style="margin:0 0 12px">冰面溜冰场模块</p>
+      <div class="kv">
+        <div><b>登记覆盖</b><span>本证书登记对象含本模块</span></div>
+        <div><b>文件</b><span><code>v10_ICE-RINK.npz</code>（10,362 字节）</span></div>
+        <div><b>顶点 / 面元</b><span>2,768 / 1,112</span></div>
+        <div><b>SHA-256</b><span><code>7a84248ab6c489bd55d0df596c82b6d1eff93b879fcba32001c53ba038003f3b</code></span></div>
+      </div>
+      <p style="font-size:13px;color:var(--dim);margin:10px 0 0"><a href="package/v10_ICE-RINK.npz" download>下载本模块 NPZ</a></p>
+    </div>
+    <div class="card">
+      <h3 style="margin:0 0 4px;font-size:17px">6. 冰面雕塑　<span style="font-family:var(--mono);font-size:12px;color:var(--dim);font-weight:400">ICE-SCULPTURE</span></h3>
+      <p class="sub" style="margin:0 0 12px">冰面景观雕塑模块</p>
+      <div class="kv">
+        <div><b>登记覆盖</b><span>本证书登记对象含本模块</span></div>
+        <div><b>文件</b><span><code>v10_ICE-SCULPTURE.npz</code>（5,982 字节）</span></div>
+        <div><b>顶点 / 面元</b><span>1,089 / 723</span></div>
+        <div><b>SHA-256</b><span><code>07f59570c69bfccd6490037dd47fa4e0cebc056c99141e90c409dc3a61cb8f6c</code></span></div>
+      </div>
+      <p style="font-size:13px;color:var(--dim);margin:10px 0 0"><a href="package/v10_ICE-SCULPTURE.npz" download>下载本模块 NPZ</a></p>
+    </div>
+    <div class="card">
+      <h3 style="margin:0 0 4px;font-size:17px">7. 岸边教堂　<span style="font-family:var(--mono);font-size:12px;color:var(--dim);font-weight:400">LAND-CHURCH</span></h3>
+      <p class="sub" style="margin:0 0 12px">岸线城市建筑—教堂模块</p>
+      <div class="kv">
+        <div><b>登记覆盖</b><span>本证书登记对象含本模块</span></div>
+        <div><b>文件</b><span><code>v10_LAND-CHURCH.npz</code>（3,775 字节）</span></div>
+        <div><b>顶点 / 面元</b><span>821 / 407</span></div>
+        <div><b>SHA-256</b><span><code>f74c1cb106eea0a0f7bb02067ebc99b12e5505926879b80e91dbb68c3fecb6de</code></span></div>
+      </div>
+      <p style="font-size:13px;color:var(--dim);margin:10px 0 0"><a href="package/v10_LAND-CHURCH.npz" download>下载本模块 NPZ</a></p>
+    </div>
+    <div class="card">
+      <h3 style="margin:0 0 4px;font-size:17px">8. 岸边城市　<span style="font-family:var(--mono);font-size:12px;color:var(--dim);font-weight:400">LAND-CITY-MOD</span></h3>
+      <p class="sub" style="margin:0 0 12px">岸线城市建筑模块</p>
+      <div class="kv">
+        <div><b>登记覆盖</b><span>本证书登记对象含本模块</span></div>
+        <div><b>文件</b><span><code>v10_LAND-CITY-MOD.npz</code>（19,288 字节）</span></div>
+        <div><b>顶点 / 面元</b><span>4,944 / 2,472</span></div>
+        <div><b>SHA-256</b><span><code>144631afa8e320a16c9f137572c5c49c1e0a35da02e849d8313a25fa50952b8f</code></span></div>
+      </div>
+      <p style="font-size:13px;color:var(--dim);margin:10px 0 0"><a href="package/v10_LAND-CITY-MOD.npz" download>下载本模块 NPZ</a></p>
+    </div>
+    <div class="card">
+      <h3 style="margin:0 0 4px;font-size:17px">9. 岸边寺庙　<span style="font-family:var(--mono);font-size:12px;color:var(--dim);font-weight:400">LAND-TEMPLE</span></h3>
+      <p class="sub" style="margin:0 0 12px">岸线城市建筑—寺庙模块</p>
+      <div class="kv">
+        <div><b>登记覆盖</b><span>本证书登记对象含本模块</span></div>
+        <div><b>文件</b><span><code>v10_LAND-TEMPLE.npz</code>（4,697 字节）</span></div>
+        <div><b>顶点 / 面元</b><span>1,104 / 532</span></div>
+        <div><b>SHA-256</b><span><code>0a0e4db33ef9966bfd705dbb82f0ec75b9e41e575bc8e9aa5b34894a4bae9ed2</code></span></div>
+      </div>
+      <p style="font-size:13px;color:var(--dim);margin:10px 0 0"><a href="package/v10_LAND-TEMPLE.npz" download>下载本模块 NPZ</a></p>
+    </div>
+    <div class="card">
+      <h3 style="margin:0 0 4px;font-size:17px">10. 滨海轨道　<span style="font-family:var(--mono);font-size:12px;color:var(--dim);font-weight:400">RAIL-COASTAL</span></h3>
+      <p class="sub" style="margin:0 0 12px">滨海轨道交通模块</p>
+      <div class="kv">
+        <div><b>登记覆盖</b><span>本证书登记对象含本模块</span></div>
+        <div><b>文件</b><span><code>v10_RAIL-COASTAL.npz</code>（382,241 字节）</span></div>
+        <div><b>顶点 / 面元</b><span>124,968 / 62,484</span></div>
+        <div><b>SHA-256</b><span><code>263146d205f896e1a480f936d6c4464d6de895a7b252e20f8647feb29535b61f</code></span></div>
+      </div>
+      <p style="font-size:13px;color:var(--dim);margin:10px 0 0"><a href="package/v10_RAIL-COASTAL.npz" download>下载本模块 NPZ</a></p>
+    </div>
+    <div class="card">
+      <h3 style="margin:0 0 4px;font-size:17px">11. 冬季大道　<span style="font-family:var(--mono);font-size:12px;color:var(--dim);font-weight:400">ROAD-D-WINTER</span></h3>
+      <p class="sub" style="margin:0 0 12px">冬季道路模块（双向道）</p>
+      <div class="kv">
+        <div><b>登记覆盖</b><span>本证书登记对象含本模块</span></div>
+        <div><b>文件</b><span><code>v10_ROAD-D-WINTER.npz</code>（134,570 字节）</span></div>
+        <div><b>顶点 / 面元</b><span>43,120 / 21,560</span></div>
+        <div><b>SHA-256</b><span><code>bec86962d6889315fdf395d54af059b400cfa4ae7f1e5d76fa9848e801178d5c</code></span></div>
+      </div>
+      <p style="font-size:13px;color:var(--dim);margin:10px 0 0"><a href="package/v10_ROAD-D-WINTER.npz" download>下载本模块 NPZ</a></p>
+    </div>
+    <div class="card">
+      <h3 style="margin:0 0 4px;font-size:17px">12. 生长海道路　<span style="font-family:var(--mono);font-size:12px;color:var(--dim);font-weight:400">ROAD-GROW-SEA</span></h3>
+      <p class="sub" style="margin:0 0 12px">可生长海道路模块（含生长阶段状态）</p>
+      <div class="kv">
+        <div><b>登记覆盖</b><span>本证书登记对象含本模块</span></div>
+        <div><b>文件</b><span><code>v10_ROAD-GROW-SEA.npz</code>（373,128 字节）</span></div>
+        <div><b>顶点 / 面元</b><span>111,058 / 47,450</span></div>
+        <div><b>SHA-256</b><span><code>e84eff53cadbe8490132c586279ace374d6f4f6afd9227633288ed0c24a194b8</code></span></div>
+      </div>
+      <p style="font-size:13px;color:var(--dim);margin:10px 0 0"><a href="package/v10_ROAD-GROW-SEA.npz" download>下载本模块 NPZ</a><br /><span style="font-size:13px;color:var(--dim)">含生长阶段状态字段 state</span></p>
+    </div>
+    <div class="card">
+      <h3 style="margin:0 0 4px;font-size:17px">13. 滨海高速　<span style="font-family:var(--mono);font-size:12px;color:var(--dim);font-weight:400">HWY-COASTAL</span></h3>
+      <p class="sub" style="margin:0 0 12px">滨海高速公路模块</p>
+      <div class="kv">
+        <div><b>登记覆盖</b><span>本证书登记对象含本模块</span></div>
+        <div><b>文件</b><span><code>v10_HWY-COASTAL.npz</code>（286,744 字节）</span></div>
+        <div><b>顶点 / 面元</b><span>91,656 / 45,828</span></div>
+        <div><b>SHA-256</b><span><code>87324ae9978b619bf19d89d4bb7af77887c638ee9cde72db411a1004a25c2f0a</code></span></div>
+      </div>
+      <p style="font-size:13px;color:var(--dim);margin:10px 0 0"><a href="package/v10_HWY-COASTAL.npz" download>下载本模块 NPZ</a></p>
+    </div>
+
+  <h2>下载</h2>
+  <div class="card">
+    <p style="margin:0 0 10px">本数据集整体（13 个 NPZ 文件）与部分物料（样例数据与可视化截图）均已发布，可直接下载。下载后请以 <a href="package/SHA256SUMS.txt">SHA256SUMS.txt</a> 逐文件校验完整性。</p>
+    <a class="btn" href="package/样例数据_NPZ.zip" download>样例数据 NPZ 包</a>
+    <a class="btn alt" href="package/样例数据_NPZ_明细.csv" download>样例数据明细 CSV</a>
+    <a class="btn alt" href="package/可视化样例截图_3份主样例.zip" download>可视化截图 · 主样例 3 份</a>
+    <a class="btn alt" href="package/可视化样例截图_其余10份.zip" download>可视化截图 · 其余 10 份</a>
+    <a class="btn alt" href="package/SHA256SUMS.txt" download>SHA256SUMS.txt</a>
+    <p style="font-size:13px;color:var(--dim);margin:12px 0 0">各功能模块 NPZ 亦可在本页逐个模块处单独下载。附件与登记平台公布的附件同名同源，散列一致。</p>
+  </div>
+
+  <h2>登记信息</h2>
+  <div class="card">
+    <table>
+      <thead><tr><th>登记项</th><th>内容</th></tr></thead>
+      <tbody>
+        <tr><td>证书名称</td><td>数据知识产权登记证书</td></tr>
+        <tr><td>登记对象</td><td>《SINOPORT悬浮港可移动模块三维几何数据集》</td></tr>
+        <tr><td>数据登记号</td><td><code>SZ2026110011630.1</code></td></tr>
+        <tr><td>数据申请号</td><td><code>粤2026092005622</code></td></tr>
+        <tr><td>平台证书编号</td><td><code>20260944000011630</code></td></tr>
+        <tr><td>登记主体</td><td>梁振雄</td></tr>
+        <tr><td>登记时间</td><td>2026-11-10</td></tr>
+        <tr><td>登记有效期</td><td>2026-11-10 至 2029-11-10</td></tr>
+        <tr><td>登记状态</td><td>已登记 · 数据知识产权登记完成</td></tr>
+        <tr><td>登记机构</td><td>广东省知识产权保护中心</td></tr>
+        <tr><td>管理单位</td><td>广东省市场监督管理局（知识产权局）</td></tr>
+        <tr><td>存证链</td><td>司法联盟链·广东省知识产权保护中心（上链时间 2026-10-21）</td></tr>
+        <tr><td>区块链存证证书编号</td><td><code>LXM-GDIPL-23202610217902292808</code></td></tr>
+        <tr><td>证据指纹</td><td><code>8fdf8d4015d41769377d20ee06aa5d5292f278937b8ba90375909938f116d5e351621de7e4543c7feb004c04190e14628cada99dfeb508d6109e5a75473a2183</code></td></tr>
+        <tr><td>数据格式</td><td>NPZ</td></tr>
+        <tr><td>数据量</td><td>192612</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:13.5px;color:var(--dim)">上表内容以登记平台公布全文为准。平台证书详情页公开可查，可逐字核验。</p>
+  </div>
+
+  <h2>核验入口</h2>
+  <div class="card">
+    <div class="kv">
+      <div><b>证书详情全文</b><span><a href="https://data.gpic.gd.cn/dataStorage/credentialInfo.jhtml?no=20260944000011630" target="_blank" rel="noopener noreferrer external">data.gpic.gd.cn 证书详情</a></span></div>
+      <div><b>证书查询</b><span><a href="https://data.gpic.gd.cn/dataStorage/credential.jhtml" target="_blank" rel="noopener noreferrer external">data.gpic.gd.cn 证书查询</a></span></div>
+      <div><b>公示查询</b><span><a href="https://data.gpic.gd.cn/dataStorage/notice.jhtml" target="_blank" rel="noopener noreferrer external">data.gpic.gd.cn 公示查询</a></span></div>
+      <div><b>存证校验</b><span><a href="https://data.gpic.gd.cn/dataStorage/checkView.jhtml" target="_blank" rel="noopener noreferrer external">data.gpic.gd.cn 存证校验</a></span></div>
+    </div>
+    <p style="font-size:13.5px;color:var(--dim);margin:12px 0 0">核验方式：以「登记主体 梁振雄」或「数据集名称 SINOPORT悬浮港可移动模块三维几何数据集」为关键词，在证书查询页检索，可见本证书；按平台证书编号 <code>20260944000011630</code> 进入证书详情页可阅读登记全文。</p>
+  </div>
+
+  <h2>数据说明</h2>
+  <div class="card">
+    <div class="kv">
+      <div><b>数据来源</b><span>自行产生</span></div>
+      <div><b>所属行业</b><span>I65 软件和信息技术服务业</span></div>
+      <div><b>加工工具</b><span>Blender 开源三维创作套件（无头模式）＋ NumPy</span></div>
+      <div><b>适用标准</b><span>ISO 80000 量纲与单位；GB/T 32905（SHA-256 完整性校验）</span></div>
+    </div>
+    <p style="margin:14px 0 0">每个 NPZ 文件含四类数据：顶点坐标表 V（float32，3 列 XYZ，单位米）、三角面元索引表 F（uint32，每行 3 个顶点行号引用）、顶点色彩表 C（float32，逐顶点 RGB，区分材质分区）、生长阶段状态字段 state（仅 ROAD-GROW-SEA 文件含，驱动分期生长演示）。面元与顶点以行号外键关联，连接关系可查。</p>
+    <p style="margin:10px 0 0">坐标基准为右手系：X 沿链轴、Y 横向且岸线 Y=0、Z 竖直向上且水线 z=0。参数化建模为确定性生成，相同输入必得相同输出，NPZ 解压值与生成值完全一致。</p>
+  </div>
+
+  <h2>应用场景</h2>
+  <ul>
+    <li>海上悬浮式港航基础设施的方案设计与可视化表达，为可移动模块提供标准化三维几何数据底座。</li>
+    <li>工程设计人员用于模块方案比对、装配关系验证与几何干涉检查。</li>
+    <li>视觉制作人员用于影视动画与工程演示素材。</li>
+    <li>项目决策方用于方案三维可视化评审。</li>
+    <li>教学科研机构用于海上基础设施与漂浮式结构教学案例。</li>
+  </ul>
+
+  <h2>不适用声明</h2>
+  <div class="card">
+    <p style="margin:0">本数据集为概念设计阶段成果，不含真实地理坐标，<strong>不可用于施工建造放样、地理测绘、导航定位或海图制作，也不适用于结构强度计算与安全论证</strong>。用于实体工程必须另行开展完整设计与验算。</p>
+  </div>
+
+  <h2>引用规范</h2>
+  <div class="card">
+    <pre>@dataset{sinoshop_sinoport_3d_geometry_2026,
+  author       = {{梁振雄}},
+  title        = {{SINOPORT悬浮港可移动模块三维几何数据集}},
+  year         = {2026},
+  publisher    = {open.sinoshop.org},
+  howpublished = {\url{open.sinoshop.org/datasets/sinoport-3d-geometry/}},
+  note         = {数据登记号 SZ2026110011630.1；平台证书编号 20260944000011630}
+}</pre>
+    <p style="font-size:13.5px;color:var(--dim)">本区块各项内容以数据登记平台公布全文为准。产出论文、评估报告或公开成果应引用元信息、登记号与平台证书编号。</p>
+  </div>
+
+  <h2>English summary</h2>
+  <p class="lead">A registered 3D geometry dataset for SINOPORT floating harbour movable modules: 13 NPZ files of deterministic parametric geometry produced with headless Blender and NumPy, carrying vertex coordinates, triangle-facet indices, vertex colours and growth-stage states. Registration details and the official verification entry are listed in the register block above. The dataset is a concept-design product: it carries no real geographic coordinates and must not be used for construction setting-out, surveying, navigation, chart production, structural strength calculation or safety justification.</p>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p>SINOSHOP AI Open University · 数据集公开专区 · 2026</p>
+    <nav class="site-domain-nav" data-site-nav="domains-v1" aria-label="SINOSHOP 站点导航">
+      <span class="site-domain-nav__label">站点</span>
+      <a href="https://open.sinoshop.org/" target="_blank" rel="noopener noreferrer external">Open 主站</a>
+      <a href="https://sft.sinoshop.org/" target="_blank" rel="noopener noreferrer external">SinoSFT 悬浮隧道</a>
+      <a href="https://port.sinoshop.org/" target="_blank" rel="noopener noreferrer external">SinoPORT 悬浮港</a>
+      <a href="https://ship.sinoshop.org/" target="_blank" rel="noopener noreferrer external">海洋能运输船</a>
+      <a href="https://tide.sinoshop.org/" target="_blank" rel="noopener noreferrer external">潮汐波浪能</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

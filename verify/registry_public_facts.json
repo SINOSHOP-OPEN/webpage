@@ -1,0 +1,17 @@
+{
+  "_comment": "公开页登记标识的唯一权威白名单。来源：广东省数据知识产权存证登记平台公开证书详情页（匿名可达），逐字抓取，禁止手写补录。",
+  "source_url": "https://data.gpic.gd.cn/dataStorage/credentialInfo.jhtml?no=20260944000011630",
+  "source_kind": "广东省数据知识产权存证登记平台 · 证书详情（匿名可达）",
+  "fetched_at": "2026-12-07T05:03:51Z",
+  "source_plaintext_sha256": "b1e29bb954f8ac14b8f29fa33997fec6fc1700e91c51d1fc0ffc16bcb6d1b823",
+  "data_registration_no": "SZ2026110011630.1",
+  "platform_certificate_no": "20260944000011630",
+  "works_registration_no": "",
+  "blockchain_cert_no": "LXM-GDIPL-23202610217902292808",
+  "registered_subject": "梁振雄",
+  "registered_entity": "",
+  "registered_works": "SINOPORT悬浮港可移动模块三维几何数据集",
+  "also_allowed_names": [],
+  "note": "本白名单只收录平台公开页已载明的事实。凡公开页出现而本表未收录的登记标识，门禁一律判 FAIL。",
+  "data_application_no": "粤2026092005622"
+}

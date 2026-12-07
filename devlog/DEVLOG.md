@@ -169,3 +169,8 @@
 | 2026-12-07T01:34:26Z | AI-TUTOR-GREY-20261207 | assets/ai-teacher.css | `88143bd71348a54933fec3b3e0852f928e90e50635055919e0d724db6b5cfa56` | AI 老师功能优化灰度（ou 学院区）：语音输入白名单 + 中英听读 + 关键词筛选高亮 + 前端净化 + 降级提示 + clamp 字号 |
 | 2026-12-07T01:34:26Z | AI-TUTOR-GREY-20261207 | assets/ai-teacher.js | `4e5a010452ec3eb7584aec6fd90e53c0ace80204c61ef393bc4e31072c41f507` | AI 老师功能优化灰度（ou 学院区）：语音输入白名单 + 中英听读 + 关键词筛选高亮 + 前端净化 + 降级提示 + clamp 字号 |
 | 2026-12-07T04:36:03Z | DATASET-ZONE-20261207 | datasets/index.html | `804baa9fef4ca260d688a353d479187ae676594220a9d340ffba6926ef2ecf25` | 数据集专区：公开数据条目与证书信息区块 |
+| 2026-12-07T05:17:48Z | DATASET-REGISTERED-20261207 | datasets/index.html | `9aaab7636996a6b96d7fe96fa6425f0dc86fc7f49f8a2175f2b90afdb8df8dc5` | 数据集专区：仅收录已取得数据知识产权登记证书的公开数据集，逐条加入 |
+| 2026-12-07T05:17:48Z | DATASET-REGISTERED-20261207 | datasets/sinoport-3d-geometry/index.html | `ee8b444b15db324df778ebb42619d16bae10d6dfe2b50c74c08f38d23ad9a28e` | 已登记数据集条目页：登记信息、核验入口、13 个功能模块逐项清单与下载入口 |
+| 2026-12-07T05:17:48Z | DATASET-REGISTERED-20261207 | datasets/sinoport-3d-geometry/package/SHA256SUMS.txt | `be61cbea8f09660d0f9504c5280bae8f824ef723c771e078356003e8a2dc704e` | 已登记数据集文件散列校验清单（13 个 NPZ + 4 项样例物料） |
+| 2026-12-07T05:17:48Z | DATASET-REGISTERED-20261207 | verify/registry_public_facts.json | `5e084470fe405f607f4fa39af9ac53f6337d616ded24f5974c10598951f76e3f` | 公开登记标识白名单：来源为登记平台公开证书详情页，逐字抓取 |
+| 2026-12-07T05:17:48Z | DATASET-REGISTERED-20261207 | verify/check_public_claim_facts.py | `a13865000ddeac2d478f2504f81fc585582312691793185465f4207aeb891a14` | 公开事实一致性门禁：公开页登记标识必须命中白名单，否则退出码 2 |
