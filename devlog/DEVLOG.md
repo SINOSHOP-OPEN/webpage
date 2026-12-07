@@ -142,3 +142,4 @@
 | 2026-12-07T00:23:06Z | DOMAIN-BOUNDARY-FIX-20261207 | academy/faq/zh.json | `00dd10197d2cb115cd71220a2ab809166187be9e20a2b305213b7945e8d8ba41` | FAQ 禁域引用修正：旧域名改指唯一公开入口 open.sinoshop.org |
 | 2026-12-07T00:23:06Z | DOMAIN-BOUNDARY-FIX-20261207 | academy/faq/en.json | `974d82bf8c42dcfc259417943d6553a6ef63aec43a1b4d2fb49bf11b8242f020` | FAQ forbidden-domain reference fixed to the single public entry |
 | 2026-12-07T00:23:06Z | DOMAIN-BOUNDARY-FIX-20261207 | academy/faq/index.html | `857ad3dd2706b83ad1a0a24394ac21feef661726c279998babfa6f2723a61b67` | FAQ 禁域引用修正 + 补齐全站子域导航标记（修复 CI 门禁） |
+| 2026-12-07T00:27:03Z | CI-GATE-FIX-20261207 | verify/check_subdomain_layout.py | `55fd493cd75bdaf383ebb33a79290e86d31c0b04816928ffb6d47df72ffdf4ed` | 子域布局门禁脚本语法修正：在 CI 固定 Python 版本上可执行（原写法在 3.11 下 SyntaxError，门禁连续跑红） |

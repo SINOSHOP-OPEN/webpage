@@ -97,7 +97,8 @@ def main():
                 continue
             text = io.open(path, encoding="utf-8", errors="ignore").read()
             if DEPRECATED_MIRROR in text:
-                errors.append(f"DEPRECATED_LINK: {os.path.relpath(path, ROOT).replace('\\\\', '/')}")
+                rel_path = os.path.relpath(path, ROOT).replace("\\", "/")
+                errors.append("DEPRECATED_LINK: " + rel_path)
 
     if errors:
         print("SUBDOMAIN_LAYOUT: FAIL")
