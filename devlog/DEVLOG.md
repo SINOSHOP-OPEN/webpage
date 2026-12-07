@@ -174,3 +174,4 @@
 | 2026-12-07T05:17:48Z | DATASET-REGISTERED-20261207 | datasets/sinoport-3d-geometry/package/SHA256SUMS.txt | `be61cbea8f09660d0f9504c5280bae8f824ef723c771e078356003e8a2dc704e` | 已登记数据集文件散列校验清单（13 个 NPZ + 4 项样例物料） |
 | 2026-12-07T05:17:48Z | DATASET-REGISTERED-20261207 | verify/registry_public_facts.json | `5e084470fe405f607f4fa39af9ac53f6337d616ded24f5974c10598951f76e3f` | 公开登记标识白名单：来源为登记平台公开证书详情页，逐字抓取 |
 | 2026-12-07T05:17:48Z | DATASET-REGISTERED-20261207 | verify/check_public_claim_facts.py | `a13865000ddeac2d478f2504f81fc585582312691793185465f4207aeb891a14` | 公开事实一致性门禁：公开页登记标识必须命中白名单，否则退出码 2 |
+| 2026-12-07T05:41:08Z | DATASET-FACT-CORRECTION-20261207 | docs/dataset-fact-correction-20261207 | `47deaed0c020891f7ea5144b78f6240d698011eeed799c33f9642905380e4c71` | 公开事实纠错与已确权数据集发布回执（编造字段清除、证书归位、整体与部分物料发布、事实门禁落地） |
