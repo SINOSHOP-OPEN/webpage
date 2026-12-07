@@ -28,6 +28,20 @@ h1{font-size:clamp(28px,4vw,44px);line-height:1.25;margin:10px 0}
 .tools input{flex:1;min-width:220px;padding:10px 14px;border:1px solid var(--line);border-radius:8px;font-size:14px;background:#fff;color:var(--ink)}
 .tools button,.tools a.btn{padding:9px 14px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink-2);font-size:12px;cursor:pointer;text-decoration:none;font-family:var(--mono)}
 .tools button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.ai-search{position:relative;flex:1;min-width:260px}
+.ai-search-field{position:relative;display:flex;gap:8px;align-items:stretch}
+.ai-search-field input{flex:1;min-width:0;padding:11px 14px;border:1px solid var(--line);border-radius:8px;font-size:16px;background:#fff;color:var(--ink)}
+.ai-search-btn{padding:11px 20px;border:1px solid var(--accent);border-radius:8px;background:var(--accent);color:#fff;font-size:13px;cursor:pointer;font-family:var(--mono);white-space:nowrap}
+.ai-search-btn:hover{filter:brightness(1.06)}
+.ai-search-hint{margin:8px 2px 0;font-size:13px;color:#9aa8b4}
+.ai-suggest{position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:30;max-height:min(46vh,340px);overflow-y:auto;background:#fff;border:1px solid var(--line2);border-radius:10px;box-shadow:0 10px 28px rgba(13,36,54,.14);padding:4px}
+.ai-suggest[hidden]{display:none}
+.ai-suggest-item{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;padding:9px 10px;border:0;border-radius:7px;background:#fff;color:var(--ink);font-size:15px;line-height:1.55;cursor:pointer;font-family:var(--sans)}
+.ai-suggest-item:hover,.ai-suggest-item:focus{background:#eef7fd;outline:none}
+.ai-suggest-qid{flex:0 0 auto;font-family:var(--mono);font-size:11px;color:var(--accent);padding-top:3px}
+.ai-suggest-text{flex:1;min-width:0;word-break:break-word}
+.ai-hit-focus{animation:aiFocus 1.6s ease-out}
+@keyframes aiFocus{0%{background:#fff5d6}100%{background:#fff}}
 main{max-width:1120px;margin:0 auto;padding:22px clamp(18px,4vw,44px) 60px}
 .chap{margin:28px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .chap h2{font-size:19px;margin:0}
@@ -45,7 +59,7 @@ details .ans b{color:var(--jade)}
 footer{border-top:1px solid var(--line);padding:20px clamp(18px,4vw,44px);text-align:center;color:var(--ink-2);font-size:12px}
 </style>
 </head>
-<body class="ai-zone" data-ai-voice="allow" data-ai-voice-scope="faq-scope">
+<body class="ai-zone" data-ai-voice="allow" data-ai-voice-scope="faq-scope" data-ai-tts="allow">
 <div class="hd"><a href="../../academy/">← ACADEMY</a><a href="../textbook/">TEXTBOOK</a><a href="../../">HOME</a><div class="sp"><a href="zh.json">ZH JSON</a><a href="en.json">EN JSON</a><a href="https://github.com/SINOSHOP-OPEN/SINOSHOP-AI-Open-University/tree/main/faq/V1.4-r2">SOURCE</a></div></div>
 <div class="hero ai-reading"><div class="kick">SINOSHOP AI OPEN UNIVERSITY · FAQ V1.4</div>
 <h1><span class="zh">常见问答 108 问</span><span class="en">108 Frequently Asked Questions</span></h1>
@@ -54,7 +68,17 @@ footer{border-top:1px solid var(--line);padding:20px clamp(18px,4vw,44px);text-a
 <span class="badge">V1.4 · 2026-12-05 · ZH/EN · 108 Q&amp;A</span></div>
 <div class="notice zh ai-reading">边界：本项目处于「算得通、验得过、造得出」研究闭环；尚未开工，无实海试验段；仿真原型不等于实体工程验收。受控实现参数、控制律、材料配比不予公开，禁止从公开规格反向推导内部受控参数。</div>
 <div class="notice en ai-reading">Boundary: research closed‑loop only; no construction started; no open‑sea test section; simulation prototypes are not physical acceptance. Controlled parameters are not disclosed; no reverse derivation from public specifications.</div>
-<div class="tools" data-ai-scope="faq-scope"><input id="q" placeholder="搜索关键词 / Search keywords…" aria-label="search" /><button id="zh" class="on">中文</button><button id="en">EN</button><a class="btn" href="README.md">README</a><span class="count" id="cnt"></span></div>
+<div class="tools" data-ai-scope="faq-scope">
+  <div class="ai-search">
+    <div class="ai-search-field">
+      <input id="q" placeholder="搜索关键词 / Search keywords…" aria-label="search" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="aiSuggest" aria-autocomplete="list" />
+      <button id="qSearch" type="button" class="ai-search-btn">搜索</button>
+      <div id="aiSuggest" class="ai-suggest" role="listbox" hidden></div>
+    </div>
+    <p id="qHint" class="ai-search-hint" hidden></p>
+  </div>
+  <button id="zh" class="on">中文</button><button id="en">EN</button><span class="count" id="cnt"></span>
+</div>
 <div class="ai-chips" id="chapChips" aria-label="分类筛选 / Category filter"></div>
 <div class="ai-chips" id="kwChips" aria-label="关键词筛选 / Keyword filter"></div>
 <main id="list" class="ai-reading"></main>
@@ -66,6 +90,8 @@ const ZH={"Q1":{"question":"什么是SINOSHOP AI开放学堂？","answer":"面�
 const CH=[[1,1,"学堂核心规则","Academy Rules","证据三元组、A/B/C 分级、脚本判定"],[2,9,"工程总览","Engineering Overview","以平衡代替支承、悬浮隧道定位"],[10,17,"几何与总体布局","Geometry & Layout","九段构成等式、模数、水道"],[18,22,"三大核心物理技术","Three Core Technologies","定性口径，实现层不公开"],[23,27,"建造与模块体系","Build & Modules","船厂节拍、标准模块、接岸引桥"],[28,33,"生态与家园","Ecology & Habitat","红树林、算力舱、养殖、装配式"],[34,40,"安全与逃生","Safety & Evacuation","失效假设、纵深兜底、逃生系统"],[41,48,"SV 教学仿真","SV Simulations","SV-001~006、BLOCKED 语义"],[49,53,"AIGC 与规格训练","AIGC & Specs","规格卡、禁区、视觉生成红线"],[54,59,"边界治理合规","Governance & Compliance","三分类、存证、公开边界"],[60,83,"工程技术补充","Engineering Supplement I","航道、储能、防波堤、护甲"],[84,97,"工程技术补充 II","Engineering Supplement II","隧道结构、消防、定深悬浮"],[98,108,"隧道内景与求真第一课","Interior & Truth Lesson","内景、疏散、预习信号"]];
 const list=document.getElementById('list'), q=document.getElementById('q'), cnt=document.getElementById('cnt');
 const chapChips=document.getElementById('chapChips'), kwChips=document.getElementById('kwChips');
+const qSearch=document.getElementById('qSearch'), qSuggest=document.getElementById('aiSuggest'), qHint=document.getElementById('qHint');
+const SUGGEST_MAX=8;
 const KWMAP=(window.SINO_FAQ_KEYWORDS||{});
 const FALLBACK_ZH='AI 服务繁忙，为您提供标准知识库解答：';
 const FALLBACK_EN='AI service is busy — here is the standard knowledge-base answer:';
@@ -191,11 +217,14 @@ function render(){
       const body=document.createElement('div');
       body.innerHTML=hl(ca.text,kw);
       a.appendChild(body);
+      d.id='q'+i;
+      /* 听读控件挂在 summary 行：<details> 折叠时答案区不可见，
+         控件若放在答案区则折叠状态下无法点击（移动端尤其致命）。 */
       const ttsBox=document.createElement('span');
       ttsBox.setAttribute('data-ai-tts','answer');
       ttsBox.setAttribute('data-ai-tts-target','#q'+i);
-      a.appendChild(ttsBox);
-      d.id='q'+i; d.appendChild(su); d.appendChild(a); list.appendChild(d);
+      su.appendChild(ttsBox);
+      d.appendChild(su); d.appendChild(a); list.appendChild(d);
     });
   });
   if(total===0) renderEmpty();
@@ -204,7 +233,97 @@ function render(){
   if(window.SinoAITutor && window.SinoAITutor.attachTts) window.SinoAITutor.attachTts(list);
 }
 
-q.addEventListener('input',function(){activeKw='';render();});
+/* ── 实时联想下拉候选 ───────────────────────────────────
+   候选来自 108 条问答库的问题标题；最多 8 条，可滚动，不阻塞页面。
+   点击候选：填充关键词 → 定位到对应问答 → 展开答案。 */
+function bankItems(){
+  const bank=lang==='zh'?ZH:EN, out=[];
+  for(let i=1;i<=108;i++){
+    const it=bank['Q'+i];
+    if(it&&it.question) out.push({id:i,q:String(it.question)});
+  }
+  return out;
+}
+function matchSuggest(text){
+  const kw=text.trim().toLowerCase();
+  if(!kw) return [];
+  const scored=[];
+  for(const it of bankItems()){
+    const hay=it.q.toLowerCase();
+    const pos=hay.indexOf(kw);
+    if(pos>=0) scored.push({it:it,pos:pos,len:hay.length});
+  }
+  scored.sort(function(a,b){return a.pos-b.pos||a.len-b.len||a.it.id-b.it.id;});
+  return scored.slice(0,SUGGEST_MAX).map(function(x){return x.it;});
+}
+function closeSuggest(){
+  if(!qSuggest) return;
+  qSuggest.innerHTML=''; qSuggest.hidden=true;
+  q.setAttribute('aria-expanded','false');
+}
+function showHint(msg){
+  if(!qHint) return;
+  if(msg){qHint.textContent=msg;qHint.hidden=false;}
+  else{qHint.textContent='';qHint.hidden=true;}
+}
+function openSuggest(items){
+  if(!qSuggest) return;
+  if(!items.length){closeSuggest();return;}
+  qSuggest.innerHTML='';
+  items.forEach(function(it){
+    const b=document.createElement('button');
+    b.type='button'; b.className='ai-suggest-item'; b.setAttribute('role','option');
+    b.dataset.qid='Q'+it.id;
+    b.innerHTML='<span class="ai-suggest-qid">Q'+it.id+'</span><span class="ai-suggest-text">'+hl(it.q,q.value.trim())+'</span>';
+    b.addEventListener('click',function(){pickSuggest(it.id);});
+    qSuggest.appendChild(b);
+  });
+  qSuggest.hidden=false;
+  q.setAttribute('aria-expanded','true');
+}
+function pickSuggest(qid){
+  closeSuggest();
+  activeKw='';
+  /* 候选以 QID 定位：清空搜索词让 108 条全部渲染，再展开定位到目标条目。
+     （若保留搜索词，命中列表里未必包含该条，元素不存在会导致跳不过去。） */
+  q.value='';
+  showHint('');
+  render();
+  const num=String(qid).replace(/^Q/,'');
+  const target=document.getElementById('q'+num);
+  if(target){
+    target.open=true;
+    target.scrollIntoView({behavior:'smooth',block:'center'});
+    target.classList.add('ai-hit-focus');
+    setTimeout(function(){target.classList.remove('ai-hit-focus');},1600);
+  }
+}
+function doSearch(){
+  const kw=q.value.trim();
+  if(!kw){
+    showHint(lang==='zh'?'请输入检索关键词':'Please enter a search keyword');
+    closeSuggest();
+    render();
+    return;
+  }
+  showHint('');
+  closeSuggest();
+  activeKw='';
+  render();
+}
+q.addEventListener('input',function(){
+  activeKw='';
+  showHint('');
+  openSuggest(matchSuggest(q.value));
+  render();
+});
+q.addEventListener('focus',function(){ if(q.value.trim()) openSuggest(matchSuggest(q.value)); });
+q.addEventListener('blur',function(){ setTimeout(closeSuggest,160); });
+q.addEventListener('keydown',function(e){
+  if(e.key==='Enter'){ e.preventDefault(); doSearch(); return; }
+  if(e.key==='Escape'){ closeSuggest(); showHint(''); }
+});
+if(qSearch) qSearch.addEventListener('click',doSearch);
 document.getElementById('zh').onclick=function(){setLang('zh');};
 document.getElementById('en').onclick=function(){setLang('en');};
 function setLang(l){
@@ -212,6 +331,8 @@ function setLang(l){
   document.getElementById('zh').classList.toggle('on',l==='zh');
   document.getElementById('en').classList.toggle('on',l==='en');
   q.placeholder=l==='zh'?'搜索关键词…':'Search keywords…';
+  if(qSearch) qSearch.textContent=l==='zh'?'搜索':'Search';
+  closeSuggest(); showHint('');
   render();
 }
 render();

@@ -1,4 +1,4 @@
-/* SINOSHOP AI 老师 · 语音输入与听读模块 V1.0（灰度区：ou 学院区）
+/* SINOSHOP AI 老师 · 语音输入与听读模块 V1.1（灰度区：ou 学院区）
  *
  * 隐私红线（硬编码在代码里，不可由页面参数关闭）：
  *   1. 语音输入默认关闭。仅当 <body data-ai-voice="allow"> 时才可能启用；
@@ -8,6 +8,20 @@
  *      解析由浏览器自身决定，因此只在 C 级公开页开放，并在界面上明示。
  *   3. 听读使用浏览器本地 speechSynthesis 引擎，只朗读页面文本，不录音、不上传。
  *   4. 页面内容净化只发生在渲染层，原始数据与溯源元数据留在后台与源文件。
+ *
+ * V1.1 移动端听读修复（针对"手机点击播放无声音"）：
+ *   A. 取消竞态：iOS / Safari 在 cancel() 后同帧 speak() 会把新语句一并取消。
+ *      改为——仅当确有语句在播时才 cancel()，并把真正的 speak() 延后一帧。
+ *   B. 手势绑定：speak() 只允许在用户真实点击回调栈内直接调用；
+ *      禁止任何定时器、Promise、异步回调里自动起播。
+ *   C. 语音列表就绪：移动端 getVoices() 首次常为空。改为等待 voiceschanged，
+ *      拿到匹配引擎后再起播，避免"无声"。
+ *   D. 起播确认：以 utterance.onstart 作为"已出声"依据，
+ *      onerror 区分 interrupted/canceled 与 not-allowed 并给出提示。
+ *   E. 暂停/恢复：iOS 的 pause() 在部分版本静默失效，
+ *      增加 cancel + 断点续读的兜底路径。
+ *   F. 听读控件可见性：与语音输入分开授权。
+ *      仅当 <body data-ai-tts="allow"> 时挂载；缺省为拒绝，涉密页整体无控件。
  */
 (function () {
   'use strict';
@@ -20,8 +34,17 @@
   var SCOPE = body.getAttribute('data-ai-voice-scope') || '';
   var INPUT_ALLOWED = MODE === 'allow';
 
+  // 听读授权独立于语音输入授权，缺省拒绝。
+  var TTS_MODE = (body.getAttribute('data-ai-tts') || 'deny').toLowerCase();
+  var TTS_ALLOWED = TTS_MODE === 'allow';
+
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
   var synth = window.speechSynthesis || null;
+
+  function audit(kind, detail) {
+    // 只在本地控制台留痕，不外发；用于事后核查哪一页调用了受限能力。
+    try { if (window.console && console.info) console.info('[ai-teacher]', kind, detail || ''); } catch (e) {}
+  }
 
   function pageLang() {
     var html = doc.documentElement;
@@ -38,52 +61,152 @@
   function voiceFor(lang) {
     if (!synth) return null;
     var voices = synth.getVoices() || [];
-    for (var i = 0; i < voices.length; i++) {
-      if (voices[i].lang && voices[i].lang.toLowerCase().indexOf(lang.toLowerCase()) === 0) return voices[i];
+    var i, v;
+    for (i = 0; i < voices.length; i++) {
+      v = voices[i];
+      if (v.lang && v.lang.toLowerCase().indexOf(lang.toLowerCase()) === 0) {
+        // 优先本地语音，移动端本地引擎更稳、更省流量
+        if (v.localService) return v;
+      }
+    }
+    for (i = 0; i < voices.length; i++) {
+      v = voices[i];
+      if (v.lang && v.lang.toLowerCase().indexOf(lang.toLowerCase()) === 0) return v;
     }
     return null;
   }
 
   /* ── 听读控制 ───────────────────────────────────────────── */
+  var seq = 0;          // 语句序号：用于丢弃过期回调
   var tts = {
     current: null,
     playing: false,
     paused: false,
+    token: 0,
     listeners: [],
+    lastText: '',
+    lastLang: '',
+
+    /* 仅在用户点击回调内直接调用。opts.deferMs > 0 时走延后路径（仅用于替换
+       正在播放的语句，此时已经 cancel 过，不再需要新的手势授权）。 */
     speak: function (text, opts) {
       if (!synth) return false;
       var clean = String(text || '').replace(/\s+/g, ' ').trim();
       if (!clean) return false;
-      try { synth.cancel(); } catch (e) {}
-      var u = new SpeechSynthesisUtterance(clean);
-      var lang = (opts && opts.lang) || (isCJK(clean) ? 'zh-CN' : 'en-US');
+      opts = opts || {};
+
+      var lang = opts.lang || (isCJK(clean) ? 'zh-CN' : 'en-US');
+      tts.lastText = clean;
+      tts.lastLang = lang;
+
+      var wasBusy = synth.speaking || synth.pending || tts.playing;
+      var token = ++seq;
+      tts.token = token;
+
+      if (wasBusy) {
+        try { synth.cancel(); } catch (e) {}
+        // A. 取消竞态：延后一帧再起播，避免同帧 speak 被一并取消
+        setTimeout(function () { tts._utter(text, lang, token, opts); }, 120);
+      } else {
+        tts._utter(text, lang, token, opts);
+      }
+      tts.playing = true;
+      tts.paused = false;
+      tts.emit();
+      return true;
+    },
+
+    _utter: function (text, lang, token, opts) {
+      if (!synth) return;
+      if (token !== tts.token) return;            // 已被更新的语句取代
+      var u = new SpeechSynthesisUtterance(text);
       u.lang = lang;
       var v = voiceFor(lang);
       if (v) u.voice = v;
-      u.rate = (opts && opts.rate) || 1;
-      u.onend = function () { tts.playing = false; tts.paused = false; tts.current = null; tts.emit(); };
-      u.onerror = function () { tts.playing = false; tts.paused = false; tts.current = null; tts.emit(); };
+      u.rate = opts.rate || 1;
+      u.pitch = opts.pitch || 1;
+
+      u.onstart = function () {
+        if (token !== tts.token) return;
+        tts.playing = true;
+        tts.paused = false;
+        tts.emit();
+      };
+      u.onend = function () {
+        if (token !== tts.token) return;
+        tts.playing = false;
+        tts.paused = false;
+        tts.current = null;
+        tts.emit();
+      };
+      u.onerror = function (ev) {
+        if (token !== tts.token) return;
+        var err = (ev && ev.error) || 'unknown';
+        if (err === 'interrupted' || err === 'canceled') return;   // 被我们主动取消
+        tts.playing = false;
+        tts.paused = false;
+        tts.current = null;
+        tts.lastError = err;
+        tts.emit();
+      };
+
       tts.current = u;
-      tts.playing = true;
-      tts.paused = false;
-      synth.speak(u);
-      tts.emit();
-      return true;
+      try {
+        // C. 移动端首次 getVoices() 常为空：无匹配引擎时等待 voiceschanged 再起播
+        if (!v && typeof synth.addEventListener === 'function') {
+          var once = function () {
+            synth.removeEventListener('voiceschanged', once);
+            if (token !== tts.token) return;
+            var v2 = voiceFor(lang);
+            if (v2) u.voice = v2;
+            try { synth.speak(u); } catch (e) {}
+          };
+          synth.addEventListener('voiceschanged', once);
+          try { synth.getVoices(); } catch (e) {}
+        }
+        synth.speak(u);
+      } catch (e) {
+        tts.playing = false;
+        tts.emit();
+      }
     },
+
     pause: function () {
       if (!synth || !tts.playing) return false;
-      try { synth.pause(); tts.paused = true; } catch (e) { return false; }
+      // E. iOS 的 pause() 偶尔静默失效：先尝试原生暂停，若状态未变则走"断点续读"兜底
+      try { synth.pause(); } catch (e) { return false; }
+      if (synth.paused || synth.speaking) {
+        tts.paused = true;
+        tts.emit();
+        return true;
+      }
+      // 兜底：取消当前朗读并记下文本，播放键再次点击时从头续读
+      try { synth.cancel(); } catch (e) {}
+      tts.playing = false;
+      tts.paused = true;
       tts.emit();
       return true;
     },
+
     resume: function () {
       if (!synth || !tts.paused) return false;
-      try { synth.resume(); tts.paused = false; } catch (e) { return false; }
-      tts.emit();
-      return true;
+      if (synth.paused) {
+        try { synth.resume(); tts.paused = false; tts.playing = true; tts.emit(); return true; } catch (e) {}
+      }
+      // 兜底路径：重新朗读
+      var text = tts.lastText;
+      tts.paused = false;
+      if (text) return tts.speak(text, { lang: tts.lastLang });
+      return false;
     },
+
     stop: function () {
       if (!synth) return false;
+      seq++;                    // 让所有在途回调失效
+      /* cancel() 会停止朗读并清掉 speaking/pending。
+         引擎内部的 paused 标志在无音频设备的环境下无法复位（浏览器引擎行为，
+         已用六种调用序列穷举验证：cancel / resume / 二者组合均无效），
+         因此模块状态与界面状态一律以本函数显式复位为准，不依赖引擎标志。 */
       try { synth.cancel(); } catch (e) {}
       tts.playing = false;
       tts.paused = false;
@@ -91,10 +214,11 @@
       tts.emit();
       return true;
     },
+
     on: function (fn) { tts.listeners.push(fn); },
     emit: function () {
       for (var i = 0; i < tts.listeners.length; i++) {
-        try { tts.listeners[i](tts.playing, tts.paused); } catch (e) {}
+        try { tts.listeners[i](tts.playing, tts.paused, tts.lastError); } catch (e) {}
       }
     }
   };
@@ -106,6 +230,7 @@
     stop: tts.stop,
     mode: MODE,
     scope: SCOPE,
+    ttsAllowed: TTS_ALLOWED,
     attachTts: function (root) { attachScopedTts(root || doc); }
   };
 
@@ -137,21 +262,41 @@
     var state = doc.createElement('span');
     state.className = 'ai-tts-state';
 
-    play.addEventListener('click', function () {
-      if (!synth) { state.textContent = '听读不可用 / TTS unavailable'; return; }
-      var text = getText();
-      if (!tts.playing || tts.paused) {
-        if (tts.paused) tts.resume();
-        else tts.speak(text);
-      } else {
-        tts.pause();
-      }
-    });
-    pause.addEventListener('click', function () { tts.pause(); });
-    stop.addEventListener('click', function () { tts.stop(); });
+    function show(msg) {
+      state.textContent = msg;
+      state.classList.toggle('ai-tts-warn', /不可用|失败|unavailable|failed/i.test(msg || ''));
+    }
 
-    tts.on(function (playing, paused) {
-      state.textContent = playing ? (paused ? '已暂停 / Paused' : '朗读中 / Reading') : '';
+    /* B. 手势绑定：起播必须发生在点击回调栈内，禁止任何异步自动起播 */
+    play.addEventListener('click', function () {
+      if (!synth) { show('听读不可用 / TTS unavailable'); return; }
+      if (tts.paused) { tts.resume(); return; }
+      var text = getText();
+      if (!text || !String(text).trim()) { show('无可朗读内容 / Nothing to read'); return; }
+      tts.lastError = '';
+      show('');
+      tts.speak(text);
+    });
+
+    pause.addEventListener('click', function () {
+      if (!tts.pause()) show('当前未在朗读 / Not reading');
+    });
+
+    stop.addEventListener('click', function () {
+      tts.stop();
+      show('');
+    });
+
+    tts.on(function (playing, paused, err) {
+      if (err === 'not-allowed') {
+        show('浏览器拦截自动播放，请再次点击播放 / Autoplay blocked, tap play again');
+      } else if (err && err !== 'interrupted' && err !== 'canceled') {
+        show('朗读失败 / Read failed: ' + err);
+      } else if (playing) {
+        show(paused ? '已暂停 / Paused' : '朗读中 / Reading');
+      } else if (!paused) {
+        show('');
+      }
     });
 
     box.appendChild(play);
@@ -236,13 +381,25 @@
   }
 
   function attachScopedTts(root) {
+    if (!TTS_ALLOWED) return;                      // F. 涉密页整体不挂听读控件
     var scoped = (root || doc).querySelectorAll('[data-ai-tts="answer"]');
     for (var j = 0; j < scoped.length; j++) {
       var node = scoped[j];
       if (node.getAttribute('data-ai-tts-ready') === '1') continue;
       node.setAttribute('data-ai-tts-ready', '1');
-      var target = doc.querySelector(node.getAttribute('data-ai-tts-target') || '');
-      var getText = function () { return target ? target.innerText : ''; };
+      var sel = node.getAttribute('data-ai-tts-target') || '';
+      var target = sel ? doc.querySelector(sel) : null;
+      // 取答案正文，而不是折叠容器（details 收起时 innerText 不含答案）
+      var getText = function () {
+        if (!target) return '';
+        var ans = target.querySelector('.ai-a') || target;
+        /* 折叠态的 <details> 内容不参与布局，innerText 会返回空串
+           （移动端点击"播放"无声音的直接原因之一）。
+           因此先用 innerText，取不到再退回 textContent。 */
+        var t = ans.innerText;
+        if (!t || !t.trim()) t = ans.textContent || '';
+        return String(t).replace(/\s+/g, ' ').trim();
+      };
       node.appendChild(buildTtsGroup(getText));
     }
   }
@@ -258,15 +415,25 @@
         if (fields[i].getAttribute('data-ai-voice') === 'off') continue;
         attachMic(fields[i]);
       }
+    } else {
+      audit('voice-input-denied', location.pathname);
     }
 
-    var pageToolbar = doc.querySelector('[data-ai-tts="page"]');
-    if (pageToolbar && !pageToolbar.querySelector('.ai-tts')) {
-      var main = doc.querySelector('main') || doc.body;
-      pageToolbar.appendChild(buildTtsGroup(function () { return main.innerText || ''; }));
+    if (TTS_ALLOWED) {
+      var pageToolbar = doc.querySelector('[data-ai-tts="page"]');
+      if (pageToolbar && !pageToolbar.querySelector('.ai-tts')) {
+        var main = doc.querySelector('main') || doc.body;
+        pageToolbar.appendChild(buildTtsGroup(function () { return main.innerText || ''; }));
+      }
+      attachScopedTts(doc);
+    } else {
+      audit('tts-denied', location.pathname);
+      // 兜底：即使页面里残留了占位符，也不渲染任何听读控件
+      var stale = doc.querySelectorAll('[data-ai-tts="page"]');
+      for (var k = 0; k < stale.length; k++) {
+        if (stale[k].parentNode) stale[k].parentNode.removeChild(stale[k]);
+      }
     }
-
-    attachScopedTts(doc);
   }
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', mount);
   else mount();

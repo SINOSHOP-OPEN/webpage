@@ -73,14 +73,23 @@
 .ai-zone .site-domain-nav a:hover,.ai-zone .site-domain-nav a:focus-visible{color:#1c5c86}
 
 /* ── 听读按钮组 ───────────────────────────────────────────── */
-.ai-tts{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:6px}
+.ai-tts{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;margin-left:10px;vertical-align:middle}
+/* 移动端：summary 行改为弹性布局，三键独占一行，不挤压题目文字 */
+@media (max-width:640px){
+  summary{display:flex;flex-wrap:wrap;align-items:flex-start;gap:4px}
+  summary .ai-q{flex:1 1 100%;min-width:0}
+  summary .ai-tts{flex:0 0 100%;margin-left:0;margin-top:2px;gap:8px}
+  summary .ai-tts .ai-tts-btn{padding:7px 14px;font-size:13px}
+}
+.ai-tts .ai-tts-state{font-size:11.5px;color:var(--dim);font-family:ui-monospace,SFMono-Regular,Consolas,monospace;white-space:nowrap}
+.ai-tts .ai-tts-warn{color:#b3541e}
 .ai-tts-btn{
   padding:4px 10px;border-radius:999px;cursor:pointer;
   border:1px solid rgba(63,143,196,.34);background:rgba(255,255,255,.82);
   color:#274a63;font-size:12px;line-height:1.5;font-family:inherit;
 }
 .ai-tts-btn:hover{border-color:#2f86bd;color:#2f86bd}
-.ai-tts-state{font-size:11px;color:#5b7c93;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+
 
 /* ── 关键词分类筛选 ───────────────────────────────────────── */
 .ai-chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px auto 0;padding:0 clamp(18px,4vw,44px);max-width:1120px}
@@ -101,9 +110,9 @@
 .ai-empty p{margin:0 0 14px;color:#5b7c93;font-size:var(--ai-fs-sub)}
 
 /* ── 降级提示（知识库直答） ───────────────────────────────── */
+/* 降级提示：浅灰色小字，置于正文上方，不做色块标签，保持页面干净 */
 .ai-fallback{
-  display:inline-block;margin:0 0 8px;padding:4px 12px;border-radius:999px;
-  background:rgba(200,150,74,.12);border:1px solid rgba(200,150,74,.45);
-  color:#8a6428;font-size:12.5px;
+  display:block;margin:0 0 8px;padding:0;border:0;background:none;
+  color:#9aa8b4;font-size:12px;line-height:1.6;letter-spacing:.01em;
 }
-.ai-fallback-en{background:rgba(63,143,196,.12);border-color:rgba(63,143,196,.45);color:#2f86bd}
+.ai-fallback-en{color:#9aa8b4}
