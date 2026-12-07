@@ -1,4 +1,4 @@
-/* SINOSHOP AI 老师 · 语音输入与听读模块 V1.4（预录音频兼容版）
+/* SINOSHOP AI 老师 · 语音输入与听读模块 V1.5（内嵌浏览器音频兼容版）
  *
  * 隐私红线（硬编码在代码里，不可由页面参数关闭）：
  *   1. 语音输入默认关闭。仅当 <body data-ai-voice="allow"> 时才可能启用；
@@ -521,7 +521,12 @@
       var pageToolbar = doc.querySelector('[data-ai-tts="page"]');
       if (pageToolbar && !pageToolbar.querySelector('.ai-tts')) {
         var main = doc.querySelector('main') || doc.body;
-        pageToolbar.appendChild(buildTtsGroup(function () { return main.innerText || ''; }));
+        /* V1.5：微信等内嵌浏览器里页面级听读也用预录导览音频（ academy 首页
+           正文很长，无法逐字预合成；导览音频取自页面公开原文，点按即可听）。 */
+        pageToolbar.appendChild(buildTtsGroup(
+          function () { return main.innerText || ''; },
+          '', '', '/assets/audio/academy-overview.mp3'
+        ));
       }
       attachScopedTts(doc);
     } else {
