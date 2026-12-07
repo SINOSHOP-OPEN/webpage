@@ -95,7 +95,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 44px;color:var(--ink2);fo
         <tr><td>官方核验入口</td><td>中国版权保护中心作品登记证书列表（登录后查询完整登记信息）</td><td>可核</td></tr>
         <tr><td>数据包散列（当前封存版本）</td><td><span class="hash" style="margin:0">d6b906c1bb11b5fcf9aa1e99d85824f8100f267742357d81446e40f2a703f771</span></td><td>已封存</td></tr>
         <tr><td>包内分片账本</td><td><code>01_metadata/DATASET_HASH.json</code>（25 个文件，逐一登记）</td><td>已生成</td></tr>
-        <tr><td>脱敏审查</td><td>已完成并公开留痕：<a href="/devlog/DATASET_DESENSITIZATION_REVIEW_20261207.md">脱敏审查报告</a></td><td>已完成</td></tr>
+        <tr><td>脱敏审查</td><td>已完成；审查报告内部留存，确权后与证书、数据集一并公开</td><td>已完成</td></tr>
         <tr><td>包内自检</td><td><code>python 07_eval_tool/check_dataset_数据集自检脚本.py</code>（退出码即判定）</td><td>已就位</td></tr>
       </tbody>
     </table>
@@ -107,8 +107,8 @@ footer{border-top:1px solid var(--line);padding:26px 0 44px;color:var(--ink2);fo
     <div class="kv">
       <div><b>数据本体</b><span>内部封存 · 不公开</span></div>
       <div><b>下载入口</b><span>证书下发后开放</span></div>
-      <div><b>公开内容</b><span>定位、边界、证书存证位、脱敏审查报告</span></div>
-      <div><b>上线触发</b><span>登记号下发即启动专区上线流程</span></div>
+      <div><b>公开内容</b><span>定位、边界、证书存证位</span></div>
+      <div><b>上线触发</b><span>登记号下发即启动上线流程，证书、数据集、审查报告一并挂出</span></div>
     </div>
     <span class="btn off" aria-disabled="true">下载交付包 · 证书下发后开放</span>
     <span class="btn off" aria-disabled="true">样例包下载 · 证书下发后开放</span>
@@ -128,19 +128,9 @@ footer{border-top:1px solid var(--line);padding:26px 0 44px;color:var(--ink2);fo
     </tbody>
   </table>
 
-  <h2>脱敏审查结论（r1）</h2>
+  <h2>脱敏审查状态</h2>
   <div class="card">
-    <table>
-      <thead><tr><th>处置</th><th>内容</th></tr></thead>
-      <tbody>
-        <tr><td>隐藏</td><td>载荷抵消瞬态控制曲线族整体移出公开表，仅保留结论级判据样本；脱敏前原件归档留存。</td></tr>
-        <tr><td>移除</td><td>内部许用强度列与内部几何尺度列整列移除，替代为无量纲利用率与档位序数。</td></tr>
-        <tr><td>无量纲化</td><td>真实物理量一律改为比值、指数或归一化量，保留相对形态、抹除绝对尺度。</td></tr>
-        <tr><td>改正</td><td>历史品牌域引用统一改指唯一公开入口。</td></tr>
-        <tr><td>就位</td><td>包内自检脚本纳入发布门禁，退出码即判定。</td></tr>
-      </tbody>
-    </table>
-    <p style="font-size:13.5px;color:var(--dim)">逐项清单与判定证据见 <a href="/devlog/DATASET_DESENSITIZATION_REVIEW_20261207.md">脱敏审查报告</a>；报告只证明「做了什么」，不披露「被隐藏了什么」。</p>
+    <p style="margin:0">五项处置均已完成并由脚本判定通过：真实物理量无量纲化、内部几何与强度参数移除、控制曲线族隐藏、禁域引用改正、包内自检就位。逐项清单与证据在确权前内部留存，确权后与证书、数据集一并公开。</p>
   </div>
 
   <h2>引用规范（证书下发后随数据集一并启用）</h2>
@@ -166,7 +156,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 44px;color:var(--ink2);fo
   </ul>
 
   <h2>English summary</h2>
-  <p class="lead">This dataset stays sealed and internal until its data intellectual-property registration certificate is issued. The certificate block above is reserved for the registration number, certificate hash and the bound dataset hash. Once the certificate is issued, the same page will publish the certificate, open the download entry and become the canonical citation source.</p>
+  <p class="lead">This dataset stays sealed and internal until its data intellectual-property registration certificate is issued. The certificate block above is reserved for the registration number, certificate hash and the bound dataset hash. Once the certificate is issued, the same page will publish the certificate, the desensitization review record, the download entry and the canonical citation source together.</p>
 </div>
 
 <footer>

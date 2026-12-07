@@ -87,14 +87,13 @@ footer{border-top:1px solid var(--line);padding:26px 0 44px;color:var(--ink2);fo
     <div class="kv">
       <div><b>发布状态</b><span>内部封存 · 待证书</span></div>
       <div><b>确权进度</b><span>证书版式稿已出 · 登记号与证书编号待回填</span></div>
-      <div><b>公开条件</b><span>登记号与证书散列回填并绑定后即公开</span></div>
-      <div><b>脱敏审查</b><span>已完成 · 报告公开留痕</span></div>
+      <div><b>公开条件</b><span>登记号与证书散列回填绑定后，与数据集、审查报告一并公开</span></div>
+      <div><b>脱敏审查</b><span>已完成 · 报告待一并公开</span></div>
     </div>
     <p>覆盖文本问答样本集、仿真工况与试验测点集、幻觉诱导与越界拦截专项题集，以及教材条目、关键词映射、联合检索分块索引与回归用例等元数据子集。真实物理量已无量纲化，内部几何与强度参数已移除，载荷抵消瞬态控制曲线族已隐藏。</p>
-    <div class="note"><strong>数据本体当前不公开。</strong>按统帅部指令，未取得数据知识产权登记证书的数据集仅限内部使用。本页先公开数据集的定位、边界与证书存证位；证书正式下发后，登记号、证书散列与数据下载入口将在同一位置挂出。</div>
+    <div class="note"><strong>数据本体当前不公开。</strong>按统帅部指令，未取得数据知识产权登记证书的数据集仅限内部使用。本页先公开数据集的定位、边界与证书存证位；证书正式下发后，登记号、证书散列、脱敏审查报告与数据下载入口将在同一位置一并挂出。</div>
     <a class="btn" href="ai-verification/">查看证书存证区块与发布状态</a>
     <span class="btn off" aria-disabled="true">下载入口 · 证书下发后开放</span>
-    <a class="btn alt" href="/devlog/DATASET_DESENSITIZATION_REVIEW_20261207.md">脱敏审查报告</a>
   </div>
 
   <h2>公开规则</h2>
@@ -102,7 +101,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 44px;color:var(--ink2);fo
     <li>任何数据集，必须先取得官方数据知识产权登记证书，方可对外公开。</li>
     <li>未确权的数据，一律仅限内部使用：不进公开站点目录，不进公开仓库，不提供下载。</li>
     <li>证书下发后，专属「证书存证区块」将登记号、证书散列与数据散列一一绑定，公开可核。</li>
-    <li>脱敏审查报告与审查过程留痕先行公开，确保「做了什么」透明，同时不泄露被隐藏的内容。</li>
+    <li>脱敏审查报告与审查过程留痕在确权前一律内部留存；证书下发后与证书、数据集一同公开，确保「做了什么」透明，同时不泄露被隐藏的内容。</li>
   </ul>
 
   <h2>使用边界</h2>
@@ -113,7 +112,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 44px;color:var(--ink2);fo
   </ul>
 
   <h2>English summary</h2>
-  <p class="lead">Every dataset published here carries an official data intellectual-property registration certificate. Datasets without a certificate stay sealed and internal — they are never pushed to public directories or public repositories, and no download is offered. Certificate numbers, certificate hashes and dataset hashes are bound together in a dedicated block on each dataset page once the certificate is issued.</p>
+  <p class="lead">Every dataset published here carries an official data intellectual-property registration certificate. Datasets without a certificate stay sealed and internal — they are never pushed to public directories or public repositories, and no download is offered. Certificate numbers, certificate hashes and dataset hashes are bound together in a dedicated block on each dataset page once the certificate is issued. The dataset, its desensitization review record and the download entry are published together at that moment, never earlier.</p>
 </div>
 
 <footer>
