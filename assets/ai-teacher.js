@@ -1,4 +1,4 @@
-/* SINOSHOP AI 老师 · 语音输入与听读模块 V1.3（听读环境引导版）
+/* SINOSHOP AI 老师 · 语音输入与听读模块 V1.4（预录音频兼容版）
  *
  * 隐私红线（硬编码在代码里，不可由页面参数关闭）：
  *   1. 语音输入默认关闭。仅当 <body data-ai-voice="allow"> 时才可能启用；
@@ -278,7 +278,7 @@
   };
 
   /* ── 听读按钮组（播放 / 暂停 / 停止） ───────────────────── */
-  function buildTtsGroup(getText, labelZh, labelEn) {
+  function buildTtsGroup(getText, labelZh, labelEn, audioSrc) {
     var box = doc.createElement('span');
     box.className = 'ai-tts';
     box.setAttribute('role', 'group');
@@ -310,11 +310,49 @@
       state.classList.toggle('ai-tts-warn', /不可用|失败|不支持|浏览器|unavailable|failed/i.test(msg || ''));
     }
 
+    /* V1.4 预录音频回放：微信等内嵌浏览器屏蔽 speechSynthesis，
+       改用 <audio> 播放服务端预合成的 mp3。用户点击触发，符合自动播放策略。 */
+    var audio = null, audioUsing = false;
+    function ensureAudio() {
+      if (audio) return audio;
+      audio = doc.createElement('audio');
+      audio.preload = 'none';
+      audio.setAttribute('data-ai-tts-audio', '1');
+      audio.style.display = 'none';
+      box.appendChild(audio);   // 挂在 DOM 上：部分手机浏览器不播放游离的 audio 元素
+      audio.addEventListener('playing', function () { if (audioUsing) show('朗读中 / Reading'); });
+      audio.addEventListener('pause', function () { if (audioUsing && !audio.ended) show('已暂停 / Paused'); });
+      audio.addEventListener('ended', function () { if (audioUsing) { audioUsing = false; show(''); } });
+      audio.addEventListener('error', function () {
+        if (audioUsing) { audioUsing = false; show('音频加载失败，请检查网络 / Audio load failed'); }
+      });
+      return audio;
+    }
+    function playAudio() {
+      if (!audioSrc) { show('此条暂无预录音频 / No recorded audio'); return; }
+      var a = ensureAudio();
+      audioUsing = true;
+      if (a.src !== audioSrc) a.src = audioSrc;
+      try {
+        var p = a.play();
+        if (p && typeof p.catch === 'function') {
+          p.catch(function () { audioUsing = false; show('点按播放失败，请重试 / Play failed, tap again'); });
+        }
+      } catch (e) { audioUsing = false; show('播放失败 / Play failed'); }
+    }
+    function pauseAudio() { if (audio && audioUsing) { a_pause(); } else show('当前未在朗读 / Not reading'); }
+    function a_pause() { try { audio.pause(); } catch (e) {} }
+    function stopAudio() {
+      if (audio && audioUsing) { audioUsing = false; try { audio.pause(); audio.currentTime = 0; } catch (e) {} }
+      show('');
+    }
+
     /* B. 手势绑定：起播必须发生在点击回调栈内，禁止任何异步自动起播 */
     play.addEventListener('click', function () {
-      /* V1.3：微信内置浏览器静默无声，先给可操作引导，不发无效 speak */
+      /* V1.4：内嵌浏览器（微信等）用预录音频；无音频时给明确引导 */
       if (ttsEnv() === 'wechat') {
-        show('微信内置浏览器不支持语音听读，请点右上角 ··· 选「在浏览器中打开」');
+        if (audioSrc) { playAudio(); }
+        else show('微信内置浏览器不支持语音听读，请点右上角 ··· 选「在浏览器中打开」');
         return;
       }
       if (!synth) { show('听读不可用 / TTS unavailable'); return; }
@@ -327,10 +365,12 @@
     });
 
     pause.addEventListener('click', function () {
+      if (ttsEnv() === 'wechat') { pauseAudio(); return; }
       if (!tts.pause()) show('当前未在朗读 / Not reading');
     });
 
     stop.addEventListener('click', function () {
+      if (ttsEnv() === 'wechat') { stopAudio(); return; }
       tts.stop();
       show('');
     });
@@ -454,7 +494,11 @@
         if (!t || !t.trim()) t = ans.textContent || '';
         return String(t).replace(/\s+/g, ' ').trim();
       };
-      node.appendChild(buildTtsGroup(getText));
+      /* V1.4：从 #q1 这类 target 提取 QID，映射到预录音频 assets/audio/faq/q1.mp3 */
+      var audioSrc = '';
+      var m = /^#?(q\d+)$/i.exec(sel.trim());
+      if (m) audioSrc = '/assets/audio/faq/' + m[1].toLowerCase() + '.mp3';
+      node.appendChild(buildTtsGroup(getText, '', '', audioSrc));
     }
   }
 
