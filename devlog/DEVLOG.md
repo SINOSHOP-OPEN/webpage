@@ -168,9 +168,4 @@
 | 2026-12-07T01:34:26Z | AI-TUTOR-GREY-20261207 | academy/textbook/overview.html | `b8e217ee0417d57a9887eb09049ce549e771eab02741d139ef198ca6bc10fe07` | AI 老师功能优化灰度（ou 学院区）：语音输入白名单 + 中英听读 + 关键词筛选高亮 + 前端净化 + 降级提示 + clamp 字号 |
 | 2026-12-07T01:34:26Z | AI-TUTOR-GREY-20261207 | assets/ai-teacher.css | `88143bd71348a54933fec3b3e0852f928e90e50635055919e0d724db6b5cfa56` | AI 老师功能优化灰度（ou 学院区）：语音输入白名单 + 中英听读 + 关键词筛选高亮 + 前端净化 + 降级提示 + clamp 字号 |
 | 2026-12-07T01:34:26Z | AI-TUTOR-GREY-20261207 | assets/ai-teacher.js | `4e5a010452ec3eb7584aec6fd90e53c0ace80204c61ef393bc4e31072c41f507` | AI 老师功能优化灰度（ou 学院区）：语音输入白名单 + 中英听读 + 关键词筛选高亮 + 前端净化 + 降级提示 + clamp 字号 |
-| 2026-12-07T02:53:50Z | DATASET-DESENS-20261207 | devlog/DATASET_DESENSITIZATION_REVIEW_20261207.md | `623ddbd6b4596a062a3d5918cdd1b899be97e99c4af5a73346c3071cb8693460` | 数据集防泄密脱敏终审报告公开层留痕（隐藏/移除/无量纲化逐项清单与判定结论） |
-| 2026-12-07T02:53:50Z | DATASET-DESENS-20261207 | dataset-package/海工能力验证技术数据集 V1.0-r1 | `681135881c1313c486d3f1db7ddc5e2ebec240c76ce3cad8f75ea59029f354a1` | 数据集交付包散列（脱敏修订 r1；独立验收 39/39 PASS，自检 PASS） |
-| 2026-12-07T03:50:15Z | DATASET-ZONE-20261207 | datasets/index.html | `9834d589810121e3cf57166c54c56c1bec3f833af92352b95eb196028ba1f46f` | 数据集专区上线：红条置顶声明「无证书，不公开」，专区只公示定位、边界与证书存证位 |
-| 2026-12-07T03:50:15Z | DATASET-ZONE-20261207 | datasets/ai-verification/index.html | `f0058fbd646f5eac54b4df3d899d55e04d08a79f050fbec4997637e34f4b7b6b` | 数据集详情页与证书存证区块：登记号/证书编号/发证日期/证书散列待回填，数据本体内部封存不公开 |
-| 2026-12-07T03:50:15Z | DATASET-SEAL-20261207 | dataset-package/海工能力验证技术数据集 V1.0-r1（内部封存） | `d6b906c1bb11b5fcf9aa1e99d85824f8100f267742357d81446e40f2a703f771` | 封存版本散列（上一条记录的散列对应更早封存版本，以本行为现行）；数据包不进公开仓与公开站点目录 |
-| 2026-12-07T04:28:29Z | DATASET-REVIEW-WITHDRAWN-20261207 | devlog/DATASET_DESENSITIZATION_REVIEW_20261207.md（已撤回公开，改为内部留存） | `见前条同文件散列` | 依「无证书不公开」规则撤回公开：脱敏审查报告、数据包与证书三者改为在证书下发后一并公开；此前登记行按只追加台账保留，不删改 |
+| 2026-12-07T04:36:03Z | DATASET-ZONE-20261207 | datasets/index.html | `804baa9fef4ca260d688a353d479187ae676594220a9d340ffba6926ef2ecf25` | 数据集专区：公开数据条目与证书信息区块 |

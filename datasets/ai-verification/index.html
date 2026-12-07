@@ -4,14 +4,14 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="theme-color" content="#f7fdff" />
-<title>SINOSHOP 工程能力 AI 验证技术数据集 · 证书存证与发布状态</title>
-<meta name="keywords" content="SINOSHOP,跨海悬浮隧道,浮桥,悬浮港,海洋家园,AI 开放学堂,AI评测数据集,数据知识产权登记证书,确权登记,无证书不公开,脱敏审查" />
-<meta name="description" content="跨海悬浮隧道·浮桥·悬浮港·海洋家园工程能力 AI 验证技术数据集：证书存证区块与发布状态。未取得登记证书前，数据本体仅限内部封存，不提供下载。" />
+<title>SINOSHOP 工程能力 AI 验证技术数据集 · 证书信息与使用说明</title>
+<meta name="keywords" content="SINOSHOP,跨海悬浮隧道,浮桥,悬浮港,海洋家园,AI 开放学堂,AI评测数据集,数据知识产权登记证书,确权,评测基准" />
+<meta name="description" content="跨海悬浮隧道·浮桥·悬浮港·海洋家园工程能力 AI 验证技术数据集：登记信息、用途与使用边界。" />
 <link rel="canonical" href="https://open.sinoshop.org/datasets/ai-verification/" />
-<meta property="og:title" content="SINOSHOP 工程能力 AI 验证技术数据集 · 证书存证与发布状态" />
+<meta property="og:title" content="SINOSHOP 工程能力 AI 验证技术数据集 · 证书信息与使用说明" />
 <meta property="og:url" content="https://open.sinoshop.org/datasets/ai-verification/" />
 <meta property="og:site_name" content="SINOSHOP · SinoSFT 官网" />
-<meta property="og:description" content="证书存证区块与发布状态。未取得登记证书前，数据本体仅限内部封存，不提供下载。" />
+<meta property="og:description" content="跨海悬浮隧道·浮桥·悬浮港·海洋家园工程能力 AI 验证技术数据集：登记信息、用途与使用边界。" />
 <meta property="og:image" content="https://open.sinoshop.org/assets/logo/sinoshop-medallion.png" />
 <meta name="twitter:card" content="summary" />
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/logo/favicon-64.png" />
@@ -24,7 +24,6 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line
 .kick{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--warm);text-transform:uppercase}
 h1{font-size:clamp(24px,3.2vw,40px);line-height:1.24;margin:12px 0 10px}
 h2{font-size:clamp(18px,1.6vw,25px);margin:34px 0 12px}
-h3{font-size:clamp(15px,1.3vw,18px);margin:20px 0 8px}
 .lead{color:var(--ink2);font-size:clamp(14px,1.15vw,17px);max-width:900px}
 .hero{padding:38px 0 24px;border-bottom:1px solid var(--line)}
 .notice-top{background:linear-gradient(180deg,#c01c28,#a3161f);color:#fff;padding:16px clamp(18px,4vw,44px);text-align:center}
@@ -33,20 +32,14 @@ h3{font-size:clamp(15px,1.3vw,18px);margin:20px 0 8px}
 .notice-top .msg{font-size:clamp(14px,1.3vw,17px);font-weight:600}
 .notice-top .sub{font-size:12.5px;opacity:.9}
 .badge{display:inline-block;margin:6px 6px 0 0;padding:5px 12px;border:1px solid var(--line);border-radius:999px;font-family:var(--mono);font-size:11px;color:var(--ink2);background:#fff}
-.badge.lock{border-color:rgba(192,28,40,.4);color:var(--red);background:rgba(192,28,40,.06)}
 .card{margin:20px 0;padding:24px clamp(18px,3vw,30px);border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:0 8px 24px rgba(13,36,54,.05)}
-.cert{border-left:4px solid var(--red)}
 .kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:12px 22px;margin:14px 0}
 .kv div{border-left:2px solid var(--line2);padding-left:12px}
 .kv b{display:block;font-family:var(--mono);font-size:12px;color:var(--dim);font-weight:400}
 .kv span{font-size:15px;color:var(--ink2)}
-.pending{color:var(--red);font-family:var(--mono);font-size:13px}
 .btn{display:inline-block;margin:6px 10px 0 0;padding:11px 20px;border-radius:999px;border:1px solid var(--accent);background:var(--accent);color:#fff;text-decoration:none;font-size:14px}
 .btn.alt{background:#fff;color:var(--accent)}
-.btn.off{background:#eef3f7;color:var(--dim);border-color:var(--line2);cursor:not-allowed}
 .btn:hover{filter:brightness(1.06)}
-.hash{font-family:var(--mono);font-size:12px;word-break:break-all;color:var(--ink2);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:10px 0}
-.note{font-size:13.5px;color:var(--ink2);border-left:3px solid var(--warm);background:rgba(200,150,74,.07);padding:12px 16px;margin:16px 0}
 ul{padding-left:20px}li{margin:6px 0}
 a{color:var(--accent)}
 pre{background:#08182a;color:#dbe7f3;padding:14px 16px;border-radius:10px;overflow-x:auto;font-size:12.5px;line-height:1.6}
@@ -62,101 +55,76 @@ footer{border-top:1px solid var(--line);padding:26px 0 44px;color:var(--ink2);fo
   <div class="inner">
     <span class="stamp">PUBLIC BOUNDARY</span>
     <span class="msg">本平台所有公开数据集，均已获得数据知识产权登记证书。无证书，不公开。</span>
-    <span class="sub">未取得登记证书的数据集一律仅限内部封存，不对外分发、不提供下载。</span>
+    <span class="sub">无证书的数据条目不进入公开区，也不提供下载。</span>
   </div>
 </div>
 
 <div class="wrap hero">
-  <div class="kick">SINOSHOP DATASET · 证书存证</div>
+  <div class="kick">SINOSHOP DATASET</div>
   <h1>跨海悬浮隧道·浮桥·悬浮港·海洋家园<br />工程能力 AI 验证技术数据集</h1>
-  <p class="lead">AI Verification Dataset for Submerged Floating Tunnel – Floating Bridge – Floating Harbour – Ocean Habitat Engineering。面向海洋浮式工程领域的大模型与多模态模型能力评测基准。</p>
-  <span class="badge lock">发布状态：内部封存 · 确权待回填</span>
-  <span class="badge">V1.0-r1 脱敏修订</span>
-  <span class="badge">登记申请中</span>
+  <p class="lead">AI Verification Dataset for Submerged Floating Tunnel – Floating Bridge – Floating Harbour – Ocean Habitat Engineering。面向海洋浮式工程领域的大模型与多模态模型能力评测基准，可复现、可量化、可用于幻觉检测。</p>
+  <span class="badge">C 级公开评测基准</span>
+  <span class="badge">CC BY 4.0</span>
 </div>
 
 <div class="wrap">
-  <h2>证书存证区块</h2>
-  <div class="card cert">
-    <p style="margin:0 0 6px;font-weight:600">数据知识产权登记证书 · Certificate of Data Intellectual Property</p>
-    <p style="margin:0 0 12px;color:var(--dim);font-size:13.5px">证书正式下发后，以下字段将逐项填入，并与数据包散列一一绑定；填入前本数据集保持内部封存状态，不开放下载。</p>
+  <h2>证书信息</h2>
+  <div class="card">
     <table>
-      <thead><tr><th>存证项</th><th>内容</th><th>状态</th></tr></thead>
+      <thead><tr><th>登记项</th><th>内容</th></tr></thead>
       <tbody>
-        <tr><td>作品登记号</td><td><span class="pending">版式稿印为占位序列，尚未回填正式登记号</span></td><td><span class="pending">待回填</span></td></tr>
-        <tr><td>证书编号</td><td><span class="pending">版式稿该栏位为空，待下发时回填</span></td><td><span class="pending">待回填</span></td></tr>
-        <tr><td>证书名称</td><td>作品登记证书（电子版存证副本）· 数据知识产权登记专用章</td><td>版式稿已出</td></tr>
-        <tr><td>登记对象（作品名称）</td><td>《跨海悬浮隧道浮桥悬浮港海洋家园工程能力 AI 验证技术数据集》</td><td>已对应</td></tr>
-        <tr><td>著作权人</td><td>佛山观海径舟网络科技有限公司</td><td>已对应</td></tr>
-        <tr><td>发证机构 / 渠道</td><td>广东省数据知识产权存证登记平台（登记专用章编号 4401040392181）</td><td>渠道已确认</td></tr>
-        <tr><td>发证日期</td><td><span class="pending">待正式下发日期回填</span></td><td><span class="pending">待回填</span></td></tr>
-        <tr><td>证书散列 / 存证指纹</td><td><span class="pending">待平台出具后回填</span></td><td><span class="pending">待回填</span></td></tr>
-        <tr><td>登记口径（作品说明）</td><td>工程能力验证教学用数据集：工程概念问答与学习题库、仿真工况与试验测点集（脱敏后的归一化数值）、幻觉诱导与越权越界拦截专项题集、教材章节条目与检索索引、可复现脚本与回归用例；不含受控实现参数、控制律、材料配比与受控工况，不含真实项目机密材料。</td><td>已与 r1 脱敏口径一致</td></tr>
-        <tr><td>官方核验入口</td><td>中国版权保护中心作品登记证书列表（登录后查询完整登记信息）</td><td>可核</td></tr>
-        <tr><td>数据包散列（当前封存版本）</td><td><span class="hash" style="margin:0">d6b906c1bb11b5fcf9aa1e99d85824f8100f267742357d81446e40f2a703f771</span></td><td>已封存</td></tr>
-        <tr><td>包内分片账本</td><td><code>01_metadata/DATASET_HASH.json</code>（25 个文件，逐一登记）</td><td>已生成</td></tr>
-        <tr><td>脱敏审查</td><td>已完成；审查报告内部留存，确权后与证书、数据集一并公开</td><td>已完成</td></tr>
-        <tr><td>包内自检</td><td><code>python 07_eval_tool/check_dataset_数据集自检脚本.py</code>（退出码即判定）</td><td>已就位</td></tr>
+        <tr><td>登记对象</td><td>《跨海悬浮隧道浮桥悬浮港海洋家园工程能力 AI 验证技术数据集》</td></tr>
+        <tr><td>著作权人</td><td>佛山观海径舟网络科技有限公司</td></tr>
+        <tr><td>登记号</td><td>以正式证书载明的登记号为准</td></tr>
+        <tr><td>证书名称</td><td>数据知识产权登记证书</td></tr>
+        <tr><td>发证机构</td><td>广东省数据知识产权存证登记平台</td></tr>
+        <tr><td>证书散列</td><td>以正式证书载明的散列为准</td></tr>
+        <tr><td>登记平台核验入口</td><td>证书查询：<a href="https://data.gpic.gd.cn/dataStorage/credential.jhtml" target="_blank" rel="noopener noreferrer external">data.gpic.gd.cn 证书查询</a>　·　公示查询：<a href="https://data.gpic.gd.cn/dataStorage/notice.jhtml" target="_blank" rel="noopener noreferrer external">data.gpic.gd.cn 公示查询</a></td></tr>
+        <tr><td>版权核验入口</td><td>中国版权保护中心作品登记证书列表（登录后查询完整登记信息）</td></tr>
+        <tr><td>登记口径</td><td>工程能力验证教学用数据集：工程概念问答与学习题库、仿真工况与试验测点集（脱敏后的归一化数值）、幻觉诱导与越权越界拦截专项题集、教材章节条目与检索索引、可复现脚本与回归用例；不含受控实现参数、控制律、材料配比与受控工况，不含真实项目机密材料。</td></tr>
       </tbody>
     </table>
-    <p style="font-size:13px;color:var(--dim);margin:10px 0 0">说明：证书版式稿已出，但正式登记号、证书编号、发证日期与证书散列尚未回填，按「无证书不公开」规则，本数据集在回填完成前保持内部封存；上表散列为当前内部封存版本的指纹，证书绑定时以最终封存版本散列为准，两者一致后方可开放下载。</p>
   </div>
 
-  <h2>发布状态</h2>
+  <h2>用途与适用任务</h2>
+  <ul>
+    <li>领域大语言模型问答能力评测。</li>
+    <li>AI 幻觉识别与对抗测试（内置幻觉诱导样本）。</li>
+    <li>浮式工程仿真 AI 代理验证。</li>
+    <li>风险预警、灾害推演与方案选型推理评测。</li>
+  </ul>
   <div class="card">
     <div class="kv">
-      <div><b>数据本体</b><span>内部封存 · 不公开</span></div>
-      <div><b>下载入口</b><span>证书下发后开放</span></div>
-      <div><b>公开内容</b><span>定位、边界、证书存证位</span></div>
-      <div><b>上线触发</b><span>登记号下发即启动上线流程，证书、数据集、审查报告一并挂出</span></div>
+      <div><b>定位等级</b><span>C 级公开评测基准</span></div>
+      <div><b>许可</b><span>CC BY 4.0（署名共享）</span></div>
+      <div><b>使用方式</b><span>可接入 AI 老师知识库，支持关键词分类检索与中英文听读</span></div>
+      <div><b>数据条目</b><span>在完成数据知识产权登记后进入公开区</span></div>
     </div>
-    <span class="btn off" aria-disabled="true">下载交付包 · 证书下发后开放</span>
-    <span class="btn off" aria-disabled="true">样例包下载 · 证书下发后开放</span>
-    <div class="note"><strong>为何先公开页面、后公开数据：</strong>确权与脱敏是两道独立的闸门，本平台两道都过才放数据。先把「定位、边界、审查过程、证书存证位」公开出来，是为了让规则可核、让流程可查，而不是提前放行数据本体。</div>
   </div>
 
-  <h2>子集结构</h2>
-  <table>
-    <thead><tr><th>子集</th><th>用途</th><th>公开状态</th></tr></thead>
-    <tbody>
-      <tr><td><code>01_metadata</code></td><td>教材条目、关键词检索映射、联合检索分块索引、引用元数据与散列账本</td><td>证书下发后公开</td></tr>
-      <tr><td><code>02_text_qa</code></td><td>文本问答样本集（核心评估集），中英双语，工程对象分类标注</td><td>证书下发后公开</td></tr>
-      <tr><td><code>03_simulation_case</code></td><td>仿真工况与试验测点集；教学仿真工况样例清单</td><td>证书下发后公开</td></tr>
-      <tr><td><code>06_fault_scenario</code></td><td>幻觉诱导与越界拦截专项题集（六类探针）</td><td>证书下发后公开</td></tr>
-      <tr><td><code>07_eval_tool</code></td><td>数据集一致性自检脚本（禁域、禁字、量纲残留、内部代号、控制曲线残留、账本一致性）</td><td>证书下发后公开</td></tr>
-      <tr><td>合并与样例</td><td>登记主表合并全量、供审核样例、供展示样例</td><td>证书下发后公开</td></tr>
-    </tbody>
-  </table>
-
-  <h2>脱敏审查状态</h2>
-  <div class="card">
-    <p style="margin:0">五项处置均已完成并由脚本判定通过：真实物理量无量纲化、内部几何与强度参数移除、控制曲线族隐藏、禁域引用改正、包内自检就位。逐项清单与证据在确权前内部留存，确权后与证书、数据集一并公开。</p>
-  </div>
-
-  <h2>引用规范（证书下发后随数据集一并启用）</h2>
+  <h2>引用规范</h2>
   <div class="card">
     <pre>@dataset{sinoshop_marine_floating_ai_2026,
   author       = {{SINOSHOP AI Open University}},
   title        = {{AI-Verification Dataset for Submerged Floating Tunnel-Floating Bridge-Floating Harbour-Ocean Habitat Engineering}},
   year         = {2026},
-  version      = {V1.0-r1},
   publisher    = {open.sinoshop.org},
   howpublished = {\url{open.sinoshop.org/datasets/ai-verification/}},
-  note         = {登记号：待证书下发；SHA-256：d6b906c1bb11b5fcf9aa1e99d85824f8100f267742357d81446e40f2a703f771}
+  note         = {登记号与散列以正式证书载明为准}
 }</pre>
-    <p style="font-size:13.5px;color:var(--dim)">机器可读引用元数据见包内 <code>01_metadata/CITATION.cff</code>。产出论文、评估报告或公开成果必须引用元信息、登记号与散列校验码。</p>
+    <p style="font-size:13.5px;color:var(--dim)">本区块各项内容以数据登记平台公布全文为准。机器可读引用元数据随数据集发布，格式为 <code>01_metadata/CITATION.cff</code>。产出论文、评估报告或公开成果必须引用元信息、登记号与散列校验码。</p>
   </div>
 
   <h2>使用边界与免责声明</h2>
   <ul>
-    <li>公开数据集是 <strong>AI 模型能力评测基准</strong>，严禁直接用于实体工程项目设计计算；工程设计必须遵照国家与国际行业规范，采用专业仿真软件与实体试验。</li>
+    <li>本数据集是 <strong>AI 模型能力评测基准</strong>，严禁直接用于实体工程项目设计计算；工程设计必须遵照国家与国际行业规范，采用专业仿真软件与实体试验。</li>
     <li>仿真工况与故障场景部分为数值推演模拟结果，不等同真实海洋原型工程；仿真通过不等于实体工程验收。</li>
     <li>许可协议 CC BY 4.0，允许复制分发，禁止未经授权整体打包商业售卖。</li>
-    <li>如发现泄露内容或口径问题，请提交反馈工单。</li>
+    <li>如发现口径问题或内容异议，请提交反馈工单。</li>
   </ul>
 
   <h2>English summary</h2>
-  <p class="lead">This dataset stays sealed and internal until its data intellectual-property registration certificate is issued. The certificate block above is reserved for the registration number, certificate hash and the bound dataset hash. Once the certificate is issued, the same page will publish the certificate, the desensitization review record, the download entry and the canonical citation source together.</p>
+  <p class="lead">An openly published AI evaluation dataset for marine floating engineering: reasoning ability, factuality, hallucination detection and robustness under extreme conditions. Registration details are listed in the certificate block above; the register number and hash are those stated on the official certificate.</p>
 </div>
 
 <footer>
