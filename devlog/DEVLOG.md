@@ -139,3 +139,6 @@
 | 2026-12-07T00:18:25Z | SEO-MATRIX-V1 | verify/index.html | `24eb5fdd42fde5f3fc06098d580f024418bc0e930f5626212bf9b797577447b4` | SEO 矩阵：差异化 title + 长尾关键词矩阵 |
 | 2026-12-07T00:18:25Z | SEO-MATRIX-V1 | whitepaper.en.html | `f54da4c2a73a4cef7ae32150ab06084158f8a81ac628ba6be513bf30eeff1400` | SEO 矩阵：差异化 title + 长尾关键词矩阵 |
 | 2026-12-07T00:18:25Z | SEO-MATRIX-V1 | whitepaper.html | `ec5c246dee23c0910f6e871dd943ffca0d33e918c014f4829670adc8177a0c3b` | SEO 矩阵：差异化 title + 长尾关键词矩阵 |
+| 2026-12-07T00:23:06Z | DOMAIN-BOUNDARY-FIX-20261207 | academy/faq/zh.json | `00dd10197d2cb115cd71220a2ab809166187be9e20a2b305213b7945e8d8ba41` | FAQ 禁域引用修正：旧域名改指唯一公开入口 open.sinoshop.org |
+| 2026-12-07T00:23:06Z | DOMAIN-BOUNDARY-FIX-20261207 | academy/faq/en.json | `974d82bf8c42dcfc259417943d6553a6ef63aec43a1b4d2fb49bf11b8242f020` | FAQ forbidden-domain reference fixed to the single public entry |
+| 2026-12-07T00:23:06Z | DOMAIN-BOUNDARY-FIX-20261207 | academy/faq/index.html | `857ad3dd2706b83ad1a0a24394ac21feef661726c279998babfa6f2723a61b67` | FAQ 禁域引用修正 + 补齐全站子域导航标记（修复 CI 门禁） |

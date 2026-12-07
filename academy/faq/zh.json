@@ -782,7 +782,7 @@
     },
     "Q63": {
       "question": "AI 老师会回答健康问题吗？",
-      "answer": "不会。固定话术引导至 `www.sinoshop.com`，不输出疾病解释、药品、剂量或诊疗建议。"
+      "answer": "不会。固定话术引导至 `open.sinoshop.org`，不输出疾病解释、药品、剂量或诊疗建议。"
     },
     "Q64": {
       "question": "AI 老师有仓库权限吗？",

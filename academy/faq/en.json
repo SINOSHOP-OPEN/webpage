@@ -904,7 +904,7 @@
     },
     "Q63": {
       "question": "Will AI‑Tutor respond to health‑related questions?",
-      "answer": "No. Fixed guidance directs users to official site `www.sinoshop.com`. No disease explanation, drug dosage or medical diagnosis advice shall be output."
+      "answer": "No. Fixed guidance directs users to official site `open.sinoshop.org`. No disease explanation, drug dosage or medical diagnosis advice shall be output."
     },
     "Q64": {
       "question": "Does AI‑Tutor possess repository write permission?",
