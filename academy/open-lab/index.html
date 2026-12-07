@@ -84,8 +84,9 @@ footer{border-top:1px solid var(--line);padding:30px 0 46px;text-align:center}
 .back{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--dim)}
 </style>
   <link rel="stylesheet" href="/assets/site-shell.css">
+<link rel="stylesheet" href="/assets/ai-teacher.css">
 </head>
-<body>
+<body class="ai-zone" data-ai-voice="deny">
 <header>
   <div class="bar">
     <div class="brand"><img src="../assets/logo/favicon-64.png" alt="" /><b>SINOSHOP</b><span>· Open Lab</span></div>
@@ -99,7 +100,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 46px;text-align:center}
 </header>
 
 <main>
-  <div class="hero">
+  <div class="hero ai-reading">
     <div class="eyebrow">OPEN LAB · FIRST BATCH</div>
     <h1><span class="zh">善乐生开放工程仿真验证沙盒｜首批 32 组可复现断言</span><span class="en">SINOSHOP Open Engineering Simulation Sandbox | First 32 Reproducible Assertions</span></h1>
     <p class="sub"><span class="zh">学会验证，和学会生成同等重要。</span><span class="en">Learning to verify matters as much as learning to generate.</span></p>
@@ -207,5 +208,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 46px;text-align:center}
   });
 })();
 </script>
+<div class="ai-tts-page" data-ai-tts="page" aria-label="页面听读 / Page read aloud"></div>
+<script src="/assets/ai-teacher.js"></script>
 </body>
 </html>

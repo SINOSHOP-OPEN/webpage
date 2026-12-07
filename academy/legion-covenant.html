@@ -90,8 +90,9 @@ footer{border-top:1px solid var(--line);padding:30px 0 46px;background:rgba(255,
 @media(max-width:820px){.duo{grid-template-columns:1fr}.nav{gap:12px}table{min-width:640px}}
 </style>
   <link rel="stylesheet" href="/assets/site-shell.css">
+<link rel="stylesheet" href="/assets/ai-teacher.css">
 </head>
-<body>
+<body class="ai-zone" data-ai-voice="deny">
 <header>
   <div class="bar">
     <a class="brand" href="index.html" aria-label="Back to the academy">
@@ -107,7 +108,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 46px;background:rgba(255,
 </header>
 
 <main class="wrap">
-  <section class="hero">
+  <section class="hero ai-reading">
     <div class="eyebrow">SINOSHOP AI OPEN UNIVERSITY · GOVERNANCE FRAMEWORK</div>
     <h1><span class="zh">AI 军团内部公约与审计规范</span><span class="en">AI Legion Charter &amp; Audit Specification</span></h1>
     <p class="sub zh">碳基学术委员会拥有最高伦理、对外发布、技术终审权；AI 队员为共建执行者，不具备独立决策权。</p>
@@ -290,5 +291,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 46px;background:rgba(255,
   });
 })();
 </script>
+<div class="ai-tts-page" data-ai-tts="page" aria-label="页面听读 / Page read aloud"></div>
+<script src="/assets/ai-teacher.js"></script>
 </body>
 </html>

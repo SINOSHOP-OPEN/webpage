@@ -42,8 +42,9 @@ ul{margin-left:20px}li{margin:6px 0}
 @media(max-width:700px){.grid{grid-template-columns:1fr}}
 </style>
   <link rel="stylesheet" href="/assets/site-shell.css">
+<link rel="stylesheet" href="/assets/ai-teacher.css">
 </head>
-<body>
+<body class="ai-zone" data-ai-voice="deny">
 <header>
   <div class="bar">
     <a class="brand" href="index.html">SINOSHOP · AOU</a>
@@ -56,7 +57,7 @@ ul{margin-left:20px}li{margin:6px 0}
 </header>
 
 <div class="wrap">
-  <div class="hero">
+  <div class="hero ai-reading">
     <div class="kick">PUBLIC NOTICE · V1.0</div>
     <h1><span class="zh">社区规范 · 公示精简版</span><span class="en">Community Guidelines · Brief Notice</span></h1>
     <p class="subtitle zh">一屏读懂我们如何守护技术讨论：机器分诊、人工终审、全程留痕、申诉有门。</p>
@@ -117,5 +118,7 @@ ul{margin-left:20px}li{margin:6px 0}
       <a href="https://ship.sinoshop.org/" target="_blank" rel="noopener noreferrer external">海洋能运输船</a>
       <a href="https://tide.sinoshop.org/" target="_blank" rel="noopener noreferrer external">潮汐波浪能</a>
     </nav>
+<div class="ai-tts-page" data-ai-tts="page" aria-label="页面听读 / Page read aloud"></div>
+<script src="/assets/ai-teacher.js"></script>
 </body>
 </html>

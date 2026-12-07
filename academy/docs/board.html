@@ -117,8 +117,9 @@ footer{margin-top:clamp(28px,5vh,50px);border-top:1px solid var(--line);backgrou
 }
 </style>
   <link rel="stylesheet" href="/assets/site-shell.css">
+<link rel="stylesheet" href="/assets/ai-teacher.css">
 </head>
-<body>
+<body class="ai-zone" data-ai-voice="deny">
 <header>
   <div class="bar">
     <a class="brand" href="../">
@@ -137,7 +138,7 @@ footer{margin-top:clamp(28px,5vh,50px);border-top:1px solid var(--line);backgrou
 </header>
 
 <main>
-  <div class="hero">
+  <div class="hero ai-reading">
     <div class="eyebrow"><span class="zh">实事求是，精益求精，万无一失</span><span class="en">Seek truth from facts, strive for perfection, and ensure absolute certainty</span></div>
     <h1><span class="zh">SinoSFT 开源验证任务看板</span><span class="en">SinoSFT Open Verification Task Board</span></h1>
     <p class="sub">SINOSHOP AI OPEN UNIVERSITY · OPEN VERIFICATION</p>
@@ -334,5 +335,7 @@ footer{margin-top:clamp(28px,5vh,50px);border-top:1px solid var(--line);backgrou
   });
 })();
 </script>
+<div class="ai-tts-page" data-ai-tts="page" aria-label="页面听读 / Page read aloud"></div>
+<script src="/assets/ai-teacher.js"></script>
 </body>
 </html>

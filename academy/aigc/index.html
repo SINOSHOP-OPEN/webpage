@@ -84,8 +84,9 @@ code{font-family:var(--mono);font-size:.92em;background:rgba(213,239,255,.6);pad
 footer{border-top:1px solid var(--line);padding:30px 0 46px;text-align:center;font-family:var(--serif);font-size:12px;color:var(--faint)}
 </style>
   <link rel="stylesheet" href="/assets/site-shell.css">
+<link rel="stylesheet" href="/assets/ai-teacher.css">
 </head>
-<body>
+<body class="ai-zone" data-ai-voice="deny">
 <header>
   <div class="bar">
     <div class="brand"><img src="../assets/logo/favicon-64.png" alt="" /><b>SINOSHOP</b><span>· AIGC 影城</span></div>
@@ -94,7 +95,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 46px;text-align:center;fo
 </header>
 
 <main>
-  <div class="hero">
+  <div class="hero ai-reading">
     <div class="eyebrow">AIGC STUDIO · OPEN NEGATIVES</div>
     <h1>开源底片与标准 Prompt 通道</h1>
     <p class="sub">极简 · 极光蓝 · 东方科技美学</p>
@@ -181,5 +182,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 46px;text-align:center;fo
       <a href="https://tide.sinoshop.org/" target="_blank" rel="noopener noreferrer external">潮汐波浪能</a>
     </nav>
 </footer>
+<div class="ai-tts-page" data-ai-tts="page" aria-label="页面听读 / Page read aloud"></div>
+<script src="/assets/ai-teacher.js"></script>
 </body>
 </html>

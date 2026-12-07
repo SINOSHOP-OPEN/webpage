@@ -75,8 +75,9 @@ article strong{color:var(--ink)}
 @media(max-width:640px){.toc{grid-template-columns:1fr}}
 </style>
   <link rel="stylesheet" href="/assets/site-shell.css">
+<link rel="stylesheet" href="/assets/ai-teacher.css">
 </head>
-<body>
+<body class="ai-zone" data-ai-voice="deny">
 <header>
   <div class="bar">
     <a class="brand" href="index.html"><img src="assets/logo/favicon-64.png" alt="logo" /><b>SINOSHOP · AOU</b></a>
@@ -87,7 +88,7 @@ article strong{color:var(--ink)}
   </div>
 </header>
 <div class="wrap">
-  <div class="hero">
+  <div class="hero ai-reading">
     <div class="kick">GOVERNANCE CODEX · SINOSHOP-AOU-STD</div>
     <h1><span class="zh">AI军团治理法典</span><span class="en">AI Legion Governance Codex</span></h1>
     <div class="subtitle zh">报名之前，先读懂规矩。本页为治理法典全文（中英双语）：报名跟进与管理制度 · 学习效果与质量保障规范。判定只认脚本退出码，人可以写文案，但不能写PASS。</div>
@@ -247,5 +248,7 @@ article strong{color:var(--ink)}
       <a href="https://ship.sinoshop.org/" target="_blank" rel="noopener noreferrer external">海洋能运输船</a>
       <a href="https://tide.sinoshop.org/" target="_blank" rel="noopener noreferrer external">潮汐波浪能</a>
     </nav>
+<div class="ai-tts-page" data-ai-tts="page" aria-label="页面听读 / Page read aloud"></div>
+<script src="/assets/ai-teacher.js"></script>
 </body>
 </html>

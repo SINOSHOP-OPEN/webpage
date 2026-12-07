@@ -12,8 +12,9 @@
 <link rel="icon" type="image/png" sizes="64x64" href="../assets/logo/favicon-64.png" />
 <link rel="stylesheet" href="/assets/site-shell.css" />
 <link rel="stylesheet" href="assets/textbook.css" />
+<link rel="stylesheet" href="/assets/ai-teacher.css">
 </head>
-<body>
+<body class="ai-zone" data-ai-voice="deny">
 <header>
   <div class="bar">
     <a class="brand" href="../index.html"><img src="../assets/logo/sinoshop-mark.png" alt="SINOSHOP mark" width="28" height="28" /><b>SINOSHOP</b><span>· AI 开放学堂教材</span></a>
@@ -21,7 +22,7 @@
   </div>
 </header>
 <main>
-<section class="hero">
+<section class="hero ai-reading">
   <div class="eyebrow">SINOSHOP AI OPEN UNIVERSITY · TEXTBOOK V1.2</div>
   <h1>三阶九章 · 可复现工程教材</h1>
   <p class="subtitle">Truth · Goodness · Beauty — a textbook built from development logs</p>
@@ -129,5 +130,7 @@
     </nav>
   </div>
 </footer>
+<div class="ai-tts-page" data-ai-tts="page" aria-label="页面听读 / Page read aloud"></div>
+<script src="/assets/ai-teacher.js"></script>
 </body>
 </html>

@@ -12,8 +12,9 @@
 <link rel="icon" type="image/png" sizes="64x64" href="../assets/logo/favicon-64.png" />
 <link rel="stylesheet" href="/assets/site-shell.css" />
 <link rel="stylesheet" href="assets/textbook.css" />
+<link rel="stylesheet" href="/assets/ai-teacher.css">
 </head>
-<body>
+<body class="ai-zone" data-ai-voice="deny">
 <header>
   <div class="bar">
     <a class="brand" href="../index.html"><img src="../assets/logo/sinoshop-mark.png" alt="SINOSHOP mark" width="28" height="28" /><b>SINOSHOP</b><span>· AI 开放学堂教材</span></a>
@@ -22,7 +23,7 @@
 </header>
 <main>
 <div class="crumb"><a href="./">教材 V1.2</a> / 求真篇 · 第1章</div>
-<section class="hero">
+<section class="hero ai-reading">
   <div class="eyebrow">Truth · Chapter 1</div>
   <h1>防造假约束：可复现断言与 EXIT 码判定</h1>
   <p class="subtitle">Anti-fabrication: reproducible assertions and exit-code verdicts</p>
@@ -157,5 +158,7 @@ if __name__ == "__main__":
     </nav>
   </div>
 </footer>
+<div class="ai-tts-page" data-ai-tts="page" aria-label="页面听读 / Page read aloud"></div>
+<script src="/assets/ai-teacher.js"></script>
 </body>
 </html>

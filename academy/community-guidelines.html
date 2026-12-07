@@ -62,8 +62,9 @@ blockquote{border-left:3px solid var(--jade);background:rgba(47,158,121,.07);pad
 @media(max-width:700px){.rule{grid-template-columns:1fr}.bar nav{gap:10px}}
 </style>
   <link rel="stylesheet" href="/assets/site-shell.css">
+<link rel="stylesheet" href="/assets/ai-teacher.css">
 </head>
-<body>
+<body class="ai-zone" data-ai-voice="deny">
 <header>
   <div class="bar">
     <a class="brand" href="index.html"><img src="assets/logo/favicon-64.png" alt="logo" /><b>SINOSHOP · AOU</b></a>
@@ -76,7 +77,7 @@ blockquote{border-left:3px solid var(--jade);background:rgba(47,158,121,.07);pad
 </header>
 
 <div class="wrap">
-  <div class="hero">
+  <div class="hero ai-reading">
     <div class="kick">COMMUNITY GUIDELINES · V1.0 · PUBLIC</div>
     <h1><span class="zh">SINOSHOP 开源社区公开公约</span><span class="en">SINOSHOP Open Community Guidelines</span></h1>
     <p class="subtitle zh">技术自由最大化，违规风险最小化。机器只做分诊与留痕，人工完成终审与处置；规则透明、可申诉、可复盘。</p>
@@ -154,5 +155,7 @@ blockquote{border-left:3px solid var(--jade);background:rgba(47,158,121,.07);pad
       <a href="https://ship.sinoshop.org/" target="_blank" rel="noopener noreferrer external">海洋能运输船</a>
       <a href="https://tide.sinoshop.org/" target="_blank" rel="noopener noreferrer external">潮汐波浪能</a>
     </nav>
+<div class="ai-tts-page" data-ai-tts="page" aria-label="页面听读 / Page read aloud"></div>
+<script src="/assets/ai-teacher.js"></script>
 </body>
 </html>

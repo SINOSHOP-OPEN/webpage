@@ -12,8 +12,9 @@
 <link rel="icon" type="image/png" sizes="64x64" href="../assets/logo/favicon-64.png" />
 <link rel="stylesheet" href="/assets/site-shell.css" />
 <link rel="stylesheet" href="assets/textbook.css" />
+<link rel="stylesheet" href="/assets/ai-teacher.css">
 </head>
-<body>
+<body class="ai-zone" data-ai-voice="deny">
 <header>
   <div class="bar">
     <a class="brand" href="../index.html"><img src="../assets/logo/sinoshop-mark.png" alt="SINOSHOP mark" width="28" height="28" /><b>SINOSHOP</b><span>· AI 开放学堂教材</span></a>
@@ -22,7 +23,7 @@
 </header>
 <main>
 <div class="crumb"><a href="./">教材 V1.2</a> / 向善篇 · 第4章</div>
-<section class="hero">
+<section class="hero ai-reading">
   <div class="eyebrow">Goodness · Chapter 4</div>
   <h1>AI 工程协同伦理：权责、风险与权限约束</h1>
   <p class="subtitle">AI engineering ethics: authority, risk and permissions</p>
@@ -143,5 +144,7 @@ print("提示：篡改只改变数字，不改变真实物理条件；正式断�
     </nav>
   </div>
 </footer>
+<div class="ai-tts-page" data-ai-tts="page" aria-label="页面听读 / Page read aloud"></div>
+<script src="/assets/ai-teacher.js"></script>
 </body>
 </html>
