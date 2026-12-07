@@ -1,4 +1,4 @@
-/* SINOSHOP AI 老师 · 语音输入与听读模块 V1.2（真机听读修复版）
+/* SINOSHOP AI 老师 · 语音输入与听读模块 V1.3（听读环境引导版）
  *
  * 隐私红线（硬编码在代码里，不可由页面参数关闭）：
  *   1. 语音输入默认关闭。仅当 <body data-ai-voice="allow"> 时才可能启用；
@@ -66,6 +66,17 @@
     var cjk = (text.match(/[\u4e00-\u9fff]/g) || []).length;
     var latin = (text.match(/[A-Za-z]/g) || []).length;
     return cjk > 0 && cjk * 3 >= latin;
+  }
+
+  /* V1.3：听读环境检测。真机实测——微信内置浏览器（iOS WKWebView 与
+     安卓 X5/系统 WebView）的 speechSynthesis 常静默不出声，用系统浏览器
+     打开同一页面即恢复。这里在点击播放时先判定环境，给出可操作引导，
+     而不是让用户对着一个无声按钮反复点。 */
+  function ttsEnv() {
+    var ua = (navigator.userAgent || '').toLowerCase();
+    if (/micromessenger/.test(ua)) return 'wechat';
+    if (!synth || typeof window.SpeechSynthesisUtterance !== 'function') return 'unsupported';
+    return 'ok';
   }
 
   function voiceFor(lang) {
@@ -296,11 +307,16 @@
 
     function show(msg) {
       state.textContent = msg;
-      state.classList.toggle('ai-tts-warn', /不可用|失败|unavailable|failed/i.test(msg || ''));
+      state.classList.toggle('ai-tts-warn', /不可用|失败|不支持|浏览器|unavailable|failed/i.test(msg || ''));
     }
 
     /* B. 手势绑定：起播必须发生在点击回调栈内，禁止任何异步自动起播 */
     play.addEventListener('click', function () {
+      /* V1.3：微信内置浏览器静默无声，先给可操作引导，不发无效 speak */
+      if (ttsEnv() === 'wechat') {
+        show('微信内置浏览器不支持语音听读，请点右上角 ··· 选「在浏览器中打开」');
+        return;
+      }
       if (!synth) { show('听读不可用 / TTS unavailable'); return; }
       if (tts.paused) { tts.resume(); return; }
       var text = getText();
