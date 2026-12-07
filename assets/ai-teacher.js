@@ -1,4 +1,4 @@
-/* SINOSHOP AI 老师 · 语音输入与听读模块 V1.1（灰度区：ou 学院区）
+/* SINOSHOP AI 老师 · 语音输入与听读模块 V1.2（真机听读修复版）
  *
  * 隐私红线（硬编码在代码里，不可由页面参数关闭）：
  *   1. 语音输入默认关闭。仅当 <body data-ai-voice="allow"> 时才可能启用；
@@ -22,6 +22,16 @@
  *      增加 cancel + 断点续读的兜底路径。
  *   F. 听读控件可见性：与语音输入分开授权。
  *      仅当 <body data-ai-tts="allow"> 时挂载；缺省为拒绝，涉密页整体无控件。
+ *
+ * V1.2 真机听读修复（针对"headless 全 PASS 但真机点播放无声音"）：
+ *   A. 撤销 V1.1 的 setTimeout 延后起播 —— 它使 speak() 脱离点击手势栈，
+ *      iOS Safari 判定非手势起播并静音，是二次点击无声的直接根因。
+ *      竞态改由 token 机制（丢弃过期回调）解决，cancel+speak 一律同步。
+ *   B. 移除 voiceschanged 异步再 speak —— 同样脱离手势栈，且回调不来时
+ *      停滞。引擎不可用时明确提示，不再假装播放。
+ *   C. 新增 onstart 2.5s 超时兜底：引擎静默失败时复位状态并提示，
+ *      不再永久停在"朗读中"。
+ *   旧版 V1.1 已归档 assets/_archive/ai-teacher.V1.1_20261208.js。
  */
 (function () {
   'use strict';
@@ -103,13 +113,16 @@
       var token = ++seq;
       tts.token = token;
 
+      /* V1.2 修复 A：不起播任何异步定时器。
+         旧版在 wasBusy 时用 setTimeout(120) 延后 speak()，导致 speak 脱离用户
+         点击回调栈——iOS Safari 判定非手势起播并静音，真机"点播放无声音"。
+         竞态改由 token 机制解决：新 token 使在途语句的 onstart/onend/onerror
+         回调自动失效（见 _utter 内 token 校验），无需延迟。
+         cancel 与 speak 一律在点击回调栈内同步完成。 */
       if (wasBusy) {
         try { synth.cancel(); } catch (e) {}
-        // A. 取消竞态：延后一帧再起播，避免同帧 speak 被一并取消
-        setTimeout(function () { tts._utter(text, lang, token, opts); }, 120);
-      } else {
-        tts._utter(text, lang, token, opts);
       }
+      tts._utter(text, lang, token, opts);
       tts.playing = true;
       tts.paused = false;
       tts.emit();
@@ -119,6 +132,11 @@
     _utter: function (text, lang, token, opts) {
       if (!synth) return;
       if (token !== tts.token) return;            // 已被更新的语句取代
+      if (typeof window.SpeechSynthesisUtterance !== 'function') {
+        // V1.2 修复 B：引擎存在但合成器构造不可用，明确报错，不假装播放
+        tts.playing = false; tts.current = null; tts.lastError = 'unsupported'; tts.emit();
+        return;
+      }
       var u = new SpeechSynthesisUtterance(text);
       u.lang = lang;
       var v = voiceFor(lang);
@@ -126,14 +144,24 @@
       u.rate = opts.rate || 1;
       u.pitch = opts.pitch || 1;
 
+      /* V1.2 修复 C：onstart 超时兜底。
+         真机上 getVoices() 为空、voiceschanged 不触发、或引擎静默失败时，
+         onstart 永不来，旧版会永远停在"朗读中"却无声。这里在 2.5s 内若
+         未收到 onstart，即判定未真正出声，复位状态并给出可操作提示。
+         该定时器只做状态复位与提示，不在其中调用 speak()，不违反手势原则。 */
+      var startTimer = null;
+      function clearStartTimer() { if (startTimer) { clearTimeout(startTimer); startTimer = null; } }
+
       u.onstart = function () {
         if (token !== tts.token) return;
+        clearStartTimer();
         tts.playing = true;
         tts.paused = false;
         tts.emit();
       };
       u.onend = function () {
         if (token !== tts.token) return;
+        clearStartTimer();
         tts.playing = false;
         tts.paused = false;
         tts.current = null;
@@ -141,6 +169,7 @@
       };
       u.onerror = function (ev) {
         if (token !== tts.token) return;
+        clearStartTimer();
         var err = (ev && ev.error) || 'unknown';
         if (err === 'interrupted' || err === 'canceled') return;   // 被我们主动取消
         tts.playing = false;
@@ -151,22 +180,25 @@
       };
 
       tts.current = u;
+      /* V1.2 修复 B/C：移除旧版的 voiceschanged 异步 speak 路径。
+         该回调脱离用户点击手势栈，iOS 会静音；且回调不来时会卡在"朗读中"。
+         改为在点击回调栈内同步 speak 一次（即使 voices 为空，多数引擎仍可
+         用默认语音朗读），是否真正出声交由 onstart 超时兜底判定。 */
       try {
-        // C. 移动端首次 getVoices() 常为空：无匹配引擎时等待 voiceschanged 再起播
-        if (!v && typeof synth.addEventListener === 'function') {
-          var once = function () {
-            synth.removeEventListener('voiceschanged', once);
-            if (token !== tts.token) return;
-            var v2 = voiceFor(lang);
-            if (v2) u.voice = v2;
-            try { synth.speak(u); } catch (e) {}
-          };
-          synth.addEventListener('voiceschanged', once);
-          try { synth.getVoices(); } catch (e) {}
-        }
         synth.speak(u);
+        startTimer = setTimeout(function () {
+          if (token !== tts.token) return;
+          // 走到这里说明 2.5s 仍无 onstart：真机上等同"点了没声音"
+          tts.playing = false;
+          tts.paused = false;
+          tts.current = null;
+          tts.lastError = 'no-audio';
+          tts.emit();
+        }, 2500);
       } catch (e) {
         tts.playing = false;
+        tts.current = null;
+        tts.lastError = 'unsupported';
         tts.emit();
       }
     },
@@ -290,6 +322,12 @@
     tts.on(function (playing, paused, err) {
       if (err === 'not-allowed') {
         show('浏览器拦截自动播放，请再次点击播放 / Autoplay blocked, tap play again');
+      } else if (err === 'unsupported') {
+        // V1.2 修复 B：引擎不可用，明确告知，不让用户误以为在点一个坏按钮
+        show('此设备不支持语音听读 / Read aloud unavailable on this device');
+      } else if (err === 'no-audio') {
+        // V1.2 修复 C：起播超时，给可操作提示
+        show('未检测到语音输出，请检查音量或换用系统浏览器 / No audio detected, check volume or try a system browser');
       } else if (err && err !== 'interrupted' && err !== 'canceled') {
         show('朗读失败 / Read failed: ' + err);
       } else if (playing) {
