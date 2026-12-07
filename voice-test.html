@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>语音朗读检测</title>
+<style>
+:root{color-scheme:light}
+body{font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;max-width:640px;margin:0 auto;padding:20px;color:#1a1a1a;background:#fff}
+h1{font-size:1.25rem;margin:0 0 8px}
+p{font-size:14px;color:#555;margin:0 0 16px}
+button{font-size:17px;padding:14px 20px;width:100%;background:#165dff;color:#fff;border:0;border-radius:8px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#log{margin-top:16px;background:#f6f7f9;padding:12px;border-radius:8px;font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-all;min-height:180px}
+</style>
+</head>
+<body>
+<h1>语音朗读检测</h1>
+<p>点下方按钮，检测当前浏览器的语音朗读能力。屏幕会显示每一步结果。</p>
+<button id="test" type="button">点此测试朗读</button>
+<div id="log"></div>
+<script>
+(function () {
+  'use strict';
+  var logEl = document.getElementById('log');
+  function log(m) {
+    var t = new Date().toTimeString().slice(0, 8);
+    logEl.textContent += '[' + t + '] ' + m + '\n';
+  }
+  log('UA: ' + navigator.userAgent);
+  log('语言: ' + navigator.language);
+  var synth = window.speechSynthesis;
+  log('speechSynthesis: ' + (synth ? '存在' : '不存在'));
+  log('Utterance 构造: ' + (window.SpeechSynthesisUtterance ? '存在' : '不存在'));
+  if (synth) {
+    try {
+      var vs = synth.getVoices();
+      log('语音数量(初始): ' + vs.length);
+      if (vs.length) {
+        var zh = vs.filter(function (v) { return /^zh/i.test(v.lang); });
+        log('中文语音数: ' + zh.length);
+        log('语音样例: ' + vs.slice(0, 3).map(function (v) { return v.lang + '|' + v.name; }).join(' ; '));
+      }
+    } catch (e) { log('getVoices 异常: ' + e.message); }
+    if (typeof synth.addEventListener === 'function') {
+      synth.addEventListener('voiceschanged', function () {
+        try { log('voiceschanged: 数量=' + synth.getVoices().length); } catch (e) {}
+      });
+    }
+  }
+  document.getElementById('test').addEventListener('click', function () {
+    log('--- 点击开始 ---');
+    if (!synth || !window.SpeechSynthesisUtterance) {
+      log('结论: 当前浏览器不支持语音合成');
+      return;
+    }
+    var u = new SpeechSynthesisUtterance('这是语音朗读测试，请听是否有声音。');
+    u.lang = 'zh-CN';
+    var vs = synth.getVoices();
+    var zh = vs.filter(function (v) { return /^zh/i.test(v.lang); });
+    if (zh.length) { u.voice = zh[0]; log('选用语音: ' + zh[0].name); }
+    else { log('未找到中文语音，使用系统默认'); }
+    u.rate = 1; u.pitch = 1; u.volume = 1;
+    var started = false, ended = false, t0 = Date.now();
+    function el() { return (Date.now() - t0) + 'ms'; }
+    u.onstart = function () { started = true; log('onstart @' + el()); };
+    u.onend = function () { ended = true; log('onend @' + el()); };
+    u.onerror = function (e) { log('onerror=' + (e && e.error) + ' @' + el()); };
+    try {
+      synth.speak(u);
+      log('speak() 已调用 @' + el());
+    } catch (e) { log('speak() 抛错: ' + e.message); return; }
+    setTimeout(function () {
+      log('汇总: onstart=' + started + ' onend=' + ended + ' speaking=' + synth.speaking + ' pending=' + synth.pending);
+      if (!started) log('提示: 2.5秒未收到 onstart，多数情况为无声');
+      else log('提示: 引擎已起播，请确认是否听到声音');
+    }, 2500);
+  });
+})();
+</script>
+</body>
+</html>
