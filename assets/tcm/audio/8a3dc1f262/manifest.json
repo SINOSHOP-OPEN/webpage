@@ -1,0 +1,1574 @@
+{
+ "book": "8a3dc1f262",
+ "title": "温热论",
+ "voice": "zh-CN-XiaoxiaoNeural",
+ "limited": false,
+ "segments": [
+  {
+   "i": 1,
+   "text": "总论\r\n\r\n\r\n温病是外感热病的一大类型。",
+   "bytes": 21456,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 2,
+   "text": "叶天士温热论是论述温病证治的名著，创立用卫分、气分、营分、血分四个层次作为辨证的根据，并指出温病的传变模式有顺传与逆传二种：顺传由卫而气而营而血，逐步传入；",
+   "bytes": 103824,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 3,
+   "text": "逆传由卫分直入营分。",
+   "bytes": 15120,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 4,
+   "text": "至于卫、气、营、血如何分辨，主要是根据温病的诊断特点，运用察舌、验齿以及辨斑、疹、白，作为要点，然后结合证情，作出诊断，决定治法。",
+   "bytes": 88416,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 5,
+   "text": "全篇从原则到具体，有一套完整的理法方药，对临床实践起着指导作用。",
+   "bytes": 41040,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 6,
+   "text": "兹重编分章论述如下。",
+   "bytes": 15552,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 7,
+   "text": "各论\r\n温病大纲\r\n\r\n\r\n温邪上受，首先犯肺，逆传心包。",
+   "bytes": 31248,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 8,
+   "text": "肺主气属卫；",
+   "bytes": 10944,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 9,
+   "text": "心主血属营。",
+   "bytes": 11376,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 10,
+   "text": "辨营卫气血虽与伤寒同；",
+   "bytes": 18000,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 11,
+   "text": "若论治法，则与伤寒大异。",
+   "bytes": 18144,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 12,
+   "text": "盖伤寒之邪，留恋在表，然后化热入里；",
+   "bytes": 25344,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 13,
+   "text": "温邪则化热最速。",
+   "bytes": 14112,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 14,
+   "text": "未传心包，邪尚在肺。",
+   "bytes": 16128,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 15,
+   "text": "肺合皮毛而主气，故云在表。",
+   "bytes": 19440,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 16,
+   "text": "初用辛凉轻剂。",
+   "bytes": 12096,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 17,
+   "text": "挟风加薄荷、牛蒡之属；",
+   "bytes": 18000,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 18,
+   "text": "挟湿加芦根、滑石之流。",
+   "bytes": 17712,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 19,
+   "text": "或透风于热外；",
+   "bytes": 11952,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 20,
+   "text": "或渗湿于热下。",
+   "bytes": 12096,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 21,
+   "text": "不与热相抟，势必孤矣。",
+   "bytes": 16848,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 22,
+   "text": "不尔，风挟温热而燥生，清窍必干，谓水主之气，不能上荣，两阳相劫也；",
+   "bytes": 46224,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 23,
+   "text": "湿与温合，蒸郁而蒙蔽于上，清窍为之壅塞，浊邪害清也。",
+   "bytes": 37008,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 24,
+   "text": "其病有类伤寒，验之之法，伤寒多有变症；",
+   "bytes": 28080,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 25,
+   "text": "温热虽久，总在一经为辨。",
+   "bytes": 17568,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 26,
+   "text": "逆传入营\r\n\r\n\r\n前言辛凉散风，甘淡驱湿，若病仍不解，是渐欲入营也。",
+   "bytes": 40896,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 27,
+   "text": "营分受热，则血液受劫，心神不安，夜甚无寐，或斑点隐隐，即撤去气药。",
+   "bytes": 47232,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 28,
+   "text": "如从风热陷入者，用犀角、竹叶之属；",
+   "bytes": 25200,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 29,
+   "text": "如从湿热陷入者，用犀角、花露之品。",
+   "bytes": 24912,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 30,
+   "text": "参入凉血清热方中。",
+   "bytes": 14256,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 31,
+   "text": "若加烦躁、大便不通，金汁亦可加入。",
+   "bytes": 24480,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 32,
+   "text": "老年及平素有寒者，以人中黄代之，急速透斑为要。",
+   "bytes": 32832,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 33,
+   "text": "若斑出热不解者，胃津亡也，主以甘寒，重则如玉女煎（此句根据温热经纬增一“如”字）；",
+   "bytes": 50544,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 34,
+   "text": "轻则梨皮、蔗浆之类。",
+   "bytes": 16128,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 35,
+   "text": "或其人肾水素亏，病虽未及下焦，每多先自徨，此必验之于舌，如甘寒之中加入咸寒，务在先安未受邪之地，恐其陷入耳。",
+   "bytes": 73152,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 36,
+   "text": "流连气分\r\n\r\n\r\n若其邪始终在气分流连者，可冀其战汗透邪，法宜益胃，令邪与汗并，热达腠开，邪从汗出。",
+   "bytes": 62928,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 37,
+   "text": "解后胃气空虚，当肤冷一昼夜，待气还自温暖如常矣。",
+   "bytes": 33840,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 38,
+   "text": "盖战汗而解，邪退正虚，阳从汗泄，故渐肤冷，未必即成脱症。",
+   "bytes": 41040,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 39,
+   "text": "此时宜安舒静卧，以养阳气来复。",
+   "bytes": 20736,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 40,
+   "text": "旁人切勿惊惶，频频呼唤，扰其元气。",
+   "bytes": 25344,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 41,
+   "text": "但诊其脉若虚软和缓，虽倦卧不语，汗出肤冷，却非脱症；",
+   "bytes": 36000,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 42,
+   "text": "若脉急疾，躁扰不卧，肤冷汗出，便为气脱之症矣。",
+   "bytes": 32688,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 43,
+   "text": "更有邪盛正虚，不能一战而解，停一二日再战汗而愈者，不可不知。",
+   "bytes": 40464,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 44,
+   "text": "邪留三焦\r\n\r\n\r\n再论气病有不传血分，而邪留三焦，犹之伤寒中少阳病也。",
+   "bytes": 42768,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 45,
+   "text": "彼则和解表里之半；",
+   "bytes": 13968,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 46,
+   "text": "此则分消上下之势。",
+   "bytes": 14976,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 47,
+   "text": "随证变法：如近时杏、朴、苓等类；",
+   "bytes": 25056,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 48,
+   "text": "或如温胆汤之走泄。",
+   "bytes": 14544,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 49,
+   "text": "因其仍在气分，犹有战汗之门户，转疟之机括也。",
+   "bytes": 31248,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 50,
+   "text": "里结阳明\r\n\r\n\r\n再论三焦不从外解，必致里结。",
+   "bytes": 26928,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 51,
+   "text": "里结于何？",
+   "bytes": 9792,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 52,
+   "text": "在阳明胃与肠也。",
+   "bytes": 13248,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 53,
+   "text": "亦须用下法，不可以气血之分，谓其不可下也。",
+   "bytes": 27936,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 54,
+   "text": "惟伤寒热邪在里，劫烁津液，下之宜猛；",
+   "bytes": 26352,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 55,
+   "text": "此多湿热内抟，下之宜轻。",
+   "bytes": 18864,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 56,
+   "text": "伤寒大便溏，为邪已尽，不可再下；",
+   "bytes": 24048,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 57,
+   "text": "湿温病大便溏为邪未尽，必大便硬，乃为无湿，始不可再攻也。",
+   "bytes": 39744,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 58,
+   "text": "再人之体，脘在腹上，其位居中，按之痛；",
+   "bytes": 27648,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 59,
+   "text": "或自痛；",
+   "bytes": 8640,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 60,
+   "text": "或痞胀；",
+   "bytes": 8784,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 61,
+   "text": "当用苦泄，以其入腹近也。",
+   "bytes": 18144,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 62,
+   "text": "必验之于舌：或黄或浊，可与小陷胸汤或泻心汤，随证治之。",
+   "bytes": 39456,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 63,
+   "text": "若白不燥；",
+   "bytes": 9504,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 64,
+   "text": "或黄白相兼；",
+   "bytes": 11232,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 65,
+   "text": "或灰白不渴；",
+   "bytes": 10656,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 66,
+   "text": "慎不可乱投苦泄。",
+   "bytes": 13392,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 67,
+   "text": "其中有外邪未解里先结者；",
+   "bytes": 18576,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 68,
+   "text": "或邪郁未伸；",
+   "bytes": 11088,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 69,
+   "text": "或素属中冷者；",
+   "bytes": 12096,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 70,
+   "text": "虽有脘中痞痛，宜从开泄，宣通气滞以达归于肺，如近世之杏、蔻、橘、桔等，轻苦微辛，具流动之品可耳。",
+   "bytes": 66528,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 71,
+   "text": "前云舌黄或浊，当用陷胸、泻心，须要有地之黄，若光滑者，乃无形湿热，已有中虚之象，大忌前法。",
+   "bytes": 61344,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 72,
+   "text": "其脐以上为大腹，或满或胀或痛，此必邪已入里，表症必无，或存十之一二。",
+   "bytes": 46944,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 73,
+   "text": "亦须验之于舌：或黄甚；",
+   "bytes": 17280,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 74,
+   "text": "或如沉香色；",
+   "bytes": 11088,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 75,
+   "text": "或如灰黄色；",
+   "bytes": 10944,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 76,
+   "text": "或老黄色；",
+   "bytes": 10080,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 77,
+   "text": "或中有断纹。",
+   "bytes": 10800,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 78,
+   "text": "皆当下之，如小承气汤，用槟榔、青皮、枳实、元明粉、生首乌等皆可。",
+   "bytes": 46800,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 79,
+   "text": "若未现此等舌，不宜用此等药。",
+   "bytes": 19440,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 80,
+   "text": "恐其中有湿聚太阴为满；",
+   "bytes": 16704,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 81,
+   "text": "或寒湿错杂为痛；",
+   "bytes": 13680,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 82,
+   "text": "或气壅为胀，又当以别法治之矣。",
+   "bytes": 20880,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 83,
+   "text": "卫、气、营、血看法\r\n\r\n\r\n大凡看法：卫之后方言气，营之后方言血。",
+   "bytes": 41040,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 84,
+   "text": "在卫汗之可也；",
+   "bytes": 11952,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 85,
+   "text": "到气才宜清气；",
+   "bytes": 12528,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 86,
+   "text": "乍入营分，犹可透热，仍转气分而解，如犀角、元参、羚羊等物是也；",
+   "bytes": 43344,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 87,
+   "text": "至入于血，则恐耗血动血，直须凉血散血，如生地、丹皮、阿胶、赤芍等物是也。",
+   "bytes": 51264,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 88,
+   "text": "若不循缓急之法，虑其动手便错耳。",
+   "bytes": 22896,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 89,
+   "text": "论湿邪\r\n\r\n\r\n且吾吴湿邪害人最多。",
+   "bytes": 19584,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 90,
+   "text": "如面色白者，须要顾其阳气，湿胜则阳微也。",
+   "bytes": 29088,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 91,
+   "text": "如法应清凉，用到十分之六七，即不可过凉，盖恐湿热一去，阳亦衰微也。",
+   "bytes": 43920,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 92,
+   "text": "面色苍者，须要顾其津液，清凉到十分之六七，往往热减身寒者，不可便云虚寒而投补剂，恐炉烟虽熄，灰中有火也，须细察精详，方少少与之，慎不可漫然而进也。",
+   "bytes": 97632,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 93,
+   "text": "又有酒客里湿素盛，外邪入里，与之相抟。",
+   "bytes": 26928,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 94,
+   "text": "在阳旺之躯，胃湿恒多；",
+   "bytes": 17424,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 95,
+   "text": "在阴盛之体，脾湿亦不少。",
+   "bytes": 18144,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 96,
+   "text": "然其化热则一。",
+   "bytes": 12096,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 97,
+   "text": "热病救阴犹易，通阳最难。",
+   "bytes": 19152,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 98,
+   "text": "救阴不在补血而在养津与测汗；",
+   "bytes": 21168,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 99,
+   "text": "通阳不在温而在利小便。",
+   "bytes": 16272,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 100,
+   "text": "较之杂证，有不同也。",
+   "bytes": 15984,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 101,
+   "text": "察舌\r\n\r\n\r\n\r\n<span style='font-weight:bold;",
+   "bytes": 24624,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 102,
+   "text": "'>白苔</span>\r\n再舌苔白浓而干燥者，此胃燥气伤也，滋润药中加甘草，令甘守津还之意；",
+   "bytes": 51840,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 103,
+   "text": "舌白而薄者，外感风寒也，当疏散之；",
+   "bytes": 25632,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 104,
+   "text": "若薄白而干者，肺液伤也，加麦冬、花露、芦根汁等轻清之品，为上者上之也；",
+   "bytes": 47520,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 105,
+   "text": "若苔白而底绛者，湿遏热伏也，当先泄湿透热，防其即干也，此可勿忧，再从里而透于外，则变润矣；",
+   "bytes": 61632,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 106,
+   "text": "初病舌即干，神不昏者，宜急养正，微加透邪之药；",
+   "bytes": 33264,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 107,
+   "text": "若神已昏，此内匮，不可救药矣。",
+   "bytes": 22320,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 108,
+   "text": "再有不拘何色舌生芒刺者，皆是上焦热极也，当用青布拭冷薄荷水揩之，即去者轻，旋即生者险矣。",
+   "bytes": 61056,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 109,
+   "text": "舌苔不燥，自觉闷极者，属脾湿盛也；",
+   "bytes": 25776,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 110,
+   "text": "或有伤痕血迹者，必问曾经搔挖否？",
+   "bytes": 22464,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 111,
+   "text": "不可以有血而便为枯症，仍从湿治可也。",
+   "bytes": 23904,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 112,
+   "text": "再有神情清爽，舌胀大不能退场门者，此脾湿胃热，郁极化风（按：此语费解），而毒延于口也，用大黄磨入当用剂内，则舌胀自消矣。",
+   "bytes": 77904,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 113,
+   "text": "又有舌上白苔粘腻，吐出浊浓涎沫者，其口必甜，此为脾瘅，乃湿热气聚，与谷气相抟，土有余也，盈满则上泛，当用佩兰叶芳香辛散以逐之。",
+   "bytes": 84096,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 114,
+   "text": "若舌上苔如碱者，胃中宿滞挟浊秽郁伏，当急急开泄；",
+   "bytes": 36000,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 115,
+   "text": "否则闭结中焦，不能从募原达出矣。",
+   "bytes": 22032,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 116,
+   "text": "若舌白如粉而滑，四边色紫绛者，温疫病初入募原，未归胃腑，急急透解，莫待传入而为险恶之症。",
+   "bytes": 61056,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 117,
+   "text": "且见此舌者，病必见凶，须要小心。",
+   "bytes": 23328,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 118,
+   "text": "<span style='font-weight:bold;",
+   "bytes": 20736,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 119,
+   "text": "'>黄苔</span>\r\n再黄苔不甚浓而滑者，热未伤津，犹可清热透表；",
+   "bytes": 36864,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 120,
+   "text": "若虽薄而干者，邪虽去而津受伤也，苦重之药当禁，宜甘寒轻剂养之。",
+   "bytes": 42912,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 121,
+   "text": "<span style='font-weight:bold;",
+   "bytes": 20736,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 122,
+   "text": "'>绛舌</span>\r\n再论其热传营，舌色必绛。",
+   "bytes": 24624,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 123,
+   "text": "绛、深红色也。",
+   "bytes": 13248,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 124,
+   "text": "初传，绛色中兼黄白色，此气分之邪未尽也，泄卫透营，两和可也；",
+   "bytes": 44064,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 125,
+   "text": "纯绛鲜泽者，包络受邪也，宜犀角、鲜生地、连翘、郁金、石菖蒲等清泄之。",
+   "bytes": 49104,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 126,
+   "text": "延之数日，或平素心虚有痰，外热一陷，里络即闭，非菖蒲、郁金等所能开，须用牛黄丸、至宝丹之类以开其闭，恐其昏厥为痉也。",
+   "bytes": 77472,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 127,
+   "text": "再论舌绛而干燥者，火邪劫营，凉血清血为要。",
+   "bytes": 30816,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 128,
+   "text": "色绛而舌心干者，乃心胃火燔，劫烁津液，即黄连、石膏亦可加入。",
+   "bytes": 42768,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 129,
+   "text": "其有舌心独绛而干者，亦胃热而心营受灼也，当于清胃方中加入清心之品，否则延及于尖，为津干火盛之候矣。",
+   "bytes": 64368,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 130,
+   "text": "舌尖独绛而干，此心火上炎，用导赤散泻其腑。",
+   "bytes": 30816,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 131,
+   "text": "若烦渴烦热，舌心干，四边色红，中心或黄或白者，此非血分也，乃上焦气热烁津，急用凉膈散散其无形之热，再看其后转变可也。",
+   "bytes": 81504,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 132,
+   "text": "慎勿用血药，反致滋腻留邪。",
+   "bytes": 20016,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 133,
+   "text": "至舌绛望之若干，手扪之原有津液，此津亏湿热熏蒸，将成浊痰，蒙闭心包也；",
+   "bytes": 48960,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 134,
+   "text": "舌色绛而上有粘腻似苔非苔者，中挟秽浊之气，急加芳香逐之；",
+   "bytes": 41184,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 135,
+   "text": "舌绛而抵齿难伸退场门者，痰阻舌根，有内风也；",
+   "bytes": 32832,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 136,
+   "text": "舌绛而光亮者，胃阴亡也，急用甘凉濡润之品；",
+   "bytes": 29520,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 137,
+   "text": "舌绛而有碎点黄白者，将生疳也；",
+   "bytes": 22464,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 138,
+   "text": "大红点者，热毒乘心也，用黄连、金汁；",
+   "bytes": 27216,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 139,
+   "text": "其有虽绛而不鲜，干枯而痿者，此肾阴涸也，急以阿胶、鸡子黄、地黄、天冬等救之，缓则恐涸极而无救也。",
+   "bytes": 63792,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 140,
+   "text": "<span style='font-weight:bold;",
+   "bytes": 20736,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 141,
+   "text": "'>紫舌</span>\r\n再有热传营血，其人素有瘀伤宿血在胸膈中，舌色必紫而暗，扪之潮湿，当加散血之品，如琥珀、丹参、桃仁、丹皮等，否则瘀血与热相抟，阻遏正气，遂变如狂发狂之症。",
+   "bytes": 109440,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 142,
+   "text": "若紫而肿大者，乃酒毒冲心；",
+   "bytes": 19296,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 143,
+   "text": "紫而干晦者，肾肝色泛也，难治。",
+   "bytes": 22464,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 144,
+   "text": "<span style='font-weight:bold;",
+   "bytes": 20736,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 145,
+   "text": "'>淡红舌</span>\r\n舌若淡红无色，或干而色不荣者，乃是胃津伤而气无化液也。",
+   "bytes": 45648,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 146,
+   "text": "当用炙甘草汤，不可用寒凉药。",
+   "bytes": 20016,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 147,
+   "text": "<span style='font-weight:bold;",
+   "bytes": 20736,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 148,
+   "text": "'>黑苔</span>\r\n舌无苔而有如烟煤隐隐者，慎不可忽视。",
+   "bytes": 32112,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 149,
+   "text": "如口渴烦热而燥者，平时胃燥也，不可攻之，宜甘寒益胃；",
+   "bytes": 35712,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 150,
+   "text": "若不渴肢寒而润者，乃挟阴病，宜甘温扶中。",
+   "bytes": 27648,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 151,
+   "text": "此何以故？",
+   "bytes": 9648,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 152,
+   "text": "外露而里无也。",
+   "bytes": 11952,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 153,
+   "text": "舌黑而滑者，水来克火，为阴症，当温之；",
+   "bytes": 28656,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 154,
+   "text": "若见短缩，此肾气竭也，为难治。",
+   "bytes": 23184,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 155,
+   "text": "惟加人参、五味子，或救万一。",
+   "bytes": 21024,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 156,
+   "text": "舌黑而干者，津枯火炽，急急泻南补北；",
+   "bytes": 26784,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 157,
+   "text": "若黑燥而中心浓者，土燥水竭，急以咸苦下之。",
+   "bytes": 30096,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 158,
+   "text": "验齿\r\n\r\n\r\n再温热之病，看舌之后，亦须验齿。",
+   "bytes": 26496,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 159,
+   "text": "齿为肾之余，龈为胃之络，热邪不燥胃津，必耗肾液，且二经之血，走于此处。",
+   "bytes": 48528,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 160,
+   "text": "病深动血，结瓣于上，阳血色紫，紫如干漆；",
+   "bytes": 30240,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 161,
+   "text": "阴血色黄，黄如酱瓣。",
+   "bytes": 16416,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 162,
+   "text": "阳血若见，安胃为主；",
+   "bytes": 16416,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 163,
+   "text": "阴血若见，救肾为要。",
+   "bytes": 16560,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 164,
+   "text": "然豆瓣色者多险，惟症尚不逆者犹可治，否则难治矣。",
+   "bytes": 33120,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 165,
+   "text": "此何故耶？",
+   "bytes": 9792,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 166,
+   "text": "盖阴下竭、阳上厥也。",
+   "bytes": 16848,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 167,
+   "text": "齿若光燥如石者，胃热甚也，证见无汗恶寒，卫偏胜也，辛凉泄卫透汗为要。",
+   "bytes": 47520,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 168,
+   "text": "若如枯骨色者，肾液枯也，为难治。",
+   "bytes": 23760,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 169,
+   "text": "若上半截润，水不上承而心火上炎也，急急清心救水，俟枯处转润为妥。",
+   "bytes": 45504,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 170,
+   "text": "若齿垢如灰糕样者，胃气无权，津亡而湿浊用事，多死。",
+   "bytes": 36288,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 171,
+   "text": "初病齿缝流清血，痛者为胃火冲激；",
+   "bytes": 25344,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 172,
+   "text": "不痛者为龙火内燔。",
+   "bytes": 15552,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 173,
+   "text": "齿焦无垢者死；",
+   "bytes": 12528,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 174,
+   "text": "齿焦有垢者，肾热胃劫也，当微下之，或玉女煎清胃救肾可也。",
+   "bytes": 38736,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 175,
+   "text": "若切牙啮齿者，湿热化风，痉病；",
+   "bytes": 23472,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 176,
+   "text": "但切牙者，胃热气走其络也；",
+   "bytes": 19728,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 177,
+   "text": "切牙而脉证皆衰者，胃虚无谷以内荣也。",
+   "bytes": 26352,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 178,
+   "text": "此何以故？",
+   "bytes": 9648,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 179,
+   "text": "虚则喜实也。",
+   "bytes": 11376,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 180,
+   "text": "舌本不缩而硬，牙关咬定难开者，此非风痰阻络，即欲作痉症。",
+   "bytes": 39888,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 181,
+   "text": "用酸物擦之即开，酸走筋，木来泄土故也。",
+   "bytes": 27360,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 182,
+   "text": "辨斑疹\r\n\r\n\r\n凡斑疹初见，须用纸拈照看胸背两胁，点大而在皮肤之上者为斑；",
+   "bytes": 44352,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 183,
+   "text": "或云头隐隐，或琐碎小粒者为疹。",
+   "bytes": 22320,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 184,
+   "text": "又宜见而不宜多见。",
+   "bytes": 14544,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 185,
+   "text": "按方书谓斑色红者属胃热，紫者热极，黑者胃烂，然亦必看外症所合，方可断之。",
+   "bytes": 51264,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 186,
+   "text": "春夏之间，湿病俱发斑疹为甚，如淡红色，四肢清，口不甚渴，脉不洪数，此非虚斑，即属阴斑，或胸前微见数点，面赤足冷，或下利清谷，此阴盛格阳于上，当温之。",
+   "bytes": 102384,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 187,
+   "text": "若斑色紫而点小者，心包热也；",
+   "bytes": 20736,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 188,
+   "text": "点大而紫，胃中热也。",
+   "bytes": 16416,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 189,
+   "text": "斑黑而光亮者，虽属不治，然其人气血充者，根据法治之，或有可救；",
+   "bytes": 43056,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 190,
+   "text": "若黑而晦者必死。",
+   "bytes": 13824,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 191,
+   "text": "黑而隐隐四旁赤色者，乃火郁内伏，大用清凉透发，间有转红而可救者。",
+   "bytes": 44640,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 192,
+   "text": "又有夹斑带疹，皆是邪之不一，各随其部而泄。",
+   "bytes": 29088,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 193,
+   "text": "然斑属血者恒多，疹属气者不少。",
+   "bytes": 22032,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 194,
+   "text": "斑疹皆是邪气外露之象，发出之时，宜神情清爽，方为外解里和。",
+   "bytes": 41184,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 195,
+   "text": "如斑疹出而昏者，此正不胜邪而内陷，或胃津内涸之候矣。",
+   "bytes": 37296,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 196,
+   "text": "辨白疹\r\n\r\n\r\n再有一种白疹，小粒如水晶色者，此湿热伤肺，邪虽出而气液枯也，必得甘药补之。",
+   "bytes": 54576,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 197,
+   "text": "若未至久延，气液尚在未伤，乃为湿郁卫分，汗出不彻之故，当理气分之邪。",
+   "bytes": 45792,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 198,
+   "text": "枯白如骨者多凶，气液竭也。",
+   "bytes": 19872,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 199,
+   "text": "论妇人温病\r\n\r\n\r\n再妇人病温与男子同，但多胎前产后，以及经水适来适断。",
+   "bytes": 41472,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 200,
+   "text": "大凡胎前病，古人皆以四物加减用之，谓恐邪来害妊也。",
+   "bytes": 34992,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 201,
+   "text": "如热极者，有用井底泥及蓝布浸冷覆盖腹上等，皆是护胎之意。",
+   "bytes": 38736,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 202,
+   "text": "然亦须看其邪之可解而用之。",
+   "bytes": 19584,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 203,
+   "text": "如血腻之药不灵，又当审察，不可固执，仍宜步步保护胎元，恐正损邪陷也。",
+   "bytes": 44496,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 204,
+   "text": "至于产后，方书谓慎用苦寒，恐伤已亡之阴也。",
+   "bytes": 29664,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 205,
+   "text": "然亦要辨其邪能从上中解者，稍从症用之，亦无妨也。",
+   "bytes": 35424,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 206,
+   "text": "不过勿犯下焦，且属虚体，当如虚怯人病邪而治。",
+   "bytes": 30240,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 207,
+   "text": "况产后当血气沸腾之际，最多空窦，邪必乘虚内陷，虚处受邪，为难治也。",
+   "bytes": 47664,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 208,
+   "text": "如经水适来适断，邪将陷于血室，少阳伤寒，言之详悉，不必多赘。",
+   "bytes": 42336,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 209,
+   "text": "但数动与正伤寒不同。",
+   "bytes": 15696,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 210,
+   "text": "仲景立小柴胡汤提出所陷热邪，参、枣以扶胃气，因冲脉隶属阳明也。",
+   "bytes": 43632,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 211,
+   "text": "此惟虚者为合治。",
+   "bytes": 13680,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 212,
+   "text": "若热邪陷入，与血相结者，当宗陶氏小柴胡汤去参、枣加生地、桃仁、楂肉、丹皮或犀角等。",
+   "bytes": 58320,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 213,
+   "text": "若本经血结自甚，必少腹满痛，轻者刺期门，重者小柴胡汤去甘药加延胡、归尾、桃仁；",
+   "bytes": 54288,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 214,
+   "text": "挟寒加肉桂心；",
+   "bytes": 12240,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 215,
+   "text": "气滞加香附、陈皮、枳壳等。",
+   "bytes": 21168,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 216,
+   "text": "然热陷血室之症，多有谵语，如狂之象，与阳明胃热相似。",
+   "bytes": 37296,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 217,
+   "text": "此种病机，最须辨别。",
+   "bytes": 16848,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 218,
+   "text": "血结者身体必重，非若阳明之轻便者。",
+   "bytes": 25056,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 219,
+   "text": "何以故耶？",
+   "bytes": 9792,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 220,
+   "text": "阴主重浊，络脉被阻，身之侧旁气痹，连及胸背，皆为阻窒。",
+   "bytes": 39024,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 221,
+   "text": "故去邪通络，正合其病。",
+   "bytes": 17136,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 222,
+   "text": "往往延久，上逆心包，胸中痹痛，即陶氏所谓血结胸也。",
+   "bytes": 36000,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 223,
+   "text": "王海藏出一桂枝红花汤加海蛤、桃仁，原欲表里上下一齐尽解之理，此方大有巧妙焉。",
+   "bytes": 51840,
+   "ok": true,
+   "skip": false
+  }
+ ],
+ "failed": [],
+ "skipped": 0,
+ "degraded": false,
+ "complete": true,
+ "ok_segments": 223
+}
