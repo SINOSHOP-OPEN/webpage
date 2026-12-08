@@ -1,0 +1,1441 @@
+{
+ "book": "3aae86cace",
+ "title": "幼科种痘心法要旨",
+ "voice": "zh-CN-XiaoxiaoNeural",
+ "limited": false,
+ "segments": [
+  {
+   "i": 1,
+   "text": "正文\r\n\r\n简介\r\n夫痘，胎毒也。",
+   "bytes": 17712,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 2,
+   "text": "伏于有形之始，因感而发，为生人所不能免。",
+   "bytes": 27792,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 3,
+   "text": "然其发也，或染时气，或感风寒，或因饮食，或由惊恐，以病引病，为患多端，更改莫测。",
+   "bytes": 56448,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 4,
+   "text": "且其间顺吉者少，险逆者多，有千方百计而不能冀其愈于万一者，此其所以为难也。",
+   "bytes": 49248,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 5,
+   "text": "古有种痘一法，起自江右，达于京畿。",
+   "bytes": 23616,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 6,
+   "text": "究其所源，云自宋真宗时，峨眉山有神人出，为丞相王旦之子种痘而愈，遂传于世。",
+   "bytes": 51120,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 7,
+   "text": "其说虽似渺茫，然以理揆之，实有参赞化言之功，因时制宜之妙。",
+   "bytes": 39312,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 8,
+   "text": "盖正痘感于得病之后，而种痘则施于未病之先；",
+   "bytes": 29952,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 9,
+   "text": "正痘治于成病之时，而种痘则调于无病之日。",
+   "bytes": 27792,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 10,
+   "text": "自表传里，由里达表，既无诸证夹杂于其中，复有善方引导于其外，熏蒸渐染，胎毒尽出，又何虑乎为患多端，更改莫测，以致良工束手于无可如何之地耶！",
+   "bytes": 89856,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 11,
+   "text": "此诚去险履平，避危就安之良法也。",
+   "bytes": 24624,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 12,
+   "text": "然种痘一科，多口传心授，方书未载，恐后人视为虚诞之辞，相沿日久，无所考稽，使至理良法，竟置无用之地，神功湮没，岂不大可惜哉！",
+   "bytes": 82512,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 13,
+   "text": "今将种痘一法，细加研究，审度精详，纂辑成书，永垂千古，庶为种痘之津梁，咸登赤子于寿域也。",
+   "bytes": 59760,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 14,
+   "text": "种痘要旨\r\n\r\n\r\n尝考种痘之法，有谓取痘粒之浆而种之者；",
+   "bytes": 31968,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 15,
+   "text": "有谓服痘儿之衣而种之者；",
+   "bytes": 16272,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 16,
+   "text": "有谓以痘痂屑干吹入鼻中种之，谓之旱苗者；",
+   "bytes": 28944,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 17,
+   "text": "有谓以痘痂屑，湿纳入鼻孔种之，谓之水苗者。",
+   "bytes": 29664,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 18,
+   "text": "然即四者而较之，水苗为上，旱苗次之，痘衣多不应验，痘浆太涉残忍。",
+   "bytes": 45216,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 19,
+   "text": "故古法独用水苗，盖取其和平稳当也。",
+   "bytes": 23904,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 20,
+   "text": "近世始用旱苗，法虽快捷方式，微觉迅烈。",
+   "bytes": 27504,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 21,
+   "text": "若痘衣、痘浆之说，则断不可从。",
+   "bytes": 22320,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 22,
+   "text": "夫水苗之所以善者，以其势甚和平，不疾不徐，渐次而入，既种之后，小儿无受伤之处，胎毒有渐发之机，百发百中，捷于影响，尽善尽美，可法可传，为种痘之最优者。",
+   "bytes": 100224,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 23,
+   "text": "其次则旱苗虽烈，犹与水苗之法相近，儿体壮盛，犹或可施。",
+   "bytes": 38304,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 24,
+   "text": "至若痘痂之何以为顺？",
+   "bytes": 15264,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 25,
+   "text": "选苗之何以善藏？",
+   "bytes": 13824,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 26,
+   "text": "天时之何以得正？",
+   "bytes": 13392,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 27,
+   "text": "种期之何以为吉？",
+   "bytes": 13680,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 28,
+   "text": "调摄之何以合宜？",
+   "bytes": 13392,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 29,
+   "text": "禁忌之何以如法？",
+   "bytes": 12816,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 30,
+   "text": "形气之何以可种？",
+   "bytes": 13104,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 31,
+   "text": "与痘衣痘浆之弊，一一条分缕晰，细列于后。",
+   "bytes": 28512,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 32,
+   "text": "学人必细心体阅，则中有灼见，不致有他岐之惑，庶种法既善，而成功可必矣！",
+   "bytes": 46800,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 33,
+   "text": "选苗\r\n\r\n\r\n苗者，痘之痂也。",
+   "bytes": 16704,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 34,
+   "text": "种痘者，全资乎此，以为胎毒之引导，关系匪轻。",
+   "bytes": 30528,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 35,
+   "text": "选苗时，宜留神细察，不可轻忽，其中有可用者，有不可用者，惟在痘之顺与不顺别之。",
+   "bytes": 53712,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 36,
+   "text": "痘之不顺者，出不尖圆，色不红润，浆不充满，所落之痂，黑暗而薄。",
+   "bytes": 43056,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 37,
+   "text": "此天人合病，内外合邪所致，即幸而得愈，亦不过良工之善为调治，非天然之美，此等痘痂，断不可用。",
+   "bytes": 61776,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 38,
+   "text": "痘之顺者，始终无夹杂之证，出则尖圆，色则红润，浆则充满，所落之痂，苍蜡光泽，肥大浓实。",
+   "bytes": 61200,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 39,
+   "text": "此得天地阴阳之正气，极顺之苗也，收而用之，效如附应。",
+   "bytes": 37296,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 40,
+   "text": "但此痂甚少，所遇无多，或不能亲其事而假手他人，亦必令彼身亲目睹方可。",
+   "bytes": 46080,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 41,
+   "text": "否则宁置而不用，切勿滥用，种者审之。",
+   "bytes": 25488,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 42,
+   "text": "蓄苗\r\n\r\n\r\n种痘必资于苗，而苗之所可恃者，在气之相通耳。",
+   "bytes": 34560,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 43,
+   "text": "若遇热则气泄，日久则气薄，触污秽则气不清，腑不洁则气不正，此蓄苗之法，所以不可不慎也。",
+   "bytes": 57024,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 44,
+   "text": "如遇好苗，须贮新瓷瓶内，上以物密覆之，置于洁净之所，清凉之处。",
+   "bytes": 43200,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 45,
+   "text": "其所贮之苗，在春天者，一月之痂可种。",
+   "bytes": 26064,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 46,
+   "text": "冬令严寒，四五十日之痂尚可种。",
+   "bytes": 22032,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 47,
+   "text": "盖寒则气收藏，热则气易泄，故时日有不同也。",
+   "bytes": 31104,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 48,
+   "text": "然于未收苗时，即当先与出痘之家明言其故，使彼乐从，无所疑忌。",
+   "bytes": 41472,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 49,
+   "text": "彼方肯用心收贮，不致稍有贻误也。",
+   "bytes": 21888,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 50,
+   "text": "天时\r\n\r\n\r\n种痘贵得天时，得其时则种，不得其时则不种。",
+   "bytes": 32256,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 51,
+   "text": "夫天时之正，莫过于春。",
+   "bytes": 17424,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 52,
+   "text": "春为万物发生之际，天气融和，不寒不热，种之则痘自随其气而发生，此正、二、三月之时，所以可种也。",
+   "bytes": 66096,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 53,
+   "text": "若交夏之后，六阳尽出地上，人之阳气亦皆外浮，暑热烁金，受病者众。",
+   "bytes": 44640,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 54,
+   "text": "斯时种痘，儿何以堪？",
+   "bytes": 16128,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 55,
+   "text": "此四、五、六月之时，所以必不可种也。",
+   "bytes": 25920,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 56,
+   "text": "至若秋令，天气清肃，收敛之时，虽遇可种之儿，而无引毒之具，此七、八、九月之时，势有不能种也。",
+   "bytes": 63792,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 57,
+   "text": "至于十月，名曰小春，虽亦可种，然斯时寒气固结，纯阴用事，不若俟冬至后一阳鼓动，借其生生之气，种之甚吉。",
+   "bytes": 68688,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 58,
+   "text": "此十月之所以可种，犹不若十一、十二月之尤可种也，然当可种之时，亦有不可种者，如春应温而反寒，夏应热而反凉，秋应凉而反热，冬应寒而反温，当其时而非其气，是天地不正之气也。",
+   "bytes": 110304,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 59,
+   "text": "常人感染则成时疫，小儿调理未遑，况敢言种痘乎？",
+   "bytes": 31968,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 60,
+   "text": "倘或遇此，只宜稍避，俟时气平定，再为议种，方保万全。",
+   "bytes": 36720,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 61,
+   "text": "亦有未种之时，天时甚正，既种之后，忽尔寒暄不时，此又人事所遇不齐，偶尔变气，出乎意外者也。",
+   "bytes": 60336,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 62,
+   "text": "则宜屋中适其寒温，顺会天时，常烧辟秽香，饮食起居，更加谨慎，可保无恙。",
+   "bytes": 48384,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 63,
+   "text": "种痘者宜详审而体察之。",
+   "bytes": 18144,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 64,
+   "text": "择吉\r\n\r\n\r\n下苗之日，必择成日、开日、栽种日及合天月二德日则吉。",
+   "bytes": 40032,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 65,
+   "text": "倘三者不能兼备，即成、开之日亦可。",
+   "bytes": 24480,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 66,
+   "text": "若值人神所在之日，忌不可种。",
+   "bytes": 20160,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 67,
+   "text": "种痘吉日：成日 开日 栽种日天月二德日：正、五、九月在丙。",
+   "bytes": 42336,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 68,
+   "text": "二、六、十月在甲。",
+   "bytes": 16272,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 69,
+   "text": "三、七、十一月在壬。",
+   "bytes": 17424,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 70,
+   "text": "四、八、十二月在庚。",
+   "bytes": 16992,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 71,
+   "text": "人神所在之日：十一日在鼻柱。",
+   "bytes": 21168,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 72,
+   "text": "十五日在遍身。",
+   "bytes": 12384,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 73,
+   "text": "调摄\r\n\r\n\r\n种痘之在调摄，最为紧要，自始至终，不可稍忽，如避寒热、慎饮食是也。",
+   "bytes": 49392,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 74,
+   "text": "天气严寒，盖覆宜温暖，勿使受寒，恐被寒气所触，则痘不得出。",
+   "bytes": 40032,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 75,
+   "text": "亦不可过于重棉叠褥，使热气壅滞，致痘不宣发。",
+   "bytes": 29808,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 76,
+   "text": "天气温暖，盖覆宜适中，恐客热与毒相并，致增烦热。",
+   "bytes": 33840,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 77,
+   "text": "亦不可轻易着单露体，使寒邪外侵，阻遏生发之气。",
+   "bytes": 31536,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 78,
+   "text": "此寒热所以贵得其平也。",
+   "bytes": 17424,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 79,
+   "text": "人之气血，必藉饮食生化，痘之始终，全赖贵此。",
+   "bytes": 33120,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 80,
+   "text": "若饮食亏少，气血何所资助乎？",
+   "bytes": 21456,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 81,
+   "text": "但不可过甚，若过饮，则饮停不化津液；",
+   "bytes": 26208,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 82,
+   "text": "过食，则食滞必生痰热。",
+   "bytes": 18144,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 83,
+   "text": "所以吮乳之儿，不多乳、不阙乳；",
+   "bytes": 20736,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 84,
+   "text": "能食之儿，勿餐辛热炙爆，勿啖粘硬生冷，勿恣意茶水，勿使饮凉浆，食不过饱，亦不过饥，此饮食所以贵得其平也，至于寒热饮食之外。",
+   "bytes": 80352,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 85,
+   "text": "凡举止动作，既不可任意骄纵，亦不可过于拂逆，惟在调摄之人，耐其性情，兢兢业业，善为保护。",
+   "bytes": 58608,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 86,
+   "text": "不但慎于既种之后，且当慎于未种之先；",
+   "bytes": 24480,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 87,
+   "text": "不但慎之见苗之初，尤当慎之落痂之后。",
+   "bytes": 24768,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 88,
+   "text": "种痘者，宜谆谆告诫，务期详细，使彼知关系匪轻，心存谨慎，如法调摄，始保万全。",
+   "bytes": 54144,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 89,
+   "text": "倘稍有不谨，以致小儿或为寒热所侵，或为饮食所伤，咎将谁诿乎？",
+   "bytes": 40608,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 90,
+   "text": "此不知调摄者，所以断不可与种也。",
+   "bytes": 21744,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 91,
+   "text": "禁忌\r\n\r\n\r\n种痘之家，房中最要洁净，切忌冲犯。",
+   "bytes": 27216,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 92,
+   "text": "最喜明亮，不可幽暗。",
+   "bytes": 15264,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 93,
+   "text": "择老成耐事之人，经过小儿出痘者，令其调护，不离左右。",
+   "bytes": 34416,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 94,
+   "text": "一切禁忌，俱当谨遵。",
+   "bytes": 15984,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 95,
+   "text": "勿詈骂呼怒，勿言语惊慌，勿对梳头，勿对搔痒，勿嗜酒，勿歌乐。",
+   "bytes": 41760,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 96,
+   "text": "凡房中淫液气，妇人经候气，腋下狐臭气，行远劳汗气，误烧头发气，误烧鱼骨气，吹灭灯烛气，硫磺柴烟气，葱蒜醉酒气，沟渠污浊气，悉宜避之。",
+   "bytes": 90720,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 97,
+   "text": "更当预嘱其左右之人，倘值迅雷、烈风、豪雨之变，大宜安定，勿使儿惊，其伸帐宜谨，盖覆宜密，切勿暴动生风。",
+   "bytes": 67680,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 98,
+   "text": "常烧避秽香，以避偶尔不正之气。",
+   "bytes": 21600,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 99,
+   "text": "再令人谨伺其门，不许生人往来，许僧、道、师、巫、孝服之人入室。",
+   "bytes": 43344,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 100,
+   "text": "以上禁忌，一一遵守则吉，稍有疏忽，每至败事。",
+   "bytes": 32112,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 101,
+   "text": "种痘者切宜谆谆告诫之。",
+   "bytes": 17424,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 102,
+   "text": "<strong>辟秽香</strong>\r\n南苍术（半斤） 川大黄（四两）\r\n上锉细片，炉中烧之，不可间断。",
+   "bytes": 48528,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 103,
+   "text": "可种\r\n\r\n\r\n小儿面部红润，精采明亮透达，印堂、山根、年寿、眼下、口角无青暗之色。",
+   "bytes": 50400,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 104,
+   "text": "两目黑白分明，视瞻平正，愈看愈有神气精光。",
+   "bytes": 30672,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 105,
+   "text": "囟不陷、不填。",
+   "bytes": 13248,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 106,
+   "text": "头不解颅。",
+   "bytes": 9648,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 107,
+   "text": "鼻孔不小。",
+   "bytes": 9648,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 108,
+   "text": "气清不浊。",
+   "bytes": 9936,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 109,
+   "text": "声音清亮。",
+   "bytes": 9936,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 110,
+   "text": "天柱骨正，颈不歪斜。",
+   "bytes": 16128,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 111,
+   "text": "骨肉相称，又宜紧束，肥不见肉，瘦不露骨。",
+   "bytes": 27936,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 112,
+   "text": "小便远而长，肾囊紧小，微带紫黑色，如荔枝壳。",
+   "bytes": 32976,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 113,
+   "text": "身无癫癣疮疥。",
+   "bytes": 12528,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 114,
+   "text": "项元结核。",
+   "bytes": 10800,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 115,
+   "text": "腹无积聚， 形气充实。",
+   "bytes": 16560,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 116,
+   "text": "精神强健。",
+   "bytes": 10080,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 117,
+   "text": "脏腑调顺。",
+   "bytes": 9936,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 118,
+   "text": "脉息和平。",
+   "bytes": 10368,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 119,
+   "text": "以上皆可种。",
+   "bytes": 10800,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 120,
+   "text": "不可种\r\n\r\n\r\n小儿面色青白，或黧黑、痿黄，无喜色，无精采。",
+   "bytes": 35856,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 121,
+   "text": "两目黑多白少，白睛带青色，视瞻歪斜，暗昧无神。",
+   "bytes": 33984,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 122,
+   "text": "囟陷囟填。",
+   "bytes": 10512,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 123,
+   "text": "解颅。",
+   "bytes": 7488,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 124,
+   "text": "囟不合。",
+   "bytes": 8928,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 125,
+   "text": "五软。",
+   "bytes": 7488,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 126,
+   "text": "五硬。",
+   "bytes": 7344,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 127,
+   "text": "龟胸。",
+   "bytes": 7488,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 128,
+   "text": "龟背。",
+   "bytes": 7488,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 129,
+   "text": "鹤膝。",
+   "bytes": 8208,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 130,
+   "text": "鼻孔小。",
+   "bytes": 8784,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 131,
+   "text": "气浊。",
+   "bytes": 7776,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 132,
+   "text": "声音不亮、不长，肉不束，骨松如发面样。",
+   "bytes": 27360,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 133,
+   "text": "身体瘦无肉。",
+   "bytes": 11088,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 134,
+   "text": "身有 癣、疮疥。",
+   "bytes": 15408,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 135,
+   "text": "腹有疳积。",
+   "bytes": 9792,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 136,
+   "text": "项有结核。",
+   "bytes": 10368,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 137,
+   "text": "病后元气未复。",
+   "bytes": 12384,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 138,
+   "text": "素有惊痫之证。",
+   "bytes": 12096,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 139,
+   "text": "失乳之后。",
+   "bytes": 10080,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 140,
+   "text": "气血不足。",
+   "bytes": 10080,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 141,
+   "text": "脾胃虚弱。",
+   "bytes": 9936,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 142,
+   "text": "精神倦怠。",
+   "bytes": 9792,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 143,
+   "text": "脉不和平。",
+   "bytes": 9936,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 144,
+   "text": "以上皆不可种。",
+   "bytes": 11520,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 145,
+   "text": "凡小儿父母，行事疏忽，不知调摄，不听禁忌，不信医药，过于溺爱骄纵者，亦断不可与种。",
+   "bytes": 54144,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 146,
+   "text": "水苗种法\r\n\r\n\r\n种痘之时，要细阅小儿气血冲和，脏腑均平，内无痰热食积所伤，外无六淫之气相侵，方可用上好痘痂种之。",
+   "bytes": 71424,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 147,
+   "text": "一岁者，用二十余粒。",
+   "bytes": 15120,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 148,
+   "text": "三四岁者，用三十余粒，置于净瓷钟内，以柳木作杵，碾为细末，以净水滴三五点入钟内，春温用，冬热用。",
+   "bytes": 63936,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 149,
+   "text": "干则再加水几点，总以调匀为度，不燥不湿。",
+   "bytes": 28224,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 150,
+   "text": "用新棉些须摊极薄片，裹所调痘屑在内，捏成枣核样，以红线拴定，仍留寸许，长则剪去。",
+   "bytes": 55152,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 151,
+   "text": "将苗纳入鼻孔，分男左、女右，不可离人，时时看守。",
+   "bytes": 34416,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 152,
+   "text": "倘小儿用手拈弄，急禁止之。",
+   "bytes": 19728,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 153,
+   "text": "或被嚏出，急将苗塞鼻内，不可稍缓，恐泄苗气。",
+   "bytes": 31680,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 154,
+   "text": "下苗后必六个时辰为度，然后取出。",
+   "bytes": 23040,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 155,
+   "text": "如遇天气严寒，多留数刻；",
+   "bytes": 18576,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 156,
+   "text": "若遇时令和暖，早取数刻亦可，要在临时斟酌。",
+   "bytes": 29520,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 157,
+   "text": "痘苗取出之后，其苗气渐次而入，传遍五脏。",
+   "bytes": 28224,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 158,
+   "text": "至七日始发热，发热三日而苗见，见苗三日而出齐，出齐三日而灌浆，浆足三日而回水结痂，大功成矣！",
+   "bytes": 61776,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 159,
+   "text": "五脏传送之理\r\n\r\n\r\n鼻者，肺之外窍也。",
+   "bytes": 22176,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 160,
+   "text": "水苗种法，以苗塞鼻中，其气先传于肺；",
+   "bytes": 27072,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 161,
+   "text": "肺主皮毛，肺传于心；",
+   "bytes": 16416,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 162,
+   "text": "心主血脉，心传于脾；",
+   "bytes": 16992,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 163,
+   "text": "脾主肌肉，脾传于肝；",
+   "bytes": 16272,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 164,
+   "text": "肝主筋，肝传于肾。",
+   "bytes": 14832,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 165,
+   "text": "肾主骨，痘毒藏骨髓之内。",
+   "bytes": 19152,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 166,
+   "text": "感苗气而发，其毒自骨髓尽达于筋，肾脏之毒解矣；",
+   "bytes": 32544,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 167,
+   "text": "自筋尽达于肌肉，肝脏之毒解矣；",
+   "bytes": 22176,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 168,
+   "text": "自肌肉尽达于血脉，脾脏之毒解矣；",
+   "bytes": 23472,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 169,
+   "text": "自血脉尽达于皮毛，心脏之毒解矣；",
+   "bytes": 23616,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 170,
+   "text": "自皮毛尽达于颗粒，肺脏之毒解矣。",
+   "bytes": 23616,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 171,
+   "text": "五脏之毒层递而解，然后毒化浆成，收靥落痂。",
+   "bytes": 29952,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 172,
+   "text": "此种痘传送之次序也，不可不知。",
+   "bytes": 21456,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 173,
+   "text": "旱苗种法\r\n\r\n\r\n旱苗种法，用银管约长五六寸，曲其颈，碾痘痂极细，纳于管端。",
+   "bytes": 45648,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 174,
+   "text": "按男左、女右，对准鼻孔吹入之，至七日而亦发热。",
+   "bytes": 33120,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 175,
+   "text": "今时多用此法，盖取其简便捷入，不致脱落而有透泄苗气之患也。",
+   "bytes": 40896,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 176,
+   "text": "第恐后人用之不善，轻吹之则不骤入，重吹之则迅烈难当。",
+   "bytes": 37296,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 177,
+   "text": "且恐流涕过多，苗随涕去，往往不验。",
+   "bytes": 24336,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 178,
+   "text": "今欲垂法后世，当取其法之和平稳当万全者，而则效之。",
+   "bytes": 36288,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 179,
+   "text": "此所以独取于水苗也。",
+   "bytes": 15408,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 180,
+   "text": "痘衣种法\r\n\r\n\r\n小儿出痘者，当长浆浆足之时，则彼痘气充盛，取其贴身里衣，与未出痘之儿女服之，服二三日，夜间亦不脱下，至九日、十一日始发热，此乃衣传。",
+   "bytes": 90432,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 181,
+   "text": "然恐气薄不透，多有不热不出，其法不灵，故不可用。",
+   "bytes": 31392,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 182,
+   "text": "痘浆种法\r\n\r\n\r\n择小儿出痘之顺者，取其痘浆以棉拭之，分男左、女右，塞入鼻中，亦能发痘。",
+   "bytes": 53424,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 183,
+   "text": "但取痘浆之时，不令本家知觉，捏破痘浆，盗以作种，使彼真气宣泄，毒不能解，此忍心害理不仁之事也。",
+   "bytes": 63216,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 184,
+   "text": "同志者切宜深恶而痛绝之，又岂可尤而效之也哉！",
+   "bytes": 29664,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 185,
+   "text": "信苗\r\n\r\n\r\n种痘发热以前，小儿面部上忽出颗粒似痘，名曰信苗，此痘之将发毒气之标也。",
+   "bytes": 50688,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 186,
+   "text": "色红而软，听之自消。",
+   "bytes": 16416,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 187,
+   "text": "若红紫坚硬，有如鱼目者，急以银针挑破，上以二圣散则无虞。",
+   "bytes": 37584,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 188,
+   "text": "<strong>二圣散</strong>\r\n明雄黄 紫草（各等分）\r\n共碾为细末，用油胭脂调上。",
+   "bytes": 42048,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 189,
+   "text": "补种\r\n\r\n\r\n下苗后，宜令亲切之人左右看守，恐他人用心之不慎也。",
+   "bytes": 36000,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 190,
+   "text": "若视为泛常，看守疏忽，恐小儿恶其苗塞鼻中，不时捏出，使苗气一泄，种多不验。",
+   "bytes": 49536,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 191,
+   "text": "所以种而不发者亦有之也。",
+   "bytes": 19584,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 192,
+   "text": "然或小儿五内壮实，不受苗气，艰于传进，不发者亦有之。",
+   "bytes": 36000,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 193,
+   "text": "更有胎毒深邃，潜藏内蓄，虽苗气传至，不能引出，不发者亦有之。",
+   "bytes": 42192,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 194,
+   "text": "俱当俟逾十一日为度，过此不发，然后察天时和顺，再为补种之亦可。",
+   "bytes": 40320,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 195,
+   "text": "自出\r\n\r\n\r\n种痘以七日为期。",
+   "bytes": 16416,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 196,
+   "text": "五脏传遍始发热者，常也。",
+   "bytes": 18720,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 197,
+   "text": "或有至九日、十一日而发者，此传送迟慢之故，亦无足虑。",
+   "bytes": 35280,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 198,
+   "text": "若发热于五日以前，此时苗气尚未传至，其毒何由而发？",
+   "bytes": 32976,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 199,
+   "text": "必因种后适逢天行时气，小儿感染而成。",
+   "bytes": 25920,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 200,
+   "text": "是乃自出之痘，非关苗气出引者。",
+   "bytes": 22320,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 201,
+   "text": "种痘者不可不知，要当于未种之时，预为申明其说焉。",
+   "bytes": 32112,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 202,
+   "text": "治法\r\n\r\n\r\n种痘乃引毒达表，乘儿安宁无病之时，事属顺吉，又何言治。",
+   "bytes": 38880,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 203,
+   "text": "然恐痘家过于溺爱，起居不谨，饮食不节，此病所由生也，故治法亦所不免。",
+   "bytes": 45936,
+   "ok": true,
+   "skip": false
+  },
+  {
+   "i": 204,
+   "text": "当悉照治正痘之法，治之可也。",
+   "bytes": 21312,
+   "ok": true,
+   "skip": false
+  }
+ ],
+ "failed": [],
+ "skipped": 0,
+ "degraded": false,
+ "complete": true,
+ "ok_segments": 204
+}
