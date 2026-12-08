@@ -1,0 +1,630 @@
+{
+ "voice": "zh-CN-XiaoxiaoNeural",
+ "mode": "sentence",
+ "items": [
+  {
+   "book": "lunyu-xueer",
+   "index": 0,
+   "text": "子曰：“学而时习之，不亦说乎？",
+   "file": "lunyu-xueer-01.mp3",
+   "sha256": "417a6ddd080566c77396340f58791d8131f5e7f8c851ae31bf36e9764585b267",
+   "bytes": 21168
+  },
+  {
+   "book": "lunyu-xueer",
+   "index": 1,
+   "text": "有朋自远方来，不亦乐乎？",
+   "file": "lunyu-xueer-02.mp3",
+   "sha256": "f028117509bdc0f4b01af80ef8faa04a925e9f12d053b69240621628108eaa18",
+   "bytes": 17568
+  },
+  {
+   "book": "lunyu-xueer",
+   "index": 2,
+   "text": "人不知而不愠，不亦君子乎？”",
+   "file": "lunyu-xueer-03.mp3",
+   "sha256": "a816cee7de23a8965c3c0287aabec4a985a27972c72e28719aceccb38a104963",
+   "bytes": 18576
+  },
+  {
+   "book": "lunyu-xueer",
+   "index": 3,
+   "text": "有子曰：“其为人也孝弟，而好犯上者，鲜矣；",
+   "file": "lunyu-xueer-04.mp3",
+   "sha256": "c9779b01d22419e4f234549f7d8c57255ed26daf296d2a436eca5fa97c81a477",
+   "bytes": 29664
+  },
+  {
+   "book": "lunyu-xueer",
+   "index": 4,
+   "text": "不好犯上，而好作乱者，未之有也。",
+   "file": "lunyu-xueer-05.mp3",
+   "sha256": "8a10dd71e8ecd98cc8a4f4bebb21360fc21749db5ff64335d5067fefd3f5de44",
+   "bytes": 23472
+  },
+  {
+   "book": "lunyu-xueer",
+   "index": 5,
+   "text": "君子务本，本立而道生。",
+   "file": "lunyu-xueer-06.mp3",
+   "sha256": "8404338a47fb5d4ee8e7d54bbb1b40f54a4c1fc64c11a697aefcbaa87e448910",
+   "bytes": 16704
+  },
+  {
+   "book": "lunyu-xueer",
+   "index": 6,
+   "text": "孝弟也者，其为仁之本与！”",
+   "file": "lunyu-xueer-07.mp3",
+   "sha256": "358c0f2247824bf3d280e270e65188399c93419e09e4517f788bddd7df9e47bb",
+   "bytes": 18000
+  },
+  {
+   "book": "lunyu-xueer",
+   "index": 7,
+   "text": "子曰：“巧言令色，鲜矣仁。”",
+   "file": "lunyu-xueer-08.mp3",
+   "sha256": "8e808838e5a9ca3099859584ba6dca824d0d6792121a7e5ded4cd3a60092106b",
+   "bytes": 19440
+  },
+  {
+   "book": "lunyu-xueer",
+   "index": 8,
+   "text": "曾子曰：“吾日三省吾身：为人谋而不忠乎？",
+   "file": "lunyu-xueer-09.mp3",
+   "sha256": "355fd97fc766a559066bfe8e8c3b1bdfdb54fb418aad1408aa66c1832ab22c8c",
+   "bytes": 27504
+  },
+  {
+   "book": "lunyu-xueer",
+   "index": 9,
+   "text": "与朋友交而不信乎？",
+   "file": "lunyu-xueer-10.mp3",
+   "sha256": "05c7fc6965ed3de89d41845cc15647a35a4d2e1ee188ea62aaf8ae06a708463c",
+   "bytes": 13968
+  },
+  {
+   "book": "lunyu-xueer",
+   "index": 10,
+   "text": "传不习乎？”",
+   "file": "lunyu-xueer-11.mp3",
+   "sha256": "cfb0eb096a93d392602e199a5c8582e9021f2236a969749f4b8af26b2bac1bd4",
+   "bytes": 9648
+  },
+  {
+   "book": "lunyu-xueer",
+   "index": 11,
+   "text": "子曰：“道千乘之国，敬事而信，节用而爱人，使民以时。”",
+   "file": "lunyu-xueer-12.mp3",
+   "sha256": "54ea4453c05c9b7e2faedb419ced6861ba403ebd054116f2e5bfbd0fffafd902",
+   "bytes": 36720
+  },
+  {
+   "book": "lunyu-xueer",
+   "index": 12,
+   "text": "子曰：“弟子入则孝，出则弟，谨而信，泛爱众，而亲仁。",
+   "file": "lunyu-xueer-13.mp3",
+   "sha256": "fed0780086282e26d49c2359f42770f087adab724f13878bba5b828c977b96c7",
+   "bytes": 37008
+  },
+  {
+   "book": "lunyu-xueer",
+   "index": 13,
+   "text": "行有余力，则以学文。”",
+   "file": "lunyu-xueer-14.mp3",
+   "sha256": "53fc73158544b0a056c973fca70530708ac8b6b286b1d228364b597ebfb58b4b",
+   "bytes": 15552
+  },
+  {
+   "book": "lunyu-xueer",
+   "index": 14,
+   "text": "子夏曰：“贤贤易色；",
+   "file": "lunyu-xueer-15.mp3",
+   "sha256": "70c83cdc1e428108d38db6fa6b75c276a765bdc9cb820100ea5de55314ac6060",
+   "bytes": 15552
+  },
+  {
+   "book": "lunyu-xueer",
+   "index": 15,
+   "text": "事父母，能竭其力；",
+   "file": "lunyu-xueer-16.mp3",
+   "sha256": "c91d124a24300420b2c0641b00055f4ea5d5e42dcfc96e1abef05605ec1c2327",
+   "bytes": 15120
+  },
+  {
+   "book": "lunyu-xueer",
+   "index": 16,
+   "text": "事君，能致其身；",
+   "file": "lunyu-xueer-17.mp3",
+   "sha256": "7c6acb834466a28327b28a8d94c579cce1f9aa5de23a5d85bcc6dea4b0a417aa",
+   "bytes": 14688
+  },
+  {
+   "book": "lunyu-xueer",
+   "index": 17,
+   "text": "与朋友交，言而有信。",
+   "file": "lunyu-xueer-18.mp3",
+   "sha256": "42cba1b1c8e4cfdfc9759ee8487bde08f68be08a7d216df760bf1b2dd82b2e9b",
+   "bytes": 15552
+  },
+  {
+   "book": "lunyu-xueer",
+   "index": 18,
+   "text": "虽曰未学，吾必谓之学矣。”",
+   "file": "lunyu-xueer-19.mp3",
+   "sha256": "6d33ec6cdc62512abcc92bab3d96e2f9413774fce07e36839262626de5975f9e",
+   "bytes": 18720
+  },
+  {
+   "book": "lunyu-xueer",
+   "index": 19,
+   "text": "子曰：“君子不重则不威，学则不固。",
+   "file": "lunyu-xueer-20.mp3",
+   "sha256": "00826ffe6806b4627c4e719b58856d290ff74be193a78dc01c31e1ee665a35d7",
+   "bytes": 24048
+  },
+  {
+   "book": "lunyu-xueer",
+   "index": 20,
+   "text": "主忠信，无友不如己者，过则勿惮改。”",
+   "file": "lunyu-xueer-21.mp3",
+   "sha256": "e0ab9109289c76d018647c243a85e5ffba88a7735c704a5d46e0496276696443",
+   "bytes": 23328
+  },
+  {
+   "book": "lunyu-xueer",
+   "index": 21,
+   "text": "曾子曰：“慎终追远，民德归厚矣。”",
+   "file": "lunyu-xueer-22.mp3",
+   "sha256": "0a8e6d8159368c803a5e31d7ef112db739a3def9470ab6beffff55c37d35f6d0",
+   "bytes": 23040
+  },
+  {
+   "book": "lunyu-xueer",
+   "index": 22,
+   "text": "子曰：“君子食无求饱，居无求安，敏于事而慎于言，就有道而正焉，可谓好学也已。”",
+   "file": "lunyu-xueer-23.mp3",
+   "sha256": "a2d5709d05b4f24c236705a1f97434eeec8bba1859e1a7035d0abae29436ab63",
+   "bytes": 50400
+  },
+  {
+   "book": "daodejing-1",
+   "index": 0,
+   "text": "道可道，非常道。",
+   "file": "daodejing-1-01.mp3",
+   "sha256": "f5bdb4b02bf5c244457eb8dd93a5506db91cb77a9f0809f47838fd2f5e6a8f8d",
+   "bytes": 13680
+  },
+  {
+   "book": "daodejing-1",
+   "index": 1,
+   "text": "名可名，非常名。",
+   "file": "daodejing-1-02.mp3",
+   "sha256": "fca3ee6ed3607c05ca70c9c2528cb60dcba28ec5d1e73eadf55472231aa433ba",
+   "bytes": 14112
+  },
+  {
+   "book": "daodejing-1",
+   "index": 2,
+   "text": "无名天地之始；",
+   "file": "daodejing-1-03.mp3",
+   "sha256": "b9975ca5b8af8886b89d5bbfb10162337e4394e28629d54b13e1758eb5bcdb69",
+   "bytes": 12384
+  },
+  {
+   "book": "daodejing-1",
+   "index": 3,
+   "text": "有名万物之母。",
+   "file": "daodejing-1-04.mp3",
+   "sha256": "f27a894e16f05104b3a726aa6e1c016476e851ab17f7534b11f73fde5adcbb72",
+   "bytes": 11520
+  },
+  {
+   "book": "daodejing-1",
+   "index": 4,
+   "text": "故常无欲，以观其妙；",
+   "file": "daodejing-1-05.mp3",
+   "sha256": "a0d7049b4e0db0bfca8715e7ed5b7344a79ec8115e6bdffeb18cee28cdab52cf",
+   "bytes": 15984
+  },
+  {
+   "book": "daodejing-1",
+   "index": 5,
+   "text": "常有欲，以观其徼。",
+   "file": "daodejing-1-06.mp3",
+   "sha256": "4564f84029587cfa277187ad7559dd745568efd8cffb608621a32250b79dd3b4",
+   "bytes": 15120
+  },
+  {
+   "book": "daodejing-1",
+   "index": 6,
+   "text": "此两者，同出而异名，同谓之玄。",
+   "file": "daodejing-1-07.mp3",
+   "sha256": "7ebf9899f053b7311ac1da586627198384a2a98f158166208858fac4b3b1cbd2",
+   "bytes": 22320
+  },
+  {
+   "book": "daodejing-1",
+   "index": 7,
+   "text": "玄之又玄，众妙之门。",
+   "file": "daodejing-1-08.mp3",
+   "sha256": "df9bd20379275cdff54c58220955e11896ddb5a204bc1100ba3dfb6388147da8",
+   "bytes": 16992
+  },
+  {
+   "book": "daodejing-2",
+   "index": 0,
+   "text": "天下皆知美之为美，斯恶已；",
+   "file": "daodejing-2-01.mp3",
+   "sha256": "89d1d22a5eeee3cceaa6dae55e366b481bdb783cbd6903bd829f1f86d36efb3b",
+   "bytes": 20016
+  },
+  {
+   "book": "daodejing-2",
+   "index": 1,
+   "text": "皆知善之为善，斯不善已。",
+   "file": "daodejing-2-02.mp3",
+   "sha256": "2105b2b44c4957dd65dfae6501452d2bde6fd51750a2e1442033e64aa4838088",
+   "bytes": 19008
+  },
+  {
+   "book": "daodejing-2",
+   "index": 2,
+   "text": "故有无相生，难易相成，长短相形，高下相倾，音声相和，前后相随。",
+   "file": "daodejing-2-03.mp3",
+   "sha256": "ace66e667307d63a50e72f636b3e2d8d951ad80e2e799a5339401cbb25711601",
+   "bytes": 44784
+  },
+  {
+   "book": "daodejing-2",
+   "index": 3,
+   "text": "是以圣人处无为之事，行不言之教；",
+   "file": "daodejing-2-04.mp3",
+   "sha256": "c75043d417fe056dbb5b0247dcb55ee43253315d49a73cd09a7e1592a43bc7c8",
+   "bytes": 22320
+  },
+  {
+   "book": "daodejing-2",
+   "index": 4,
+   "text": "万物作焉而不辞，生而不有，为而不恃，功成而弗居。",
+   "file": "daodejing-2-05.mp3",
+   "sha256": "fbdfee73a32a8d0dd795389d5a975c37dec791cbb44276687de9d8f60bb67a1d",
+   "bytes": 32544
+  },
+  {
+   "book": "daodejing-2",
+   "index": 5,
+   "text": "夫唯弗居，是以不去。",
+   "file": "daodejing-2-06.mp3",
+   "sha256": "e5d4023c5311bf78823ae671c8011fa17f175abfb67912ea49cc4261e4b171c9",
+   "bytes": 15840
+  },
+  {
+   "book": "tangshi",
+   "index": 0,
+   "text": "静夜思 · 李白",
+   "file": "tangshi-01.mp3",
+   "sha256": "26df033ee24ec320b18ff548f2c9e71c258c267bca4be17656087663e0004356",
+   "bytes": 12960
+  },
+  {
+   "book": "tangshi",
+   "index": 1,
+   "text": "床前明月光，疑是地上霜。",
+   "file": "tangshi-02.mp3",
+   "sha256": "82d69cd5b2b68d3bf1d4d25a8d03c4581e0c7eab4e10389666e642ead2ae7948",
+   "bytes": 19008
+  },
+  {
+   "book": "tangshi",
+   "index": 2,
+   "text": "举头望明月，低头思故乡。",
+   "file": "tangshi-03.mp3",
+   "sha256": "41600ffefdcc7ab501d49b9dd3f37a6b083b751dcd1a0f86217fe5951dcb660e",
+   "bytes": 18576
+  },
+  {
+   "book": "tangshi",
+   "index": 3,
+   "text": "春晓 · 孟浩然",
+   "file": "tangshi-04.mp3",
+   "sha256": "7da2b740ea425589c0609b43e430b39d139a3c7dfe7cb3dd3be0a44c4d6d625a",
+   "bytes": 13248
+  },
+  {
+   "book": "tangshi",
+   "index": 4,
+   "text": "春眠不觉晓，处处闻啼鸟。",
+   "file": "tangshi-05.mp3",
+   "sha256": "9d05c56479bfd379e95f8584c39d1e163b60a0733cfd37b4a19d8fe1c1677376",
+   "bytes": 18720
+  },
+  {
+   "book": "tangshi",
+   "index": 5,
+   "text": "夜来风雨声，花落知多少。",
+   "file": "tangshi-06.mp3",
+   "sha256": "b6bf3096e63d13e556bd07a97ed13eb961f4308105732f7c43c7b01db5568f9f",
+   "bytes": 18576
+  },
+  {
+   "book": "tangshi",
+   "index": 6,
+   "text": "登鹳雀楼 · 王之涣",
+   "file": "tangshi-07.mp3",
+   "sha256": "4c21b8bdacc83f43214d079b24caf55f0232ac6a5f2ed7f8c8670deaa275df80",
+   "bytes": 15120
+  },
+  {
+   "book": "tangshi",
+   "index": 7,
+   "text": "白日依山尽，黄河入海流。",
+   "file": "tangshi-08.mp3",
+   "sha256": "cf03faaf82ac4d02c176f35933409d0adc0a5f71aa9b4c021a7b8c149c2dc7a2",
+   "bytes": 18720
+  },
+  {
+   "book": "tangshi",
+   "index": 8,
+   "text": "欲穷千里目，更上一层楼。",
+   "file": "tangshi-09.mp3",
+   "sha256": "2869b4962b6527566bf1e30dc40bbc604026f958ffad8cb7b4b29e48510ad749",
+   "bytes": 18144
+  },
+  {
+   "book": "tangshi",
+   "index": 9,
+   "text": "相思 · 王维",
+   "file": "tangshi-10.mp3",
+   "sha256": "b8be3958b64b1f6f0d97700d7258014ec61cd361833ea24df12275f9d73408cb",
+   "bytes": 12096
+  },
+  {
+   "book": "tangshi",
+   "index": 10,
+   "text": "红豆生南国，春来发几枝。",
+   "file": "tangshi-11.mp3",
+   "sha256": "82a7fa6b7799333d235cf55cf055135484054ffc7fcc5a1ff5d91bb0ac95a9c3",
+   "bytes": 18864
+  },
+  {
+   "book": "tangshi",
+   "index": 11,
+   "text": "愿君多采撷，此物最相思。",
+   "file": "tangshi-12.mp3",
+   "sha256": "aa8742a6b363618a33e56fe100ed1351f599ccbfa2d33e263c08c82a5fb0314b",
+   "bytes": 19296
+  },
+  {
+   "book": "tangshi",
+   "index": 12,
+   "text": "江雪 · 柳宗元",
+   "file": "tangshi-13.mp3",
+   "sha256": "07af6de1135a54f12e445936a3233d7fe0416c3191319504b5383bbae21b67cf",
+   "bytes": 13248
+  },
+  {
+   "book": "tangshi",
+   "index": 13,
+   "text": "千山鸟飞绝，万径人踪灭。",
+   "file": "tangshi-14.mp3",
+   "sha256": "7384b0234124912985c3fbe6d1d7bf6d0c2e11a5f393933146baa9d4178825a8",
+   "bytes": 19296
+  },
+  {
+   "book": "tangshi",
+   "index": 14,
+   "text": "孤舟蓑笠翁，独钓寒江雪。",
+   "file": "tangshi-15.mp3",
+   "sha256": "d10afddd7577bc4ab6e27698226b3c122a44c814ad1e5239844f7d82e2f717db",
+   "bytes": 18576
+  },
+  {
+   "book": "sanzijing",
+   "index": 0,
+   "text": "人之初，性本善。",
+   "file": "sanzijing-01.mp3",
+   "sha256": "9664b7fed0f1639c93c3864f3c635eccdbd0cae417a972e27dc2b2560db47429",
+   "bytes": 14112
+  },
+  {
+   "book": "sanzijing",
+   "index": 1,
+   "text": "性相近，习相远。",
+   "file": "sanzijing-02.mp3",
+   "sha256": "8d5d39f76e7719c0aa6411c2c31a016c57ef90297c582de532f94a96fc9dfb7c",
+   "bytes": 14544
+  },
+  {
+   "book": "sanzijing",
+   "index": 2,
+   "text": "苟不教，性乃迁。",
+   "file": "sanzijing-03.mp3",
+   "sha256": "fd6596ed64cec1b1cc383bd4d92aefd56d528bb775634e0bf131ae0325eb0774",
+   "bytes": 13968
+  },
+  {
+   "book": "sanzijing",
+   "index": 3,
+   "text": "教之道，贵以专。",
+   "file": "sanzijing-04.mp3",
+   "sha256": "3bb420d9d0fcf32812ba0cc3745947e3b0dc291b628fee849958e3e293dfedfe",
+   "bytes": 13536
+  },
+  {
+   "book": "sanzijing",
+   "index": 4,
+   "text": "昔孟母，择邻处。",
+   "file": "sanzijing-05.mp3",
+   "sha256": "6279e70c83d21476436abe424c917c92774bdcc5f7b96fc46256a57b8e3cb276",
+   "bytes": 14112
+  },
+  {
+   "book": "sanzijing",
+   "index": 5,
+   "text": "子不学，断机杼。",
+   "file": "sanzijing-06.mp3",
+   "sha256": "e20961f60e8b75ed64af87d04ab34fd00e0050aa655ca9f271952921e7352564",
+   "bytes": 13968
+  },
+  {
+   "book": "sanzijing",
+   "index": 6,
+   "text": "窦燕山，有义方。",
+   "file": "sanzijing-07.mp3",
+   "sha256": "c47ec11171f1efc52b4ea146e2e516aba0bcca76ab9b8d6a37eae07553d623c8",
+   "bytes": 13536
+  },
+  {
+   "book": "sanzijing",
+   "index": 7,
+   "text": "教五子，名俱扬。",
+   "file": "sanzijing-08.mp3",
+   "sha256": "d80e2b24b0468c79be4caf3b876f2665096c11dc0f9802fee11c3c71492c3b1d",
+   "bytes": 13968
+  },
+  {
+   "book": "sanzijing",
+   "index": 8,
+   "text": "养不教，父之过。",
+   "file": "sanzijing-09.mp3",
+   "sha256": "177ed0df16ca6a1f99267b814f2d525d255bfc3245e64b64525b2e2774a99545",
+   "bytes": 13824
+  },
+  {
+   "book": "sanzijing",
+   "index": 9,
+   "text": "教不严，师之惰。",
+   "file": "sanzijing-10.mp3",
+   "sha256": "733e01aa8bf7634f40d61af2b01b3358a228b9aaa9f2223eb41bc57c5bed7fb1",
+   "bytes": 13824
+  },
+  {
+   "book": "sanzijing",
+   "index": 10,
+   "text": "子不学，非所宜。",
+   "file": "sanzijing-11.mp3",
+   "sha256": "b0e8d0fc8a1cfec9adb10d5941f65826ecd783c79964c3e2e77f90828e890139",
+   "bytes": 14112
+  },
+  {
+   "book": "sanzijing",
+   "index": 11,
+   "text": "幼不学，老何为？",
+   "file": "sanzijing-12.mp3",
+   "sha256": "5f61d295e91784ec8dc5f1550ef3280fbb1ec1716a449fc2a3334cfb3fde92cb",
+   "bytes": 13536
+  },
+  {
+   "book": "sanzijing",
+   "index": 12,
+   "text": "玉不琢，不成器。",
+   "file": "sanzijing-13.mp3",
+   "sha256": "d2556b20d3c29cbe5ee3738ac59c20c8da601b0821a6833affa76fac264264cf",
+   "bytes": 13536
+  },
+  {
+   "book": "sanzijing",
+   "index": 13,
+   "text": "人不学，不知义。",
+   "file": "sanzijing-14.mp3",
+   "sha256": "2c2f41b18f5a50799b47763fcd74bf67b59059fbfb15438aae361ed198e4cedf",
+   "bytes": 13824
+  },
+  {
+   "book": "qianziwen",
+   "index": 0,
+   "text": "天地玄黄，宇宙洪荒。",
+   "file": "qianziwen-01.mp3",
+   "sha256": "87ef7de1ffc809ede4dcfb7413cb65f951360dbd455c00b30c4519832bc274cf",
+   "bytes": 16128
+  },
+  {
+   "book": "qianziwen",
+   "index": 1,
+   "text": "日月盈昃，辰宿列张。",
+   "file": "qianziwen-02.mp3",
+   "sha256": "2a0fbf1fbacffd44bf0ef2c8ee83a896037a7c9ae4c3ddfe3bbd23da1f80633f",
+   "bytes": 16128
+  },
+  {
+   "book": "qianziwen",
+   "index": 2,
+   "text": "寒来暑往，秋收冬藏。",
+   "file": "qianziwen-03.mp3",
+   "sha256": "6f24a27189279d6dd3ed5df4e9afed203033f90f5a698ded66475430e62cd2d4",
+   "bytes": 16704
+  },
+  {
+   "book": "qianziwen",
+   "index": 3,
+   "text": "闰余成岁，律吕调阳。",
+   "file": "qianziwen-04.mp3",
+   "sha256": "385a978b4d0155e4ae15a5b633b0b7b76367735612af4d347a9fbbf13694c67a",
+   "bytes": 16272
+  },
+  {
+   "book": "qianziwen",
+   "index": 4,
+   "text": "云腾致雨，露结为霜。",
+   "file": "qianziwen-05.mp3",
+   "sha256": "8a204ff59585ac44ea36771faa8781b18e8e09c542afdac3db1fa21830396137",
+   "bytes": 16416
+  },
+  {
+   "book": "qianziwen",
+   "index": 5,
+   "text": "金生丽水，玉出昆冈。",
+   "file": "qianziwen-06.mp3",
+   "sha256": "f7d9b6ea27e14cda31524c6387168a519bf37e67cd5bf22401a02e982dfb524e",
+   "bytes": 15984
+  },
+  {
+   "book": "qianziwen",
+   "index": 6,
+   "text": "剑号巨阙，珠称夜光。",
+   "file": "qianziwen-07.mp3",
+   "sha256": "7ff267008c6097d42f4c2ba52b7de697fb6679c671f74d0c8b0c90d9381a572b",
+   "bytes": 16272
+  },
+  {
+   "book": "qianziwen",
+   "index": 7,
+   "text": "果珍李柰，菜重芥姜。",
+   "file": "qianziwen-08.mp3",
+   "sha256": "4ae459e98541be10e819b1358dabc1f84e2649e986a8b6e3de6604866f2f082f",
+   "bytes": 16416
+  },
+  {
+   "book": "qianziwen",
+   "index": 8,
+   "text": "海咸河淡，鳞潜羽翔。",
+   "file": "qianziwen-09.mp3",
+   "sha256": "f06c854ff04ebc01b6f53b61d8d7bd587b2a7cd2b4d81d08ea480c810fecf96d",
+   "bytes": 16704
+  },
+  {
+   "book": "qianziwen",
+   "index": 9,
+   "text": "龙师火帝，鸟官人皇。",
+   "file": "qianziwen-10.mp3",
+   "sha256": "e644724288975c350b9f5cd8d0381b40b6d36224299b4aca5c1e424a9b9325e7",
+   "bytes": 16272
+  },
+  {
+   "book": "qianziwen",
+   "index": 10,
+   "text": "始制文字，乃服衣裳。",
+   "file": "qianziwen-11.mp3",
+   "sha256": "b0f7c4c8574acd4f0dc986a69e925073d2b71206a2a585cf195e9483f09cfd1a",
+   "bytes": 16416
+  },
+  {
+   "book": "qianziwen",
+   "index": 11,
+   "text": "推位让国，有虞陶唐。",
+   "file": "qianziwen-12.mp3",
+   "sha256": "f72d63d191d7762e624fb6154fd7828f2a2fb194202a61d5b87e5e1268e8d098",
+   "bytes": 15840
+  }
+ ]
+}
