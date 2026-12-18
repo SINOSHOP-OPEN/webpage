@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>北斗七星酒店定深悬浮旋转发电技术 · 代码仿真验证开源站</title>
+<meta name="description" content="北斗七星酒店定深悬浮旋转发电技术数据集的脱敏判定逻辑开源案例：四引擎、19720 行判定矩阵、15 分钟可复算教程，兼作 AI 学堂教学材料。">
+<meta name="keywords" content="北斗七星,悬浮酒店,潮汐发电,动态载荷抵消,代码仿真,布尔判定,可复算,开源案例,AI学堂">
+<style>
+:root{
+  --navy:#142640; --navy2:#20405e; --navy3:#1a3d54;
+  --gold:#d9a93f; --gold-soft:#f3e6c6;
+  --ink:#1d1d1f; --sub:#55555a; --line:#d8d8d4;
+  --bg:#fafaf8; --card:#fff; --soft:#f2f4f8;
+  --ok:#26a269; --warn:#e5a50a; --stop:#c01c28;
+  --code-bg:#0f1622; --code-ink:#d6e2f0;
+  --grad:linear-gradient(135deg,#142640 0%,#20405e 55%,#1a3d54 100%);
+}
+@media (prefers-color-scheme:dark){
+  :root{--ink:#e8e8e4;--sub:#a9a9ad;--line:#3a3a3e;--bg:#141416;--card:#1e1e22;--soft:#24242a;--gold-soft:#3a3020;}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  color:var(--ink);background:var(--bg);line-height:1.8;-webkit-font-smoothing:antialiased}
+a{color:#1a5fb4;text-decoration:none}a:hover{text-decoration:underline}
+h2,h3{scroll-margin-top:80px}
+.banner{background:var(--grad);color:#f2f3f5;padding:.85rem 1.5rem;position:sticky;top:0;z-index:50;box-shadow:0 2px 14px rgba(0,0,0,.18)}
+.banner-in{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.banner b{font-size:.95rem;letter-spacing:.03em}
+.banner .tag{margin-left:auto;font-size:.78rem;opacity:.85;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:2px 12px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px 60px}
+header.hero{background:var(--grad);color:#fff;padding:clamp(40px,7vh,72px) 20px clamp(28px,5vh,48px);text-align:center}
+.hero-in{max-width:900px;margin:0 auto}
+.eyebrow{font-size:.78rem;letter-spacing:.28em;color:var(--gold);text-transform:uppercase;margin:0 0 12px}
+h1{font-size:clamp(1.6rem,4vw,2.5rem);line-height:1.35;margin:0 0 14px;font-family:"Songti SC","STSong",serif}
+.lede{font-size:1.02rem;opacity:.92;margin:0 auto;max-width:760px}
+.hero-meta{margin-top:22px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.hero-meta span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:8px;padding:6px 14px;font-size:.85rem}
+section{padding:34px 0;border-bottom:1px solid var(--line)}
+h2.sec{font-size:1.35rem;border-left:4px solid var(--gold);padding-left:12px;margin:0 0 16px;color:var(--navy)}
+@media (prefers-color-scheme:dark){h2.sec{color:#8ec5ff}}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.card h3{margin:0 0 8px;font-size:1.02rem;color:var(--navy)}
+@media (prefers-color-scheme:dark){.card h3{color:#8ec5ff}}
+.card p{margin:0;font-size:.92rem;color:var(--sub)}
+table{width:100%;border-collapse:collapse;font-size:.9rem;background:var(--card)}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:600}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{position:relative;padding:12px 12px 12px 48px;margin:8px 0;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:12px;top:12px;width:26px;height:26px;background:var(--navy);color:#fff;border-radius:50%;display:grid;place-items:center;font-size:.85rem}
+pre{background:var(--code-bg);color:var(--code-ink);border-radius:10px;padding:14px;overflow:auto;font-size:.82rem;line-height:1.55}
+code{font-family:ui-monospace,Consolas,"Liberation Mono",monospace}
+pre code{white-space:pre}
+.engine{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:12px 0}
+.engine summary{cursor:pointer;font-weight:600;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.engine .fname{font-family:ui-monospace,Consolas,monospace;color:var(--navy)}
+@media (prefers-color-scheme:dark){.engine .fname{color:#8ec5ff}}
+.badge{font-size:.75rem;background:var(--gold-soft);color:#7a5a10;border-radius:999px;padding:2px 10px;font-weight:500}
+.eng-desc{font-size:.88rem;color:var(--sub);margin:8px 0}
+.pill{display:inline-block;font-size:.78rem;border-radius:999px;padding:2px 10px;margin:2px;background:var(--soft);border:1px solid var(--line)}
+.pill.pub{background:#e6f4ea;color:#1a7f37;border-color:#b7e0c2}
+.pill.keep{background:#fdecec;color:#a52020;border-color:#f3c4c4}
+@media (prefers-color-scheme:dark){.pill.pub{background:#173024;color:#7fe0a0}.pill.keep{background:#3a1f1f;color:#ff9a9a}}
+.note{background:var(--soft);border-left:4px solid var(--warn);padding:12px 16px;border-radius:0 8px 8px 0;font-size:.92rem;margin:14px 0}
+.okline{color:var(--ok);font-weight:600}
+.footer{text-align:center;color:var(--sub);font-size:.85rem;padding:26px 20px}
+.toc a{display:inline-block;margin:4px 12px 4px 0;font-size:.9rem}
+.mini{font-size:.82rem;color:var(--sub)}
+</style>
+</head>
+<body>
+<div class="banner"><div class="banner-in">
+  <b>SINOSHOP · 代码仿真验证开源案例</b>
+  <span class="tag">方法层 / 可复算判定</span>
+</div></div>
+
+<header class="hero"><div class="hero-in">
+  <p class="eyebrow">Open Verification Case · AI Academy Material</p>
+  <h1>北斗七星酒店定深悬浮旋转发电技术<br>代码仿真验证开源站</h1>
+  <p class="lede">把「恒高悬浮、独立潮汐发电、空间布局与外围系统」的工程原则，转写成一组语义档位上的布尔判定。给定输入档位，判定逻辑可被逐行复算；人为构造的违规组合会被拦截。本站既是开源验证案例，也是 AI 学堂的教学材料。</p>
+  <div class="hero-meta">
+    <span>4 个判定引擎</span><span>19720 行矩阵</span><span>Python 标准库</span><span>15 分钟复算</span>
+  </div>
+</div></header>
+
+<main class="wrap">
+
+<section id="start">
+  <h2 class="sec">先读这个：三条边界声明</h2>
+  <div class="cards">
+    <div class="card"><h3>验证的是什么</h3><p>验证的是<span class="okline">判定逻辑可复算性</span>：输入语义档位，引擎是否按既定规则给出一致的布尔结论，违规组合是否被拦截。它不是物理场仿真，也不是工程性能或安全结论。</p></div>
+    <div class="card"><h3>物理边界</h3><p>本技术主体为水面浮式平台，主体浮出水面，模块内外压差有限。因此不适用深水潜没结构的「内外压平衡」技术；压载水舱用于定深与浮力调节，属不同范畴。</p></div>
+    <div class="card"><h3>公开到哪一层</h3><p>公开的是<span class="pill pub">名称与代号</span><span class="pill pub">方法与判定逻辑</span>。真实尺寸、配比、控制律、标定值等<span class="pill keep">实现层内容</span>不属于本站范围。</p></div>
+  </div>
+</section>
+
+<section id="subject">
+  <h2 class="sec">四大技术主体（公开层名称）</h2>
+  <table>
+    <thead><tr><th>技术主体</th><th>定性定位</th></tr></thead>
+    <tbody>
+      <tr><td>MOD-STD 标准模块</td><td>表面平台与水下压载舱平台构成的自浮式定深悬浮模块构型</td></tr>
+      <tr><td>MOD-DM 模块</td><td>酒店舱体的另一规格与功能模块构型</td></tr>
+      <tr><td>潮汐发电技术</td><td>独立潮汐发电水舱，以自然进排水抵消浮力变化，服务于相对陆地恒定高程</td></tr>
+      <tr><td>动态载荷抵消技术（LCS）</td><td>外来载荷冲击下的高度稳定、力同值反向与瞬时发电</td></tr>
+    </tbody>
+  </table>
+  <p class="mini">说明：标准名称、英文代号与系统名称属公开宣传层；其内部构型、参数与控制律不在此列。</p>
+</section>
+
+<section id="layers">
+  <h2 class="sec">三层披露架构</h2>
+  <div class="grid2">
+    <div class="card"><h3>① 名称 / 代号层 · 公开</h3><p>SinoPORT、MOD-STD、MOD-DM、SinoSFT、SINOSHOP、LCS、潮汐发电技术等标准名称与代号，可用于宣传与教学。</p></div>
+    <div class="card"><h3>② 方法层 · 本站开源</h3><p>语义档位定义、布尔判据、规则锚点、可复算脚本与脱敏判定矩阵。可通过脚本逐行复算。</p></div>
+    <div class="card"><h3>③ 实现层 · 保留</h3><p>真实尺寸、坐标、数量、容积、潮差、流量、效率、控制律、标定值、结构详图与材料配比，不进入公开与教学材料。</p></div>
+    <div class="card"><h3>判定口径</h3><p>公开内容若能被用于复现可工作的结构或推出配比，即归入保留层，不对外披露。</p></div>
+  </div>
+</section>
+
+<section id="quickstart">
+  <h2 class="sec">15 分钟复算教程</h2>
+  <p>在发布包根目录依次执行。前四条为引擎自检，第五条为发布门禁。</p>
+  <ol class="steps">
+    <li>准备 Python 3.8 及以上版本；仅用标准库，无需安装第三方包，无需联网。</li>
+    <li>依次运行四个引擎自检，观察每条输出的自检结果。</li>
+    <li>运行发布门禁，逐项查看脱敏扫描、矩阵行数与逐行重算结果。</li>
+    <li>运行哈希校验，确认包内文件完整。</li>
+    <li>Windows 用户可直接双击一键运行脚本完成上述步骤。</li>
+  </ol>
+<pre><code>python core/beidou7_judgment.py
+python core/beidou7_layout_judgment.py
+python core/beidou7_perimeter_judgment.py
+python core/beidou7_perimeter_judgment_r2.py
+python tests/verify_release.py
+python tests/check_hashes.py</code></pre>
+  <div class="note">关于发布门禁的退出码：缺少权利方书面审核证明时，门禁返回 BLOCKED（退出码 2）属预期正确行为，用于说明「脚本不代判审核」；技术检查项仍会逐项运行并输出结果。技术项全部通过且附审核证明后，门禁返回退出码 0。本站的开源发布已附权利方审核确认书，门禁实测返回 0。</div>
+</section>
+
+<section id="engines">
+  <h2 class="sec">四个判定引擎源码</h2>
+  <p class="mini">以下源码直接取自脱敏发布包 r5。全部输入为枚举档位，无数值计算与真实参数；输出为布尔值、综合结论与规则锚点。</p>
+  
+    <details class="engine" open>
+      <summary><span class="fname">beidou7_judgment.py</span> <span class="badge">17496 行矩阵</span></summary>
+      <p class="eng-desc">恒高悬浮 + 独立潮汐发电的核心判定</p>
+      <pre><code># -*- coding: utf-8 -*-
+&quot;&quot;&quot;北斗七星双系统判定引擎（脱敏判定层）。
+
+职责：把&quot;恒高悬浮 + 独立潮汐发电&quot;的工程原则转成语义档位上的布尔判定。
+输入全部为枚举档位，零真实尺寸/配比/控制律/标定值；输出只有布尔与规则锚点。
+本引擎只验证判定逻辑自洽，不构成工程性能或安全结论。
+&quot;&quot;&quot;
+
+H_OPTIONS = [&quot;相对海面恒定吃水&quot;, &quot;相对陆地绝对高程&quot;]
+B_OPTIONS = [&quot;停用&quot;, &quot;自然进水&quot;, &quot;蓄水&quot;, &quot;发电&quot;, &quot;满水故障&quot;, &quot;空水故障&quot;]
+W_OPTIONS = [&quot;涡轮串联主通道&quot;, &quot;涡轮并联可隔离&quot;, &quot;主旁通独立且涡轮并联&quot;]
+F_OPTIONS = [&quot;充足&quot;, &quot;临界&quot;, &quot;不足&quot;]
+C_OPTIONS = [&quot;完全隔离&quot;, &quot;部分传递&quot;, &quot;未校核&quot;]
+K_OPTIONS = [&quot;恒高优先&quot;, &quot;发电优先&quot;, &quot;解耦独立&quot;]
+E_OPTIONS = [&quot;净能量为正&quot;, &quot;净能量为负&quot;, &quot;未核算&quot;]
+R_OPTIONS = [&quot;被动迎流&quot;, &quot;主动转向&quot;, &quot;锁定&quot;]
+A_OPTIONS = [&quot;无锚固&quot;, &quot;有垂向约束&quot;]
+
+DIMS = [
+    (&quot;恒高定义档&quot;, H_OPTIONS),
+    (&quot;系统B工况档&quot;, B_OPTIONS),
+    (&quot;水路结构档&quot;, W_OPTIONS),
+    (&quot;流量裕度档&quot;, F_OPTIONS),
+    (&quot;载荷耦合档&quot;, C_OPTIONS),
+    (&quot;控制策略档&quot;, K_OPTIONS),
+    (&quot;能量核算档&quot;, E_OPTIONS),
+    (&quot;旋转模式档&quot;, R_OPTIONS),
+    (&quot;锚固档&quot;, A_OPTIONS),
+]
+
+# 判据名 -&gt; 规则锚点
+JUDGMENTS = {
+    &quot;J01 恒高定义自洽&quot;: &quot;BD7-001&quot;,
+    &quot;J02 静水浮力平衡&quot;: &quot;BD7-002&quot;,
+    &quot;J03 双系统解耦&quot;: &quot;BD7-003&quot;,
+    &quot;J04 涡轮不串联主通道&quot;: &quot;BD7-004&quot;,
+    &quot;J05 主旁通完整流量&quot;: &quot;BD7-005&quot;,
+    &quot;J06 恒高优先保护&quot;: &quot;BD7-006&quot;,
+    &quot;J07 流量裕度充足&quot;: &quot;BD7-007&quot;,
+    &quot;J08 载荷耦合已识别&quot;: &quot;BD7-008&quot;,
+    &quot;J09 故障工况安全&quot;: &quot;BD7-009&quot;,
+    &quot;J10 净能量为正&quot;: &quot;BD7-010&quot;,
+    &quot;J11 能量已核算&quot;: &quot;BD7-011&quot;,
+    &quot;J12 旋转被动优先&quot;: &quot;BD7-012&quot;,
+}
+
+
+def evaluate(h, b, w, f, c, k, e, r, a):
+    &quot;&quot;&quot;对一组语义档位给出布尔判定与综合结论。&quot;&quot;&quot;
+    j = {}
+    # 相对海面恒定吃水可由纯自浮实现；相对陆地绝对高程须有垂向约束路径
+    j[&quot;J01 恒高定义自洽&quot;] = (h == &quot;相对海面恒定吃水&quot;) or (a == &quot;有垂向约束&quot;)
+    # 静水假设下系统A自身重量与浮力平衡（系统B不计入）
+    j[&quot;J02 静水浮力平衡&quot;] = True
+    # 定稿原则：系统B不作为系统A浮态控制的必要条件
+    j[&quot;J03 双系统解耦&quot;] = (k == &quot;解耦独立&quot;)
+    # 结构原则：涡轮支路并联，不得串联进主压载通道
+    j[&quot;J04 涡轮不串联主通道&quot;] = (w != &quot;涡轮串联主通道&quot;)
+    # 主旁通独立具备完整设计压载流量
+    j[&quot;J05 主旁通完整流量&quot;] = (w == &quot;主旁通独立且涡轮并联&quot;)
+    # 流量不足或发电舱参与调平时，须优先保障浮体高程
+    j[&quot;J06 恒高优先保护&quot;] = (k in (&quot;恒高优先&quot;, &quot;解耦独立&quot;))
+    # 流量裕度充足
+    j[&quot;J07 流量裕度充足&quot;] = (f == &quot;充足&quot;)
+    # 载荷耦合须已识别（完全隔离或明确部分传递）
+    j[&quot;J08 载荷耦合已识别&quot;] = (c in (&quot;完全隔离&quot;, &quot;部分传递&quot;))
+    # 故障工况下仍安全：正常工况恒真；发电舱故障时须完全隔离
+    j[&quot;J09 故障工况安全&quot;] = (b not in (&quot;满水故障&quot;, &quot;空水故障&quot;)) or (c == &quot;完全隔离&quot;)
+    # 净能量为正（扣除泵、控制、辅助能耗后）
+    j[&quot;J10 净能量为正&quot;] = (e == &quot;净能量为正&quot;)
+    # 能量须已核算，不用&quot;零耗能&quot;未经核算的承诺
+    j[&quot;J11 能量已核算&quot;] = (e != &quot;未核算&quot;)
+    # 被动迎流/锁定优先，主动转向能耗高
+    j[&quot;J12 旋转被动优先&quot;] = (r in (&quot;被动迎流&quot;, &quot;锁定&quot;))
+
+    ok = all(j.values())
+    conclusion = &quot;通过&quot; if ok else &quot;受限&quot;
+    anchors = &quot;;&quot;.join(JUDGMENTS[name] for name in JUDGMENTS)
+    return j, conclusion, anchors
+
+
+def negative_cases():
+    &quot;&quot;&quot;负注入用例：(档位元组, 期望失败的判据名)。用于鉴别力测试。&quot;&quot;&quot;
+    base = [&quot;相对海面恒定吃水&quot;, &quot;发电&quot;, &quot;主旁通独立且涡轮并联&quot;,
+            &quot;充足&quot;, &quot;完全隔离&quot;, &quot;解耦独立&quot;, &quot;净能量为正&quot;, &quot;被动迎流&quot;, &quot;无锚固&quot;]
+    cases = []
+    def mk(idx, value, expect, extra=None):
+        x = list(base); x[idx] = value
+        if extra:
+            for i2, v2 in extra.items():
+                x[i2] = v2
+        cases.append((tuple(x), expect))
+    mk(0, &quot;相对陆地绝对高程&quot;, &quot;J01 恒高定义自洽&quot;)
+    mk(2, &quot;涡轮串联主通道&quot;, &quot;J04 涡轮不串联主通道&quot;)
+    mk(4, &quot;未校核&quot;, &quot;J08 载荷耦合已识别&quot;)
+    # 发电舱故障时仍须&quot;完全隔离&quot;才安全；单独改 b 不会触发失败
+    mk(1, &quot;满水故障&quot;, &quot;J09 故障工况安全&quot;, extra={4: &quot;部分传递&quot;})
+    mk(5, &quot;发电优先&quot;, &quot;J03 双系统解耦&quot;)
+    mk(6, &quot;净能量为负&quot;, &quot;J10 净能量为正&quot;)
+    mk(6, &quot;未核算&quot;, &quot;J11 能量已核算&quot;)
+    mk(7, &quot;主动转向&quot;, &quot;J12 旋转被动优先&quot;)
+    return cases
+
+
+def self_test():
+    &quot;&quot;&quot;自检：合法样例全通过 + 负注入必被拦截。&quot;&quot;&quot;
+    legal = (&quot;相对海面恒定吃水&quot;, &quot;发电&quot;, &quot;主旁通独立且涡轮并联&quot;,
+             &quot;充足&quot;, &quot;完全隔离&quot;, &quot;解耦独立&quot;, &quot;净能量为正&quot;, &quot;被动迎流&quot;, &quot;无锚固&quot;)
+    j, conclusion, _ = evaluate(*legal)
+    assert conclusion == &quot;通过&quot; and all(j.values()), &quot;合法样例应全通过&quot;
+    caught = 0
+    for tiers, expect in negative_cases():
+        jj, cc, _ = evaluate(*tiers)
+        if (not jj[expect]) and cc == &quot;受限&quot;:
+            caught += 1
+    total = len(negative_cases())
+    assert caught == total, &quot;负注入应全部被拦截 %d/%d&quot; % (caught, total)
+    return caught, total
+
+
+if __name__ == &quot;__main__&quot;:
+    caught, total = self_test()
+    print(&quot;beidou7_judgment 自检结果（以退出码判定）: 合法样例全通过; 负注入 %d/%d 拦截&quot; % (caught, total))
+</code></pre>
+    </details>
+
+    <details class="engine" open>
+      <summary><span class="fname">beidou7_layout_judgment.py</span> <span class="badge">432 行矩阵</span></summary>
+      <p class="eng-desc">七星同比例布置 + 节气星 + 斗柄年周期</p>
+      <pre><code># -*- coding: utf-8 -*-
+&quot;&quot;&quot;北斗七星空间布局判定引擎（脱敏判定层）。
+
+职责：把&quot;七星同比例布置 + 节气星外围定深 + 斗柄年周期旋转&quot;的
+工程原则转成语义档位上的布尔判定。输入全部为枚举档位，
+零真实尺寸/配比/控制律/标定值；输出只有布尔与规则锚点。
+
+本引擎只验证判定逻辑自洽，不构成工程性能或安全结论。
+真实天文坐标与米制布局坐标见内部设计层 layout/，不进本引擎。
+&quot;&quot;&quot;
+
+STAR_OPTIONS = [&quot;七星完整&quot;, &quot;缺星&quot;]
+SCALE_OPTIONS = [&quot;按公开天文同比例&quot;, &quot;任意排布&quot;]
+MAIN_SPEC_OPTIONS = [&quot;主圆统一规格&quot;, &quot;主圆混合规格&quot;]
+GAP_OPTIONS = [&quot;相邻互不重叠&quot;, &quot;存在相邻重叠&quot;]
+TERM_COUNT_OPTIONS = [&quot;二十四&quot;, &quot;十二&quot;, &quot;其他&quot;]
+TERM_LAYOUT_OPTIONS = [&quot;外围等分定深&quot;, &quot;内嵌布置&quot;, &quot;随机布置&quot;]
+HANDLE_OPTIONS = [&quot;一年一圈&quot;, &quot;一日一圈&quot;, &quot;不旋转&quot;]
+
+DIMS = [
+    (&quot;星数组档&quot;, STAR_OPTIONS),
+    (&quot;比例保真档&quot;, SCALE_OPTIONS),
+    (&quot;主圆规格档&quot;, MAIN_SPEC_OPTIONS),
+    (&quot;圆间距档&quot;, GAP_OPTIONS),
+    (&quot;节气星数档&quot;, TERM_COUNT_OPTIONS),
+    (&quot;节气排布档&quot;, TERM_LAYOUT_OPTIONS),
+    (&quot;斗柄旋转档&quot;, HANDLE_OPTIONS),
+]
+
+# 判据名 -&gt; 规则锚点
+JUDGMENTS = {
+    &quot;L01 七星完整&quot;: &quot;BD7-L01&quot;,
+    &quot;L02 天文同比例保真&quot;: &quot;BD7-L02&quot;,
+    &quot;L03 主圆规格统一&quot;: &quot;BD7-L03&quot;,
+    &quot;L04 相邻圆互不重叠&quot;: &quot;BD7-L04&quot;,
+    &quot;L05 节气星数正确&quot;: &quot;BD7-L05&quot;,
+    &quot;L06 节气外围等分定深&quot;: &quot;BD7-L06&quot;,
+    &quot;L07 斗柄年周期一圈&quot;: &quot;BD7-L07&quot;,
+    &quot;L08 规格比无量纲&quot;: &quot;BD7-L08&quot;,
+}
+
+
+def evaluate(star, scale, main_spec, gap, term_count, term_layout, handle):
+    &quot;&quot;&quot;对一组语义档位给出布尔判定与综合结论。&quot;&quot;&quot;
+    j = {}
+    j[&quot;L01 七星完整&quot;] = (star == &quot;七星完整&quot;)
+    j[&quot;L02 天文同比例保真&quot;] = (scale == &quot;按公开天文同比例&quot;)
+    j[&quot;L03 主圆规格统一&quot;] = (main_spec == &quot;主圆统一规格&quot;)
+    j[&quot;L04 相邻圆互不重叠&quot;] = (gap == &quot;相邻互不重叠&quot;)
+    j[&quot;L05 节气星数正确&quot;] = (term_count == &quot;二十四&quot;)
+    j[&quot;L06 节气外围等分定深&quot;] = (term_layout == &quot;外围等分定深&quot;)
+    j[&quot;L07 斗柄年周期一圈&quot;] = (handle == &quot;一年一圈&quot;)
+    # 规格关系以无量纲比例表达（主圆:节气圆），不以裸米制进入判定层
+    j[&quot;L08 规格比无量纲&quot;] = (main_spec == &quot;主圆统一规格&quot; and term_count == &quot;二十四&quot;)
+
+    ok = all(j.values())
+    conclusion = &quot;通过&quot; if ok else &quot;受限&quot;
+    anchors = &quot;;&quot;.join(JUDGMENTS[name] for name in JUDGMENTS)
+    return j, conclusion, anchors
+
+
+def negative_cases():
+    &quot;&quot;&quot;负注入用例：(档位元组, 期望失败的判据名)。用于鉴别力测试。&quot;&quot;&quot;
+    base = [&quot;七星完整&quot;, &quot;按公开天文同比例&quot;, &quot;主圆统一规格&quot;,
+            &quot;相邻互不重叠&quot;, &quot;二十四&quot;, &quot;外围等分定深&quot;, &quot;一年一圈&quot;]
+    cases = []
+
+    def mk(idx, value, expect):
+        x = list(base)
+        x[idx] = value
+        cases.append((tuple(x), expect))
+
+    mk(0, &quot;缺星&quot;, &quot;L01 七星完整&quot;)
+    mk(1, &quot;任意排布&quot;, &quot;L02 天文同比例保真&quot;)
+    mk(2, &quot;主圆混合规格&quot;, &quot;L03 主圆规格统一&quot;)
+    mk(3, &quot;存在相邻重叠&quot;, &quot;L04 相邻圆互不重叠&quot;)
+    mk(4, &quot;十二&quot;, &quot;L05 节气星数正确&quot;)
+    mk(5, &quot;随机布置&quot;, &quot;L06 节气外围等分定深&quot;)
+    mk(6, &quot;一日一圈&quot;, &quot;L07 斗柄年周期一圈&quot;)
+    mk(6, &quot;不旋转&quot;, &quot;L07 斗柄年周期一圈&quot;)
+    return cases
+
+
+def self_test():
+    legal = (&quot;七星完整&quot;, &quot;按公开天文同比例&quot;, &quot;主圆统一规格&quot;,
+             &quot;相邻互不重叠&quot;, &quot;二十四&quot;, &quot;外围等分定深&quot;, &quot;一年一圈&quot;)
+    j, conclusion, _ = evaluate(*legal)
+    assert conclusion == &quot;通过&quot; and all(j.values()), &quot;合法样例应全通过&quot;
+    caught = 0
+    for tiers, expect in negative_cases():
+        jj, cc, _ = evaluate(*tiers)
+        if (not jj[expect]) and cc == &quot;受限&quot;:
+            caught += 1
+    total = len(negative_cases())
+    assert caught == total, &quot;负注入应全部被拦截 %d/%d&quot; % (caught, total)
+    return caught, total
+
+
+if __name__ == &quot;__main__&quot;:
+    caught, total = self_test()
+    print(&quot;beidou7_layout_judgment 自检结果（以退出码判定）: 合法样例全通过; 负注入 %d/%d 拦截&quot; % (caught, total))
+</code></pre>
+    </details>
+
+    <details class="engine" open>
+      <summary><span class="fname">beidou7_perimeter_judgment.py</span> <span class="badge">256 行矩阵</span></summary>
+      <p class="eng-desc">三系统齐备 + 防波堤 + 鹊桥 + 主动旋转</p>
+      <pre><code># -*- coding: utf-8 -*-
+&quot;&quot;&quot;北斗七星酒店 · 外围系统与主动旋转判定引擎（脱敏判定层）。
+
+来源：北斗七星悬浮旋转酒店发电技术数据集09.txt（三系统定义 / 多层防波堤 /
+四向鹊桥对接 / 喷泵阵列主动旋转），逐条读后脱敏为语义档位。
+真实数量与配置见内部设计层，不进本发布包。
+
+职责：把 09 的工程原则转成语义档位上的布尔判定。输入全部为枚举档位，
+零真实尺寸/零推力/零控制律/零标定值；输出只有布尔与规则锚点。
+
+覆盖子集：BD7-PER（周边防护与主动旋转）。
+
+本引擎只验证判定逻辑自洽，不构成工程性能或安全结论。
+真实米制/数量布置见内部设计层 perimeter/，不进本引擎、不进登记层。
+&quot;&quot;&quot;
+
+# 8 个语义维度（全部枚举档位，无数值）
+SYSTEM_OPTIONS = [&quot;三系统齐备&quot;, &quot;缺系统&quot;]
+CLOSED_LOOP_OPTIONS = [&quot;恒高闭环抵消&quot;, &quot;开环无抵消&quot;]
+BREAKWATER_OPTIONS = [&quot;三层完整&quot;, &quot;单层或缺层&quot;]
+WAVE_POWER_OPTIONS = [&quot;消浪与发电耦合&quot;, &quot;纯消浪无发电&quot;]
+BRIDGE_DIR_OPTIONS = [&quot;四正向齐备&quot;, &quot;方位缺失&quot;]
+BRIDGE_REACH_OPTIONS = [&quot;伸缩可搭接&quot;, &quot;跨距不足&quot;]
+ROT_DRIVE_OPTIONS = [&quot;主动力偶对称&quot;, &quot;单向推力&quot;]
+ROT_BASE_OPTIONS = [&quot;位置固定绕心&quot;, &quot;整体漂移&quot;]
+
+DIMS = [
+    (&quot;系统完备档&quot;, SYSTEM_OPTIONS),
+    (&quot;恒高闭环档&quot;, CLOSED_LOOP_OPTIONS),
+    (&quot;防波堤层次档&quot;, BREAKWATER_OPTIONS),
+    (&quot;消浪发电档&quot;, WAVE_POWER_OPTIONS),
+    (&quot;鹊桥方位档&quot;, BRIDGE_DIR_OPTIONS),
+    (&quot;鹊桥搭接档&quot;, BRIDGE_REACH_OPTIONS),
+    (&quot;旋转驱动档&quot;, ROT_DRIVE_OPTIONS),
+    (&quot;旋转基准档&quot;, ROT_BASE_OPTIONS),
+]
+
+# 判据名 -&gt; 规则锚点
+JUDGMENTS = {
+    &quot;P01 三系统齐备&quot;: &quot;BD7-P01&quot;,
+    &quot;P02 恒高闭环抵消&quot;: &quot;BD7-P02&quot;,
+    &quot;P03 防波堤三层完整&quot;: &quot;BD7-P03&quot;,
+    &quot;P04 消浪发电耦合&quot;: &quot;BD7-P04&quot;,
+    &quot;P05 鹊桥四正向齐备&quot;: &quot;BD7-P05&quot;,
+    &quot;P06 鹊桥伸缩可达&quot;: &quot;BD7-P06&quot;,
+    &quot;P07 主动旋转力偶对称&quot;: &quot;BD7-P07&quot;,
+    &quot;P08 旋转基准位置固定&quot;: &quot;BD7-P08&quot;,
+}
+
+
+def evaluate(system, loop, breakwater, wave_power, bridge_dir,
+             bridge_reach, rot_drive, rot_base):
+    &quot;&quot;&quot;对一组语义档位给出布尔判定与综合结论。&quot;&quot;&quot;
+    j = {}
+    j[&quot;P01 三系统齐备&quot;] = (system == &quot;三系统齐备&quot;)
+    j[&quot;P02 恒高闭环抵消&quot;] = (loop == &quot;恒高闭环抵消&quot;)
+    j[&quot;P03 防波堤三层完整&quot;] = (breakwater == &quot;三层完整&quot;)
+    j[&quot;P04 消浪发电耦合&quot;] = (wave_power == &quot;消浪与发电耦合&quot;)
+    j[&quot;P05 鹊桥四正向齐备&quot;] = (bridge_dir == &quot;四正向齐备&quot;)
+    j[&quot;P06 鹊桥伸缩可达&quot;] = (bridge_reach == &quot;伸缩可搭接&quot;)
+    j[&quot;P07 主动旋转力偶对称&quot;] = (rot_drive == &quot;主动力偶对称&quot;)
+    j[&quot;P08 旋转基准位置固定&quot;] = (rot_base == &quot;位置固定绕心&quot;)
+
+    ok = all(j.values())
+    conclusion = &quot;通过&quot; if ok else &quot;受限&quot;
+    anchors = &quot;;&quot;.join(JUDGMENTS[name] for name in JUDGMENTS)
+    return j, conclusion, anchors
+
+
+def negative_cases():
+    &quot;&quot;&quot;负注入用例：(档位元组, 期望失败的判据名)。用于鉴别力测试。&quot;&quot;&quot;
+    base = [&quot;三系统齐备&quot;, &quot;恒高闭环抵消&quot;, &quot;三层完整&quot;, &quot;消浪与发电耦合&quot;,
+            &quot;四正向齐备&quot;, &quot;伸缩可搭接&quot;, &quot;主动力偶对称&quot;, &quot;位置固定绕心&quot;]
+    cases = []
+
+    def mk(idx, value, expect):
+        x = list(base)
+        x[idx] = value
+        cases.append((tuple(x), expect))
+
+    mk(0, &quot;缺系统&quot;, &quot;P01 三系统齐备&quot;)
+    mk(1, &quot;开环无抵消&quot;, &quot;P02 恒高闭环抵消&quot;)
+    mk(2, &quot;单层或缺层&quot;, &quot;P03 防波堤三层完整&quot;)
+    mk(3, &quot;纯消浪无发电&quot;, &quot;P04 消浪发电耦合&quot;)
+    mk(4, &quot;方位缺失&quot;, &quot;P05 鹊桥四正向齐备&quot;)
+    mk(5, &quot;跨距不足&quot;, &quot;P06 鹊桥伸缩可达&quot;)
+    mk(6, &quot;单向推力&quot;, &quot;P07 主动旋转力偶对称&quot;)
+    mk(7, &quot;整体漂移&quot;, &quot;P08 旋转基准位置固定&quot;)
+    return cases
+
+
+def self_test():
+    legal = (&quot;三系统齐备&quot;, &quot;恒高闭环抵消&quot;, &quot;三层完整&quot;, &quot;消浪与发电耦合&quot;,
+             &quot;四正向齐备&quot;, &quot;伸缩可搭接&quot;, &quot;主动力偶对称&quot;, &quot;位置固定绕心&quot;)
+    j, conclusion, _ = evaluate(*legal)
+    assert conclusion == &quot;通过&quot; and all(j.values()), &quot;合法样例应全通过&quot;
+    caught = 0
+    for tiers, expect in negative_cases():
+        jj, cc, _ = evaluate(*tiers)
+        if (not jj[expect]) and cc == &quot;受限&quot;:
+            caught += 1
+    total = len(negative_cases())
+    assert caught == total, &quot;负注入应全部被拦截 %d/%d&quot; % (caught, total)
+    return caught, total
+
+
+if __name__ == &quot;__main__&quot;:
+    caught, total = self_test()
+    print(&quot;beidou7_perimeter_judgment 自检结果（以退出码判定）: 合法样例全通过; 负注入 %d/%d 拦截&quot; % (caught, total))
+</code></pre>
+    </details>
+
+    <details class="engine" open>
+      <summary><span class="fname">beidou7_perimeter_judgment_r2.py</span> <span class="badge">1536 行矩阵</span></summary>
+      <p class="eng-desc">新增跨越方式与周期同源判定</p>
+      <pre><code># -*- coding: utf-8 -*-
+&quot;&quot;&quot;北斗七星酒店 · 外围系统与主动旋转判定引擎 V1.1（脱敏判定层）。
+
+相对 V1.0 的两处修订（依据船长对 09 附件的两条裁定）：
+  裁定一：P06 从『伸缩搭接可达』改为『跨越可达』——小额缺口由人员跨步完成，
+          『跨步跨越』成为合法可达档位（不再判为跨距不足缺陷）。
+  裁定二：新增 P09『动力-指向解耦』与 P10『年周期闭环一致』——主动喷泵为动力源、
+          被动斗柄为被驱动对象，两链独立但同源闭环（角速度取同一公转周期基准，
+          公转常数见公开天文历法，真实角速度标定值属 L3 不进本包）。
+
+覆盖子集：BD7-PER。输入全部为枚举档位，零真实尺寸/推力/控制律/标定值。
+本引擎只验证判定逻辑自洽，不构成工程性能或安全结论。
+V1.0 引擎 beidou7_perimeter_judgment.py 归档保留，不覆盖。
+&quot;&quot;&quot;
+
+SYSTEM_OPTIONS = [&quot;三系统齐备&quot;, &quot;缺系统&quot;]
+CLOSED_LOOP_OPTIONS = [&quot;恒高闭环抵消&quot;, &quot;开环无抵消&quot;]
+BREAKWATER_OPTIONS = [&quot;三层完整&quot;, &quot;单层或缺层&quot;]
+WAVE_POWER_OPTIONS = [&quot;消浪与发电耦合&quot;, &quot;纯消浪无发电&quot;]
+BRIDGE_DIR_OPTIONS = [&quot;四正向齐备&quot;, &quot;方位缺失&quot;]
+# 裁定一：跨越方式新增『人员跨步』合法档（相会设计）
+CROSS_OPTIONS = [&quot;伸缩搭接&quot;, &quot;人员跨步跨越&quot;, &quot;跨距过大不可跨&quot;]
+ROT_DRIVE_OPTIONS = [&quot;主动力偶对称&quot;, &quot;单向推力&quot;]
+ROT_BASE_OPTIONS = [&quot;位置固定绕心&quot;, &quot;整体漂移&quot;]
+# 裁定二：动力/指向解耦与同源闭环
+DECOUPLE_OPTIONS = [&quot;动力指向解耦&quot;, &quot;动力指向直连&quot;]
+SYNC_OPTIONS = [&quot;同源闭环一致&quot;, &quot;周期失配&quot;]
+
+DIMS = [
+    (&quot;系统完备档&quot;, SYSTEM_OPTIONS),
+    (&quot;恒高闭环档&quot;, CLOSED_LOOP_OPTIONS),
+    (&quot;防波堤层次档&quot;, BREAKWATER_OPTIONS),
+    (&quot;消浪发电档&quot;, WAVE_POWER_OPTIONS),
+    (&quot;鹊桥方位档&quot;, BRIDGE_DIR_OPTIONS),
+    (&quot;跨越方式档&quot;, CROSS_OPTIONS),          # V1.1 修订
+    (&quot;旋转驱动档&quot;, ROT_DRIVE_OPTIONS),
+    (&quot;旋转基准档&quot;, ROT_BASE_OPTIONS),
+    (&quot;动力指向档&quot;, DECOUPLE_OPTIONS),        # V1.1 新增
+    (&quot;周期同源档&quot;, SYNC_OPTIONS),            # V1.1 新增
+]
+
+JUDGMENTS = {
+    &quot;P01 三系统齐备&quot;: &quot;BD7-P01&quot;,
+    &quot;P02 恒高闭环抵消&quot;: &quot;BD7-P02&quot;,
+    &quot;P03 防波堤三层完整&quot;: &quot;BD7-P03&quot;,
+    &quot;P04 消浪发电耦合&quot;: &quot;BD7-P04&quot;,
+    &quot;P05 鹊桥四正向齐备&quot;: &quot;BD7-P05&quot;,
+    &quot;P06 鹊桥跨越可达&quot;: &quot;BD7-P06&quot;,          # V1.1 语义修订
+    &quot;P07 主动旋转力偶对称&quot;: &quot;BD7-P07&quot;,
+    &quot;P08 旋转基准位置固定&quot;: &quot;BD7-P08&quot;,
+    &quot;P09 动力指向解耦&quot;: &quot;BD7-P09&quot;,          # V1.1 新增
+    &quot;P10 年周期闭环一致&quot;: &quot;BD7-P10&quot;,        # V1.1 新增
+}
+
+
+def evaluate(system, loop, breakwater, wave_power, bridge_dir,
+             cross, rot_drive, rot_base, decouple, sync):
+    &quot;&quot;&quot;对一组语义档位给出布尔判定与综合结论。&quot;&quot;&quot;
+    j = {}
+    j[&quot;P01 三系统齐备&quot;] = (system == &quot;三系统齐备&quot;)
+    j[&quot;P02 恒高闭环抵消&quot;] = (loop == &quot;恒高闭环抵消&quot;)
+    j[&quot;P03 防波堤三层完整&quot;] = (breakwater == &quot;三层完整&quot;)
+    j[&quot;P04 消浪发电耦合&quot;] = (wave_power == &quot;消浪与发电耦合&quot;)
+    j[&quot;P05 鹊桥四正向齐备&quot;] = (bridge_dir == &quot;四正向齐备&quot;)
+    # 裁定一：伸缩搭接 或 人员跨步跨越 均判可达
+    j[&quot;P06 鹊桥跨越可达&quot;] = cross in (&quot;伸缩搭接&quot;, &quot;人员跨步跨越&quot;)
+    j[&quot;P07 主动旋转力偶对称&quot;] = (rot_drive == &quot;主动力偶对称&quot;)
+    j[&quot;P08 旋转基准位置固定&quot;] = (rot_base == &quot;位置固定绕心&quot;)
+    # 裁定二：动力/指向解耦 + 同源闭环
+    j[&quot;P09 动力指向解耦&quot;] = (decouple == &quot;动力指向解耦&quot;)
+    j[&quot;P10 年周期闭环一致&quot;] = (sync == &quot;同源闭环一致&quot;)
+
+    ok = all(j.values())
+    conclusion = &quot;通过&quot; if ok else &quot;受限&quot;
+    anchors = &quot;;&quot;.join(JUDGMENTS[name] for name in JUDGMENTS)
+    return j, conclusion, anchors
+
+
+def negative_cases():
+    &quot;&quot;&quot;负注入用例：(档位元组, 期望失败的判据名)。用于鉴别力测试。&quot;&quot;&quot;
+    base = [&quot;三系统齐备&quot;, &quot;恒高闭环抵消&quot;, &quot;三层完整&quot;, &quot;消浪与发电耦合&quot;,
+            &quot;四正向齐备&quot;, &quot;人员跨步跨越&quot;, &quot;主动力偶对称&quot;, &quot;位置固定绕心&quot;,
+            &quot;动力指向解耦&quot;, &quot;同源闭环一致&quot;]
+    cases = []
+
+    def mk(idx, value, expect):
+        x = list(base)
+        x[idx] = value
+        cases.append((tuple(x), expect))
+
+    mk(0, &quot;缺系统&quot;, &quot;P01 三系统齐备&quot;)
+    mk(1, &quot;开环无抵消&quot;, &quot;P02 恒高闭环抵消&quot;)
+    mk(2, &quot;单层或缺层&quot;, &quot;P03 防波堤三层完整&quot;)
+    mk(3, &quot;纯消浪无发电&quot;, &quot;P04 消浪发电耦合&quot;)
+    mk(4, &quot;方位缺失&quot;, &quot;P05 鹊桥四正向齐备&quot;)
+    mk(5, &quot;跨距过大不可跨&quot;, &quot;P06 鹊桥跨越可达&quot;)   # 跨步合法，过大不可跨才失败
+    mk(6, &quot;单向推力&quot;, &quot;P07 主动旋转力偶对称&quot;)
+    mk(7, &quot;整体漂移&quot;, &quot;P08 旋转基准位置固定&quot;)
+    mk(8, &quot;动力指向直连&quot;, &quot;P09 动力指向解耦&quot;)
+    mk(9, &quot;周期失配&quot;, &quot;P10 年周期闭环一致&quot;)
+    return cases
+
+
+def self_test():
+    legal = (&quot;三系统齐备&quot;, &quot;恒高闭环抵消&quot;, &quot;三层完整&quot;, &quot;消浪与发电耦合&quot;,
+             &quot;四正向齐备&quot;, &quot;人员跨步跨越&quot;, &quot;主动力偶对称&quot;, &quot;位置固定绕心&quot;,
+             &quot;动力指向解耦&quot;, &quot;同源闭环一致&quot;)
+    j, conclusion, _ = evaluate(*legal)
+    assert conclusion == &quot;通过&quot; and all(j.values()), &quot;合法样例应全通过&quot;
+    # 伸缩搭接也应判可达
+    j2, c2, _ = evaluate(*(legal[:5] + (&quot;伸缩搭接&quot;,) + legal[6:]))
+    assert c2 == &quot;通过&quot; and j2[&quot;P06 鹊桥跨越可达&quot;], &quot;伸缩搭接应判可达&quot;
+    caught = 0
+    for tiers, expect in negative_cases():
+        jj, cc, _ = evaluate(*tiers)
+        if (not jj[expect]) and cc == &quot;受限&quot;:
+            caught += 1
+    total = len(negative_cases())
+    assert caught == total, &quot;负注入应全部被拦截 %d/%d&quot; % (caught, total)
+    return caught, total
+
+
+if __name__ == &quot;__main__&quot;:
+    caught, total = self_test()
+    print(&quot;beidou7_perimeter_judgment_r2 自检结果（以退出码判定）: 合法样例(跨步/搭接)全通过; 负注入 %d/%d 拦截&quot; % (caught, total))
+</code></pre>
+    </details>
+</section>
+
+<section id="matrix">
+  <h2 class="sec">判定矩阵说明</h2>
+  <table>
+    <thead><tr><th>矩阵</th><th>行数</th><th>判定维度</th></tr></thead>
+    <tbody>
+      <tr><td>双系统判定</td><td>17496</td><td>恒高定义、系统工况、水路结构、流量裕度、载荷耦合、控制策略、能量核算、旋转模式、锚固</td></tr>
+      <tr><td>空间布局判定</td><td>432</td><td>星数组、比例保真、主圆规格、圆间距、节气星数、节气排布、斗柄旋转</td></tr>
+      <tr><td>外围系统判定 V1.0</td><td>256</td><td>系统完备、恒高闭环、防波堤层次、消浪发电、鹊桥方位、鹊桥搭接、旋转驱动、旋转基准</td></tr>
+      <tr><td>外围系统判定 V1.1</td><td>1536</td><td>在 V1.0 基础上新增跨越方式、动力指向、周期同源</td></tr>
+    </tbody>
+  </table>
+  <p>合计 <span class="okline">19720 行</span>。发布门禁对每一行重新调用引擎计算，比对布尔值、综合结论是否与矩阵记录一致；本次实测不符数为 0。</p>
+</section>
+
+<section id="teach">
+  <h2 class="sec">AI 学堂教材要点</h2>
+  <div class="cards">
+    <div class="card"><h3>课程定位</h3><p>以本项目为案例，讲解如何把工程原则转成可机器判定的布尔规则，并让结论可被第三方独立复算。</p></div>
+    <div class="card"><h3>核心心法</h3><p>人提出可判定主张，机器负责穷举与复核；可被机器判定的才进入公开面作为结论，需要人承担的才进入工程作为承诺。</p></div>
+    <div class="card"><h3>实践问题</h3><p>给定一个违规档位组合，预判哪条判据会失败？如何设计负注入用例来检验判定的鉴别力？</p></div>
+    <div class="card"><h3>纪律训练</h3><p>文案不写 PASS，结论由脚本退出码判定；公开内容与保留内容分层，先核销再发布。</p></div>
+  </div>
+</section>
+
+<section id="nav">
+  <h2 class="sec">页面导航</h2>
+  <p class="toc">
+    <a href="#start">边界声明</a><a href="#subject">技术主体</a><a href="#layers">三层架构</a>
+    <a href="#quickstart">复算教程</a><a href="#engines">引擎源码</a><a href="#matrix">矩阵说明</a><a href="#teach">教材要点</a>
+  </p>
+</section>
+
+</main>
+<div class="footer">SINOSHOP · 代码仿真验证开源案例 · 方法层可复算判定 · 本站内容以脱敏发布包 r5 为技术来源</div>
+</body>
+</html>
