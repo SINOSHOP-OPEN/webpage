@@ -113,6 +113,18 @@ pre code{white-space:pre}
   <p class="mini">说明：标准名称、英文代号与系统名称属公开宣传层；其内部构型、参数与控制律不在此列。</p>
 </section>
 
+<section id="tidal-principle">
+  <h2 class="sec">潮汐发电水舱 · 公开原理</h2>
+  <p>北斗七星的独立潮汐发电水舱采用 SinoPORT「模块化恒定潮汐发电技术」（Modularized Constant Tidal Power Generation Technology）。本站只公开原理层，不涉及任何构型、参数与控制律。</p>
+  <div class="grid2">
+    <div class="card"><h3>① 势能差驱动</h3><p>利用潮汐周期内不同时刻的水位差形成自然势能落差，水流经专用管路推动水轮机—发电机组做功，将水流动能转化为电能。</p></div>
+    <div class="card"><h3>② 循环式取能</h3><p>涨潮阶段借重力自然补水完成能量储备，退潮阶段释放水体重力势能发电；循环随潮汐周期往复，取能过程本身不消耗外部电力。</p></div>
+    <div class="card"><h3>③ 稳态并行</h3><p>发电与浮体稳态控制协同：在取能的同时维持浮体垂向位置相对稳定，使「取能」与「稳态」在同一装置内并行。</p></div>
+    <div class="card"><h3>安全边界（定性）</h3><p>工程实现须满足三条硬约束：水舱在全满与全排两个离散状态间切换、禁止停驻半满；虹吸启停须经缓冲、禁止裸启停；极端海况下关闭取能、退回纯浮力模式。</p></div>
+  </div>
+  <p class="mini">能力边界：上述为原理级定性描述。真实水头、流量、效率、稳性裕度与结构安全须经独立工程验证；本站的方法层判定不构成工程性能结论。</p>
+</section>
+
 <section id="layers">
   <h2 class="sec">三层披露架构</h2>
   <div class="grid2">
@@ -650,18 +662,79 @@ if __name__ == &quot;__main__&quot;:
     <div class="card"><h3>核心心法</h3><p>人提出可判定主张，机器负责穷举与复核；可被机器判定的才进入公开面作为结论，需要人承担的才进入工程作为承诺。</p></div>
     <div class="card"><h3>实践问题</h3><p>给定一个违规档位组合，预判哪条判据会失败？如何设计负注入用例来检验判定的鉴别力？</p></div>
     <div class="card"><h3>纪律训练</h3><p>文案不写 PASS，结论由脚本退出码判定；公开内容与保留内容分层，先核销再发布。</p></div>
+    <div class="card"><h3>潮汐水舱案例</h3><p>以「势能差驱动—循环式取能—稳态并行」三要点讲解定性原理如何公开；再以三条安全边界说明哪些工程约束只能定性、不能给数值。</p></div>
+    <div class="card"><h3>分层训练题</h3><p>同一项潮汐发电技术，为何原理可公开、判定可开源、而参数须内控？请按三层披露架构逐条归类并说明理由。</p></div>
   </div>
 </section>
 
 <section id="nav">
   <h2 class="sec">页面导航</h2>
   <p class="toc">
-    <a href="#start">边界声明</a><a href="#subject">技术主体</a><a href="#layers">三层架构</a>
+    <a href="#start">边界声明</a><a href="#subject">技术主体</a><a href="#tidal-principle">潮汐发电原理</a><a href="#layers">三层架构</a>
     <a href="#quickstart">复算教程</a><a href="#engines">引擎源码</a><a href="#matrix">矩阵说明</a><a href="#teach">教材要点</a>
   </p>
 </section>
 
 </main>
 <div class="footer">SINOSHOP · 代码仿真验证开源案例 · 方法层可复算判定 · 本站内容以脱敏发布包 r5 为技术来源</div>
+<!-- ===== SINOSHOP GLOBAL FOOTER v1 · 单一数据源 · 全站统一相互链接 ===== -->
+<footer class="sgf-footer" id="sgf-footer" data-sgf-version="1">
+  <style>
+    .sgf-footer{--sgf-bg:#0a1128;--sgf-fg:#c9d6e8;--sgf-dim:#7d8ca8;--sgf-accent:#4ea8ff;--sgf-line:rgba(120,160,220,.18);background:var(--sgf-bg);color:var(--sgf-fg);font:14px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;padding:38px 24px 22px;margin-top:56px;border-top:1px solid var(--sgf-line)}
+    .sgf-footer *{box-sizing:border-box}
+    .sgf-grid{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.4fr repeat(4,1fr);gap:28px}
+    .sgf-brand h3{margin:0 0 8px;font-size:17px;letter-spacing:.5px;color:#fff}
+    .sgf-brand p{margin:0;color:var(--sgf-dim);font-size:12.5px;max-width:250px}
+    .sgf-col h4{margin:0 0 10px;font-size:13px;color:var(--sgf-accent);letter-spacing:.5px}
+    .sgf-col a{display:block;color:var(--sgf-fg);text-decoration:none;font-size:13px;padding:3px 0;opacity:.9}
+    .sgf-col a:hover{color:var(--sgf-accent);opacity:1}
+    .sgf-bottom{max-width:1180px;margin:28px auto 0;padding-top:18px;border-top:1px solid var(--sgf-line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;color:var(--sgf-dim);font-size:12px}
+    .sgf-bottom a{color:var(--sgf-dim);text-decoration:none}
+    .sgf-bottom a:hover{color:var(--sgf-accent)}
+    .sgf-legal{max-width:1180px;margin:10px auto 0;color:var(--sgf-dim);font-size:11.5px;opacity:.75}
+    @media(max-width:900px){.sgf-grid{grid-template-columns:1fr 1fr}.sgf-brand{grid-column:1/-1}}
+  </style>
+  <div class="sgf-grid">
+    <div class="sgf-brand">
+      <h3>SINOSHOP · 善乐生</h3>
+      <p>稳定人居悬浮海洋城市 · 工程可信验证与开放生态。以利益众生的方式，实践个性本真生命意识之光辉荣耀。</p>
+    </div>
+    <div class="sgf-col">
+      <h4>① 物理工程载体层</h4>
+      <a href="https://sinoshop.org/port/">SinoPORT 悬浮港</a>
+      <a href="https://sinoshop.org/sft/">SinoSFT 悬浮隧道</a>
+      <a href="https://sinoshop.org/tide/">SinoTide 潮汐能源</a>
+    </div>
+    <div class="sgf-col">
+      <h4>② 工程可信验证层</h4>
+      <a href="https://open.sinoshop.org/">开源验证展示中心</a>
+      <a href="https://open.sinoshop.org/sinosft-opensource/">SinoSFT 开源验证</a>
+      <a href="https://open.sinoshop.org/beidou7-opensource/">BEIDOU7 开源验证</a>
+      <a href="https://sinoshop.org/oceanverify/">OceanVerify 工程验证</a>
+    </div>
+    <div class="sgf-col">
+      <h4>③ 智能运营网络层</h4>
+      <a href="https://sinoshop.org/">SINOSHOP 平台</a>
+      <a href="https://sinoshop-open.github.io/webpage/">官网首页</a>
+    </div>
+    <div class="sgf-col">
+      <h4>④ 人居生命层</h4>
+      <a href="https://sinoshop.org/oceanliving/">OceanLiving 海洋生活</a>
+      <a href="https://ou.sinoshop.org/">AI 工程学堂</a>
+      <a href="https://book.shanlesheng.cn/">公益古籍听读</a>
+    </div>
+  </div>
+  <div class="sgf-bottom">
+    <span>© SINOSHOP · 开放工程 · 共建共享</span>
+    <span>
+      <a href="https://sinoshop.org/">总入口</a> ·
+      <a href="https://open.sinoshop.org/">开源</a> ·
+      <a href="https://ou.sinoshop.org/">学堂</a> ·
+      <a href="https://gitee.com/sinoshop">代码托管</a>
+    </span>
+  </div>
+  <p class="sgf-legal">本站内容以方法层与公开原理为主；实现层参数不对外披露。工程主张的可信边界以各验证页声明为准。</p>
+</footer>
+<!-- ===== END SINOSHOP GLOBAL FOOTER v1 ===== -->
 </body>
 </html>
