@@ -84,6 +84,7 @@ pre code{white-space:pre}
 .stat-card span{font-size:.82rem;color:var(--sub)}
 @media(max-width:760px){.statgrid{grid-template-columns:1fr 1fr}}
 .hero-boundary{margin:20px auto 0;max-width:820px;font-size:.86rem;opacity:.92;border-top:1px solid rgba(255,255,255,.22);padding-top:14px}
+.pi{width:100%;border-collapse:collapse;font-size:.86rem}.pi th{text-align:left;width:210px;color:var(--sub);font-weight:600;padding:6px 12px 6px 0;vertical-align:top}.pi td{padding:6px 0;word-break:break-all;color:var(--ink)}.pi a{word-break:break-all}
 </style>
 </head>
 <body>
@@ -139,9 +140,9 @@ pre code{white-space:pre}
   <p>北斗七星的独立潮汐发电水舱采用 SinoPORT「模块化恒定潮汐发电技术」（Modularized Constant Tidal Power Generation Technology）。本站只公开原理层，不涉及任何构型、参数与控制律。</p>
   <div class="grid2">
     <div class="card"><h3>① 势能差驱动</h3><p>利用潮汐周期内不同时刻的水位差形成自然势能落差，水流经专用管路推动水轮机—发电机组做功，将水流动能转化为电能。</p></div>
-    <div class="card"><h3>② 循环式取能</h3><p>涨潮阶段借重力自然补水完成能量储备，退潮阶段释放水体重力势能发电；循环随潮汐周期往复，取能过程本身不消耗外部电力。</p></div>
+    <div class="card"><h3>② 循环式取能</h3><p>涨潮阶段借重力自然补水完成能量储备，退潮阶段释放水体重力势能发电；循环随潮汐周期往复。该原理性说明只指出能量来源为自然水位差；系统净能量收支与辅助能耗须依据独立工程计算及实测证据确认。</p></div>
     <div class="card"><h3>③ 稳态并行</h3><p>发电与浮体稳态控制协同：在取能的同时维持浮体垂向位置相对稳定，使「取能」与「稳态」在同一装置内并行。</p></div>
-    <div class="card"><h3>安全边界（定性）</h3><p>工程实现须满足三条硬约束：水舱在全满与全排两个离散状态间切换、禁止停驻半满；虹吸启停须经缓冲、禁止裸启停；极端海况下关闭取能、退回纯浮力模式。</p></div>
+    <div class="card"><h3>安全边界（原则性）</h3><p>工程实现须满足若干安全约束，涉及水舱状态管理、管路启停过程与极端海况下的运行模式切换。这些约束的具体控制规则、判据与流程属实现层，不在公开页披露。</p></div>
   </div>
   <p class="mini">能力边界：上述为原理级定性描述。真实水头、流量、效率、稳性裕度与结构安全须经独立工程验证；本站的方法层判定不构成工程性能结论。</p>
   <div class="grid2" style="margin-top:14px">
@@ -708,12 +709,53 @@ if __name__ == &quot;__main__&quot;:
   </div>
 </section>
 
+<section id="publication-integrity">
+  <h2 class="sec">发布完整性（Publication Integrity）</h2>
+  <p class="mini">本区块由浏览器实时读取 GitHub 公开 API 与本页自身正文，确认「部署页正文」与「源文件正文」是否一致。它只说明本页发布完整性，不代表工程模型或技术主张通过验证。</p>
+  <div class="card">
+    <table class="pi">
+      <tr><th>Published Version</th><td>BEIDOU7 公开方法页 · 当前发布版（以 Source Commit 为准）</td></tr>
+      <tr><th>Source Repository</th><td>SINOSHOP-OPEN/webpage · beidou7-opensource/index.html</td></tr>
+      <tr><th>Source Commit</th><td id="b7-commit">读取中…</td></tr>
+      <tr><th>Source File SHA-256</th><td id="b7-src-hash">读取中…</td></tr>
+      <tr><th>Published Content SHA-256</th><td id="b7-page-hash">读取中…</td></tr>
+      <tr><th>Deployment Check</th><td id="b7-deploy">NOT_VERIFIED</td></tr>
+      <tr><th>Checked At</th><td id="b7-checked">—</td></tr>
+      <tr><th>Verification Scope</th><td>PUBLIC_METHOD_REPLAY</td></tr>
+    </table>
+  </div>
+  <p class="mini">比较口径：对部署页与源文件各自的 main 区域正文做空白规范化后计算 SHA-256，CDN 注入脚本等非正文差异不计入。比较不一致显示 MISMATCH（可能为缓存或发布延迟）；读取失败显示未获取 / 未核验，不以 0 或旧值代替。</p>
+</section>
+
+<section id="project-fact-card">
+  <h2 class="sec">项目验证事实卡（Project Fact Card）</h2>
+  <div class="card">
+    <table class="pi">
+      <tr><th>Project ID</th><td>BEIDOU7</td></tr>
+      <tr><th>Verification Scope</th><td>PUBLIC_METHOD_REPLAY（方法层判定逻辑布尔复算，非物理场仿真）</td></tr>
+      <tr><th>Engine Count</th><td>4（公开判定引擎）</td></tr>
+      <tr><th>Matrix Record Count</th><td>19,720 行判定矩阵（17,496 + 432 + 256 + 1,536），为语义档位布尔复算行数</td></tr>
+      <tr><th>J02 Assessment</th><td>NOT_ASSESSED（静水浮力平衡为规则占位项，恒真）</td></tr>
+      <tr><th>E-axis</th><td>NOT_ASSIGNED_PUBLICLY（不由计数推算）</td></tr>
+      <tr><th>P-axis</th><td>NOT_ASSIGNED_PUBLICLY（不由计数推算）</td></tr>
+      <tr><th>Evidence Links</th><td><a href="https://sinoshop.org/oceanverify/">OceanVerify 制度层</a> · <a href="https://github.com/SINOSHOP-OPEN/oceanverify-engine">执行引擎仓库</a></td></tr>
+      <tr><th>Known Limitations</th><td>矩阵行数不等于物理工况仿真数；断言通过不等于物理有效、结构安全或规范符合。</td></tr>
+    </table>
+  </div>
+  <p class="mini">事实卡不从引擎数量、矩阵行数或测试数量自动推导 E/P 等级。</p>
+</section>
+
+<section id="public-statement">
+  <h2 class="sec">统一声明</h2>
+  <div class="card"><p>本页面展示公开技术主张及方法层判定逻辑。公开软件复算结果不构成物理模型有效性、能源性能、结构安全或工程规范符合性的证明。相关结论须以独立工程验证及适用证据为依据。</p></div>
+</section>
+
 <section id="nav">
   <h2 class="sec">页面导航</h2>
   <p class="toc">
     <a href="#start">边界声明</a><a href="#subject">技术主体</a><a href="#tidal-principle">潮汐发电原理</a><a href="#layers">三层架构</a>
     <a href="#quickstart">复算教程</a><a href="#engines">引擎源码</a><a href="#matrix">矩阵说明</a><a href="#teach">教材要点</a>
-    <a href="https://sinoshop.org/oceanverify/">返回 OceanVerify 制度层</a>
+    <a href="#publication-integrity">发布完整性</a><a href="#project-fact-card">项目事实卡</a><a href="#public-statement">统一声明</a><a href="https://sinoshop.org/oceanverify/">返回 OceanVerify 制度层</a>
   </p>
 </section>
 
@@ -778,5 +820,38 @@ if __name__ == &quot;__main__&quot;:
   <p class="sgf-legal">本站内容以方法层与公开原理为主；实现层参数不对外披露。工程主张的可信边界以各验证页声明为准。</p>
 </footer>
 <!-- ===== END SINOSHOP GLOBAL FOOTER v1 ===== -->
+<script>
+(function(){
+  var REPO = 'SINOSHOP-OPEN/webpage';
+  var PATH = 'beidou7-opensource/index.html';
+  function get(p){ return fetch('https://api.github.com/repos/' + REPO + '/' + p, {headers:{'Accept':'application/vnd.github+json'}}).then(function(r){ if(!r.ok){ throw new Error('HTTP ' + r.status); } return r.json(); }); }
+  function setp(id, txt, col){ var el = document.getElementById(id); if(el){ el.textContent = txt; if(col){ el.style.color = col; } } }
+  function norm(s){ return String(s || '').replace(/\s+/g, ' ').trim(); }
+  function hex(buf){ var a = new Uint8Array(buf), o = '', i; for(i=0;i<a.length;i++){ o += ('0' + a[i].toString(16)).slice(-2); } return o; }
+  function b64b(s){ var bin = atob(String(s).replace(/\n/g, '')), u = new Uint8Array(bin.length), i; for(i=0;i<bin.length;i++){ u[i] = bin.charCodeAt(i); } return u; }
+  function mainTx(html){ try{ var d = new DOMParser().parseFromString(html, 'text/html'); var m = d.querySelector('main') || d.body; return norm(m.textContent); }catch(e){ return ''; } }
+  (async function(){
+    try{
+      if(!(window.crypto && crypto.subtle && window.TextEncoder)){ setp('b7-deploy', 'NOT_VERIFIED（无安全上下文）', '#b45309'); return; }
+      var enc = new TextEncoder();
+      var u = location.href.split('#')[0];
+      u += (u.indexOf('?') >= 0 ? '&' : '?') + 'pubcheck=' + Date.now();
+      var r = await fetch(u, {cache:'no-store'});
+      if(!r.ok){ throw new Error('HTTP ' + r.status); }
+      var dep = await r.text();
+      var ph = hex(await crypto.subtle.digest('SHA-256', enc.encode(mainTx(dep))));
+      setp('b7-page-hash', ph);
+      var src = await get('contents/' + PATH);
+      var sb = b64b(src.content);
+      setp('b7-src-hash', hex(await crypto.subtle.digest('SHA-256', sb)));
+      var sh = hex(await crypto.subtle.digest('SHA-256', enc.encode(mainTx(new TextDecoder('utf-8').decode(sb)))));
+      var same = (sh === ph);
+      setp('b7-deploy', same ? 'MATCH（部署页正文摘要 = 源文件正文摘要）' : 'MISMATCH（可能为缓存或发布延迟）', same ? '#26a269' : '#b45309');
+      try{ var cs = await get('commits?path=' + encodeURIComponent(PATH) + '&per_page=1'); setp('b7-commit', (cs && cs.length) ? cs[0].sha : '未获取（无提交记录）'); }catch(e2){ setp('b7-commit', '未获取（API 不可达）'); }
+    }catch(e){ setp('b7-deploy', 'NOT_VERIFIED（页面自取或 API 不可达）', '#b45309'); }
+    setp('b7-checked', new Date().toLocaleString('zh-CN', {hour12:false, timeZone:'Asia/Shanghai'}));
+  })();
+})();
+</script>
 </body>
 </html>
