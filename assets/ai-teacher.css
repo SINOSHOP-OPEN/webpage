@@ -66,11 +66,11 @@
 .ai-mic-off{opacity:.5;cursor:not-allowed}
 .ai-mic-state{font-size:11px;color:#5b7c93;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
 
-/* 浅色页脚中的子域导航（深色子站不受影响） */
-.ai-zone .site-domain-nav{border-top-color:rgba(63,143,196,.28)}
-.ai-zone .site-domain-nav__label{color:#5b7c93}
-.ai-zone .site-domain-nav a{color:#2f86bd}
-.ai-zone .site-domain-nav a:hover,.ai-zone .site-domain-nav a:focus-visible{color:#1c5c86}
+/* 子域导航配色对齐 site-shell.css（导航自带深底，此处仅作微调） */
+.ai-zone .site-domain-nav{border-color:var(--shell-line)}
+.ai-zone .site-domain-nav__label{color:#8fb6cf}
+.ai-zone .site-domain-nav a{color:#cfe8fb}
+.ai-zone .site-domain-nav a:hover,.ai-zone .site-domain-nav a:focus-visible{color:#fff}
 
 /* ── 听读按钮组 ───────────────────────────────────────────── */
 .ai-tts{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;margin-left:10px;vertical-align:middle}

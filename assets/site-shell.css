@@ -16,18 +16,20 @@
   align-items:center;
   gap:8px 14px;
   margin-top:22px;
-  padding-top:18px;
-  border-top:1px solid rgba(125,211,252,.18);
+  padding:14px 16px;
+  background:var(--shell-panel);
+  border:1px solid var(--shell-line);
+  border-radius:10px;
   font-size:13px;
 }
 .site-domain-nav__label{
-  color:#6f9bb5;
+  color:#8fb6cf;
   letter-spacing:.12em;
   text-transform:uppercase;
   margin-right:2px;
 }
 .site-domain-nav a{
-  color:#bfe6fb;
+  color:#cfe8fb;
   border-bottom:1px solid transparent;
   transition:color .2s,border-color .2s;
 }
